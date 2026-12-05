@@ -1,0 +1,29 @@
+[WARNING] CORE(25336,ffff9ffbd020,python):2026-12-06-00:14:59.613.711 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(25336:281473365823520,MainProcess):2026-12-06-00:15:07.120.00 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(25336:281473365823520,MainProcess):2026-12-06-00:15:07.120.00 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(25336:281473365823520,MainProcess):2026-12-06-00:15:08.120.00 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(25336:281473365823520,MainProcess):2026-12-06-00:15:09.130.00 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(25336:281473365823520,MainProcess):2026-12-06-00:15:12.996.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(25336:281473365823520,MainProcess):2026-12-06-00:15:12.997.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(25336:281473365823520,MainProcess):2026-12-06-00:15:13.997.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(25336:281473365823520,MainProcess):2026-12-06-00:15:14.997.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(25336:281473365823520,MainProcess):2026-12-06-00:15:15.998.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(25336:281473365823520,MainProcess):2026-12-06-00:15:15.999.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(25336:281473365823520,MainProcess):2026-12-06-00:15:15.999.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(25336:281473365823520,MainProcess):2026-12-06-00:15:16.999.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(25336:281473365823520,MainProcess):2026-12-06-00:15:17.999.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+0811 {'single': [29.20712479963413, 0.7818120593334993], 'dual_180': [29.21948756747849, 0.7821100865195113], 'logits_0.125': [29.20434845449577, 0.7815595665510354], 'probabilities_0.125': [29.173749929631214, 0.7814640138995429], 'logits_0.5': [29.07293153024022, 0.7771965815004998], 'probabilities_0.5': [28.666086749513326, 0.7657336756377727]}
+0841 {'single': [25.908382653491362, 0.7790459255189913], 'dual_180': [25.934295534103043, 0.7803173282893803], 'logits_0.125': [25.907992222096144, 0.7788454169329072], 'probabilities_0.125': [25.896793953215806, 0.7786633328918969], 'logits_0.5': [25.793904424616162, 0.7706243017724632], 'probabilities_0.5': [25.488245489094403, 0.7579590545029413]}
+0871 {'single': [32.181805052152214, 0.8774484939888256], 'dual_180': [32.2210523548199, 0.8781726963062708], 'logits_0.125': [32.17736960514622, 0.8772250299309967], 'probabilities_0.125': [32.12525657568279, 0.8765100467918532], 'logits_0.5': [31.909612116349372, 0.871054943209128], 'probabilities_0.5': [31.436065702007863, 0.8598091717670298]}
+0891 {'single': [33.415244014830506, 0.9395714018225768], 'dual_180': [33.50603270572509, 0.940099576119051], 'logits_0.125': [33.381837248624954, 0.9389366785252817], 'probabilities_0.125': [33.31816167583449, 0.9382181582674074], 'logits_0.5': [32.89745260667451, 0.9315447209424124], 'probabilities_0.5': [31.905590756142832, 0.9183692065480741]}
+0.125 PSNR gain -0.0496485964359783 win count 0 SSIM gain -0.0007555822032981607 PSNR above logit control -0.039396348999696684
+0.5 PSNR gain -0.804141955837447 win count 0 SSIM gain -0.019001693052018792 PSNR above logit control -0.5444779952804604
+ATTENTION_PROBABILITY_COMPLETE 5fe9f0bb98e62114d32d72975bc03e63abfccdcb1b9fcf4dff0cb61e5759e01e
