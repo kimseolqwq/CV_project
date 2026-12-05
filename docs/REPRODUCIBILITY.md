@@ -35,7 +35,7 @@ shasum -a 256 ../references/DRCT-L_X4.pth
 
 ## Ascend 正式评测
 
-运行之前，先检查已有 Notebook 输出目录和完成日志。现有实验目录是 `~/work/drct-dec03/standard-eval-dec05`，当前云端文件清单和停机状态仍待核验。可以先取回已有的 Set14 与 BSD100 原始记录。新实验使用独立输出目录。续跑需使用原始数据、权重、脚本和输出 JSON。
+运行之前，先检查已有 Notebook 输出目录和完成日志。现有实验目录是 `~/work/drct-dec03/standard-eval-dec05`。Set14 与 BSD100 的原始记录已归档。Urban100 先核对云端已有成果，续跑沿用原始数据、权重、脚本和输出 JSON。新实验使用独立输出目录。后续训练、画质推理和性能评测在广州昇腾上执行，本机用于准备脚本和复核已有记录。
 
 ```bash
 set -eo pipefail
@@ -63,6 +63,7 @@ python evidence/drct-fused-attention/verify_standard_drct_benchmark.py runs/stan
 
 ## 独立开发实验
 
+- [FP16 线性层探针](../probe_drct_fp16_dense.py) 使用同一组 `prior experiment output.json` 参数。取回 `result.json`、`run.log`、`npu.txt` 和运行源码后，在仓库根目录执行 `python evidence/drct-fused-attention/verify_fp16_dense.py path/to/fp16-dense-dec05 .`，核对两张开发整图、五条推理路径和各六次延迟，并复算双视图扩展条件。
 - [偏置缓存探针](../probe_drct_cached_bias.py) 的参数为 `prior experiment output.json`。 `experiment/` 包含此前冻结的 `images.json` 对应像素散列及 `val/DIV2K_valid_{LR_bicubic,HR}` 目录。该实验在标准集评测之后单独运行。
 - [反射补边探针](../evidence/drct-fused-attention/probe_reflection_attention.py) 用 MindSpore CPU 显式注意力加速开发筛选。以仓库根目录运行 `PYTHONPATH=. python evidence/drct-fused-attention/probe_reflection_attention.py .. ../runs/reflection-confirm.json`。它读取相邻 `data/DIV2K` 及 `runs/drct-fold-projections` 下的冻结资产。可将上面验证过的 `prior/teacher-folded.ckpt` 和 `prior/kit/upsample-interior.npz` 放到该目录。
 - [研究日志](../RESEARCH.md) 内的较早实验命令沿用当时的目录布局。其引用的可发布小型原始输出在 [evidence](../evidence)，旧输入、训练包和检查点的散列见 [资产清单](ARTIFACTS.md)。
