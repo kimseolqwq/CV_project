@@ -1,6 +1,6 @@
 # 研究交接和当前结论
 
-最后核对日期为 2026 年 12 月 5 日。任务是经典 bicubic ×4 单图超分辨率。课程要求见 [项目要求](PROJECT_REQUIREMENTS.md)，完整实验记录见 [研究日志](../RESEARCH.md)。
+最后核对日期为 2026 年 12 月 6 日。任务是经典 bicubic ×4 单图超分辨率。课程要求见 [项目要求](PROJECT_REQUIREMENTS.md)，完整实验记录见 [研究日志](../RESEARCH.md)。
 
 ## 目前最可靠的对照
 
@@ -14,9 +14,9 @@
 | 0891，510×417 LR | 3.566 s | 2.630 s | 同卡同协议，下降 26.25% |
 | Set14 ×4 PSNR-Y / SSIM-Y | 29.579839 / 0.80088108 | 29.579871 / 0.80088222 | 全部 14 张及三个同卡计时样本已独立复核 |
 | BSD100 ×4 PSNR-Y / SSIM-Y | 28.112804 / 0.75372329 | 28.112814 / 0.75372661 | 全部 100 张及三个同卡计时样本已独立复核 |
-| Urban100 ×4 | 待核验 | 待核验 | 本机 100 对输入通过散列校验，云端评测完成情况待确认 |
+| Urban100 ×4 PSNR-Y / SSIM-Y | 28.781927 / 0.84933017 | 28.781939 / 0.84933273 | 全部 100 张及三个同卡计时样本已独立复核 |
 
-两个开发整图尺寸的稳态时延以主机内存中的 LR 为起点、主机量化 RGB 为终点，预热两次并交替实测六次，窗口掩码准备开销单列。Set14 和 BSD100 的画质基本持平，两组配对 PSNR-Y 区间均包含零。Set14 三个样本按面积从小到大分别慢 10.55%、快 4.06%、快 18.45%。BSD100 三个小图样本慢 7.43% 至 8.42%。[原始时延与开发整图得分](../evidence/drct-fused-attention/ascend-dec03/fused-attention/whole-images.json) · [标准集独立复核](../evidence/drct-fused-attention/standard-ascend-dec05/verified-summary-set14-bsd100.json)
+稳态时延以主机内存中的 LR 为起点、主机量化 RGB 为终点，预热两次并交替实测六次，窗口掩码准备开销单列。三组画质基本持平，配对 PSNR-Y 区间均包含零。Set14 三个样本按面积从小到大分别慢 10.55%、快 4.06%、快 18.45%。BSD100 三个小图样本慢 7.43% 至 8.42%。Urban100 三个样本快 18.53% 至 23.40%。[开发整图](../evidence/drct-fused-attention/ascend-dec03/fused-attention/whole-images.json) · [214 张标准集的独立复核](../evidence/drct-fused-attention/standard-ascend-dec05/verified-summary.json)
 
 ## 已试方向
 
@@ -32,14 +32,12 @@
 | 只给少数整图分配双视图 | 四张开发图的事后上界 +0.01970 dB，估计整批快 6.95%。其中两图借用同尺寸计时，获选图单张仍慢 45.57%。 | 保留预算分析。 |
 | 相对位置偏置缓存 | 本机逐位验证全部 60 份偏置，缓存占用 33 MiB。两个裁剪单、双视图的量化 RGB 与未缓存版本逐值一致。 | 昇腾时延待测。 |
 | 反射坐标降权、屏蔽反射键 | 降权在八个中心裁剪上平均 −0.00119 dB。硬屏蔽在另八张图的实际边缘裁剪上平均 +0.02100 dB，独立整图平均 +0.00650 dB，8/8 改善。 | 整图增益低于 +0.02 dB 门槛，结束扩展。[逐图结果](../results/drct_reflection_whole_cpu.json) |
-| FP16 线性层的双视图 | 300 个线性层已在本机完成转精度，双视图和单视图的两个裁剪探针像素最多相差一个灰阶，裸权重存储少 42.87 MiB，参数量相同。 | 等待原 910B4 实测。双视图的原始 MAC 仍高于原版单视图。 |
+| FP16 线性层的双视图 | 910B4 两张开发整图平均 +0.04518 dB、+0.0007951 SSIM-Y，两图均提高。双视图仍比原版慢 40.35%、44.64%。300 个线性层转精后裸权重存储少 42.87 MiB，参数量相同。 | 未通过速度门槛，结束扩大。FP16 单视图纳入小图时延对照。[原始测量与复核](../evidence/drct-fused-attention/fp16-dense-ascend-dec05/verified-summary.json) |
 
 逐图证据见 [末三组昇腾对照](../evidence/drct-last-three-finetune/ascend-dec03/results/device-trained/last_three_ascend.json)、[窗口起点独立复核](../evidence/drct-fused-attention/phase-transfer-ascend-dec04/phase-transfer-20261204T140314Z-5343/verified-summary.json)、[区域预算上界](../evidence/drct-fused-attention/ascend-dec03/fused-attention/oracle-full.json)、[反射补边](../evidence/drct-fused-attention/reflection-attention-cpu.json)及 [历史结果](../results)。
 
 ## 当前待办和并行分工
 
-1. **复核 Urban100。** Set14 和 BSD100 已归档。广州 `cv-drct-dec02` 已确认停机，重新登录并接入后检查 `~/work/drct-dec03/standard-eval-dec05`。先查完成日志和现有归档，必要时按散列补缺失输入并在同卡续跑。
-2. **复核 FP16 线性层。** 上一轮已在同一昇腾启动，先查 `fp16-dense-dec05` 的结果、日志和归档。扩大条件为两尺寸的 FP16 双视图各快至少 5%，平均 PSNR-Y ≥ +0.02 dB、两图均提高、平均 SSIM-Y 不下降，比较对象为原版单视图。[测速入口](../probe_drct_fp16_dense.py) · [复核入口](../evidence/drct-fused-attention/verify_fp16_dense.py)
-3. **测试偏置缓存和小图时延。** 在正式评测之后串行运行。偏置缓存单视图在 0811 和 0891 上均再快至少 5% 且输出逐值一致才考虑纳入。缓存双视图须在两图都比原版单视图快且输出一致。小图时延用独立 DIV2K 裁剪筛选。[偏置缓存](../probe_drct_cached_bias.py) · [小图测速](../probe_drct_small_shapes.py)
-4. **独立研究 Agent。** 阅读 [已试方向](#已试方向) 与 [文献和研究日志](../RESEARCH.md)。提出一条不同的路线，解释其相对近期方法的差异，写清一个最小对照、训练或推理预算以及失败停止条件。训练或选参使用 DIV2K。
-5. **独立复核 Agent。** 优先用 [复现说明](REPRODUCIBILITY.md) 检查数据与权重、量化、裁边和对照组计时，以逐图证据审读主结论。写明由原日志确认、由独立重算得到和仍缺的材料。
+1. **复核偏置缓存和小图时延。** 已在广州 910B4 串行安排。偏置缓存单视图在 0811 和 0891 上均再快至少 5% 且输出逐值一致才考虑纳入。缓存双视图须在两图都比原版单视图快且输出一致。小图时延用独立 DIV2K 裁剪筛选。[偏置缓存](../probe_drct_cached_bias.py) · [小图测速](../probe_drct_small_shapes.py)
+2. **独立研究 Agent。** 阅读 [已试方向](#已试方向) 与 [文献和研究日志](../RESEARCH.md)。提出一条不同的路线，解释其相对近期方法的差异，写清一个最小对照、训练或推理预算以及失败停止条件。训练或选参使用 DIV2K。
+3. **独立复核 Agent。** 优先用 [复现说明](REPRODUCIBILITY.md) 检查数据与权重、量化、裁边和对照组计时，以逐图证据审读主结论。写明由原日志确认、由独立重算得到和仍缺的材料。

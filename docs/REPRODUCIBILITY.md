@@ -35,7 +35,9 @@ shasum -a 256 ../references/DRCT-L_X4.pth
 
 ## Ascend 正式评测
 
-运行之前，先检查已有 Notebook 输出目录和完成日志。现有实验目录是 `~/work/drct-dec03/standard-eval-dec05`。Set14 与 BSD100 的原始记录已归档。Urban100 先核对云端已有成果，续跑沿用原始数据、权重、脚本和输出 JSON。新实验使用独立输出目录。后续训练、画质推理和性能评测在广州昇腾上执行，本机用于准备脚本和复核已有记录。
+运行之前，先检查已有 Notebook 输出目录和完成日志。`~/work/drct-dec03/standard-eval-dec05` 的 Set14、BSD100、Urban100 已完成并通过复核。[三套标准集原始记录](../evidence/drct-fused-attention/standard-ascend-dec05) · [原始归档清单](ARTIFACTS.md#工作区归档)
+
+续跑沿用原始数据、权重、脚本和输出 JSON。新实验使用独立输出目录。后续训练、画质推理和性能评测在广州昇腾上执行，本机用于准备脚本和复核已有记录。
 
 ```bash
 set -eo pipefail

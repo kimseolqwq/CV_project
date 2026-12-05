@@ -1,26 +1,30 @@
 {
   "record_date_beijing": "2026-12-05",
+  "verification_date_beijing": "2026-12-06",
   "device": "Ascend 910B4",
   "mindspore": "2.7.2",
-  "scope": "per-dataset arithmetic mean observed in the cloud summary",
+  "scope": "per-dataset arithmetic mean recomputed from the Ascend per-image records",
+  "verified_summary": "evidence/drct-fused-attention/standard-ascend-dec05/verified-summary.json",
   "score_order": ["PSNR-Y_dB", "SSIM-Y"],
   "benchmark_source_sha256": "97e49f7b851f826a2cbe183f97af4e143aba8097199330ee11d6b6d2fedf2422",
   "datasets": {
     "Set14": {
       "observed_images": 14,
-      "status": "summary_observed_per_image_files_pending",
+      "status": "verified",
       "original": [29.579838741562963, 0.8008810819794788],
       "fused": [29.57987130413839, 0.8008822183145103]
     },
     "BSD100": {
       "observed_images": 100,
-      "status": "summary_observed_per_image_files_pending",
+      "status": "verified",
       "original": [28.11280382401175, 0.7537232858465402],
       "fused": [28.11281365694575, 0.753726607594576]
     },
     "Urban100": {
-      "expected_images": 100,
-      "status": "cloud_completion_unverified"
+      "observed_images": 100,
+      "status": "verified",
+      "original": [28.78192712762819, 0.8493301688519618],
+      "fused": [28.78193921662017, 0.8493327347216624]
     }
   }
 }

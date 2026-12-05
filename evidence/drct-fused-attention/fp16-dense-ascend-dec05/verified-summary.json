@@ -1,0 +1,112 @@
+{
+  "result_sha256": "59c69dd0d0f4aa4211f74a2bc881b1c19b49d0befb2e532cc43156c18b924743",
+  "mindspore": "2.7.2",
+  "parameters": {
+    "original": 27580719,
+    "fused_single": 23565039,
+    "half_single": 23565039,
+    "fused_dual": 23565039,
+    "half_dual": 23565039
+  },
+  "rows": {
+    "0811": {
+      "lr_hw": [
+        339,
+        510
+      ],
+      "scores": {
+        "original": [
+          30.494762261332188,
+          0.8182156686806864
+        ],
+        "fused_single": [
+          30.494758053624686,
+          0.8182184555930595
+        ],
+        "half_single": [
+          30.49475580072029,
+          0.8182195545764576
+        ],
+        "fused_dual": [
+          30.506204851156475,
+          0.8185454277978259
+        ],
+        "half_dual": [
+          30.506234778094967,
+          0.8185476922764495
+        ]
+      },
+      "median_ms": {
+        "original": 3003.5074036568403,
+        "fused_single": 2166.3828287273645,
+        "half_single": 2125.2306113019586,
+        "fused_dual": 4246.706516481936,
+        "half_dual": 4215.417865663767
+      },
+      "latency_change_pct_vs_original": {
+        "fused_single": -27.871566885776843,
+        "half_single": -29.241705590123047,
+        "fused_dual": 41.39157810336913,
+        "half_dual": 40.34984100693067
+      },
+      "half_dual_psnr_delta_db": 0.011472516762779605,
+      "half_dual_ssim_delta": 0.00033202359576312013,
+      "half_single_psnr_delta_db_vs_fused_single": -2.2529043945951344e-06,
+      "half_dual_psnr_delta_db_vs_fused_dual": 2.9926938491797728e-05
+    },
+    "0891": {
+      "lr_hw": [
+        510,
+        417
+      ],
+      "scores": {
+        "original": [
+          29.456132937888107,
+          0.8751858801670513
+        ],
+        "fused_single": [
+          29.45613351696803,
+          0.875187465616279
+        ],
+        "half_single": [
+          29.455975017333387,
+          0.875185182451588
+        ],
+        "fused_dual": [
+          29.534991739739908,
+          0.8764423499324624
+        ],
+        "half_dual": [
+          29.53502873146362,
+          0.8764440656946602
+        ]
+      },
+      "median_ms": {
+        "original": 3566.262712702155,
+        "fused_single": 2636.8674263358116,
+        "half_single": 2591.8804397806525,
+        "fused_dual": 5179.970790632069,
+        "half_dual": 5158.2862343639135
+      },
+      "latency_change_pct_vs_original": {
+        "fused_single": -26.060763360367844,
+        "half_single": -27.3222236110366,
+        "fused_dual": 45.24927656569666,
+        "half_dual": 44.64122948630116
+      },
+      "half_dual_psnr_delta_db": 0.07889579357551213,
+      "half_dual_ssim_delta": 0.0012581855276088127,
+      "half_single_psnr_delta_db_vs_fused_single": -0.0001584996346437606,
+      "half_dual_psnr_delta_db_vs_fused_dual": 3.699172371085524e-05
+    }
+  },
+  "mean_half_dual_psnr_delta_db": 0.04518415516914587,
+  "mean_half_dual_ssim_delta": 0.0007951045616859664,
+  "criteria": {
+    "both_at_least_five_percent_faster": false,
+    "mean_psnr_gain_at_least_0_02_db": true,
+    "both_images_gain_psnr": true,
+    "mean_ssim_nondecreasing": true
+  },
+  "passes_extension_criteria": false
+}
