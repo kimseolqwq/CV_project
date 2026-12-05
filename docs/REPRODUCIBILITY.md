@@ -66,6 +66,6 @@ python evidence/drct-fused-attention/verify_standard_drct_benchmark.py runs/stan
 ## 独立开发实验
 
 - [FP16 线性层探针](../probe_drct_fp16_dense.py) 使用同一组 `prior experiment output.json` 参数。取回 `result.json`、`run.log`、`npu.txt` 和运行源码后，在仓库根目录执行 `python evidence/drct-fused-attention/verify_fp16_dense.py path/to/fp16-dense-dec05 .`，核对两张开发整图、五条推理路径和各六次延迟，并复算双视图扩展条件。
-- [偏置缓存探针](../probe_drct_cached_bias.py) 的参数为 `prior experiment output.json`。 `experiment/` 包含此前冻结的 `images.json` 对应像素散列及 `val/DIV2K_valid_{LR_bicubic,HR}` 目录。该实验在标准集评测之后单独运行。
+- [偏置缓存探针](../probe_drct_cached_bias.py) 与[小尺寸计时入口](../probe_drct_small_shapes.py) 的参数为 `prior experiment output.json`。`experiment/` 包含此前冻结的 `images.json` 像素散列及 `val/DIV2K_valid_{LR_bicubic,HR}` 目录。使用 [复核入口](../evidence/drct-fused-attention/verify_ascend_timing_probes.py) 核对设备、源码、完成标记和六次交替计时。小图复核加 `--div2k ../data/DIV2K`，独立源图复查再加 `--confirmation`。
 - [反射补边探针](../evidence/drct-fused-attention/probe_reflection_attention.py) 用 MindSpore CPU 显式注意力加速开发筛选。以仓库根目录运行 `PYTHONPATH=. python evidence/drct-fused-attention/probe_reflection_attention.py .. ../runs/reflection-confirm.json`。它读取相邻 `data/DIV2K` 及 `runs/drct-fold-projections` 下的冻结资产。可将上面验证过的 `prior/teacher-folded.ckpt` 和 `prior/kit/upsample-interior.npz` 放到该目录。
 - [研究日志](../RESEARCH.md) 内的较早实验命令沿用当时的目录布局。其引用的可发布小型原始输出在 [evidence](../evidence)，旧输入、训练包和检查点的散列见 [资产清单](ARTIFACTS.md)。

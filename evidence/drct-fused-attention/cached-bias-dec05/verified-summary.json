@@ -1,0 +1,32 @@
+{
+  "cache_bytes": 34603008,
+  "cache_setup_ms": 8605.746179819107,
+  "rows": {
+    "0811": {
+      "median_ms": {
+        "original": 3007.9048359766603,
+        "fused_single": 2178.4225311130285,
+        "cached_single": 2149.5869448408484,
+        "fused_dual": 4256.369249895215,
+        "cached_dual": 4231.352447532117
+      },
+      "cached_single_change_pct_vs_fused_single": -1.323691150836892,
+      "cached_dual_change_pct_vs_fused_dual": -0.5877498143215254,
+      "cached_dual_change_pct_vs_original": 40.67441219955372
+    },
+    "0891": {
+      "median_ms": {
+        "original": 3619.5460064336658,
+        "fused_single": 2706.7782199010253,
+        "cached_single": 2691.1382749676704,
+        "fused_dual": 5207.431738264859,
+        "cached_dual": 5258.708611130714
+      },
+      "cached_single_change_pct_vs_fused_single": -0.5778066639654966,
+      "cached_dual_change_pct_vs_fused_dual": 0.9846864144001488,
+      "cached_dual_change_pct_vs_original": 45.28641442278871
+    }
+  },
+  "single_passes": false,
+  "dual_passes": false
+}

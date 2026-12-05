@@ -1,0 +1,25 @@
+[WARNING] CORE(3936,ffffa1b4b020,python):2026-12-06-00:00:07.494.578 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(3936:281473394716704,MainProcess):2026-12-06-00:00:15.198.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(3936:281473394716704,MainProcess):2026-12-06-00:00:15.198.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(3936:281473394716704,MainProcess):2026-12-06-00:00:16.198.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(3936:281473394716704,MainProcess):2026-12-06-00:00:17.198.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(3936:281473394716704,MainProcess):2026-12-06-00:00:21.137.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(3936:281473394716704,MainProcess):2026-12-06-00:00:21.137.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(3936:281473394716704,MainProcess):2026-12-06-00:00:22.137.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(3936:281473394716704,MainProcess):2026-12-06-00:00:23.138.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(3936:281473394716704,MainProcess):2026-12-06-00:00:24.138.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(3936:281473394716704,MainProcess):2026-12-06-00:00:24.139.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(3936:281473394716704,MainProcess):2026-12-06-00:00:24.140.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(3936:281473394716704,MainProcess):2026-12-06-00:00:25.140.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(3936:281473394716704,MainProcess):2026-12-06-00:00:26.140.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+.0811 {'original': 3007.9048359766603, 'fused_single': 2178.4225311130285, 'cached_single': 2149.5869448408484, 'fused_dual': 4256.369249895215, 'cached_dual': 4231.352447532117}
+0891 {'original': 3619.5460064336658, 'fused_single': 2706.7782199010253, 'cached_single': 2691.1382749676704, 'fused_dual': 5207.431738264859, 'cached_dual': 5258.708611130714}
+CACHED_BIAS_COMPLETE c529514360678d86d428252612cb41ae7b302a422cc842c4bd4ac227e3cac299

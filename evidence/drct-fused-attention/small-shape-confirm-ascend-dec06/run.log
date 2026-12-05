@@ -1,0 +1,31 @@
+[WARNING] CORE(19180,ffff8e75e020,python):2026-12-06-00:10:49.857.715 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(19180:281473071833120,MainProcess):2026-12-06-00:10:57.161.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(19180:281473071833120,MainProcess):2026-12-06-00:10:57.162.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(19180:281473071833120,MainProcess):2026-12-06-00:10:58.162.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(19180:281473071833120,MainProcess):2026-12-06-00:10:59.162.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(19180:281473071833120,MainProcess):2026-12-06-00:11:03.324.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(19180:281473071833120,MainProcess):2026-12-06-00:11:03.324.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(19180:281473071833120,MainProcess):2026-12-06-00:11:04.324.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(19180:281473071833120,MainProcess):2026-12-06-00:11:05.324.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(19180:281473071833120,MainProcess):2026-12-06-00:11:06.325.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(19180:281473071833120,MainProcess):2026-12-06-00:11:06.326.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(19180:281473071833120,MainProcess):2026-12-06-00:11:06.326.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(19180:281473071833120,MainProcess):2026-12-06-00:11:07.326.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(19180:281473071833120,MainProcess):2026-12-06-00:11:08.326.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+0841-69x69 {'original': 284.07043404877186, 'folded_explicit': 258.20515397936106, 'fused': 320.10393124073744, 'fused_fp16': 365.27710501104593}
+0871-69x69 {'original': 265.5624682083726, 'folded_explicit': 243.05320251733065, 'fused': 293.15369948744774, 'fused_fp16': 326.45598240196705}
+0841-120x80 {'original': 261.97463646531105, 'folded_explicit': 250.22586155682802, 'fused': 286.1668784171343, 'fused_fp16': 328.64705473184586}
+0871-80x120 {'original': 263.54206167161465, 'folded_explicit': 246.19267787784338, 'fused': 296.12809233367443, 'fused_fp16': 329.09169141203165}
+0841-128x128 {'original': 313.9094114303589, 'folded_explicit': 286.15814354270697, 'fused': 300.83276703953743, 'fused_fp16': 334.86112114042044}
+0871-128x128 {'original': 303.58696077018976, 'folded_explicit': 296.099285595119, 'fused': 305.58942910283804, 'fused_fp16': 356.36795591562986}
+0841-144x180 {'original': 445.3233936801553, 'folded_explicit': 415.3785929083824, 'fused': 372.7625999599695, 'fused_fp16': 367.6644545048475}
+0871-144x180 {'original': 457.59099442511797, 'folded_explicit': 433.86052176356316, 'fused': 394.2112596705556, 'fused_fp16': 404.8914425075054}
+DRCT_SMALL_SHAPES_COMPLETE 12b66298ca7970aa6d4338fcf763d0bd1c1baf014dffad1830311988fd5e650c

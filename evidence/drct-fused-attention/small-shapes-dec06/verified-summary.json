@@ -1,0 +1,226 @@
+{
+  "rows": {
+    "0811-69x69": {
+      "original": {
+        "median_ms": 275.1313326880336,
+        "latency_change_pct": 0.0,
+        "psnr_delta_db": 0.0,
+        "ssim_delta": 0.0
+      },
+      "folded_explicit": {
+        "median_ms": 247.99001961946487,
+        "latency_change_pct": -9.864857195070453,
+        "psnr_delta_db": -0.00028006943075808977,
+        "ssim_delta": 4.6295335162094275e-06
+      },
+      "fused": {
+        "median_ms": 301.97345465421677,
+        "latency_change_pct": 9.756112364206437,
+        "psnr_delta_db": -0.0005277448975213872,
+        "ssim_delta": -6.76632133100874e-07
+      },
+      "fused_fp16": {
+        "median_ms": 341.16551000624895,
+        "latency_change_pct": 24.00096589256533,
+        "psnr_delta_db": -0.0005902350229156639,
+        "ssim_delta": -5.453281968881285e-06
+      }
+    },
+    "0811-120x80": {
+      "original": {
+        "median_ms": 271.67765982449055,
+        "latency_change_pct": 0.0,
+        "psnr_delta_db": 0.0,
+        "ssim_delta": 0.0
+      },
+      "folded_explicit": {
+        "median_ms": 254.43006958812475,
+        "latency_change_pct": -6.348549324043828,
+        "psnr_delta_db": -4.9262760256851834e-05,
+        "ssim_delta": -6.52530720990363e-06
+      },
+      "fused": {
+        "median_ms": 292.5695450976491,
+        "latency_change_pct": 7.689953339061861,
+        "psnr_delta_db": 4.00525674493224e-06,
+        "ssim_delta": -5.61343836413819e-06
+      },
+      "fused_fp16": {
+        "median_ms": 338.52777257561684,
+        "latency_change_pct": 24.606407753332693,
+        "psnr_delta_db": -5.554973041910216e-05,
+        "ssim_delta": -1.1676160963869364e-05
+      }
+    },
+    "0811-128x128": {
+      "original": {
+        "median_ms": 342.8014665842056,
+        "latency_change_pct": 0.0,
+        "psnr_delta_db": 0.0,
+        "ssim_delta": 0.0
+      },
+      "folded_explicit": {
+        "median_ms": 317.22842529416084,
+        "latency_change_pct": -7.460015134959475,
+        "psnr_delta_db": -1.780865868283854e-05,
+        "ssim_delta": -2.4008989855106577e-06
+      },
+      "fused": {
+        "median_ms": 340.2098389342427,
+        "latency_change_pct": -0.7560141663881415,
+        "psnr_delta_db": 4.8340889001963205e-05,
+        "ssim_delta": -1.6947382571741443e-06
+      },
+      "fused_fp16": {
+        "median_ms": 382.62016884982586,
+        "latency_change_pct": 11.615674420062373,
+        "psnr_delta_db": -5.855458277892467e-05,
+        "ssim_delta": -3.0317257471157433e-07
+      }
+    },
+    "0811-144x180": {
+      "original": {
+        "median_ms": 444.936596788466,
+        "latency_change_pct": 0.0,
+        "psnr_delta_db": 0.0,
+        "ssim_delta": 0.0
+      },
+      "folded_explicit": {
+        "median_ms": 420.0568003579974,
+        "latency_change_pct": -5.591762199389738,
+        "psnr_delta_db": -4.70861902712727e-05,
+        "ssim_delta": 4.730085289006425e-07
+      },
+      "fused": {
+        "median_ms": 373.50817769765854,
+        "latency_change_pct": -16.05361743816418,
+        "psnr_delta_db": -6.579998242273177e-06,
+        "ssim_delta": 2.7582995720809578e-06
+      },
+      "fused_fp16": {
+        "median_ms": 376.13898515701294,
+        "latency_change_pct": -15.462340506047688,
+        "psnr_delta_db": 3.0795258929572356e-05,
+        "ssim_delta": -5.467353763943805e-06
+      }
+    },
+    "0891-69x69": {
+      "original": {
+        "median_ms": 277.8549548238516,
+        "latency_change_pct": 0.0,
+        "psnr_delta_db": 0.0,
+        "ssim_delta": 0.0
+      },
+      "folded_explicit": {
+        "median_ms": 252.71275825798512,
+        "latency_change_pct": -9.048676703212145,
+        "psnr_delta_db": 0.00010056318883755466,
+        "ssim_delta": 4.1279691754825265e-06
+      },
+      "fused": {
+        "median_ms": 302.9378214851022,
+        "latency_change_pct": 9.027323870165315,
+        "psnr_delta_db": 0.00038996503973720564,
+        "ssim_delta": 5.634064512927139e-06
+      },
+      "fused_fp16": {
+        "median_ms": 337.47592754662037,
+        "latency_change_pct": 21.457588460341114,
+        "psnr_delta_db": -0.0005211888694915956,
+        "ssim_delta": -2.642162562072059e-07
+      }
+    },
+    "0891-80x120": {
+      "original": {
+        "median_ms": 327.45188008993864,
+        "latency_change_pct": 0.0,
+        "psnr_delta_db": 0.0,
+        "ssim_delta": 0.0
+      },
+      "folded_explicit": {
+        "median_ms": 295.1410710811615,
+        "latency_change_pct": -9.86734569974147,
+        "psnr_delta_db": 0.00010853747991745877,
+        "ssim_delta": 5.552930028684955e-06
+      },
+      "fused": {
+        "median_ms": 353.80949452519417,
+        "latency_change_pct": 8.049309238357738,
+        "psnr_delta_db": -0.00021199221886547548,
+        "ssim_delta": 2.924102598833578e-06
+      },
+      "fused_fp16": {
+        "median_ms": 400.0557167455554,
+        "latency_change_pct": 22.172368237945438,
+        "psnr_delta_db": -0.00045130409810667516,
+        "ssim_delta": 3.255162358217767e-06
+      }
+    },
+    "0891-128x128": {
+      "original": {
+        "median_ms": 320.06942853331566,
+        "latency_change_pct": 0.0,
+        "psnr_delta_db": 0.0,
+        "ssim_delta": 0.0
+      },
+      "folded_explicit": {
+        "median_ms": 304.9920815974474,
+        "latency_change_pct": -4.710648875451373,
+        "psnr_delta_db": -0.00017447200493592163,
+        "ssim_delta": -3.183934540684774e-06
+      },
+      "fused": {
+        "median_ms": 311.59033346921206,
+        "latency_change_pct": -2.6491424385509554,
+        "psnr_delta_db": 2.2556772144355364e-05,
+        "ssim_delta": -1.89182643373087e-06
+      },
+      "fused_fp16": {
+        "median_ms": 353.22012938559055,
+        "latency_change_pct": 10.357346843209768,
+        "psnr_delta_db": 0.0003285461726179051,
+        "ssim_delta": 4.770835421163966e-07
+      }
+    },
+    "0891-144x180": {
+      "original": {
+        "median_ms": 443.682792596519,
+        "latency_change_pct": 0.0,
+        "psnr_delta_db": 0.0,
+        "ssim_delta": 0.0
+      },
+      "folded_explicit": {
+        "median_ms": 420.1064398512244,
+        "latency_change_pct": -5.313785690745664,
+        "psnr_delta_db": -0.00010206141165625127,
+        "ssim_delta": -4.1859970267843494e-08
+      },
+      "fused": {
+        "median_ms": 379.92928363382816,
+        "latency_change_pct": -14.369164192641492,
+        "psnr_delta_db": 1.9444357896247766e-05,
+        "ssim_delta": 3.1030045966051745e-06
+      },
+      "fused_fp16": {
+        "median_ms": 373.9809934049845,
+        "latency_change_pct": -15.709827010334543,
+        "psnr_delta_db": 0.00047454648621325646,
+        "ssim_delta": 4.623992077013028e-06
+      }
+    }
+  },
+  "passing_arms_by_lr_size": {
+    "69x69": [
+      "folded_explicit"
+    ],
+    "120x80": [
+      "folded_explicit"
+    ],
+    "128x128": [],
+    "144x180": [
+      "folded_explicit",
+      "fused",
+      "fused_fp16"
+    ]
+  }
+}
