@@ -1,0 +1,33 @@
+{
+  "tar_sha256": "4905d6bcd736af8409c9a58d49a1f6891f91962feb4602cba79bc0732a68db79",
+  "parts": {
+    "hatkit-aa": {
+      "bytes": 25165824,
+      "sha256": "651dceb3b6db8ecb33c545662c0f5b47566d1b4708bd51898d55431f171bc04f"
+    },
+    "hatkit-ab": {
+      "bytes": 25165824,
+      "sha256": "d721f6b32cd59ee0fe45b046ee7e7437b40e706e4eaad53a2a54cf500b815a62"
+    },
+    "hatkit-ac": {
+      "bytes": 25165824,
+      "sha256": "6c387859db970d63010adf3ae137cee7f289af7c3e4c86bf3f227823e4f9b488"
+    },
+    "hatkit-ad": {
+      "bytes": 25165824,
+      "sha256": "16f201b8cdd35c70a222a1e931f8e75eed4d8708ca1b7fe7627620a442a2a61c"
+    },
+    "hatkit-ae": {
+      "bytes": 25165824,
+      "sha256": "ad75bcedbc348e090504806e65f05cf71161c0a98a568349c91cf192013e75bc"
+    },
+    "hatkit-af": {
+      "bytes": 25165824,
+      "sha256": "f815fea0357b2d5d7a1cd231f48764b606b8cfeb584ff377b98db418e546f720"
+    },
+    "hatkit-ag": {
+      "bytes": 17883136,
+      "sha256": "85de1c2d48cd2f037211953c83c2ef4baa036bdcdf465be3ba09ae120bee66b8"
+    }
+  }
+}

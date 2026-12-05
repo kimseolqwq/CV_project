@@ -10,6 +10,8 @@ HAT-L 在之前 12 张 DIV2K 开发裁剪的整块区域平均领先折叠 DRCT-
 
 仅用昇腾推理。MindSpore 版以 HAT-L 作者经典 ×4 ImageNet 预训练 EMA 权重为输入。窗口重叠索引采用相同零填充，分块仅发生在独立窗口之间，通道注意力仍在整图聚合。运行新样本前，先在 0802 的既有 128×128 LR 输入上与已保存的 PyTorch 参考结果比较，要求浮点最大绝对差 ≤ 0.0002、RMSE ≤ 0.00002、量化 RGB 最大差 ≤ 1。移植按原 40,846,575 个参数检查。记录的单次运行耗时只用于估算实验成本。[MindSpore 入口](probe_hat_l_whole_ascend.py) · [锁定数据和权重](results/hat_l_whole_probe_manifest.json)
 
+云端目录为 `~/work/drct-dec03/hat-l-whole-dec06`。将三份 Python 源码与 [启动脚本](run_hat_l_whole_ascend.sh) 放在该目录，将锁定数据清单放到 `kit/protocol.json`，将 [分卷清单](results/hat_l_whole_probe_upload.json) 放到 `upload-manifest.json`。`bash run_hat_l_whole_ascend.sh inputs` 会扫描持久盘已有数据根目录并列出缺项。校验或上传缺少的权重份至 `incoming/` 后，运行 `bash run_hat_l_whole_ascend.sh screen`。脚本复用已校验的权重，检查每个上传分卷并仅续跑尚无评分的源图。若整图输入未齐，可先用 `calibrate` 模式执行 0802 校准。校准和新整图评分仍待在广州 910B4 执行。
+
 ## 12 月 3 日晚　共享前缀后，按各自的子像素相位重建
 
 当前模型选择以课程 Set14 ×4 为主，BSD100、Urban100 作外部检验，DIV2K 训练／验证集用于设计和筛选。原版 DRCT-L 在项目的 Set14 评测结果为 29.57983 dB。此前冻结的投影折叠和融合注意力将参数从 27.58 M 降至 23.57 M，昇腾稳态单视图时延下降 26.25%–27.82%，画质基本持平。完整双视图在四张 DIV2K 整图提高 0.04802 dB（4/4 张），但慢 41.92%–45.57%。局部第二视图的两种预算在整图上的事后最优增益只有 0.01247、0.01882 dB。小规模训练中，末三组的纯 HR 与双视图监督在同一批训练图上提高约 0.07 dB，四张独立整图却分别下降 0.00192、0.00182 dB。继续改相同损失权重、面积阈值或训练步数的预期收益有限。
