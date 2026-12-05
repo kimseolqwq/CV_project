@@ -1,0 +1,40 @@
+{
+  "official_ema_sha256": "5992bd38522f2b8faf11ea4bd8ee08de92465bb66892166576999afc36d60043",
+  "converted_ema_sha256": "ee7a6ef532e9bb2b0ce71897323b6d69bfe497a8d7e755054aa8857be05a1544",
+  "calibration_lr_pixel_sha256": "5e2dbf0e5c78e4641185e11dcd1374c9a901d1f67c63fea73e70191e741b9f3d",
+  "calibration_prediction_sha256": "4f914473987136ec7ead0fc2e2f81d644cd4a4f737271cdeff5735c17eba8efa",
+  "div2k_pairs": {
+    "0804": {
+      "DIV2K_valid_LR_bicubic/X4/0804x4.png": "61fb68db78af9a5ce35528d576e6fb5eb98f731cac65ca38bfef0245c660a7d3",
+      "DIV2K_valid_HR/0804.png": "16b5fdbe808b868bed0be32f235208a1716d44e271a37b79cbc77ab53d2f6bdb"
+    },
+    "0816": {
+      "DIV2K_valid_LR_bicubic/X4/0816x4.png": "236fb6083b68b9826b7c5ec8ab8c8a6b2e13056739558705d2708ff7e05ffd62",
+      "DIV2K_valid_HR/0816.png": "87b7b2a666c92efdb24eadf67bc0c68bce5560ee89bd0532f50f94d8cf88b434"
+    },
+    "0828": {
+      "DIV2K_valid_LR_bicubic/X4/0828x4.png": "89c2babb0748139911c2b8b66a6d6cc253a8fb4f2e2e8e5f3fa71d4f00dc3d0b",
+      "DIV2K_valid_HR/0828.png": "a62013e252fa503920f54b9b1eff9babd501c742d2c82c97d7c22394493ffa12"
+    },
+    "0840": {
+      "DIV2K_valid_LR_bicubic/X4/0840x4.png": "fdf4cda0e2300149963510c2f59a899bcf75f080565be64fdd90101d3c5adba4",
+      "DIV2K_valid_HR/0840.png": "e023c2b2628b7d897d69150baa40be6ceda9fe0e45a0d51348011c6a47b44d86"
+    },
+    "0852": {
+      "DIV2K_valid_LR_bicubic/X4/0852x4.png": "9ed47f3f206ed9a95f3cbcdf9e791c1b6cdbdc84b4f8dac9cf12d25e78b2cea8",
+      "DIV2K_valid_HR/0852.png": "47f4db4100055a954606d789dfe183612ea7e196a06b2e7bc4bd39c3522628ee"
+    },
+    "0876": {
+      "DIV2K_valid_LR_bicubic/X4/0876x4.png": "c8e6039d1d98dda3f48dc6649b6ac95925ce4172b8472e267b8269db465a4071",
+      "DIV2K_valid_HR/0876.png": "9d5a819847876bb0061bf1fd42b8bd97e8aef89d1f5fb09b1669b7e9546a25f1"
+    },
+    "0888": {
+      "DIV2K_valid_LR_bicubic/X4/0888x4.png": "ab6b801be0fec426d10aa49263c8932e476591d720147bb61d406ae64535d7ba",
+      "DIV2K_valid_HR/0888.png": "82a8d193f4eb0819ad3e48c048d13860d0b8f34d6fafc9b626e304294db3ba12"
+    },
+    "0900": {
+      "DIV2K_valid_LR_bicubic/X4/0900x4.png": "7a0d96bb1d64b1ba3b92a1760aa7a3791302c16824424bc63459b42c5eef567a",
+      "DIV2K_valid_HR/0900.png": "06717f2a8f5d21fcec9a9229a7ecaab44dec0343406a59464382f5c4fdea3023"
+    }
+  }
+}
