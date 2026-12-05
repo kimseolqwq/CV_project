@@ -1,0 +1,30 @@
+{
+  "purpose": "alignment and two-update smoke on CPU; not an efficacy comparison",
+  "context_input": {
+    "halo_lr": 16,
+    "steps": 96,
+    "patch_lr": 32,
+    "batch": 4,
+    "reflected_contexts": 62,
+    "sha256": "9b86b705f78b7357a2a17e7982a0d23b81b93bbf855b6805d92673711620e100",
+    "stream_sha256": {
+      "stream.json": "9cbb70e34db24dfdedf54d22b71df2af1329b9176e60cdd6e072c6726fb0bd68",
+      "lr.npy": "2a966162a81b2a85e89270ddcd326d51e23ad5ae2344f47d1032e1e2a0efe0f2",
+      "hr.npy": "3ae55a5c6844a3b8d7a9a2311419a1b25f3cf8dbc924b9256ce359ca895999d5"
+    }
+  },
+  "target_check": {
+    "reference_single_exact": true,
+    "independent_first_crop_max_abs": 4.172325134277344e-07,
+    "targets": "small_identity + center(wide_four - wide_identity)"
+  },
+  "small_and_wide_step_zero_identical": true,
+  "student_device": "CPU",
+  "student_groups": 11,
+  "smoke_lr": 1e-06,
+  "new_loss": [
+    0.03824672847986221,
+    0.022327294573187828
+  ],
+  "checkpoint_saved": true
+}

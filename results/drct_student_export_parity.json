@@ -1,0 +1,29 @@
+{
+  "drop-4": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "image": 803,
+    "pilot_score_delta": [
+      0.0,
+      0.0
+    ]
+  },
+  "drop-4-8": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "image": 803,
+    "pilot_score_delta": [
+      0.0,
+      0.0
+    ]
+  },
+  "drop-4-hr": {
+    "mean_abs": 0.0,
+    "max_abs": 0.0,
+    "image": 806,
+    "pilot_score_delta": [
+      0.0,
+      0.0
+    ]
+  }
+}

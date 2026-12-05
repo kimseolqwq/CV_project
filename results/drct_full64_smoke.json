@@ -1,0 +1,24 @@
+{
+  "device": "CPU",
+  "role": "two-step training and export verification",
+  "formal_target_steps": 96,
+  "formal_unique_training_images_in_96_patches": 90,
+  "formal_stream_sha256": {
+    "stream.json": "ce73016548b252b0ad6884663de84f992294de704456cbd5100dc22ae362aa9d",
+    "lr.npy": "1c4756dbf05af945bf3ded6c3a6d470bdf3e09b7492127e5796bbcb325ffd393",
+    "hr.npy": "e82dab38f7d147d1beb51254075c0aa9a26f78a594354ebb8a126e3783f9b202"
+  },
+  "training_patch_lr": 64,
+  "batch": 1,
+  "completed_updates": 2,
+  "loss": [
+    0.08058033883571625,
+    0.011851251125335693
+  ],
+  "checkpoint_sha256": {
+    "step-2.ckpt": "aa52cdb1395f6ba05b8f8261073de3d7fb861261faa8fafa772eae0979145dd9",
+    "folded.ckpt": "4bf916510d7daf11929f11031ba77dcbaf6712ba3b4d81d45609c5197c8b6ff4"
+  },
+  "held_out_stream_index": 2,
+  "max_float_difference_after_export": 3.5762786865234375e-07
+}

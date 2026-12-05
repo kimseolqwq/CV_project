@@ -1,0 +1,40 @@
+{
+  "device": "CPU",
+  "mindspore": "2.11.0",
+  "groups": 12,
+  "parameters": 27580719,
+  "checkpoint_sha256": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+  "warmup_per_image": 0,
+  "timed_passes": 1,
+  "timed_scope": "in-memory whole RGB input to quantized RGB host output, batch 1, FP32, PYNATIVE",
+  "images": {
+    "0830": {
+      "lr_hw": [
+        204,
+        510
+      ],
+      "psnr": 26.584476520044227,
+      "ssim": 0.7718595814210096,
+      "elapsed_ms": [
+        245658.12637499766
+      ],
+      "rgb_sha256": "5878639ef6f778cf44b250bbd0c5947a9ebeec27728ad5d85e2e1498339e27b7"
+    },
+    "0854": {
+      "lr_hw": [
+        267,
+        510
+      ],
+      "psnr": 26.64003186348293,
+      "ssim": 0.772619707436232,
+      "elapsed_ms": [
+        523504.575458006
+      ],
+      "rgb_sha256": "f062f9189989f7b3a1c66a90655bf7a19e9ef035de1890861fbce10b62e3806c"
+    }
+  },
+  "mean_quality": [
+    26.612254191763576,
+    0.7722396444286208
+  ]
+}

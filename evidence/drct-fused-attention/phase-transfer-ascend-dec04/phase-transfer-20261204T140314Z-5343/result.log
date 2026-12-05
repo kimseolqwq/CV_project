@@ -1,0 +1,35 @@
+[WARNING] CORE(5968,ffff8ea4c020,python):2026-12-04-22:03:35.394.083 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(5968:281473074905120,MainProcess):2026-12-04-22:03:42.612.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(5968:281473074905120,MainProcess):2026-12-04-22:03:42.612.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(5968:281473074905120,MainProcess):2026-12-04-22:03:43.612.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(5968:281473074905120,MainProcess):2026-12-04-22:03:44.613.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(5968:281473074905120,MainProcess):2026-12-04-22:03:50.490.00 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(5968:281473074905120,MainProcess):2026-12-04-22:03:50.490.00 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(5968:281473074905120,MainProcess):2026-12-04-22:03:51.500.00 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(5968:281473074905120,MainProcess):2026-12-04-22:03:52.500.00 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(5968:281473074905120,MainProcess):2026-12-04-22:03:53.500.00 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(5968:281473074905120,MainProcess):2026-12-04-22:03:53.510.00 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(5968:281473074905120,MainProcess):2026-12-04-22:03:53.510.00 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(5968:281473074905120,MainProcess):2026-12-04-22:03:54.510.00 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(5968:281473074905120,MainProcess):2026-12-04-22:03:55.520.00 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+0801 8,0 12,0
+0807 0,12 8,0
+0808 0,12 4,12
+0824 0,8 12,4
+0826 0,0 8,8
+0827 4,12 8,0
+0842 0,12 12,0
+0853 4,8 8,4
+0860 4,0 0,0
+0877 4,8 0,12
+0895 4,0 0,0
+0896 0,12 12,12
+WINDOW_PHASE_COMPLETE 3bb35ef59c16531abd2e946918d113e4591727763187a7cb55c66fc31f3c32b7 {'zero': [31.02064076164015, 0.8305030477137229], 'seams': [31.01466308214212, 0.8304352370191276], 'oracle': [31.03345584504196, 0.8306347376175398], 'original': [31.020625051207972, 0.8305003876897349], 'random_expected': [31.01644825097925, 0.8304617921642348]}

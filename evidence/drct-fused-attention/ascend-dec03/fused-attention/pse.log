@@ -1,0 +1,47 @@
+[WARNING] CORE(25281,ffffb67c8020,python):2026-12-03-16:21:00.146.175 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(25281:281473743355936,MainProcess):2026-12-03-16:21:07.190.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(25281:281473743355936,MainProcess):2026-12-03-16:21:07.190.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(25281:281473743355936,MainProcess):2026-12-03-16:21:08.190.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(25281:281473743355936,MainProcess):2026-12-03-16:21:09.190.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(25281:281473743355936,MainProcess):2026-12-03-16:21:12.912.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(25281:281473743355936,MainProcess):2026-12-03-16:21:12.912.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(25281:281473743355936,MainProcess):2026-12-03-16:21:13.912.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(25281:281473743355936,MainProcess):2026-12-03-16:21:14.913.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(25281:281473743355936,MainProcess):2026-12-03-16:21:15.913.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(25281:281473743355936,MainProcess):2026-12-03-16:21:15.914.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(25281:281473743355936,MainProcess):2026-12-03-16:21:15.914.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(25281:281473743355936,MainProcess):2026-12-03-16:21:16.915.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(25281:281473743355936,MainProcess):2026-12-03-16:21:17.915.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+NUMPY 30 [7.5e-05, 9.5e-05, 7.2e-05, 9.3e-05]
+MASK 30 uncompensated [0.008523, 0.014548, 0.009431, 0.015597]
+MASK 30 compensated [0.000106, 0.000123, 0.000127, 0.000123]
+MASK 30 compensated_additive [0.000106, 0.000123, 0.000127, 0.000123]
+MASK 30 query_scaled [0.000115, 0.000127, 0.00012, 0.000127]
+NUMPY 53 [0.000225, 0.000223, 0.000205, 0.000224]
+MASK 53 uncompensated [0.165411, 0.152919, 0.150393, 0.175046]
+MASK 53 compensated [0.000289, 0.000274, 0.000257, 0.000278]
+MASK 53 compensated_additive [0.000289, 0.000274, 0.000257, 0.000278]
+MASK 53 query_scaled [0.000303, 0.000286, 0.000262, 0.000299]
+NUMPY 122 [0.000133, 0.000134, 0.000135, 0.000142]
+MASK 122 uncompensated [0.027883, 0.034144, 0.0356, 0.044227]
+MASK 122 compensated [0.000189, 0.000195, 0.000202, 0.000187]
+MASK 122 compensated_additive [0.000189, 0.000195, 0.000202, 0.000187]
+MASK 122 query_scaled [0.000197, 0.000198, 0.000205, 0.000197]
+NUMPY 46 [0.000294, 0.000243, 0.000273, 0.000245]
+MASK 46 uncompensated [0.131976, 0.1085, 0.157279, 0.159435]
+MASK 46 compensated [0.000321, 0.000279, 0.000306, 0.000287]
+MASK 46 compensated_additive [0.000321, 0.000279, 0.000306, 0.000287]
+MASK 46 query_scaled [0.000343, 0.000292, 0.000332, 0.00032]
+NUMPY 77 [0.000368, 0.000294, 0.000317, 0.00034]
+MASK 77 uncompensated [0.114134, 0.137098, 0.137711, 0.204673]
+MASK 77 compensated [0.000393, 0.000328, 0.000348, 0.000371]
+MASK 77 compensated_additive [0.000393, 0.000328, 0.000348, 0.000371]
+MASK 77 query_scaled [0.00041, 0.000346, 0.000376, 0.000395]

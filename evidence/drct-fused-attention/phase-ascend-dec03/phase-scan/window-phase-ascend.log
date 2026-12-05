@@ -1,0 +1,31 @@
+[WARNING] CORE(18875,ffffbe709020,python):2026-12-03-23:36:46.420.935 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(18875:281473876791328,MainProcess):2026-12-03-23:36:53.706.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(18875:281473876791328,MainProcess):2026-12-03-23:36:53.707.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(18875:281473876791328,MainProcess):2026-12-03-23:36:54.707.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(18875:281473876791328,MainProcess):2026-12-03-23:36:55.707.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(18875:281473876791328,MainProcess):2026-12-03-23:37:00.597.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(18875:281473876791328,MainProcess):2026-12-03-23:37:00.598.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(18875:281473876791328,MainProcess):2026-12-03-23:37:01.598.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(18875:281473876791328,MainProcess):2026-12-03-23:37:02.598.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(18875:281473876791328,MainProcess):2026-12-03-23:37:03.599.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(18875:281473876791328,MainProcess):2026-12-03-23:37:03.600.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(18875:281473876791328,MainProcess):2026-12-03-23:37:03.600.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(18875:281473876791328,MainProcess):2026-12-03-23:37:04.600.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(18875:281473876791328,MainProcess):2026-12-03-23:37:05.601.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+0804 4,0 4,0
+0816 12,0 0,0
+0828 8,0 4,12
+0840 12,4 0,0
+0852 4,12 12,4
+0876 12,0 8,0
+0888 0,12 0,0
+0900 8,0 8,12
+WINDOW_PHASE_COMPLETE aa57563085af00712d667473863ae470e148e87b108d10d02ded352b8fbb6ff6 {'zero': [29.963760634593257, 0.8540476448572064], 'seams': [29.97015102899988, 0.854025545595959], 'oracle': [29.990199581642567, 0.8542301829874898], 'original': [29.963733924664673, 0.8540457608380196], 'random_expected': [29.959843981170508, 0.8539187361997578]}

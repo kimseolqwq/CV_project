@@ -1,0 +1,36 @@
+{
+  "decision": "stop",
+  "gate": {
+    "oracle_mean_db_vs_fused_zero": 0.02,
+    "oracle_mean_db_without_top_two": 0.01,
+    "oracle_positive_images": 7,
+    "oracle_mean_ssim_delta": 0.0
+  },
+  "measured": {
+    "oracle_mean_db_vs_fused_zero": 0.012815083401813254,
+    "oracle_mean_db_without_top_two": 0.008567476380240534,
+    "oracle_positive_images": 10,
+    "oracle_mean_ssim_delta": 0.00013168990381714116
+  },
+  "top_two": [
+    "0824",
+    "0853"
+  ],
+  "oracle_gain_db_by_image": {
+    "0801": 0.014579167146546723,
+    "0807": 0.00522711004977694,
+    "0808": 0.014149835472593963,
+    "0824": 0.04230847778736191,
+    "0826": 0.005918929856694177,
+    "0827": 0.006306622219497626,
+    "0842": 0.010603431110318695,
+    "0853": 0.02579775923199179,
+    "0860": 0.0,
+    "0877": 0.014239174109697217,
+    "0895": 0.0,
+    "0896": 0.01465049383728001
+  },
+  "seams_mean_db_vs_original": -0.005961969065854629,
+  "seams_mean_ssim_vs_original": -6.515067060725022e-05,
+  "result_sha256": "3bb35ef59c16531abd2e946918d113e4591727763187a7cb55c66fc31f3c32b7"
+}

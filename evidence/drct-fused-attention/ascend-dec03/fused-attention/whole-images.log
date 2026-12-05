@@ -1,0 +1,48 @@
+[WARNING] CORE(27894,ffff817a8020,python):2026-12-03-16:22:27.882.716 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(27894:281472854032416,MainProcess):2026-12-03-16:22:34.924.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(27894:281472854032416,MainProcess):2026-12-03-16:22:34.924.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(27894:281472854032416,MainProcess):2026-12-03-16:22:35.924.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(27894:281472854032416,MainProcess):2026-12-03-16:22:36.925.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(27894:281472854032416,MainProcess):2026-12-03-16:22:40.647.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(27894:281472854032416,MainProcess):2026-12-03-16:22:40.647.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(27894:281472854032416,MainProcess):2026-12-03-16:22:41.647.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(27894:281472854032416,MainProcess):2026-12-03-16:22:42.648.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(27894:281472854032416,MainProcess):2026-12-03-16:22:43.648.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(27894:281472854032416,MainProcess):2026-12-03-16:22:43.649.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(27894:281472854032416,MainProcess):2026-12-03-16:22:43.650.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(27894:281472854032416,MainProcess):2026-12-03-16:22:44.650.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(27894:281472854032416,MainProcess):2026-12-03-16:22:45.650.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+OPERATOR_CHECKS [{'head_width': 30, 'shifted': False, 'max_abs': 0.00034052133560180664, 'relative_l2': 0.00010387061047367752}, {'head_width': 30, 'shifted': True, 'max_abs': 0.00036166608333587646, 'relative_l2': 0.00012005822645733133}, {'head_width': 53, 'shifted': False, 'max_abs': 0.002697467803955078, 'relative_l2': 0.0002774499589577317}, {'head_width': 53, 'shifted': True, 'max_abs': 0.002697467803955078, 'relative_l2': 0.0002735022862907499}, {'head_width': 122, 'shifted': False, 'max_abs': 0.0013384819030761719, 'relative_l2': 0.00018278838251717389}, {'head_width': 122, 'shifted': True, 'max_abs': 0.0016515254974365234, 'relative_l2': 0.00019354349933564663}, {'head_width': 46, 'shifted': False, 'max_abs': 0.012532234191894531, 'relative_l2': 0.0003116972220595926}, {'head_width': 46, 'shifted': True, 'max_abs': 0.01186990737915039, 'relative_l2': 0.00029707830981351435}, {'head_width': 77, 'shifted': False, 'max_abs': 0.0290069580078125, 'relative_l2': 0.0003823135048151016}, {'head_width': 77, 'shifted': True, 'max_abs': 0.02572917938232422, 'relative_l2': 0.0003582097415346652}]
+0811 original [30.494762261332188, 0.8182156686806864]
+0811 folded_single [30.494779111351708, 0.818218681424703]
+0811 folded_dual [30.506193910404356, 0.8185453411527435]
+0811 fused_single [30.494758053624686, 0.8182184555930595]
+.0811 fused_dual [30.506204851156475, 0.8185454277978259]
+0811 {'original': 2989.7830830304883, 'fused_single': 2157.9398484900594, 'fused_dual': 4243.125607521506}
+0841 original [30.484803733395935, 0.8939430131474826]
+0841 folded_single [30.484794474447586, 0.8939448761425183]
+0841 folded_dual [30.53247425383701, 0.8947941152858555]
+0841 fused_single [30.484772323077713, 0.8939444826083681]
+0841 fused_dual [30.53245120556925, 0.8947932713983873]
+0841 {}
+0871 original [34.536531725656786, 0.9259614566219362]
+0871 folded_single [34.5365784424117, 0.9259625741407781]
+0871 folded_dual [34.590647899145054, 0.9265521725450165]
+0871 fused_single [34.536512880717666, 0.9259626591251741]
+0871 fused_dual [34.590662303945535, 0.9265525414130095]
+0871 {}
+0891 original [29.456132937888107, 0.8751858801670513]
+0891 folded_single [29.45607710207881, 0.875186213475593]
+0891 folded_dual [29.53494517404409, 0.8764406553264974]
+0891 fused_single [29.45613351696803, 0.875187465616279]
+0891 fused_dual [29.534991739739908, 0.8764423499324624]
+0891 {'original': 3565.64634051756, 'fused_single': 2629.690414003562, 'fused_dual': 5190.555428969674}
+FUSED_ATTENTION_COMPLETE e2e2716817395417c49778ca9c292f96446a817712b9df1d17a5ea7876c65ff5

@@ -1,0 +1,43 @@
+{
+  "result_sha256": "6ab024ffe85cab0fd094af5cc728b83f5f3377995af7c29f22b9bcd103708c7f",
+  "area_scores_recomputed": 160,
+  "training_blocks": 16384,
+  "enabled": 11030,
+  "positions_changed_by_shuffle": 6630,
+  "enabled_teacher_beats_base": 8959,
+  "training_oracle_half_step_gain_db": {
+    "all": 0.17340441349214786,
+    "aligned": 0.23373162387299118,
+    "shuffled": 0.14001625820161506
+  },
+  "executed_96": {
+    "zero": {
+      "parameters": 23565039,
+      "mac": {
+        "convolution": 5512654848,
+        "linear": 206373519360,
+        "attention_qk_and_av": 69080186880
+      },
+      "calls": {
+        "convolution": 16,
+        "linear": 300,
+        "attention_qk_and_av": 60
+      },
+      "total_mac": 280966361088
+    },
+    "aligned": {
+      "parameters": 23565039,
+      "mac": {
+        "convolution": 5512654848,
+        "linear": 206373519360,
+        "attention_qk_and_av": 69080186880
+      },
+      "calls": {
+        "convolution": 16,
+        "linear": 300,
+        "attention_qk_and_av": 60
+      },
+      "total_mac": 280966361088
+    }
+  }
+}

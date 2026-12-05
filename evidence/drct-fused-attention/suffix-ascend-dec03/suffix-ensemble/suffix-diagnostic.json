@@ -1,0 +1,370 @@
+{
+  "device": "Ascend",
+  "mindspore": "2.7.2",
+  "ids": [
+    "0811",
+    "0841",
+    "0871",
+    "0891"
+  ],
+  "code_sha256": "e17a408b0d8e8d27f9c24b82438caf73a4d493863278da102bbc836a203e4314",
+  "fused_code_sha256": "f088c5f117a1776e245158fba31960a4fbfcb3f5bcd4f93f330975fc76d5c0ce",
+  "weights": {
+    "teacher-folded.ckpt": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+    "upsample-interior.npz": "e29468442a97c2cf7a3faca9d34204398a61933ba370176fd83ebd6161459538"
+  },
+  "plan_sha256": "e4a9b4f5901b4719b5ecfa4ebbdf76d9ce331fcda267fea668400eadf4111a5e",
+  "rows": {
+    "0811": {
+      "lr_hw": [
+        339,
+        510
+      ],
+      "pixel_sha256": {
+        "lr": "77e974676e7d6180ca9048d26b17ea2d294eaea97dae50c139e4421d771ae48d",
+        "hr": "7137b29edd24c2e76e7b3d623081ea80b68694093c0437bf58ce0f94a6422779"
+      },
+      "scores": {
+        "single": {
+          "psnr_ssim": [
+            30.494758053624686,
+            0.8182184555930595
+          ],
+          "correction_l2": 0.0,
+          "correction_cosine_to_same_canvas": null
+        },
+        "group_early_mix": {
+          "psnr_ssim": [
+            30.483814171181706,
+            0.8177949363906085
+          ],
+          "correction_l2": 2.4163684844970703,
+          "correction_cosine_to_same_canvas": 0.026041209890508787
+        },
+        "decode_replay": {
+          "psnr_ssim": [
+            29.797343366667974,
+            0.7943971674488454
+          ],
+          "correction_l2": 20.94994354248047,
+          "correction_cosine_to_same_canvas": 0.07298342412559589
+        },
+        "group_replay": {
+          "psnr_ssim": [
+            29.824614902987314,
+            0.795487993336662
+          ],
+          "correction_l2": 20.521160125732422,
+          "correction_cosine_to_same_canvas": 0.07788312033420255
+        },
+        "same_canvas": {
+          "psnr_ssim": [
+            30.50160515907698,
+            0.8184412548469157
+          ],
+          "correction_l2": 2.282740831375122,
+          "correction_cosine_to_same_canvas": 0.9999999709615196
+        },
+        "phase_only": {
+          "psnr_ssim": [
+            30.499796040590684,
+            0.8183713076514588
+          ],
+          "correction_l2": 2.3366897106170654,
+          "correction_cosine_to_same_canvas": 0.18549397428438127
+        },
+        "phase_and_rotation": {
+          "psnr_ssim": [
+            30.506222539758706,
+            0.8185459746427713
+          ],
+          "correction_l2": 2.9719345569610596,
+          "correction_cosine_to_same_canvas": 0.6436082799581656
+        }
+      }
+    },
+    "0841": {
+      "lr_hw": [
+        339,
+        510
+      ],
+      "pixel_sha256": {
+        "lr": "2e4ccd18ea97a41278b357e36b2b3da57f412bc36525df132db30e59ee89a1f6",
+        "hr": "de9388c3f8a3f07824786a20fd5c6a44194806178cdb248da8cce1ad8002ba87"
+      },
+      "scores": {
+        "single": {
+          "psnr_ssim": [
+            30.484772323077713,
+            0.8939444826083681
+          ],
+          "correction_l2": 0.0,
+          "correction_cosine_to_same_canvas": null
+        },
+        "group_early_mix": {
+          "psnr_ssim": [
+            30.453077550546716,
+            0.893112796088667
+          ],
+          "correction_l2": 4.464416027069092,
+          "correction_cosine_to_same_canvas": 0.14178571344458882
+        },
+        "decode_replay": {
+          "psnr_ssim": [
+            29.041626386418482,
+            0.8580598719562725
+          ],
+          "correction_l2": 32.477237701416016,
+          "correction_cosine_to_same_canvas": 0.10270171726702981
+        },
+        "group_replay": {
+          "psnr_ssim": [
+            29.031070810998017,
+            0.8582049719444931
+          ],
+          "correction_l2": 32.61599349975586,
+          "correction_cosine_to_same_canvas": 0.10199232384226016
+        },
+        "same_canvas": {
+          "psnr_ssim": [
+            30.52655021975196,
+            0.8946371556386528
+          ],
+          "correction_l2": 4.531263828277588,
+          "correction_cosine_to_same_canvas": 1.0000000275688292
+        },
+        "phase_only": {
+          "psnr_ssim": [
+            30.511091856579263,
+            0.8944407133647636
+          ],
+          "correction_l2": 4.611769676208496,
+          "correction_cosine_to_same_canvas": 0.23169839681914722
+        },
+        "phase_and_rotation": {
+          "psnr_ssim": [
+            30.532406712869488,
+            0.8947931296155649
+          ],
+          "correction_l2": 5.731333255767822,
+          "correction_cosine_to_same_canvas": 0.637865913109526
+        }
+      }
+    },
+    "0871": {
+      "lr_hw": [
+        339,
+        510
+      ],
+      "pixel_sha256": {
+        "lr": "0bcce2788721328886f08e7d56a2e59bb3a51dc7c095e20212c45f2451d09e1d",
+        "hr": "e7a83c881b5125129cd3630b129c7e7f8bdbb264f019380a2527b9f71dcc1b28"
+      },
+      "scores": {
+        "single": {
+          "psnr_ssim": [
+            34.536512880717666,
+            0.9259626591251741
+          ],
+          "correction_l2": 0.0,
+          "correction_cosine_to_same_canvas": null
+        },
+        "group_early_mix": {
+          "psnr_ssim": [
+            34.51920310756286,
+            0.9256182296246509
+          ],
+          "correction_l2": 2.473778486251831,
+          "correction_cosine_to_same_canvas": 0.09376774401747524
+        },
+        "decode_replay": {
+          "psnr_ssim": [
+            32.57195114215622,
+            0.8954346090363927
+          ],
+          "correction_l2": 24.07462501525879,
+          "correction_cosine_to_same_canvas": 0.06665100915143223
+        },
+        "group_replay": {
+          "psnr_ssim": [
+            32.55832002748799,
+            0.8957341508553056
+          ],
+          "correction_l2": 24.192867279052734,
+          "correction_cosine_to_same_canvas": 0.0659991979013039
+        },
+        "same_canvas": {
+          "psnr_ssim": [
+            34.56646062265862,
+            0.9263268094197022
+          ],
+          "correction_l2": 2.8289666175842285,
+          "correction_cosine_to_same_canvas": 0.999999954318247
+        },
+        "phase_only": {
+          "psnr_ssim": [
+            34.578191570860554,
+            0.9263560807564072
+          ],
+          "correction_l2": 2.7859368324279785,
+          "correction_cosine_to_same_canvas": 0.20807784752339234
+        },
+        "phase_and_rotation": {
+          "psnr_ssim": [
+            34.590653466031064,
+            0.9265521708847521
+          ],
+          "correction_l2": 3.534031629562378,
+          "correction_cosine_to_same_canvas": 0.6263815470365912
+        }
+      }
+    },
+    "0891": {
+      "lr_hw": [
+        510,
+        417
+      ],
+      "pixel_sha256": {
+        "lr": "e9c55dba73f292911edefe196a69ecd2a74df4573d2f610ac4d202c8bd6319c9",
+        "hr": "e57049c0b461766624638e74d20e5b6d4342671770a0600dd08e8fed102604be"
+      },
+      "scores": {
+        "single": {
+          "psnr_ssim": [
+            29.45613351696803,
+            0.875187465616279
+          ],
+          "correction_l2": 0.0,
+          "correction_cosine_to_same_canvas": null
+        },
+        "group_early_mix": {
+          "psnr_ssim": [
+            29.408264703009095,
+            0.8738279785472294
+          ],
+          "correction_l2": 5.966500759124756,
+          "correction_cosine_to_same_canvas": 0.1615877829836884
+        },
+        "decode_replay": {
+          "psnr_ssim": [
+            27.03100110948082,
+            0.8016399378397137
+          ],
+          "correction_l2": 52.285606384277344,
+          "correction_cosine_to_same_canvas": 0.08516542682135866
+        },
+        "group_replay": {
+          "psnr_ssim": [
+            27.000652420671344,
+            0.8009413743462173
+          ],
+          "correction_l2": 52.75568389892578,
+          "correction_cosine_to_same_canvas": 0.0850660157032272
+        },
+        "same_canvas": {
+          "psnr_ssim": [
+            29.527356095942324,
+            0.8762306497228483
+          ],
+          "correction_l2": 6.728654861450195,
+          "correction_cosine_to_same_canvas": 0.9999999842673885
+        },
+        "phase_only": {
+          "psnr_ssim": [
+            29.49257753591531,
+            0.8757248416041183
+          ],
+          "correction_l2": 5.614981651306152,
+          "correction_cosine_to_same_canvas": 0.23822844647323854
+        },
+        "phase_and_rotation": {
+          "psnr_ssim": [
+            29.534972228571327,
+            0.8764416919345578
+          ],
+          "correction_l2": 7.712140083312988,
+          "correction_cosine_to_same_canvas": 0.7371749154862067
+        }
+      }
+    }
+  },
+  "summary": {
+    "single": {
+      "means": [
+        31.243044193597022,
+        0.8783282657357201
+      ],
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "psnr_wins": 0
+    },
+    "group_early_mix": {
+      "means": [
+        31.216089883075096,
+        0.877588485162789
+      ],
+      "delta": [
+        -0.02695431052192987,
+        -0.0007397805729312257
+      ],
+      "psnr_wins": 0
+    },
+    "decode_replay": {
+      "means": [
+        29.610480501180874,
+        0.8373828965703061
+      ],
+      "delta": [
+        -1.6325636924161495,
+        -0.04094536916541411
+      ],
+      "psnr_wins": 0
+    },
+    "group_replay": {
+      "means": [
+        29.603664540536165,
+        0.8375921226206695
+      ],
+      "delta": [
+        -1.6393796530608586,
+        -0.040736143115050694
+      ],
+      "psnr_wins": 0
+    },
+    "same_canvas": {
+      "means": [
+        31.280493024357472,
+        0.8789089674070298
+      ],
+      "delta": [
+        0.03744883076044658,
+        0.0005807016713095525
+      ],
+      "psnr_wins": 4
+    },
+    "phase_only": {
+      "means": [
+        31.270414250986455,
+        0.878723235844187
+      ],
+      "delta": [
+        0.02737005738942866,
+        0.00039497010846681335
+      ],
+      "psnr_wins": 4
+    },
+    "phase_and_rotation": {
+      "means": [
+        31.291063736807644,
+        0.8790832417694115
+      ],
+      "delta": [
+        0.048019543210622295,
+        0.0007549760336913458
+      ],
+      "psnr_wins": 4
+    }
+  }
+}

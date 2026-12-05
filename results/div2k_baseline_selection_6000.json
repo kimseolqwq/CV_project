@@ -1,0 +1,38 @@
+{
+  "rule": "Highest average center-crop PSNR-Y over all 100 DIV2K validation images; earliest step breaks ties.",
+  "candidates": [
+    {
+      "step": 1200,
+      "weights": "step-1200.ckpt",
+      "psnr_y": 26.671816599195004,
+      "ssim_y": 0.7281683420479466
+    },
+    {
+      "step": 2400,
+      "weights": "step-2400.ckpt",
+      "psnr_y": 27.290587313053503,
+      "ssim_y": 0.7338906845576454
+    },
+    {
+      "step": 3600,
+      "weights": "step-3600.ckpt",
+      "psnr_y": 27.0815314066066,
+      "ssim_y": 0.7375685707994694
+    },
+    {
+      "step": 4800,
+      "weights": "step-4800.ckpt",
+      "psnr_y": 27.400704358615133,
+      "ssim_y": 0.7319426520240192
+    },
+    {
+      "step": 6000,
+      "weights": "baseline.ckpt",
+      "psnr_y": 26.76152607063703,
+      "ssim_y": 0.7490349319995125
+    }
+  ],
+  "selected_step": 4800,
+  "selected_weights": "step-4800.ckpt",
+  "selected_sha256": "4e64cafc5d956beba3e012c487a758fd01fe7a364ca8324b460115f9914d33c6"
+}

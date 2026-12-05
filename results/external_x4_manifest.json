@@ -1,0 +1,4006 @@
+{
+  "repository": "jbhuang0604/SelfExSR",
+  "revision": "8f6dd8c1d20cb7e8792a7177b4f6fd677633f598",
+  "files": [
+    {
+      "path": "BSD100/image_SRF_4/img_001_SRF_4_LR.png",
+      "size": 21312,
+      "git_blob": "38c0967582a34eac52a178609d5832f9a723fcc8",
+      "sha256": "102872e55562a5dc8021a903f223298026b1951afd90db5be58dfd454b41ccde",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_001_SRF_4_HR.png",
+      "size": 336569,
+      "git_blob": "9fa3783f3da2fd69848c6d76deeef61be750b739",
+      "sha256": "7fd498aea863ce138e3a925c8861521559c29e6f8fa704b3906b50202fe76a14",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_002_SRF_4_LR.png",
+      "size": 14951,
+      "git_blob": "ba2b903bfa3ea1ce1ac8eeb44ba6e0168b565e75",
+      "sha256": "5d8b56cb43ea65da0836f2113b0abb483cf928cbe822697cb702f49fdf03d9b2",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_002_SRF_4_HR.png",
+      "size": 202118,
+      "git_blob": "b942426cc04470c67a0db4f89278cde51db77bf8",
+      "sha256": "a0822ecc2a6420853d974db40101fa82284f23069af3461ec49e2c7857306543",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_003_SRF_4_LR.png",
+      "size": 17011,
+      "git_blob": "ec12962d62089b1d2da294816776f2633ac220dc",
+      "sha256": "f0655043d72a6ff9b7f7467939b621eb1551f1bb1b084d47f07b726b58c2b07c",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_003_SRF_4_HR.png",
+      "size": 233585,
+      "git_blob": "874f899d1ff1ed6b70fbb9357be54c3aab10612c",
+      "sha256": "17fd9fc69aa8651b44b695b7b981985390524eff296becb821e76103ed3e2f9a",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_004_SRF_4_LR.png",
+      "size": 19563,
+      "git_blob": "7a3a12bfc84e71c4d3cb630c6a6d39b1993d89d0",
+      "sha256": "8a7038a0042d90f2d1f411ce6b8116d40110290a87018772db16443eda50c7a7",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_004_SRF_4_HR.png",
+      "size": 234460,
+      "git_blob": "f90f1a82152d126953c9595a4bb4eb6e608e867b",
+      "sha256": "401c48779f024bb60c523376d651e4e1918087f681158a3f2c3034217d15b642",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_005_SRF_4_LR.png",
+      "size": 19669,
+      "git_blob": "ef79b76d2ab25f547a98d53a2b416b4013b2afda",
+      "sha256": "2b35fee77382c2154f97c0287332da3ffa44cdbdcf1b319be43e9710299712ff",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_005_SRF_4_HR.png",
+      "size": 285857,
+      "git_blob": "f84134cc6bff7396880271f446db8b03a44b3c9b",
+      "sha256": "ccc8a37f1f15d9f586e04e75e0ea4b10d14ce1bebaae0a3cee1a4f1615c77039",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_006_SRF_4_LR.png",
+      "size": 15800,
+      "git_blob": "28126c16dd681a88b4260cd2abd74988bd1550f0",
+      "sha256": "ce4546f47f2f0a9fc86aeb11d3440d7e3b967891889984cd8c143952f43b5147",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_006_SRF_4_HR.png",
+      "size": 186848,
+      "git_blob": "347840b4bc65a1f90368cbd15fc4b0b2a083c8b1",
+      "sha256": "f3ceb995c17b19d7e743962f4560bb13ee95b280a3cc0b5b5057f9b735bd3575",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_007_SRF_4_LR.png",
+      "size": 21417,
+      "git_blob": "c1e882853ba262c4153c4d7f9d45cb52668df6b4",
+      "sha256": "c3cb7ff42923cd1b9965f33e0db7de45836f0088e707333203a2590b86d6b511",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_007_SRF_4_HR.png",
+      "size": 293861,
+      "git_blob": "3ea4e8d5d499ba31108659f88209cb5790eea1fb",
+      "sha256": "985d1047cbfe001cba55f3829e035318055a3e641d06337c886be8799cc9f0c5",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_008_SRF_4_LR.png",
+      "size": 21460,
+      "git_blob": "f8489c64682d3394ca6c9c73b35d69a9ba642a5c",
+      "sha256": "933e064642d9c8d4240d65847e9e7f46914404611d5ac7cf23411ff96cc4642f",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_008_SRF_4_HR.png",
+      "size": 340890,
+      "git_blob": "40d0d5bb330a2cebfe6bc7bf6f5a16e53b0b4d25",
+      "sha256": "71b079a90b388337af9597b05f33b18020c8a159e19e58777281ac06bb37f486",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_009_SRF_4_LR.png",
+      "size": 19672,
+      "git_blob": "723bec171f8bc10278bcad2110d3091b1d0e6b29",
+      "sha256": "8bc0034405af8a42fdcba37d4b38605a309cc04d56358f843715302e3a3e69d6",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_009_SRF_4_HR.png",
+      "size": 261720,
+      "git_blob": "f280ddcf00bb57366482a470b6856f14bd6d7388",
+      "sha256": "d9a766de053769dfd96bb8e7e74e49480c2aff10cba1db7ea2ead2298aa88179",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_010_SRF_4_LR.png",
+      "size": 19203,
+      "git_blob": "7a281d7115aa0c3a9c26b0efa21c681cf06345e3",
+      "sha256": "fb083d23282a547640137b37e19ba899ec008e91e45ea3aadd317a3943480861",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_010_SRF_4_HR.png",
+      "size": 247672,
+      "git_blob": "203968a5036c740053a855b9c44f064ec5531f08",
+      "sha256": "a726e1d0a081cab34f78eb70779b455b11333217bc257d1b9a45cd2ca615892c",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_011_SRF_4_LR.png",
+      "size": 19280,
+      "git_blob": "81efccd35b46e2f74a5563c8052fe0a0245bdef2",
+      "sha256": "ecb7a9552fcd99c9507e9724d8e6443630283a33742bae797cd765545d7765c0",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_011_SRF_4_HR.png",
+      "size": 257652,
+      "git_blob": "9363308ddee2eb5c943d421f3d02b424adc70ad2",
+      "sha256": "0913abf5990150602e9e983e50e57d5433d28293ba4163bf4f1e38cd13ed39fd",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_012_SRF_4_LR.png",
+      "size": 21789,
+      "git_blob": "7dc6a27d74e0e3748e8ac56bb45b321477c207b3",
+      "sha256": "d54f5fcbb8b51932ce3eb2891c159e141e5103fc43dfbcbf5711a4246949cf19",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_012_SRF_4_HR.png",
+      "size": 309076,
+      "git_blob": "40c3526e61919194113cc9ae6417218d5f795202",
+      "sha256": "772bfc1ec0c296bf0303a37182c7fb96d400e8b618aed6021d6737f3481c4346",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_013_SRF_4_LR.png",
+      "size": 20572,
+      "git_blob": "41c63b91f60f747479241341a60fcabaf2384456",
+      "sha256": "fddfe12e77153d22d877afef65dce110eeffde15d8bf93f755ce2f8f43b2cf51",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_013_SRF_4_HR.png",
+      "size": 254213,
+      "git_blob": "b38373be64adc2f52af94b123058da59be953dbc",
+      "sha256": "baf42b1f56359893028418a62179edc14b1af7e57d7b7600a8534d9cdd50a594",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_014_SRF_4_LR.png",
+      "size": 16374,
+      "git_blob": "a8b7878377112072bf564cf44be898ba89a50e2d",
+      "sha256": "2379d6db4b4dd6a01490e83663c3c5b6f86af1fad8ffbdc2c79c81bcc21de912",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_014_SRF_4_HR.png",
+      "size": 226144,
+      "git_blob": "dc096cd7812e2ae2663767a06df10925d47dd618",
+      "sha256": "92af1073d8850933916a1e1db5962d60f61faca2756177a206d7f169927fef40",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_015_SRF_4_LR.png",
+      "size": 20262,
+      "git_blob": "624b01dd3edd96e716f98e654e32e72e85d26fff",
+      "sha256": "1ce55ee05cfdea63dfa6d5f32fc1fff2134ba24ba5c31a4b50063f41bd8d65a4",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_015_SRF_4_HR.png",
+      "size": 295667,
+      "git_blob": "4f631b60f13e2a5d9a990fb1c1d12c9be888905b",
+      "sha256": "486c8da44e353e2b10c130e74cdaa0ce5d3ca8c4d28e2bd358947325e47e8bc2",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_016_SRF_4_LR.png",
+      "size": 23875,
+      "git_blob": "7918f024529439ffcc9d945dd18d13ab5c1b3d97",
+      "sha256": "1adce42ec2568115c5564153ddc0071b4876ddd03fbdf5488812f804b074566d",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_016_SRF_4_HR.png",
+      "size": 314154,
+      "git_blob": "f7d69e871d7c6c7248e620de275a2e401877b837",
+      "sha256": "907e98538e4d72388da13b56536f1bc39e581ec6301892963c5e05962615ebe4",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_017_SRF_4_LR.png",
+      "size": 14499,
+      "git_blob": "6380820af62bedfc6d2990f320dbcd6685362d33",
+      "sha256": "0fa73888ffe3d018efb0761ab585dc234f9611c97c0dbb7efec52bcf6973f5ed",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_017_SRF_4_HR.png",
+      "size": 187235,
+      "git_blob": "97d3c9da7ab3455a5eac15ed59e0694ad42d5982",
+      "sha256": "eeb85fa1d6d01a5166a8c00456ed086e75f60f16b70fc124d6a2802ffad2b2b0",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_018_SRF_4_LR.png",
+      "size": 14795,
+      "git_blob": "d9d4a2372e64c8b9db38962d543a35af3d113f13",
+      "sha256": "4c8f5f0ef8601c7ba7b6374f5b19c82c652a2f4da2b500a30744d96f35bf5e81",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_018_SRF_4_HR.png",
+      "size": 181276,
+      "git_blob": "a3edb70924c93acb54dbc9063776cfd8b5891152",
+      "sha256": "be6ed105e3a6241341be250fd340c498aff3e72e641f8c4030914b18621bff79",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_019_SRF_4_LR.png",
+      "size": 19306,
+      "git_blob": "b9bd9a65f072b8f414095b85ccedac22921240e5",
+      "sha256": "18f8b3d0001c25357e464e2cc2cbb37f63e3c0e1da40576eba4260d62051c1b6",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_019_SRF_4_HR.png",
+      "size": 283343,
+      "git_blob": "471504ad03678767f6f4dfaf0f384a5f7e837f14",
+      "sha256": "55d16192446a0fa81911030c03dad40e8af32b02e03cd4d55d5ac82397f7f680",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_020_SRF_4_LR.png",
+      "size": 18491,
+      "git_blob": "8b3442e0e35a3bf28172eaddf15453972d0f9507",
+      "sha256": "68fab623cba97cbe756a99a5a6a4742d4542bd6de96d955351342caaf2c0cbb5",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_020_SRF_4_HR.png",
+      "size": 266353,
+      "git_blob": "0a6b93d9dc5be550f1fed34a6a3cd8353e304792",
+      "sha256": "082c74619c873518b328cd0e3d37f1ff42cb566e096dd8598e72093878698282",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_021_SRF_4_LR.png",
+      "size": 22721,
+      "git_blob": "54a7b8580ee709ecaf95c7e22c43a6b452c98644",
+      "sha256": "09db296b358e0cecb4bcb54426a5371a64b7b924365428ec5752a4a7f9499a47",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_021_SRF_4_HR.png",
+      "size": 333969,
+      "git_blob": "dbcafefa6d57621184b10818deb1fe23a9bdc03d",
+      "sha256": "668ef495efd08cc57338f24d019c076ac87c7fc29df7e5c998a503e6a3b14f56",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_022_SRF_4_LR.png",
+      "size": 21396,
+      "git_blob": "255e53f7a43addb087edb831cd5e34b731070edf",
+      "sha256": "e3493ff57854b7cf0757949d67ce44389159377c94a435df8083f28008bacc05",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_022_SRF_4_HR.png",
+      "size": 320370,
+      "git_blob": "810de66aad1a13fa84fc2c3abb83224b4ae9dbd0",
+      "sha256": "1f8bb75090538c062573d8b53dc96adb2beaa40ec23d428b32dfb209600edbcd",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_023_SRF_4_LR.png",
+      "size": 20211,
+      "git_blob": "da51176a59cb964d0dc70bb9e6a2e86faeee477c",
+      "sha256": "664e93f1f3b96eed49463594466edcbeac86a4c314d9efd426aa7491338665a0",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_023_SRF_4_HR.png",
+      "size": 335294,
+      "git_blob": "ab6a12c1306576452d6b13abd7e59131cc7647c2",
+      "sha256": "66eef5d8f59320f4f385631f158a41493bd44aeeb9144df0b574dd1d10493e8d",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_024_SRF_4_LR.png",
+      "size": 20695,
+      "git_blob": "16ef3ac2cea558fd9d8f677d2311f88704df606e",
+      "sha256": "8ac9566c519cad6265e70b8550f556c5ee6dbd90afd9c733d629e663a266f5d2",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_024_SRF_4_HR.png",
+      "size": 272267,
+      "git_blob": "4484d547b6ae192a50e234a5c74f5707291ed276",
+      "sha256": "d2b65524c7f16a2df096e6eefd26dbed6f5accdcbe5ea9be122aca55221dffda",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_025_SRF_4_LR.png",
+      "size": 21810,
+      "git_blob": "219524683a0d595af59d5b2cf8cf72278b72e7f4",
+      "sha256": "2a94226d8f3a6e049421d51bb72c813502de33af00e1ddf08e804194f3867e85",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_025_SRF_4_HR.png",
+      "size": 285828,
+      "git_blob": "7ce582573534a29ba97955d8fa1169803f52a6f3",
+      "sha256": "95b363495c89a684d616e95803399f8cfa079417226c17577616acc1c1206661",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_026_SRF_4_LR.png",
+      "size": 17580,
+      "git_blob": "875bec84fee425ffdc74e91c82b43550e183de85",
+      "sha256": "2fd1134e60774d4f4b0845d377a4cfb06515ad883bab3f7aa2f4f55ec51c8e8b",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_026_SRF_4_HR.png",
+      "size": 216207,
+      "git_blob": "6d307a5ac0761ca796fccec228eceae0659fbf40",
+      "sha256": "907db27545b08ec31bc2c075872646d97eaf6c557e0b593a9f08fbffb3bfc14c",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_027_SRF_4_LR.png",
+      "size": 20751,
+      "git_blob": "e0c593cca615b2470c9387f5932c7ab7e08b8651",
+      "sha256": "132106a846be9a5f7f38e4a9f4893c26aae17023d85445b072374fd5db44e34b",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_027_SRF_4_HR.png",
+      "size": 293317,
+      "git_blob": "1a9bc1df7c0e0a4a160bab6e95befc666d4f98c8",
+      "sha256": "720bd843595fbbda9956795dae700af3ffeb1aa262f6ae9acc1ee47a63510c2a",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_028_SRF_4_LR.png",
+      "size": 18999,
+      "git_blob": "e837917a4148464d59928adc408500f1c626aa5b",
+      "sha256": "9d54296bd7ee0b2fbedd2be51a31cba6d2a38ab3c8bf8522c7862e597813a7e5",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_028_SRF_4_HR.png",
+      "size": 253332,
+      "git_blob": "92b2750d2c4960bece99074edcaa3ad815d603e4",
+      "sha256": "bb53abd88bfa368ff433ae627c6edada32ff6870ecbba3ee4e2856386bfac8ee",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_029_SRF_4_LR.png",
+      "size": 12974,
+      "git_blob": "0bd8d32a5b2e8480633d5adddc640d40c9293168",
+      "sha256": "df77778c47e61571354e7016e1920675ff5c702d3878ec68068bc9949cda2742",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_029_SRF_4_HR.png",
+      "size": 170289,
+      "git_blob": "6947471c2254fe5e6694c5009f1ae2d030f6e8ae",
+      "sha256": "0b1be023568260fe394192e4265cf964996e7d69752d8acbc83a0aef34f9f4ff",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_030_SRF_4_LR.png",
+      "size": 21864,
+      "git_blob": "11a2cfbbc80c2d43e0326f487950736a80ed5e6f",
+      "sha256": "75cdadeb05a93191da33282e206868caa78bb6a945a1117cc07e2fd054086ab1",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_030_SRF_4_HR.png",
+      "size": 350798,
+      "git_blob": "49d60bc012f18f23302c8e181a3b12417ecc7fe2",
+      "sha256": "8743f2eff0582708c04eacdc33f5ae7997ba2d2b772b23596d15c0f9ac732a8f",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_031_SRF_4_LR.png",
+      "size": 19903,
+      "git_blob": "a38c013196dee0c54548dc0957f0f6475c0d6ebe",
+      "sha256": "7917d37e721c36168065f19d46a702b0bb403e4e42eab5dc18afde8cc980252d",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_031_SRF_4_HR.png",
+      "size": 262723,
+      "git_blob": "300ef985851b18b259f9e0361de742f286d9be90",
+      "sha256": "af3b535eea034788704f3b7b73889bcb4301e3c5fda1084449e3f7d2e6507aa0",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_032_SRF_4_LR.png",
+      "size": 22360,
+      "git_blob": "507cd6a5b8588d2a34f99f17bc919d529468625b",
+      "sha256": "17f0697fb4780c3f534723865c34514488e8f322e4834ce1aec8170d148bb18f",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_032_SRF_4_HR.png",
+      "size": 387110,
+      "git_blob": "0d482f39598724226bf88e1b656ddcfd8e1d0aed",
+      "sha256": "94c03b25a8c0b5ad6acad4f310d3b90e96f0b87429a1043c76814ab2d8f28819",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_033_SRF_4_LR.png",
+      "size": 22832,
+      "git_blob": "9b2a989bf5260d4dcc1197d5ea0a188dc1b0e1da",
+      "sha256": "3df3b36462c9cbba425f725c358be44a18dc3863e3b9899a489a5a302f3a8724",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_033_SRF_4_HR.png",
+      "size": 328791,
+      "git_blob": "b327c709a8ba14ce5df244c6ae95a5d7525ca6ec",
+      "sha256": "ca24bde4284d45e687e30a9e216f1fbb683e5f5268c1c9f6e72d2cc823cc488c",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_034_SRF_4_LR.png",
+      "size": 17189,
+      "git_blob": "819f0f481112a45664b4ad0a46a7ff7b659b8450",
+      "sha256": "e59e4309f3f78d3ee6a365306a7bffab4bfe380cf7f1544f0148ede5fe2823c4",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_034_SRF_4_HR.png",
+      "size": 251665,
+      "git_blob": "7711521d4c8a33d5e77dbbaca2ac962c4cced49c",
+      "sha256": "4b673e310f00164c472eb6af9ce9be0c69be528111d2c84f17f6abaffbd5615c",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_035_SRF_4_LR.png",
+      "size": 15767,
+      "git_blob": "9d61a6d8c909db07428bb2054712502ca1d1cd99",
+      "sha256": "c7f7731eb20db0fbaee42001d8f8b0903eafdfd5f8ff1291c3a117e8ab632ab0",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_035_SRF_4_HR.png",
+      "size": 199303,
+      "git_blob": "ac23a5ac366134ffed25338b3269ad4fe4ef056d",
+      "sha256": "4f915a6789990360e607574a699bf5c745f6be00995c42d9ce8f666e5ee6b9f0",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_036_SRF_4_LR.png",
+      "size": 20405,
+      "git_blob": "f5c35c09067a6016b9eab5f77d74a47a6e05bd7c",
+      "sha256": "c6318b3c71662b33554ce030a3c0e6dae9bef549a4cd361ed58df32d28563e65",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_036_SRF_4_HR.png",
+      "size": 291467,
+      "git_blob": "4eacbde501d297ab81737dda27ca996713d37463",
+      "sha256": "e2804656b894907f69409d959c7ad9b7082863e1dba1cbf2480a47e2567a1542",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_037_SRF_4_LR.png",
+      "size": 15750,
+      "git_blob": "0c857940df4b7975cc002ed88f24f54129870db5",
+      "sha256": "f034099abbfdcad881990ea6aaf91e99f92fffe0413c3294fb2e83539b2330e4",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_037_SRF_4_HR.png",
+      "size": 261257,
+      "git_blob": "1eee8ca7ec80fc47714f1e39260961d2edbfb344",
+      "sha256": "3d01036b56a2c5568c86102652b6dd5393b9ec594f8694199f1b64781e37735a",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_038_SRF_4_LR.png",
+      "size": 18019,
+      "git_blob": "67f0726dbdcb74832a61ae9244f09b7577769e96",
+      "sha256": "7f4452968dadcc9187f7e7ba106a7896799fa0368bbaef2c7975ade339a9f331",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_038_SRF_4_HR.png",
+      "size": 269054,
+      "git_blob": "bcb37501818dfeee4c6f532b3a5e0ce2ceddbcbd",
+      "sha256": "02965c6d2db82fb0f03b87c856a8e3500262377fa7439d042aed4ad9df213c46",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_039_SRF_4_LR.png",
+      "size": 19842,
+      "git_blob": "01c796e3fe9e30ad0f7b8741bffcf39651d23a7b",
+      "sha256": "2a235d073df2b13aa59b5ab865f1e7d9de5b71e3a4f3a1a564acc6efca1712eb",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_039_SRF_4_HR.png",
+      "size": 288638,
+      "git_blob": "84d00ecd9eb6e09ccfd000bd589e0a8de13c17d5",
+      "sha256": "261ec4fffc9f86471d09fe6c5725a2009011ca78b3e20830bcfb0c8213d4dea8",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_040_SRF_4_LR.png",
+      "size": 20605,
+      "git_blob": "5fc34a81f9287b410006aba7e0b33b78766409da",
+      "sha256": "3612a9aec6acdda6742c6c8f4d0f8a0695325228aae500ea61468368adcd4d4e",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_040_SRF_4_HR.png",
+      "size": 235763,
+      "git_blob": "7216c10301a7fd7749ced3f13e73f219df3c3a75",
+      "sha256": "260e30a5a0699c8ab48688ffec150c65387f1d81b74796f4079c5000f1a26fb5",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_041_SRF_4_LR.png",
+      "size": 18509,
+      "git_blob": "ed1dee7cf403807f3e5728768705e33ca06f1078",
+      "sha256": "6ca43be6eee1036bb3c29a57ddea735f113d21b14c297d889bfc6691a592031a",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_041_SRF_4_HR.png",
+      "size": 258881,
+      "git_blob": "9d092c74d4386b7ac5032aa7b148a864c4888de4",
+      "sha256": "28338f72b0879df7600801b15abdd6fda845532d501ce5ecd7cba4828b483ba4",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_042_SRF_4_LR.png",
+      "size": 19120,
+      "git_blob": "9103b629090b11b71a1b44208f6b604a8b62ddc5",
+      "sha256": "0ef12921ce408b6cb057505382cc03092c3ce783eefd18d22766d10846211b8d",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_042_SRF_4_HR.png",
+      "size": 285671,
+      "git_blob": "d005e8cbfd9eba82524940692fe977142834c356",
+      "sha256": "5146dd5dd9868e10e723081cdd3fa68ed3d1740452ee39b1f7491fc0c4ef7284",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_043_SRF_4_LR.png",
+      "size": 17225,
+      "git_blob": "1b5b524207ab4441b14d3dcba63ee6708f3e1381",
+      "sha256": "62f57bdc87aea8e6a606f2d644a3a179f7b3fd3c9133ae7816fac02578ed23a0",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_043_SRF_4_HR.png",
+      "size": 230825,
+      "git_blob": "c2eb997e86196705ecacb52350924064816437cb",
+      "sha256": "cdb34dd67b495133cc529e565a58d3eda344d183f566fe9b20f1418ca60ad32a",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_044_SRF_4_LR.png",
+      "size": 20627,
+      "git_blob": "7408eef92dc6c8c18101060df7dac004036e1df6",
+      "sha256": "967a172ef1384a73bd342774e71075e16040361a3c2a7bf316d95e32970c6de9",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_044_SRF_4_HR.png",
+      "size": 251066,
+      "git_blob": "571a073a1be8e54fab84839f79595aab9742caf8",
+      "sha256": "153a8f41da46876b511c84c42985a2c1b6303fcf6ad7ccdef095617849fc6ca6",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_045_SRF_4_LR.png",
+      "size": 20036,
+      "git_blob": "bebb4738ac20af2e5c57293d07d928706128f1a2",
+      "sha256": "67d075bfc84adab4ff864754b89616b3629fc5ec65abadab301bfd10e861f8bb",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_045_SRF_4_HR.png",
+      "size": 290197,
+      "git_blob": "b7dbb3382835f21a8eeedd8867fe4ffeb7b64271",
+      "sha256": "f81276801cfdb3af0b4de9cdd687833e304cf9bd413f7b858e8911fea25b2a7d",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_046_SRF_4_LR.png",
+      "size": 13874,
+      "git_blob": "d8af2ad917a00b18642fb311b240c46a87eb5e34",
+      "sha256": "9ecc03cb6b7de1f0dda7570847609f1657117d02f3918b9146ac859eb82a9044",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_046_SRF_4_HR.png",
+      "size": 175848,
+      "git_blob": "37dac90b9ce6fa2b008dea9216df0cc2a6ad76ff",
+      "sha256": "33b616ddb521ad8872a1df6e2202dd5475174f628ed7c820abd437d5b1ba6022",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_047_SRF_4_LR.png",
+      "size": 22611,
+      "git_blob": "2853bf1b8b1a5183b0856b52e7cca9a5e1ac8dca",
+      "sha256": "25b9c5eeac4d8745017a10634331cfe1cb48333e5fd3c131a11378e097148e58",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_047_SRF_4_HR.png",
+      "size": 337477,
+      "git_blob": "efc8c6ecf83eee03ceb90416d3d122976f97a523",
+      "sha256": "1ad3eeb135d2d5985ff8aad50db5de9adcadc30aa96b8760b40405869abb522a",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_048_SRF_4_LR.png",
+      "size": 21962,
+      "git_blob": "11580833e58489d1261adc84b0a547ab29e47781",
+      "sha256": "9691b72d7b6f1e3c470234e7ae01f061c07c446971fa457ba1f8a55dc4a8f103",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_048_SRF_4_HR.png",
+      "size": 326683,
+      "git_blob": "09bf16922006940008a6babff0f93e285047224a",
+      "sha256": "f20d70d5abc588ccb491a1fb02336501211f1e83ca1d53bb811bc83aa0fcc730",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_049_SRF_4_LR.png",
+      "size": 21263,
+      "git_blob": "a28769263e8cf7bb6a6256583da824dd943c0abc",
+      "sha256": "1bae7f25fdc59bc1e2fc49785c38825e0d7846e39ad2ea0897d2cccd05a6dd1b",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_049_SRF_4_HR.png",
+      "size": 250221,
+      "git_blob": "700348c90668e964d2ec36b66a5d9dd822638a49",
+      "sha256": "9a5993292b0b271a4a4f25c9697a06b87ed93cae142f299f1a90ce201a09a8ef",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_050_SRF_4_LR.png",
+      "size": 15422,
+      "git_blob": "cb27dec21ad89423664ebe1b127394c965d16059",
+      "sha256": "448f0b9b7c1889abf6ec7f1585871c75d67773799980ea4b71714d267269d18d",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_050_SRF_4_HR.png",
+      "size": 207384,
+      "git_blob": "41fe9dc0a7b3c2223a7d0dc5c456d8c6e567c062",
+      "sha256": "d2b23c29f36e52836e7ea1675e8337aa7ef6bed3449d4984629a9b5f7e60c275",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_051_SRF_4_LR.png",
+      "size": 18946,
+      "git_blob": "c6a3d9a529d9036c738cfe59de9fb0ccd2df0776",
+      "sha256": "fce121e74cc7e7e6e166f67662c45506ccb41276fabb81ac91a067cd878dfefa",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_051_SRF_4_HR.png",
+      "size": 304954,
+      "git_blob": "e03e721b0f6351ff0410f069244c91dbeb334685",
+      "sha256": "3d9eccf0cd4a1c8ea1fdbf001bb86d69cdf522be6462b96d5602560e90bcc74c",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_052_SRF_4_LR.png",
+      "size": 20605,
+      "git_blob": "2d7bc2bfb5c91e7fc3d5d2663b772d3e86190477",
+      "sha256": "0d30457c9ae4fed40c26e82843ab5ffb104df4965583f5f1a9792fb5f90a529a",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_052_SRF_4_HR.png",
+      "size": 288958,
+      "git_blob": "3a26f32fa8cfb3269d707e1b9a06e1c1e098fec7",
+      "sha256": "4bc2223bbccdbde8d3504bb761cb929186e1730e893bbf3e5eb7ddcc44235b84",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_053_SRF_4_LR.png",
+      "size": 14436,
+      "git_blob": "88f978d34ab5edc891109d7c4c5e626be0f2c241",
+      "sha256": "12b873343716587308ac357912322754928d6987384d840d756b4d563b071312",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_053_SRF_4_HR.png",
+      "size": 207362,
+      "git_blob": "dd15f7238e78e24f75750fe2bd665bd957b36f66",
+      "sha256": "d408407774b0db39439a6aea8dc1b89a005e53461284bc3b1ee863a6b731ea4f",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_054_SRF_4_LR.png",
+      "size": 16051,
+      "git_blob": "9a2132b5be1c285720154735a63b939fa210b5c8",
+      "sha256": "1c67708d9549ec3a398ce12128495dc919ccd9b24281caffc25e51de65b98d95",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_054_SRF_4_HR.png",
+      "size": 223049,
+      "git_blob": "5d95fd926e559805e9bd81d34d298de68fbb944d",
+      "sha256": "b2d45892b040dd36df14a3bcc9e41ad076996533254e99daa61bb4cc8a0da611",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_055_SRF_4_LR.png",
+      "size": 20522,
+      "git_blob": "68b0851621970a7cbe478650e1fe37de7df9f321",
+      "sha256": "67ee8e7beb35336c1b979104addf02465fbbc08d83e1fba0a56a1a7fb44ffcc1",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_055_SRF_4_HR.png",
+      "size": 276363,
+      "git_blob": "6fd7c4425bd60ecf1f5e213a2420dc7c6811c0fe",
+      "sha256": "78def3f8d8f01d3c3050df70cbdf3b3108cb2ae3a66f3ce8346b5309de0e8df8",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_056_SRF_4_LR.png",
+      "size": 22040,
+      "git_blob": "30844c24bddc575eefe789e384d12416981c2179",
+      "sha256": "03a38dab7b5affa5d4bcef6392729c94b9b60950466dfecd02c2a53b7ae6b208",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_056_SRF_4_HR.png",
+      "size": 314951,
+      "git_blob": "acbf5f8f85bb92b9aff7bf259f278dc8ed4bcd73",
+      "sha256": "360156f6b265879528efc8b7bebe04167af4b9d28df49f52f0b2052a63515fd4",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_057_SRF_4_LR.png",
+      "size": 22134,
+      "git_blob": "3a58d3767b9f6ee5088a9735ebd19b12b9bcc702",
+      "sha256": "076d648c6c8e25f29bdda0bca9ede4f3bc33c1a739ba8efb8d76b6c7ed5c2e18",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_057_SRF_4_HR.png",
+      "size": 382917,
+      "git_blob": "a83a92c9614640dc9e709c0a66406ff2f593d7d2",
+      "sha256": "19c471d38bc38ba8e0d931425885d5bbc2f18a964d6270d4f07003789436c2b9",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_058_SRF_4_LR.png",
+      "size": 17334,
+      "git_blob": "94c341fc25909f6f2d751a21a720645e22c998ca",
+      "sha256": "a7addd0c69467726c385cf2c61ff13a875655bd483def33f1a3c90b39a12cf91",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_058_SRF_4_HR.png",
+      "size": 259017,
+      "git_blob": "6a6a49f0c5a2b58cf506a3cb53a77583515f0cf8",
+      "sha256": "b5be1da5ff78596fe9703d96a769254f34e0ae807f3f4beda4f1b43451aa0281",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_059_SRF_4_LR.png",
+      "size": 15517,
+      "git_blob": "6541acaf542f04fcd0931eb6b65b323276c3fa70",
+      "sha256": "2ff6c8cf336cf192cd9fde1619a0e05f4889473a90add563895c0b2499e3314b",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_059_SRF_4_HR.png",
+      "size": 236134,
+      "git_blob": "030dcb111d0083c391d98191ac37893c0684b00f",
+      "sha256": "01a5a152eedd8c476f917a96ab6a98b91c4f590dec795993669f057fe4c429d6",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_060_SRF_4_LR.png",
+      "size": 16513,
+      "git_blob": "5c19d774e0e9fa2f6de29382ad09f5f781f33d1c",
+      "sha256": "ddb899be37c91afdd9d8210dedc76f971544188b879a7d0ac257cdde8a418773",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_060_SRF_4_HR.png",
+      "size": 239302,
+      "git_blob": "ec87502bc439529c54b6672514b65d61c10b4ae8",
+      "sha256": "8b8a140cfd1dae00ce28ec5ae9c809f043dc94b5d12ad6b8aecfded1fb718c52",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_061_SRF_4_LR.png",
+      "size": 15924,
+      "git_blob": "7b4124cf94f3a5e2a715b50847016f17134efcfb",
+      "sha256": "07428ab1e6777b4d7421ada22f2cb7240101d01e2c3fecf81d4a0c1c38442e27",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_061_SRF_4_HR.png",
+      "size": 224469,
+      "git_blob": "0773397c4cfdffd2baf0bdb4401728309667fb61",
+      "sha256": "26e6596b8818c9b705a2a05d24edd8c6f010c0e5be2239c20d0f66f3a438125a",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_062_SRF_4_LR.png",
+      "size": 16488,
+      "git_blob": "2a500d43437e89bb88f7e2d8585ea2a90dfac01f",
+      "sha256": "67f63f14ab64ff879290f44fdfc07d8a742755edc2dca1f77a36bc9da6f2a419",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_062_SRF_4_HR.png",
+      "size": 225382,
+      "git_blob": "9949575e7cc3a9f0096355ade49f5b6be902d070",
+      "sha256": "5419c5d31f784c1f13d34e8ba070fccc5aee35b0c69386a4ab24b4d46b3696fd",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_063_SRF_4_LR.png",
+      "size": 16485,
+      "git_blob": "d0df96f1e3a662024d52065417f47709b2a9f43f",
+      "sha256": "d4cd61f75268068c9d9c42070fc9b9396897e293952ab348e27457c44a38fb82",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_063_SRF_4_HR.png",
+      "size": 181857,
+      "git_blob": "e3f8cd2b7c9d7e9999336488d0cd3bf292590054",
+      "sha256": "bf6467ca6100156291797e32035dd8c059a9c9b2a1a113ad1860b699bd9d955a",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_064_SRF_4_LR.png",
+      "size": 22581,
+      "git_blob": "e2a4ea049d0b3e464e2cc944037570c74730e32a",
+      "sha256": "7b9dc8f90cd337467839d43024b4347f065033e82de64346d64e2d7512e1acb3",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_064_SRF_4_HR.png",
+      "size": 324938,
+      "git_blob": "cac063b4f089bcc8a1a84a0e17b35d70b34435d2",
+      "sha256": "f01f3b149f86bd1e3d39f42cc1a4f11ef78a66923e897d076e4bed7e43ad7fe3",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_065_SRF_4_LR.png",
+      "size": 21244,
+      "git_blob": "f01fbfb2f42d996182ac965694375c9c26b5b033",
+      "sha256": "5c8b028a5cc8d5010f0e7556f70c8d94b1f94774ed523bdf133dd19549f28d5f",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_065_SRF_4_HR.png",
+      "size": 323906,
+      "git_blob": "fbdb9d115140105b2b45fea2cbe5b6d3913844fa",
+      "sha256": "da911176b478af4eef9734734ae1431a1e0ffd57beaffb4dffd1f7b3170e690e",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_066_SRF_4_LR.png",
+      "size": 19896,
+      "git_blob": "bdaa57ec60e55732dae8c8dc3ce49952c5c58197",
+      "sha256": "529cb1a88a8aa333dec1f00b9cd8b97ffcd000cf7a8a8f423d5e05092bee3063",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_066_SRF_4_HR.png",
+      "size": 274501,
+      "git_blob": "0a9e31a25e6b9dd0209d715198bbc61950208edc",
+      "sha256": "6da90d012c13e7ace07baf87e5fcaf2be4aa97675de53a7288b5f60a4a671faa",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_067_SRF_4_LR.png",
+      "size": 12339,
+      "git_blob": "cc24c29c889e8bad8181b88d7aea39558b07074a",
+      "sha256": "4b1a869059669815070d37831048cb13823ef959c19b20fbb4355fd8d5edc134",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_067_SRF_4_HR.png",
+      "size": 126949,
+      "git_blob": "03ff9ab76713bb65924dfdf174e2e97391d233ca",
+      "sha256": "7e15b58bec2a3e0d70a2f612db59ed409998a93e89b8246286c687e46c2e7968",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_068_SRF_4_LR.png",
+      "size": 24093,
+      "git_blob": "002a22252a9b03136fc512f9f5d2015fa2e366ea",
+      "sha256": "c96c6fa8ccfbe2d635cc2a5286494eea6a1373ccf878ba17543096dc48391b62",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_068_SRF_4_HR.png",
+      "size": 371294,
+      "git_blob": "500ff3aa54191fda5995cab18804e9f1e42cc3e1",
+      "sha256": "bbf3e18c8400a3fffb1b08de966dcc2a5edb324ed3f500ec77cf37522cd58dec",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_069_SRF_4_LR.png",
+      "size": 18560,
+      "git_blob": "8655ec840745c3287473802d6c93b70fe6e14900",
+      "sha256": "af69801188098fc184114d8135a76c64d2a2a0b543890cdad81f1ad16b04588d",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_069_SRF_4_HR.png",
+      "size": 290187,
+      "git_blob": "b54241ad7322d5131e797a9938de4a314eab1cf6",
+      "sha256": "ee29f45a2646118ee5525a4f44cefdf985824bb725578258ea97fa5964452489",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_070_SRF_4_LR.png",
+      "size": 19181,
+      "git_blob": "d134c4a5134deb0124c00980bf8001ce077ac4fa",
+      "sha256": "dc4c99335b02edcf4869fd9cf09ae99dd35b6e79d96ce41a25860df4e2dcdfd7",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_070_SRF_4_HR.png",
+      "size": 250998,
+      "git_blob": "7166a9b55865459afa1547cabc8d86771f686923",
+      "sha256": "9ad94bd13154ade20b0934d0107a47fa7611c077fe59c044a4bc27b9ea9bedea",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_071_SRF_4_LR.png",
+      "size": 16750,
+      "git_blob": "c651ad7951c5f4f13ea7c2125e4d742c076a5db8",
+      "sha256": "c9b047e00bd798383747a116d91c213fd8c9feebcfc06bc78bee2c1ff03adc1e",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_071_SRF_4_HR.png",
+      "size": 238207,
+      "git_blob": "a194534539d8074a2736d2ea71e183eb1f4ea892",
+      "sha256": "1fdae4597c3e44bca948ab27dd9c84d87929ac80553b165d1e419eb8e10c7b38",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_072_SRF_4_LR.png",
+      "size": 21567,
+      "git_blob": "a3d15b18cbe6c8c089f21584e922d9b0b1fd825b",
+      "sha256": "7ea33598f4d5804a4f31af4578e98bbc30752111399a289cf29f518e7092317d",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_072_SRF_4_HR.png",
+      "size": 327618,
+      "git_blob": "a4e39d5f0157bbb6e21079efb36a3787277e0230",
+      "sha256": "558057f626b89baba6dcb3e634ab616a024efdab34b4e69771776039b9f8d3c0",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_073_SRF_4_LR.png",
+      "size": 20314,
+      "git_blob": "32b6058cb356e833a0dd45a998b6d79a4dde0c12",
+      "sha256": "c3eb5816291cc0e6993d167d05c99584c5a64ffbfe12c3223e7e6bf7a200d23d",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_073_SRF_4_HR.png",
+      "size": 317011,
+      "git_blob": "341d18d9c8872a6b1a104783f3340b7eaf50facc",
+      "sha256": "4f58d5e4ce64a9e9d40387bd401e4bcd8656284686540f00f413f399822f104e",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_074_SRF_4_LR.png",
+      "size": 19613,
+      "git_blob": "3193c37719fb4bdf3b8071d40310d8cf2c30f7e9",
+      "sha256": "b7051f2089877f41092fe6c44dbfc72a946a4d1e167fd1672959c8d1517b4398",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_074_SRF_4_HR.png",
+      "size": 288570,
+      "git_blob": "0e4e7fe936e6424d56b58a1ae77133e595c8ed9e",
+      "sha256": "e369ee45133f35f731068fc52eb1ff254bf159320ee3972042d1695af0ef7fd4",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_075_SRF_4_LR.png",
+      "size": 19668,
+      "git_blob": "1d20e8ff5871aae056df1db65d46ad49ef238c96",
+      "sha256": "353128eb5ab599affdf6ce1e147b8f482eebc2431a28eeb69b6905e422f835e5",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_075_SRF_4_HR.png",
+      "size": 289508,
+      "git_blob": "c29ac97fba730351a971df8bc485e6d9d22d9627",
+      "sha256": "df4bd547e645fc6fd7b664a7ba2f350164f83f8067c6a9c988b1ef26561b2337",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_076_SRF_4_LR.png",
+      "size": 18313,
+      "git_blob": "0b30a6e2210dee1b5d1891f0f6a52efe2138e7b3",
+      "sha256": "4ff21ceb4875153f79fd81d53dc98f2dbe18977cf8fbdc45e5d4249608e15409",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_076_SRF_4_HR.png",
+      "size": 233318,
+      "git_blob": "865e0251606deabdf84622402fb90c9a6d9199af",
+      "sha256": "e472234351316249a478a1f9020052ffb44ce6cc48d352f0743c12906ba2952d",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_077_SRF_4_LR.png",
+      "size": 20860,
+      "git_blob": "19a5399b39e97a3595128657821e69a4857cbd08",
+      "sha256": "4c4a2efe86a6b8eb2a39bca729a715a37387725515f208ccd05d7e9d07f1821c",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_077_SRF_4_HR.png",
+      "size": 343498,
+      "git_blob": "91e6b1792e2e7d669c6c5c5e7c2c2ed7dfb17372",
+      "sha256": "fc471eebb0065d4960a40bc79ae46970230a5fbde32b6b584d840d685fe5b8e8",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_078_SRF_4_LR.png",
+      "size": 19331,
+      "git_blob": "94c0a6747aff2766e93b3a279cfe820e51288642",
+      "sha256": "10343a9a01ec699cc84f93041e93306ec19882fde09f135e6c9a06df8a62b1d1",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_078_SRF_4_HR.png",
+      "size": 226624,
+      "git_blob": "977662812dea4143bee47a83c884b531b36b06f0",
+      "sha256": "19eabed3f635ed701e1c1005808f347f33f2451434da4ab2405a2dba2ffb905f",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_079_SRF_4_LR.png",
+      "size": 13628,
+      "git_blob": "57f12d0609bda7004fa0d7ff71f2371a4cb9779b",
+      "sha256": "2d98941f44759a68cfe2f601165e253c85cd0172f0f338bf9af9685ac7254e3b",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_079_SRF_4_HR.png",
+      "size": 164490,
+      "git_blob": "f00ef7552644071dd4d5abba072e0f772eb5ebdd",
+      "sha256": "b3938dd2c93a2efbd1c30320dfff9a8d7784eb4185d03be0aea3199461e58acc",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_080_SRF_4_LR.png",
+      "size": 16727,
+      "git_blob": "134f7b963ceaf1128b4bf2988941c7144dbbedec",
+      "sha256": "ca144f0b84f506592c3efc10591c425522db2563d3e2521d8e70292e6d4f4fa5",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_080_SRF_4_HR.png",
+      "size": 215875,
+      "git_blob": "2b6405188b1255e6baa5a0ddae69fd6ece1f22f8",
+      "sha256": "1bd5f3962a2b6c1c1a17d7e8277aaaa897e7203be412526a1c6a54767d16280e",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_081_SRF_4_LR.png",
+      "size": 12584,
+      "git_blob": "97929a9d2d1c482400653dc684e235877ac09986",
+      "sha256": "31d9a9894bb4ad685e5587eea74218983fc8f70c21b439f580bb056f62036c94",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_081_SRF_4_HR.png",
+      "size": 157272,
+      "git_blob": "ec0a61c928cfc7debf2b7f163b274ea60128659d",
+      "sha256": "45d57d3b1a122322a85da73ced83a3709d6edb43fa9e8f11a0a939001983f113",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_082_SRF_4_LR.png",
+      "size": 16944,
+      "git_blob": "0466195ed2625d746ccb98ad1fc7c29919f1cfda",
+      "sha256": "ca19e36485608347756cd562bf164ee8769790795f52a146827742190bccc680",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_082_SRF_4_HR.png",
+      "size": 266071,
+      "git_blob": "de82b86fd910a06cd6c0c46beb6af6757ba1a423",
+      "sha256": "bc0e1a20e408e1e0d8d27a721bb0623342bcaaef035ad1c013e98fc9fc00254c",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_083_SRF_4_LR.png",
+      "size": 21808,
+      "git_blob": "5edfa968e7e1785141cf431675de9b971e575067",
+      "sha256": "89a4b818aa7f6368bf0cb914c661fa3aa43113d9d9010c1a91bc520fae7d79be",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_083_SRF_4_HR.png",
+      "size": 359205,
+      "git_blob": "1bf4cf976ceb106703bc7462fdc1b94b9e5b8902",
+      "sha256": "fde276e65676d7769ec3bcbcb050da9689359d0f4212790d8d1effea1cec323a",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_084_SRF_4_LR.png",
+      "size": 19701,
+      "git_blob": "a11d4bdedc3899f6c14046972edbc4578744f40c",
+      "sha256": "5dcec163337ecfb4648323e489d6a22f4ddf75f2b375efadf0448ec1ad73c9c8",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_084_SRF_4_HR.png",
+      "size": 318639,
+      "git_blob": "a972dd7492be71e71ee723fc102e2fd551cde797",
+      "sha256": "bbf0e6c83a70011babfedf1dbfa0860fd96c1c0198fcfc9aad001aa28b9b6ef8",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_085_SRF_4_LR.png",
+      "size": 18684,
+      "git_blob": "134af94efad9148b7c2394ea10890915cac48be2",
+      "sha256": "94d4a7da1ae8b1b103ce7c525e13270c9e76cd86041ba301edd61b04d56b1177",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_085_SRF_4_HR.png",
+      "size": 252027,
+      "git_blob": "fe6b952467fe979db1314b023193fb8327be5215",
+      "sha256": "ff0a1300074bc6c29eca9b2a2eacb86a4344df8544c560c89d439198539bca7c",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_086_SRF_4_LR.png",
+      "size": 20736,
+      "git_blob": "f8ea51f9af2bcfb12243635c679320966932dffd",
+      "sha256": "49477e4daa8a6f6754765f94bd0487af8541edfac9fb7fff5c7bb069fc2c2cce",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_086_SRF_4_HR.png",
+      "size": 326836,
+      "git_blob": "6ab189895eaac5ba0f0d6d4421103be3d095eb21",
+      "sha256": "d67c229cf14be9655f6dd20ce39cb4c467e99e1a9f3a0f562ab02f72a98f9b77",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_087_SRF_4_LR.png",
+      "size": 19043,
+      "git_blob": "5f97a727804347677673c5ff83d12c7fe8171cf3",
+      "sha256": "b06cb17bffe42f74b9b2d44da5fc827b46db3dbc14e3ea0847778cc141a23df4",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_087_SRF_4_HR.png",
+      "size": 276022,
+      "git_blob": "fb4b97d5ca7fb4c64f1f10385646d780df77114e",
+      "sha256": "56b2b008ab5975baa273f9c74a7488b7f2758c78c112be7cf8c9726bbb53377f",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_088_SRF_4_LR.png",
+      "size": 19930,
+      "git_blob": "e8c8b3c3cb003d277995bbdbc834ed7e9bcd1ada",
+      "sha256": "79f97c2aaddb664b805473ab37009a801e03ac97d2ebaad0e7810e92fc1ad17b",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_088_SRF_4_HR.png",
+      "size": 254666,
+      "git_blob": "65bc73b9c4c00c47fdbd031a1243f90ca63451c4",
+      "sha256": "e4fdc767eafac2b4e83459d0b4e592a90318114b695ede749a9cf15d227eeb04",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_089_SRF_4_LR.png",
+      "size": 20435,
+      "git_blob": "5a77635ad15287e3e714fab0d4202e47efb43a49",
+      "sha256": "c7497add7b70e805e4100a2e9cbdeae482f8f097be16813160f9832098e8b866",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_089_SRF_4_HR.png",
+      "size": 327214,
+      "git_blob": "93d12786d88ee12ee9393d2db34525609d778fab",
+      "sha256": "3b3db2d49f0e54dd658d531fe772bdaba0f30a539e12b0ef643861170109c984",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_090_SRF_4_LR.png",
+      "size": 21373,
+      "git_blob": "9a346558ab60e1c82dc426c050b209e6c41a2dad",
+      "sha256": "1545e2f58b21825a6d3c362b4b255082b7edf6d1fa37408cdfb4763666a0f190",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_090_SRF_4_HR.png",
+      "size": 305349,
+      "git_blob": "cb5f18ba35aab1251ad4e358e5edac91b3306fba",
+      "sha256": "c5dfd25885c441f3a134b6dbb505e4dc4eb826bc6af21b16d066196a1d1cbe96",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_091_SRF_4_LR.png",
+      "size": 18104,
+      "git_blob": "c64fcf0f3d4c17b5c86424a7a88d0742a8a83003",
+      "sha256": "101f1bbb52ffc3a3bd3c670199fcb841ee97650d7b8bfc067f9ed278c555ab00",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_091_SRF_4_HR.png",
+      "size": 275899,
+      "git_blob": "f0b20f799f3ae290ca59bc2acbde23511c1a86c8",
+      "sha256": "cd585ad704918cd3d4446b9f271c61407db81ac5ec1c914b87dff237c008439e",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_092_SRF_4_LR.png",
+      "size": 17938,
+      "git_blob": "4422452f19884d5bed91d91e50f714e154d49053",
+      "sha256": "4aa718fdb9455d183c2cd19493d2d00f2759b30de7a48f23c5e5b9c56eaae9c1",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_092_SRF_4_HR.png",
+      "size": 233880,
+      "git_blob": "c24e26b7fd88ef7fe8bc65ce44ed50a2f82c6df2",
+      "sha256": "9a96eec5dc0cc6c1da7381d1e825f169c1b3db61a50b736607def53e29693fd5",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_093_SRF_4_LR.png",
+      "size": 20237,
+      "git_blob": "c2476a5d6ae3d476c7d2be0e45bbf7e855aa00f4",
+      "sha256": "2efef86e9def71bc62c2770ef16cce25d7c4d2002cadddfe3b88320dd4027c8c",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_093_SRF_4_HR.png",
+      "size": 235230,
+      "git_blob": "344e5b29f82737dfe1bcd2d9b41f820ca4a378ee",
+      "sha256": "c0a7bf311d40a1ffeb7609171b9aa4a913d2e50cbd953e32f45ced17b02ccb60",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_094_SRF_4_LR.png",
+      "size": 21777,
+      "git_blob": "dc7f053b6396e3aa13c568b337d5c5f91d9ce45d",
+      "sha256": "3fff98eb1cdfdc2f68208f99573cf07ebdad64e37a69e3d26e8d6d86286530b5",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_094_SRF_4_HR.png",
+      "size": 301223,
+      "git_blob": "717eacfc3afc3fe5b9350e4c7f545f2644453c5f",
+      "sha256": "27db5bf8ddee449e33374fdedaa0a1f75ea493e3acbd4684efc41223b9b30039",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_095_SRF_4_LR.png",
+      "size": 19455,
+      "git_blob": "b5f7853d8e649df6983a03e22f54d109ce5423fe",
+      "sha256": "f013675e7f88c82648a595ee8a89139d1794754ac12e9ac04a658752401d72f4",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_095_SRF_4_HR.png",
+      "size": 266241,
+      "git_blob": "8da5ce191bdf32396e7c79067d594fda7f430155",
+      "sha256": "61340edb9e531b26da626aedb1372febd3234ee8b596dca4d144b9814a19ca46",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_096_SRF_4_LR.png",
+      "size": 19662,
+      "git_blob": "7f9d88498487f45dc75bdc7ce997f0fa7897d02e",
+      "sha256": "b4460d480327234a2920e3470c9dbd1cd92989405d96840c777b81731e8a07d1",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_096_SRF_4_HR.png",
+      "size": 365276,
+      "git_blob": "c55d34b5939d789a9c861987f4d58c967f7d4900",
+      "sha256": "573ae5b7fe45ed3a4868cb9be5ed99a963f2bf7c05725136bb10ad8d67cf46b8",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_097_SRF_4_LR.png",
+      "size": 19236,
+      "git_blob": "4d2b35cff08175ba1ea648ab9bda4d7987e9a187",
+      "sha256": "692819276a4be36aa2e7b50b385dbde7b5857c043832c9b28e94a76441795823",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_097_SRF_4_HR.png",
+      "size": 326218,
+      "git_blob": "84b0efd71e12e55b4c52c177ae88a5b52fa98fa6",
+      "sha256": "3e1527957eec618934b9e7969015c5fd878f4dd7b503c5b08053702881183b81",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_098_SRF_4_LR.png",
+      "size": 22267,
+      "git_blob": "56fdf611d99e8887af29bb25c5445405ebb65915",
+      "sha256": "efdb35bffaba0a7f92571ec42ef85efbb0d10bb0eff8b61a5a677f7b0a757a9d",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_098_SRF_4_HR.png",
+      "size": 288693,
+      "git_blob": "cc46e50b466c97e6f3457b2d18423b8f290bbaec",
+      "sha256": "88fe5f61abf681ef0d05c59cc27efb8d0c4b4a86c7cb452e921ba783b727c8e1",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_099_SRF_4_LR.png",
+      "size": 20492,
+      "git_blob": "df76d061aa5b4a228ca24340b2703243c953cdb4",
+      "sha256": "98ef2292ac58a814deeed8f408616c56ffc4a9ff25a112d53754de9c212f0ceb",
+      "dimensions": [
+        80,
+        120
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_099_SRF_4_HR.png",
+      "size": 291784,
+      "git_blob": "650d20495a60b8d3aa359b2fba1cc7a4e732fe4f",
+      "sha256": "4171bec2fd4d50161db621d0fa4d95b94a9361f569b6d7ce3a058e354c4b58ba",
+      "dimensions": [
+        320,
+        480
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_100_SRF_4_LR.png",
+      "size": 21014,
+      "git_blob": "949da651cbae431cc0bd5d4611c5fba0e97def21",
+      "sha256": "8170e587ffcce81582efc8b2eaa9173eeacfb7db0a9ff80f3eb15affacd9e0db",
+      "dimensions": [
+        120,
+        80
+      ]
+    },
+    {
+      "path": "BSD100/image_SRF_4/img_100_SRF_4_HR.png",
+      "size": 296068,
+      "git_blob": "ccb4c01abb5f7c6a3ab3ccd314dda761a81752f5",
+      "sha256": "6a24c754372668f2a6ae4560a82609bee16fc305f824e02acb55a588d5dcfade",
+      "dimensions": [
+        480,
+        320
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_001_SRF_4_LR.png",
+      "size": 83829,
+      "git_blob": "88f57f3936d8f9161cfc44c468125b6397b7a30f",
+      "sha256": "9ced683e2dc9bb55af656e9aad6b0c229ecdfb3df65c1b89fabcf4164b9b1fec",
+      "dimensions": [
+        256,
+        161
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_001_SRF_4_HR.png",
+      "size": 1208354,
+      "git_blob": "b29005af573d82f6bc8fa60b1318061d6670768d",
+      "sha256": "7505cf2e689d5b53bfb0ee50229c4f6698b03fafe6b0df952dffb418d49d9634",
+      "dimensions": [
+        1024,
+        644
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_002_SRF_4_LR.png",
+      "size": 109338,
+      "git_blob": "08d06139f2c5d3c08dfb9440a154f991aa58c553",
+      "sha256": "a6b249e67ff78a80f5b58681176a0de59f39a58222008cc342c5d7762f9e9d74",
+      "dimensions": [
+        256,
+        192
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_002_SRF_4_HR.png",
+      "size": 1484859,
+      "git_blob": "ca070f2458fd28249d3c3abf5a3c0ee827d54f51",
+      "sha256": "7ff144b68dc9d9177a4b91906b25a0c44817e63360f6d88782f84e792b03d881",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_003_SRF_4_LR.png",
+      "size": 98678,
+      "git_blob": "8def40972386b57af94ddec83b3e48e1d4f9c0a5",
+      "sha256": "c40a7bf2f61e5567abbba9a8e0a26783c9b37e2ad5d8b9d863dc37ccc5eabd0b",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_003_SRF_4_HR.png",
+      "size": 1559196,
+      "git_blob": "cb62a9be8afc0d5c15b4edf89ad7e5baed73c47a",
+      "sha256": "0c570832754b347f59305110d8b4c5df2315962fec05ab0c2fc742d278feef81",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_004_SRF_4_LR.png",
+      "size": 104234,
+      "git_blob": "45e8eac51c847c58d3c6b54f7ab75187cdb64cc3",
+      "sha256": "2896fe6c42baef7d002bca462b30fffaf560c10b7467574c11d96fe3acb8f990",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_004_SRF_4_HR.png",
+      "size": 1316168,
+      "git_blob": "6d49c69698e7d0a3283c9adbafc3aaae12e08613",
+      "sha256": "9490e3baab9a6b406c24d167ab3000f6104e3a93fd05cdfec4dd585eccfd1f7b",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_005_SRF_4_LR.png",
+      "size": 89311,
+      "git_blob": "eb162c6cc9559189e730524837dc9a89a88c7722",
+      "sha256": "5edcc235531f30fda8f66a0ab1694c20f8e2717df3cb77be9bbf0523c58fc381",
+      "dimensions": [
+        256,
+        192
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_005_SRF_4_HR.png",
+      "size": 1145951,
+      "git_blob": "5511b851afe0c0045383ff261c6be02ef29db40a",
+      "sha256": "682419775634cc7a3a46ddb89b643660f0c55ea0569bcd26de93e854ab1c75cd",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_006_SRF_4_LR.png",
+      "size": 150677,
+      "git_blob": "5aeb332741362762f9322d992c5b51b5c818c53c",
+      "sha256": "af67053f26fda092e261ee851ab17740cc911c5cfba512fda7563785bd6bcd7b",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_006_SRF_4_HR.png",
+      "size": 2303389,
+      "git_blob": "1b7c41e2825ee1e283fd2762e487ffbeee466d96",
+      "sha256": "90cefb417513deb4e30ecc1a15ee8c7379caf52b2003e5e0eb963ac15f522ba0",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_007_SRF_4_LR.png",
+      "size": 92369,
+      "git_blob": "9d7de7298630dc3dde5ca05b3909b4d12c732f99",
+      "sha256": "1f5e44cb6d00ad3d24d59e7cd9858de175b6b7b946f1a9140d4241e37cdeac13",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_007_SRF_4_HR.png",
+      "size": 1165951,
+      "git_blob": "9441c5858dfa1e932f26d5f9dc360f6201471271",
+      "sha256": "d845d48147f4b42950948c5f8a32c426ed537e3861947be180b07f4a03172e83",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_008_SRF_4_LR.png",
+      "size": 88877,
+      "git_blob": "5a618034b637b3f5855e397a0fb8f24f59cbf89a",
+      "sha256": "8342b24e148918859944a244474f55fc59ed86bd4f53fdb6fb2b7ad216b7eef3",
+      "dimensions": [
+        256,
+        143
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_008_SRF_4_HR.png",
+      "size": 1370674,
+      "git_blob": "3c5ceea3afa5c2ab96443a78a267cfe747d2a38d",
+      "sha256": "b62264cdeffa4d1035f13ba1fbf6635c103eef8541a617073402c65596601774",
+      "dimensions": [
+        1024,
+        572
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_009_SRF_4_LR.png",
+      "size": 65792,
+      "git_blob": "142afd8ab68816447b9f80b5394fafdc45d67f8e",
+      "sha256": "10ef207c6c56d6e7070215c6cc84d9b3bc8ff8073e1469d95173daf897a278da",
+      "dimensions": [
+        256,
+        199
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_009_SRF_4_HR.png",
+      "size": 916994,
+      "git_blob": "930ec87c3ffccb8e7c9edad0206674b8a8dc2ad5",
+      "sha256": "ad7a722a2d787299bd05b91c1b5f2dc51babc056a25e40876524b63b6d4fb1af",
+      "dimensions": [
+        1024,
+        796
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_010_SRF_4_LR.png",
+      "size": 93307,
+      "git_blob": "cb85e48721e5e44d2f1c7700653c48d4855eb2c2",
+      "sha256": "04b97980e974320e6137ae0b0cc4a77b8ccb726c63c5152002db5465b51c555b",
+      "dimensions": [
+        256,
+        204
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_010_SRF_4_HR.png",
+      "size": 1377062,
+      "git_blob": "b77d1d20df3e455033e1a4b81ea28b0074ef5aa1",
+      "sha256": "ba89ea521d19fd38fb7585598fe2ef59f7794337bae0164f9ac6925b22ca73f4",
+      "dimensions": [
+        1024,
+        816
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_011_SRF_4_LR.png",
+      "size": 29126,
+      "git_blob": "d27375c6051c06746ae4b18cd1e343604a105342",
+      "sha256": "23364691baf75a6bf9f6278e598c8ee11d1ea291efb4726b14f458a68fcdffc6",
+      "dimensions": [
+        141,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_011_SRF_4_HR.png",
+      "size": 546967,
+      "git_blob": "35114d7682f52b2371c014d49461e8d5362dca4f",
+      "sha256": "808135b39d4dd1f9a8b5a5026f52284d8365039d8f3661eff1619d0604687ea3",
+      "dimensions": [
+        564,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_012_SRF_4_LR.png",
+      "size": 106691,
+      "git_blob": "39164c0829c42976f2cd9c0a0522f413f3db66e6",
+      "sha256": "4ad7b3c94def11e8a8c849466a1d7ded19a7615e7714f735f0c1b5c933170f10",
+      "dimensions": [
+        256,
+        192
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_012_SRF_4_HR.png",
+      "size": 1668672,
+      "git_blob": "ff69c2b1a189c436b9158fabe67c39cc022c8ae2",
+      "sha256": "e16cba482064e751a389aa2725e77758e9a424bacea413f7e7b833fd5d186ec4",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_013_SRF_4_LR.png",
+      "size": 103503,
+      "git_blob": "22aa6ed974738dcf0fb8fc557c5b72f4074b182e",
+      "sha256": "f9b77bbddd2d22e1d99c8a073a8038dd3c451fa69828ecdc32b063d5b8e7fd06",
+      "dimensions": [
+        256,
+        191
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_013_SRF_4_HR.png",
+      "size": 1510342,
+      "git_blob": "ec4fd94e131df87cd423eeaa6c2722321cc4bbfe",
+      "sha256": "1ea6f4575aa8108903e9604f042e752f72a07eccd76f94f146737837305c3939",
+      "dimensions": [
+        1024,
+        764
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_014_SRF_4_LR.png",
+      "size": 127094,
+      "git_blob": "071b7a02a9f2fa6cfbe9d76736ce8116ed67384f",
+      "sha256": "201b7b3e20a1756300ffb59f953436d5d4974016c530d5ec94856256a4a0e573",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_014_SRF_4_HR.png",
+      "size": 2075904,
+      "git_blob": "dcee2acffd68ea9c18f208163a1b068a7f750a64",
+      "sha256": "bd5c93cefefab3301ea166f4e871a9b3cbc88513b1b5e01fe957db0fbfc8699f",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_015_SRF_4_LR.png",
+      "size": 104657,
+      "git_blob": "b461c8ff9a3bfe4ed57f8597ae26162b41278690",
+      "sha256": "74525fad159c022c4dffdb595645ece3c63af81bd7b37f23f6dfd6f9e00eea23",
+      "dimensions": [
+        256,
+        193
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_015_SRF_4_HR.png",
+      "size": 1657125,
+      "git_blob": "6b979153f4079bf3559b3af8c9b9f1dc2b50431e",
+      "sha256": "ca9a0a6cb91cc695f5cd82a7cae28a8e9c6c45b98c273a0aa762610e1123dec8",
+      "dimensions": [
+        1024,
+        772
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_016_SRF_4_LR.png",
+      "size": 85351,
+      "git_blob": "02337fc7eaa7a4a42cf332e08eed7679b2d5c53c",
+      "sha256": "62c200c6b1b00e34e8ef634b325971d988dbf4dc7ed138b360128bfa4bd39842",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_016_SRF_4_HR.png",
+      "size": 1183009,
+      "git_blob": "cf8157add7a715cf894af42ccab85ec222a87b3e",
+      "sha256": "73cae0512e13688753199683d9298c7884707c047ec39a2ff07440f3ee7cb7e1",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_017_SRF_4_LR.png",
+      "size": 90046,
+      "git_blob": "b0980776e16fd9a59996482059522fadf5e980b7",
+      "sha256": "a5d30d3ba735cf49206b13b4319f888f133e6d2c561f73cdb5457c683707672c",
+      "dimensions": [
+        256,
+        173
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_017_SRF_4_HR.png",
+      "size": 1219420,
+      "git_blob": "fc4f976e06a3529d8fdb1c10fa3981439328d536",
+      "sha256": "3ae052668aa48b367de5675a2fc0225658f0d159f96f6657b672f043b61a2c68",
+      "dimensions": [
+        1024,
+        692
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_018_SRF_4_LR.png",
+      "size": 105994,
+      "git_blob": "e27f3a0e50d46332d044dd5bb3a04247e07a197a",
+      "sha256": "26467a09e7760b128e8d36fdd477c303cb49c4607f0b96d62f3fb868b4275a1b",
+      "dimensions": [
+        256,
+        192
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_018_SRF_4_HR.png",
+      "size": 1602788,
+      "git_blob": "46da12362d02f87eff24d4bc80bd426c40bd7f9a",
+      "sha256": "298e6b719205876059c4cd1e939857af8c6e9445eb3e0003098d62f40bead2e9",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_019_SRF_4_LR.png",
+      "size": 96560,
+      "git_blob": "4dbd28dc9bc5eceed9c02b620cad58d82dc04d02",
+      "sha256": "38bcc051cbf3f09d5b84a33e09f402eca70034519b5c6f445654368b6978aaa2",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_019_SRF_4_HR.png",
+      "size": 1489462,
+      "git_blob": "e2ceecadb0c61522cb263f8f69a1bf3910474cec",
+      "sha256": "60b41dd35854657e417c9577cf9741a6c5cc374a0153cf8a1c4334d70d6fe6a2",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_020_SRF_4_LR.png",
+      "size": 169160,
+      "git_blob": "01c8e27b077ccf5f7e733fdde9d761a42d837576",
+      "sha256": "9cf9bc8f7e1ba71f751ba1ed64be22197e26e96cf17e570fc8a9f53c376e3330",
+      "dimensions": [
+        320,
+        240
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_020_SRF_4_HR.png",
+      "size": 2393953,
+      "git_blob": "3e1c0b4334b2a5f91e048191dba56fc8b5b3948d",
+      "sha256": "f78f356ca20b82206dbb1a189784d7ae968f7037f8911c4275c973850b8c4f77",
+      "dimensions": [
+        1280,
+        960
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_021_SRF_4_LR.png",
+      "size": 106504,
+      "git_blob": "2c562be7882b0f3d048bbcdc7dd8816d292c41a2",
+      "sha256": "f6831ec2d3dd4322b745700380c052ae6d9c0df845c7257e0f71463b1e26cae0",
+      "dimensions": [
+        199,
+        300
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_021_SRF_4_HR.png",
+      "size": 1327250,
+      "git_blob": "f2e3b234e348dbeb0869091359404a5d22ecd9c8",
+      "sha256": "1666f5f0606d184251f1cb57b87321de6a06c2def607f887238426f4364a0756",
+      "dimensions": [
+        796,
+        1200
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_022_SRF_4_LR.png",
+      "size": 68747,
+      "git_blob": "36dbeeee880a7fe5f3a85dc97e10a863d3c2159b",
+      "sha256": "60b86d88757426feb791e9b711b47a7f746ee6680b8723fc49bd768adab18706",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_022_SRF_4_HR.png",
+      "size": 1058242,
+      "git_blob": "6ce71b0cad047888614f0bb8df9448264a5623e3",
+      "sha256": "db128d36e6acd82bcbc10259f7f06e8f9bd8a8bd65d98ecace27f451eca8815f",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_023_SRF_4_LR.png",
+      "size": 125358,
+      "git_blob": "5ded74d915892bb786f308e0b69216fc8efdad76",
+      "sha256": "491ffd7f7a724e3e4c03b3352594f095f06e362dff316809111b8faaaea361b2",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_023_SRF_4_HR.png",
+      "size": 1619189,
+      "git_blob": "5aadbd5a091874b8090020732852e33b483138d4",
+      "sha256": "d3b6ceaef23f72954b6f81eeb7585a6a6516f9b7cfd9292b2726da905786282b",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_024_SRF_4_LR.png",
+      "size": 81451,
+      "git_blob": "a08ceb098af24df5e965321e56216cbd3fcfa439",
+      "sha256": "efb736ec8e3c6ef384e26c9dd2d3a86290ff41577922cd6d55b6aa89068d86e6",
+      "dimensions": [
+        256,
+        165
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_024_SRF_4_HR.png",
+      "size": 1151316,
+      "git_blob": "5313c560c234b9949636ce5ebbc74b3db0597ae1",
+      "sha256": "90bd63810c30c3fda456f8760559a20666b6f42cd9117ad487a0f7d3e53105a2",
+      "dimensions": [
+        1024,
+        660
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_025_SRF_4_LR.png",
+      "size": 96443,
+      "git_blob": "9101b32b18a15d7941acb4dce1c8d176f6ba0d88",
+      "sha256": "e21545e864d87ae704ece5bf0f492ed97ae3bc16c7373265a889ef71f52c24af",
+      "dimensions": [
+        256,
+        184
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_025_SRF_4_HR.png",
+      "size": 1299404,
+      "git_blob": "e8cf624564ea40023ab471fb6ab847ebb9442d7d",
+      "sha256": "33def2b1e48e75fa0aae550997aeb81c5107c68cb27ec91367aad898b57771b7",
+      "dimensions": [
+        1024,
+        736
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_026_SRF_4_LR.png",
+      "size": 78320,
+      "git_blob": "cfb568d96381fac801ccc07e1fb16eadb37d1c4b",
+      "sha256": "23577eca0eb6a02f2f8a4bc51deaf65e273573e305cfc87498a5ac4ef0c0343b",
+      "dimensions": [
+        256,
+        192
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_026_SRF_4_HR.png",
+      "size": 1585944,
+      "git_blob": "59c75495a2c16957790666eff4fa20084988097c",
+      "sha256": "7f89168719760b45f388571d0b2ffd0c349cbaa92cc153c9f34faa10fe15f6b3",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_027_SRF_4_LR.png",
+      "size": 87620,
+      "git_blob": "5bda32cbd39ecfd1f5412f05ea48cc2906abbd17",
+      "sha256": "414d2d9e9640bc901ed59e4bae03e4cfe934f131ad36b0461708820157f1079a",
+      "dimensions": [
+        256,
+        208
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_027_SRF_4_HR.png",
+      "size": 1230321,
+      "git_blob": "28e1bb65bf8e7c1d148b436f80afe9d7d63bd7f0",
+      "sha256": "1f68fce3d85ff8b9102c0dcb17e67b3203e4f4ce051f443d618371ff5bb3522b",
+      "dimensions": [
+        1024,
+        832
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_028_SRF_4_LR.png",
+      "size": 37387,
+      "git_blob": "5c035e0676e519ba32f5f8994358d5cbf3c31f15",
+      "sha256": "68fe0aa5e9caefeaf9cf4a196928ddd4ec3a9c87078a7d8c3670400b7cf4298c",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_028_SRF_4_HR.png",
+      "size": 546829,
+      "git_blob": "e9531e19b1c000be07fdebd5af99217f1fb162e7",
+      "sha256": "3e3ab91b6faf8e6fc3d3be18cf113020300bab19362ee91fcc5a45cc598b392d",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_029_SRF_4_LR.png",
+      "size": 86641,
+      "git_blob": "f27d07d40ef125b46d90fb3f03eb5233b09de919",
+      "sha256": "a3fce374f6598e7387cbfa7537dc5ca9ba27763cd657a138202c5906a0acfe51",
+      "dimensions": [
+        256,
+        169
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_029_SRF_4_HR.png",
+      "size": 1137059,
+      "git_blob": "c8aa6e702eed212abaf2f23f149596758556a747",
+      "sha256": "38db05fad751b6f773bebf74506e54bd425d454bf49d69c62d06f0c79901805b",
+      "dimensions": [
+        1024,
+        676
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_030_SRF_4_LR.png",
+      "size": 94160,
+      "git_blob": "572f74382b2112b92b4c738bacdc71f02e8a4d21",
+      "sha256": "6608395e8fd56f4d6ef48fc2706c950b4ee5f293ad81484485779f7d360d7c52",
+      "dimensions": [
+        170,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_030_SRF_4_HR.png",
+      "size": 1263050,
+      "git_blob": "ce767d63cf1ccc36931a96127f933260ef9581d2",
+      "sha256": "8e938f82e2b52311d450a5fea97533f406ed1b744a20b19bc307ac5c38303fae",
+      "dimensions": [
+        680,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_031_SRF_4_LR.png",
+      "size": 87887,
+      "git_blob": "20e04fefcfb1248aa38e5b0d2d83e43d11bb4355",
+      "sha256": "c5d4bc057f34052c054b79f5324014fc7fa2e8a70042d20cdbc8b0e9fc1a5fdf",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_031_SRF_4_HR.png",
+      "size": 1310664,
+      "git_blob": "040e956f2059e20a4c005617dc24578d3921e3f2",
+      "sha256": "d9c8541971a69748b3184e79af008792c4404b225d61f53135beb1176947e6d4",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_032_SRF_4_LR.png",
+      "size": 71938,
+      "git_blob": "b09c7649bc206e396fc7bba7d1bca5f6cb52113e",
+      "sha256": "1437579131e2be24cf7221080254e547fabf358a5069cc8f66a615e7264dacdd",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_032_SRF_4_HR.png",
+      "size": 1023767,
+      "git_blob": "aab5d8b4908976bc04ca98e3a46b40d0dee640c2",
+      "sha256": "9bae234ca8bfc9f6461509f54426815968fb35882be4c3e711e59e128ad24fd5",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_033_SRF_4_LR.png",
+      "size": 76480,
+      "git_blob": "31d540f8e7e9e411a591c998626d3a9982de27ad",
+      "sha256": "6a66de98c64d39a19e1e3bbe7f8d9f04b97fcac0f43a91ef6b6e2fc5543ffaf6",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_033_SRF_4_HR.png",
+      "size": 1150491,
+      "git_blob": "911736924962b690ffce5d8ab4de202c93a6a756",
+      "sha256": "13b895d9e393c1f6f3039a1103bbf0827fd2d1db9dd5e3c5092d16ab216d7141",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_034_SRF_4_LR.png",
+      "size": 98001,
+      "git_blob": "9c01b04e7c2fe95184c1234d2e31e7acd9fa7623",
+      "sha256": "c149b1ff2cc57e71fe80fcf8a132a842f228d1227bd77cf1ec9afa5e452ed125",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_034_SRF_4_HR.png",
+      "size": 1556944,
+      "git_blob": "4ed17bd8b84a8aea28aab06fe4f2e5b5bc9e3c23",
+      "sha256": "e10e24fd61e69780bef342ffdfd1ed3b8fbd955927764718319fd856401a2122",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_035_SRF_4_LR.png",
+      "size": 91009,
+      "git_blob": "8ea69f53764cfcb7466970f2c1a50b28b10f1fc8",
+      "sha256": "edcb57f654b1e02d54c1f1ded294bcfd3bc5660b1659c647056cb2bfb8bdc08f",
+      "dimensions": [
+        256,
+        172
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_035_SRF_4_HR.png",
+      "size": 1288279,
+      "git_blob": "e81a39d0718053720f163f119d4c48b78341bdbd",
+      "sha256": "184fd2d69749dc650855a0b58184bbaee2b274e520826a56d1d4f680008d383f",
+      "dimensions": [
+        1024,
+        688
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_036_SRF_4_LR.png",
+      "size": 61506,
+      "git_blob": "73040af45d007de46911d08ac98c24a7ca0713df",
+      "sha256": "cb85a348ef14460a70a60c41f10dafecdf48eb62e44570e7b9a3a181e50d2261",
+      "dimensions": [
+        175,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_036_SRF_4_HR.png",
+      "size": 756913,
+      "git_blob": "6159c4df2293f4add471f018b1e68d7c937c550a",
+      "sha256": "fd6fe8ad4e0fdf29de6a54366633d5660c229af632b0ad0a24781e5f78bd1043",
+      "dimensions": [
+        700,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_037_SRF_4_LR.png",
+      "size": 104145,
+      "git_blob": "844cc9a5fafab3e8c2684d2ac95c67af504f9686",
+      "sha256": "3201ad87f562de888f1faf74dce70fcc9e14a165a9064f5a32e80a4e63583e53",
+      "dimensions": [
+        185,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_037_SRF_4_HR.png",
+      "size": 1442621,
+      "git_blob": "53ef1f4d47118e484a48b40c0ca33c53185ed0c6",
+      "sha256": "acc412301646a7d1451a598ebee8d224087b2720db0bdac68dee1c210c855ab1",
+      "dimensions": [
+        740,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_038_SRF_4_LR.png",
+      "size": 99521,
+      "git_blob": "f09a5c82a4fa5e8806ed045ebd9b84dfe8277a6e",
+      "sha256": "ff54ec99aa35660b983c8f647e4165326c377974046c0767cf78471db6c5c758",
+      "dimensions": [
+        192,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_038_SRF_4_HR.png",
+      "size": 1676551,
+      "git_blob": "31c7932b206aa41449445bbd2c77d7f25766edb2",
+      "sha256": "1e930c7749f69109a29e8312c82a7ac199d021567f726399dfb9f827a1b33ab3",
+      "dimensions": [
+        768,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_039_SRF_4_LR.png",
+      "size": 104038,
+      "git_blob": "6815fb9ebde301470bde9fa2e3fc49c6e80f4a0d",
+      "sha256": "126c318d48558725b8ca74e50224d45812ba498b2a3c4f4c3a3c9b9f914bda98",
+      "dimensions": [
+        192,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_039_SRF_4_HR.png",
+      "size": 1638825,
+      "git_blob": "578f5ee031fa8c9f05910b09e1eeb8d06f8b6868",
+      "sha256": "fd603c80549d87302836169f804f2b3263a721b639447e5b67ac4f8f02260000",
+      "dimensions": [
+        768,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_040_SRF_4_LR.png",
+      "size": 72106,
+      "git_blob": "3ddeab9e8245665b87bbeecce788e4ebb8c254cd",
+      "sha256": "4b28555df185413f47bba20179a2e0e94c87655db7f66de6733b4ec2d3b877bd",
+      "dimensions": [
+        256,
+        144
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_040_SRF_4_HR.png",
+      "size": 842393,
+      "git_blob": "91c0238e4249dd45bcb2e426937b1f782f5b503a",
+      "sha256": "565fa0182a422cfff4ed90c353324ed0d4dd9ae540bd33eb8a82f8b66bf1ffc9",
+      "dimensions": [
+        1024,
+        576
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_041_SRF_4_LR.png",
+      "size": 109032,
+      "git_blob": "f43dc8fd767eb8ab958206739afb632b72141e56",
+      "sha256": "0b9bf7f74687d410581d7271f0b7986ab1e0a504c2f1abe6123c07bf09bb92b3",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_041_SRF_4_HR.png",
+      "size": 1382323,
+      "git_blob": "b733dbe71c1850652d2e323ba19cc5b985971c87",
+      "sha256": "9bea5ac5c1d24465f2a72ff683c73ddd7fc7d32173cb05e06859358521ec0c68",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_042_SRF_4_LR.png",
+      "size": 59365,
+      "git_blob": "d67275276ee4082cdffe36475350a266397fcaa1",
+      "sha256": "43265efeacadb3cad2e2ff0bf1f7d7dcc1fb4395281b4810089a5ce060d90615",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_042_SRF_4_HR.png",
+      "size": 703463,
+      "git_blob": "04d43f8d62fb366c4d55dd72efe0c40bf8f266c1",
+      "sha256": "825d5fe0d2bf39dd8f59c3ff66b69fd8e998ff9a552f1f7a1f3729efb170c3d7",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_043_SRF_4_LR.png",
+      "size": 94309,
+      "git_blob": "2787af44d2dd2d742fb5e792436e3ddbdef234e8",
+      "sha256": "9661f8ad25b0451f2cb9f8bd415e17cd1aac8942c0587b4a3357317101c62636",
+      "dimensions": [
+        256,
+        168
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_043_SRF_4_HR.png",
+      "size": 1179427,
+      "git_blob": "16a29afeb2e0b1f8dd73f85dd3bbe70fabc3b157",
+      "sha256": "dd4111dd3a8f8dbeaf80a13466ada25bb5f59c5dcd02ae330c154c88a2bd480b",
+      "dimensions": [
+        1024,
+        672
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_044_SRF_4_LR.png",
+      "size": 89584,
+      "git_blob": "fcc2638998dbd16d3fe73700e81be2e40aab0afd",
+      "sha256": "d43c2cdf5ca3b7a5b820215439b4e5375018e3059d4f23376088fb2624dc2395",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_044_SRF_4_HR.png",
+      "size": 1095114,
+      "git_blob": "3d6a0ae977479a53f5da6fe6835d897b8ba22dab",
+      "sha256": "2ec7a0d1dab45d3ca4173515b5c62e5cdfda82a8bbc1191cb7c0fbbf027f4b85",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_045_SRF_4_LR.png",
+      "size": 72171,
+      "git_blob": "9d7a89b55bd65e708bd1673263e8ee8dd0350bb9",
+      "sha256": "01447334dc9cd38a48c04e42c2183c1f2d2744495b815a52908405412eb4f31c",
+      "dimensions": [
+        256,
+        192
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_045_SRF_4_HR.png",
+      "size": 1017008,
+      "git_blob": "3454b81e37ea67b5034799ec0e2f6f28e78db14e",
+      "sha256": "37e0fb45ac0a6372695f0519ab63f909a6478134ba022ff2079f84c9bef368ee",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_046_SRF_4_LR.png",
+      "size": 75690,
+      "git_blob": "6dc2599c109be894e4ddd911f5f3658eb1e09d00",
+      "sha256": "6132e5fab0b1cc21890d525cfd128c858a02829c74c332ff1b09072ab95c7882",
+      "dimensions": [
+        173,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_046_SRF_4_HR.png",
+      "size": 1156371,
+      "git_blob": "9a5419956dc0f3baab0673442139e53168131e6b",
+      "sha256": "7719c09bd17acd36ae5bb8a10188386b479a88258f9c4ed434c75581ecdb1f0f",
+      "dimensions": [
+        692,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_047_SRF_4_LR.png",
+      "size": 85189,
+      "git_blob": "e639ccc440d9d1145a8eabeda441d8359b5255ec",
+      "sha256": "df760ca359fd8c45a428ad707a0160ee0c51ff7dfa102001249b3a17a4628cd6",
+      "dimensions": [
+        256,
+        154
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_047_SRF_4_HR.png",
+      "size": 1285258,
+      "git_blob": "f0a11e24657a72680d5772de6ab987565dbe323d",
+      "sha256": "4c017d333bb73ea9c945a40eb621ba12eddfa084c5a4c913b2894ef4b3a7130b",
+      "dimensions": [
+        1024,
+        616
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_048_SRF_4_LR.png",
+      "size": 89423,
+      "git_blob": "fb1cdd0b8c9c5677328d53a4f082ebe839f98f4c",
+      "sha256": "70bbf273de4cb92a4326d286a1a25b725c774f1036dd54a3e0d28f98caba8af8",
+      "dimensions": [
+        171,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_048_SRF_4_HR.png",
+      "size": 1208716,
+      "git_blob": "be13a4ccaf1537e0d977a9cbaceacc0e5c9b85df",
+      "sha256": "39cd8320b8d87d446f040430f8293f0d90fe7ce2b51560a6942886e5032feed0",
+      "dimensions": [
+        684,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_049_SRF_4_LR.png",
+      "size": 101367,
+      "git_blob": "9ad8410a6a13d30a42ba700c425f622f5550e568",
+      "sha256": "a9cb8157ce536835d336cc2c08ce75c044d2287333827e0ad9cfd65a57d294e9",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_049_SRF_4_HR.png",
+      "size": 1457689,
+      "git_blob": "0574b0a9cbe403f0bea717a5a5d776fc367be9b5",
+      "sha256": "e42b9ac1965e1b578206dc3acd9313fbdde43683f0168c880aeb67022845fce9",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_050_SRF_4_LR.png",
+      "size": 80019,
+      "git_blob": "0f836258338e942d4942958747d652871387628f",
+      "sha256": "0512b96e4a86e9979ba8aa2108df572f5d9a266ebac711a6c4406725ecb6adef",
+      "dimensions": [
+        170,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_050_SRF_4_HR.png",
+      "size": 1226991,
+      "git_blob": "0a7d86c047170f23aa10cc7e3882fe283d46f16b",
+      "sha256": "99dbae436de97c187371c788df3a8aa5916f7deb272ddce87b1c7aadaf75587b",
+      "dimensions": [
+        680,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_051_SRF_4_LR.png",
+      "size": 94821,
+      "git_blob": "266ee50625ac2c95833e759c0bade0b31f7580f3",
+      "sha256": "733f092fd1d75fb6f7ceef0cc0006c0cda199e21e7f1c71549170f083f0bcdf7",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_051_SRF_4_HR.png",
+      "size": 1326414,
+      "git_blob": "b2ad66283f3d5ec5cd3a57ca27c61d1e8792be3f",
+      "sha256": "dd2ce67dc387e9d3296767fda2ad9fa88049e8cb6260e8b6442bc899a63b4300",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_052_SRF_4_LR.png",
+      "size": 82824,
+      "git_blob": "15d8d8357659da5687a1a458783edceea663af7b",
+      "sha256": "c193d8156c9bf81f57428bfb21fba8b56e03ae60f6a4781d5b17bf1e5a27d37a",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_052_SRF_4_HR.png",
+      "size": 1072777,
+      "git_blob": "d0afa4df33e4ad17b71621da5245920fd6c3739f",
+      "sha256": "69571f8b913e09dba52d74c87f60771d4a4c9bf45160771df034ec676ecc01c0",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_053_SRF_4_LR.png",
+      "size": 95268,
+      "git_blob": "ad6d694132d8800bba500ce078421757ea4e70c3",
+      "sha256": "fabc1c56e001cd0661dc22bb077cc00384719b6a02cb82d562b89fa452dbde41",
+      "dimensions": [
+        256,
+        164
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_053_SRF_4_HR.png",
+      "size": 1287279,
+      "git_blob": "42883a11395a74ee0cfe145268842c06ab51a7fd",
+      "sha256": "5d7f7bb7f8f6878699b71527c713c3976e6967f8d1f10cb763d3ceb2ea4f3c47",
+      "dimensions": [
+        1024,
+        656
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_054_SRF_4_LR.png",
+      "size": 88896,
+      "git_blob": "57deef57fe3fb0dc59349fe2ce4a8db4007a8509",
+      "sha256": "c1e84d29c3b21aaca979b630c5c55dbaf560e7a97e7cd6eae7a7d9020ed4cc6a",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_054_SRF_4_HR.png",
+      "size": 1499792,
+      "git_blob": "5feacb2b70a607201a99c2b937f67375f55496fd",
+      "sha256": "70ff7c69bd8d2ddd4fc1e760ffe9a91b4a3c45e0b53b805a218cffc7bd696151",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_055_SRF_4_LR.png",
+      "size": 84660,
+      "git_blob": "640086866773ae2a2e6a9f15090564d9d42cbefe",
+      "sha256": "d2c8ab0d40746a2923dcce975c6677bca9104e9af22b4634ef53ae9f8a32cced",
+      "dimensions": [
+        256,
+        192
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_055_SRF_4_HR.png",
+      "size": 1201107,
+      "git_blob": "48ec4334af420aea1897e6256ba57c0d33fe01c5",
+      "sha256": "a3ecf3b50b2866e3643426d539a0d5fd4bd49df8753cdd85c1482d4c5fbb3c1b",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_056_SRF_4_LR.png",
+      "size": 110704,
+      "git_blob": "647b95da84ebdf2259ec07cd2d67b6463a3aed20",
+      "sha256": "32cdd2a86015d474750ef6834025eb6f3628ea83eae56c28761e2bec45cafd4b",
+      "dimensions": [
+        256,
+        192
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_056_SRF_4_HR.png",
+      "size": 1552648,
+      "git_blob": "38a736b17d25c01ac1ad4f7f0bd7521c43c31b1b",
+      "sha256": "bd7ac6675c131cb7a9d3483ceb88f7f2aa9cb152a01737e0f243ae35aa725afe",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_057_SRF_4_LR.png",
+      "size": 93329,
+      "git_blob": "7de4e1fd8aaa1818fddc85458162b363648079c8",
+      "sha256": "530600f95bc867a66dc59b8132e0a8afe6a271c42c8dfd5f95d9cdef4f62569f",
+      "dimensions": [
+        256,
+        181
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_057_SRF_4_HR.png",
+      "size": 1173644,
+      "git_blob": "c4d953c92e02968e492f98379b12489b083bcdc1",
+      "sha256": "5a4bad32d52464b46a5cd6d0604c5490fca424e0c9404c2001c07b90c12c3d6a",
+      "dimensions": [
+        1024,
+        724
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_058_SRF_4_LR.png",
+      "size": 101665,
+      "git_blob": "deca63e7bd4ab4e6b3b2d1c76b6cc4a367f1f0a7",
+      "sha256": "9cffeeb953030b1c979bc3e030fdd77217125e83fa869b05c9ddfeb57c13e3c5",
+      "dimensions": [
+        256,
+        173
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_058_SRF_4_HR.png",
+      "size": 1273270,
+      "git_blob": "2627217d624e99c2ab41302236ddec5f4cdc918d",
+      "sha256": "9e2421461a94d5525948b777ae21d2973256a4751b4e5e9663e3a208c1fcfd42",
+      "dimensions": [
+        1024,
+        692
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_059_SRF_4_LR.png",
+      "size": 71643,
+      "git_blob": "664b6ce962b81755540cac4f6b5c89260e40d521",
+      "sha256": "2512437ef8ad5ab8f584a941db467375be73747d0b59213426135305bada512e",
+      "dimensions": [
+        256,
+        166
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_059_SRF_4_HR.png",
+      "size": 1087029,
+      "git_blob": "4776c53b2f9101a60e595513ad344e781b987582",
+      "sha256": "efd9bd4d556867a3f62f6aaef580db6c2852599182902b50b09eb3aa6ad05f5b",
+      "dimensions": [
+        1024,
+        664
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_060_SRF_4_LR.png",
+      "size": 94994,
+      "git_blob": "ce3c0bda16aa5b4d2425f2f4473459dff5435fb2",
+      "sha256": "d2d72bbc7896784fd22f559fc649f1ade1873dd94614f29740a67e9d88f1b1e4",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_060_SRF_4_HR.png",
+      "size": 1566166,
+      "git_blob": "8a8e16f49a032ab99824dcbff717d3abff319e81",
+      "sha256": "1b1e9c69d81a0fc67e112336416caf3903bc35d53acc5fc4d667c705d7e535d2",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_061_SRF_4_LR.png",
+      "size": 92481,
+      "git_blob": "d659d83d619a7a2ab1b009674b63903398ba3569",
+      "sha256": "604e9fbef9e3d6c1767bc7bf11a368baf86b383cba85f7c71b5d717f749da38b",
+      "dimensions": [
+        256,
+        168
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_061_SRF_4_HR.png",
+      "size": 1306725,
+      "git_blob": "8e1aa938d887c3a5491fb0cbe6ad6bd53e9866c4",
+      "sha256": "d58f4c147d660b8a9b3a74c308966e7151547442dfa47b94d0f6e560ee14605e",
+      "dimensions": [
+        1024,
+        672
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_062_SRF_4_LR.png",
+      "size": 84683,
+      "git_blob": "d4bf325cca64de949677eb0238d6ace976f1bcbc",
+      "sha256": "7b4557aa3dac2019b3b931856807a18c91744bac1321f130138984695e2d34e7",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_062_SRF_4_HR.png",
+      "size": 1206947,
+      "git_blob": "8807fea3a646490e47dbacc0dc2ed32d6f647b90",
+      "sha256": "078e4dab5883641ef67f4ee0097b40fbb48ea5552c9aebf75f6b1b1321f78118",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_063_SRF_4_LR.png",
+      "size": 132793,
+      "git_blob": "d8d9d7b2248bad9fcf61084a94b191b9a875b7a3",
+      "sha256": "5e3939976cd093183610b9feafcfe6f73d989b569defc2739e5369954b4cd09f",
+      "dimensions": [
+        250,
+        245
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_063_SRF_4_HR.png",
+      "size": 2403818,
+      "git_blob": "e7193fbc03c9b78bb85be570cb93fb16e4b91d8d",
+      "sha256": "f70733bd4142326d969e1aa8a8c1b21e4f1b4f537f26642fdf8e512da8871a65",
+      "dimensions": [
+        1000,
+        980
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_064_SRF_4_LR.png",
+      "size": 85961,
+      "git_blob": "c41dadcd5c8a482a7faf06fd4de080da671b354e",
+      "sha256": "d9c4111a103d9143d7af978bcd66e8d2a86c920acefd760d100fa2a49d0214c1",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_064_SRF_4_HR.png",
+      "size": 1148094,
+      "git_blob": "ef5dab73c8d05a2cf723e6b09d2aa5122344144a",
+      "sha256": "b57b5047b68e00337fb856be39a93564a515fe62ef46dea2a08514b799e3dd6b",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_065_SRF_4_LR.png",
+      "size": 90824,
+      "git_blob": "7002c4389a8f867962f32bc0732a90f86c5578e4",
+      "sha256": "6bcb3f854ae13c3e4f0d9a5a6502cb22db1f7095028afc9c368164dc53bd5e35",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_065_SRF_4_HR.png",
+      "size": 1289430,
+      "git_blob": "12a0b1a1d7d6ec782e382e88f31227c3bb507a71",
+      "sha256": "ed8a3b5840f260e9512f99068780f3a977150c04e3026ba6f290484f10c31b32",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_066_SRF_4_LR.png",
+      "size": 93147,
+      "git_blob": "eb2b34f26da6b6e803019b5304c2c4177943b196",
+      "sha256": "586743fd8c3965aeac1f6bc6e2052e67d4f853755bab739ab37ef0e143a43d1b",
+      "dimensions": [
+        256,
+        216
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_066_SRF_4_HR.png",
+      "size": 1268441,
+      "git_blob": "906c40ea6ce66b9eb40a3bf5cfc7ecd2bce9e977",
+      "sha256": "48e40043aaecbe7ae13a7bba3c78a9e04886d09d37707719d3b981054da000fb",
+      "dimensions": [
+        1024,
+        864
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_067_SRF_4_LR.png",
+      "size": 79314,
+      "git_blob": "3860829a95b5978970e4a54960641d9c09c25bdf",
+      "sha256": "606f222dd04236d7ba33e699ff7fb6b8f1aed7168d004ca45b650420a2d8ed5c",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_067_SRF_4_HR.png",
+      "size": 1050416,
+      "git_blob": "b205689aed340fae3ff0b6f16f876d961edc9bd9",
+      "sha256": "aff18d8afdab96d9a251a012f1d460982d6f6514b53a5ffad6d870d5992614cc",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_068_SRF_4_LR.png",
+      "size": 136563,
+      "git_blob": "0a6e0c7356a1e8abcf3e82249fb49e952b857310",
+      "sha256": "f078370fd934dcfee5a2715688a5fb5007a985a0e497117082fb91980cadd667",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_068_SRF_4_HR.png",
+      "size": 1746012,
+      "git_blob": "bf715d6f4e9c9d1208ad60a3bf2ef85617078116",
+      "sha256": "0c8c1a274e2906334d7e891f9304ab766f2137b8b3ff5efbe6106e2ba271d534",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_069_SRF_4_LR.png",
+      "size": 132405,
+      "git_blob": "0abacfe182d4f285c9d0a14eb71c505c4bf9373d",
+      "sha256": "4928804e3f6ee0ec3dc3869b544f824e0349a8b4b39da9152f8a995b1ddf4ce3",
+      "dimensions": [
+        300,
+        206
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_069_SRF_4_HR.png",
+      "size": 1849474,
+      "git_blob": "ebd9dbe6d4fa9a80cf94d4bd931329b023adf316",
+      "sha256": "88e3922b23c8d583fd5ea532cf313b61baf8ad53294e9b2a7e46c229c414fd2f",
+      "dimensions": [
+        1200,
+        824
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_070_SRF_4_LR.png",
+      "size": 92431,
+      "git_blob": "6b0ffb9d639c640b221d0c6d95ed352f8e1de725",
+      "sha256": "8c7e65e206589573048211867bd722c4ee872417a31461055225b9d94d3d16b2",
+      "dimensions": [
+        256,
+        192
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_070_SRF_4_HR.png",
+      "size": 1486965,
+      "git_blob": "f9a521bd0dee042949e0dc086f69caa6ee380984",
+      "sha256": "364c661cbe853a77a9e9583365c246ab30a2be2fe498d88973876c338aba1a77",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_071_SRF_4_LR.png",
+      "size": 86440,
+      "git_blob": "e4782fb27f4294f1f437cbda5a5bbed85b3f4930",
+      "sha256": "058bd6b65517ab08e7240089c2c819548318911c9f51ed4882ed6aa3adfa8790",
+      "dimensions": [
+        256,
+        192
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_071_SRF_4_HR.png",
+      "size": 1294425,
+      "git_blob": "8a564ec34d135349fad29cd9a80374258449cccc",
+      "sha256": "7c828c96ed88c1ae880cebc794f65533f18b3587c0b8b79272631572533ac8c2",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_072_SRF_4_LR.png",
+      "size": 86858,
+      "git_blob": "ed663338f54a2e688425ad7a6fd0747606f08737",
+      "sha256": "5038371fda55601f67980514fe29a874c863d09e28dbbedd556581163d7c8be9",
+      "dimensions": [
+        170,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_072_SRF_4_HR.png",
+      "size": 1051120,
+      "git_blob": "b2f71a182944415192576b88dcee7fb0177bc72b",
+      "sha256": "322cb0eab6bec784eaa64732129541ce6edc11746b6d3a059722dd28f0769056",
+      "dimensions": [
+        680,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_073_SRF_4_LR.png",
+      "size": 116408,
+      "git_blob": "4af2a2b612376c011d71f8762bba63803b71774e",
+      "sha256": "b74f50cee799c98df5bda24aebe3bc7f75438462e25d6407657e70068b1e1355",
+      "dimensions": [
+        256,
+        191
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_073_SRF_4_HR.png",
+      "size": 1821182,
+      "git_blob": "c873f67bff79d563b03e2e7a339c99a2a29563bc",
+      "sha256": "1da7a91b159d23b6932fa29f71832c801f101a70e7555f194f5174ade9d75bdf",
+      "dimensions": [
+        1024,
+        764
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_074_SRF_4_LR.png",
+      "size": 77459,
+      "git_blob": "f74d4e34181ef3a0348725ef2bb62856541c25c8",
+      "sha256": "44aa96434a211aaf908290e5a3beb6512199cacd49f34c32249facbcb9b280cd",
+      "dimensions": [
+        170,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_074_SRF_4_HR.png",
+      "size": 1128636,
+      "git_blob": "6cbe4ee19f2d6656b9df076da5b05559923ae43d",
+      "sha256": "3d1d42ac816192c68de3f8c75da214a486fd11ca183ea984641f1a3370a9e035",
+      "dimensions": [
+        680,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_075_SRF_4_LR.png",
+      "size": 75567,
+      "git_blob": "2f593afdf0f3c413d743fbaf81252ef4f0c648d3",
+      "sha256": "58bff8e9ceb49be806139b87379465ad4fa411209547bc7e64bd8ec17112baff",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_075_SRF_4_HR.png",
+      "size": 1091950,
+      "git_blob": "0b1b647905b979cee39ea1458031c646b4cc4587",
+      "sha256": "bae72b60ccb3539c315d72a74cced224261618511d72de421018860c046a0d8c",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_076_SRF_4_LR.png",
+      "size": 91781,
+      "git_blob": "f62717b9656e0f545bca005f8e0cdf47db2bbc16",
+      "sha256": "60d86d2b4621e80ae1f8ead36da286c08b0b4747525f851149394593483434a8",
+      "dimensions": [
+        256,
+        169
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_076_SRF_4_HR.png",
+      "size": 1312774,
+      "git_blob": "b939af0d145de1a02729192b547f69c875080f4d",
+      "sha256": "ed48a2715157494ce836419aaf30926a7064210e4e18e380bcb45bc1e98664b9",
+      "dimensions": [
+        1024,
+        676
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_077_SRF_4_LR.png",
+      "size": 87114,
+      "git_blob": "3e252cb74d44ab06903993f2592e36f2419070f4",
+      "sha256": "480c7d62c2481cc3adce2631a02d89f4a8e0ccd10dc1a482559a0ca5c4b6d9ba",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_077_SRF_4_HR.png",
+      "size": 1347454,
+      "git_blob": "8cb437295a2b6f8dd38c8446525358636387e47d",
+      "sha256": "6da7172156a79089edbb4087c4698245568bc721327e0dc5abbe81a6b047dfd7",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_078_SRF_4_LR.png",
+      "size": 93038,
+      "git_blob": "e3ba704d4d05fd9073e4ef08dbd8451f429cdddc",
+      "sha256": "301a952b467a7e708138f426cdb38801df033e701e6db43d8e32edf44c616c9e",
+      "dimensions": [
+        256,
+        183
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_078_SRF_4_HR.png",
+      "size": 1388515,
+      "git_blob": "1268cd1987357bbc66ca04952a37b650045a678f",
+      "sha256": "63784decb6cc1eaa1a038134192cc330635d5d31ab97b43fd089cdf1e1e85c91",
+      "dimensions": [
+        1024,
+        732
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_079_SRF_4_LR.png",
+      "size": 96494,
+      "git_blob": "bbcbad23a0778d5724df90bff1db1032b5498150",
+      "sha256": "ffa1aad10a105407602dd34fcaaa444c716ed3ee96e6b0004c97878a2c5a9c12",
+      "dimensions": [
+        256,
+        192
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_079_SRF_4_HR.png",
+      "size": 1531233,
+      "git_blob": "ec3baa86a6bd3dc14c6a3cb12c934d71f9103323",
+      "sha256": "52fbe301654a693fbdcec31169b837552d4df6dbf81536c8d70d75e40f8acabd",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_080_SRF_4_LR.png",
+      "size": 71899,
+      "git_blob": "6392eb0e83551695b9e60dab534d5130334d5eb4",
+      "sha256": "71efa04a6651d29216951ca3250d5a0c156967b23c38df36a63d88daf13b9c17",
+      "dimensions": [
+        194,
+        259
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_080_SRF_4_HR.png",
+      "size": 814281,
+      "git_blob": "54d856a61c6784643e218e59fb5a91af4fca7f18",
+      "sha256": "f6dee2b6105657187174040d972f3b78a89296071c0618d9eccac7be87c472b9",
+      "dimensions": [
+        776,
+        1036
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_081_SRF_4_LR.png",
+      "size": 124904,
+      "git_blob": "758998cad2f7fcc212f9b40ef0da6bc94f07958d",
+      "sha256": "0818e365e12772ea45373d67f8f66e5d22d8aacc2a01f2f7ee8985dfc896fe87",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_081_SRF_4_HR.png",
+      "size": 1457992,
+      "git_blob": "473f2977c0ca5eaa9b93968aef023d5e16e60fcf",
+      "sha256": "f36b49d23d9bb206f8c3ec537b57bd44ed008f3f632706ac02eba73e175fa3d0",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_082_SRF_4_LR.png",
+      "size": 125749,
+      "git_blob": "5524a1276521120a64c5702ef0e483c1a44adc12",
+      "sha256": "d7bef8fec471514266c1cc610edde785fceee55c85920cf2d247e63c062e198e",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_082_SRF_4_HR.png",
+      "size": 1669689,
+      "git_blob": "3c7bd3eeaef88c6712f15caf371a5b2d140555da",
+      "sha256": "936e9fde66edec069168b80be5edb02715ba8e4dc4762feff0e895b38e8e4ce2",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_083_SRF_4_LR.png",
+      "size": 134624,
+      "git_blob": "f3245a023d99eab0d3b045ff6fae1971c979383f",
+      "sha256": "3ce3c15fb8b832507b15fe38086d2b91d391a11a2666a1e3561785af4c68ac1e",
+      "dimensions": [
+        251,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_083_SRF_4_HR.png",
+      "size": 1972952,
+      "git_blob": "0c2fa3ae306a4f0e18296de077c9e7c59c7dbe3d",
+      "sha256": "b11dbf8def01258e730f753d00309965d824c62807458fd200ca4612321aa2db",
+      "dimensions": [
+        1004,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_084_SRF_4_LR.png",
+      "size": 139822,
+      "git_blob": "31f5d025cbc1ec0aed58fee4f42a07f007648604",
+      "sha256": "bd4940768ae5ffb5027e905f1be06dc84656becd24eb8653265982bd89438bf7",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_084_SRF_4_HR.png",
+      "size": 1914804,
+      "git_blob": "6b6b50f2e80aac41fac50989bf4a08c450a44cc5",
+      "sha256": "30d0c6072b7d106f4ec858e484be8ea096a0ddbd6d6392922c5fc5d899905446",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_085_SRF_4_LR.png",
+      "size": 65658,
+      "git_blob": "1d624c0beec83d3963849a7dcd87bb51aeb68c3e",
+      "sha256": "c41aff444feb54d7cc2ef90e897ff3f5a65fcfeb3b3e1c01dfddb32863faed64",
+      "dimensions": [
+        256,
+        169
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_085_SRF_4_HR.png",
+      "size": 918187,
+      "git_blob": "5fe8aadf34c47a0fffc54ed57c689d6ec9da985f",
+      "sha256": "8fc12215f5824b99f7996d15e09103e1af16188fbee50ddf5ee0892ebf0f459e",
+      "dimensions": [
+        1024,
+        676
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_086_SRF_4_LR.png",
+      "size": 75014,
+      "git_blob": "41d2c3b0fd4bc83c79113af12c31ccdfcac216f1",
+      "sha256": "9bbcabc75b29264cf8cedb74b6ad91d2d2bdf069d350d930930874dbe0fd5db2",
+      "dimensions": [
+        256,
+        192
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_086_SRF_4_HR.png",
+      "size": 912331,
+      "git_blob": "bc37056c0e6be3f4d83e96348f7592c5a8f2132c",
+      "sha256": "d135b4c8cf3a4428625ea49c37b9ec7c08c7031617f156de82c97163d0317b3a",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_087_SRF_4_LR.png",
+      "size": 122017,
+      "git_blob": "b04ce6d4ba69e6915fe341e182d721b5da9fe596",
+      "sha256": "ed977037397a82e93d2284d75a82468dccbb3372102b9fe16aed62a1cf62b21d",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_087_SRF_4_HR.png",
+      "size": 1635386,
+      "git_blob": "552a4c84a24e2ef879a89b65f46c5f5e150735d6",
+      "sha256": "0716f8750cdcbad96423072e0d156c109796911196bab162ce28e1169ce88185",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_088_SRF_4_LR.png",
+      "size": 99056,
+      "git_blob": "d523a95251917172f8a876badcfb1e26aa0bdf8d",
+      "sha256": "e84312248f01cfcb7ccd9c110414932fad5aa634aa53043a28671d35e9ca8557",
+      "dimensions": [
+        256,
+        168
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_088_SRF_4_HR.png",
+      "size": 1605493,
+      "git_blob": "7eeaba1eb04ca05ea1d029137c17a63417901db3",
+      "sha256": "4a18490d388f738966b777ff91be6afa699e42b3199a9d71c8c479ff87db2421",
+      "dimensions": [
+        1024,
+        672
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_089_SRF_4_LR.png",
+      "size": 97759,
+      "git_blob": "2e3c4879f7a6e3224108bd9fcce0a9045a1ffc17",
+      "sha256": "419302bcb8cfe81dfb09417bb2b75cfd1485b83e17bb3c01d3d04bb50d339ffc",
+      "dimensions": [
+        192,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_089_SRF_4_HR.png",
+      "size": 1372047,
+      "git_blob": "976160069672e7f52651de3c0a3030a6e8f58b77",
+      "sha256": "b5ecd14de994a8a3700a7ff273aade36b4010581d354e54c09a6cfe354d0441d",
+      "dimensions": [
+        768,
+        1024
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_090_SRF_4_LR.png",
+      "size": 66283,
+      "git_blob": "bd86a8b4fdf5e60b784a9962806402f788416688",
+      "sha256": "b4c7f313221e440eefd0d5172a2945b7c21d53ccef50ac8a52c4aaf232139943",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_090_SRF_4_HR.png",
+      "size": 755450,
+      "git_blob": "2e46e2a984be1a1b94752cfe24adfc33666938de",
+      "sha256": "57e22535ab778040419b5c7c005d68efc196b4bcd0e8e58ffe97d2e98d34a982",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_091_SRF_4_LR.png",
+      "size": 100611,
+      "git_blob": "cc64393d15f031ffa1c6d7c516c7cbfa956c3cfe",
+      "sha256": "1c90fa00dd20dd5c7fa306dba3c81f17b00af3b3cdf234451cb111c302dc20f2",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_091_SRF_4_HR.png",
+      "size": 1566516,
+      "git_blob": "c3871e4df88db6af27468d534669cdbe25913a62",
+      "sha256": "2deb746649d1fe05a00c5de05b31abdfdd7d48be8259b002974f78ef87182524",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_092_SRF_4_LR.png",
+      "size": 94720,
+      "git_blob": "6bf1670daa60f185a14e5b0fe8e2c772096e3a64",
+      "sha256": "2120745ff0751fe90abd321cd7a5aad6a6b5a89a1e28937e8f57929da974d9dc",
+      "dimensions": [
+        256,
+        173
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_092_SRF_4_HR.png",
+      "size": 1493427,
+      "git_blob": "a25d3cd6eab7ab2b6369f0785a1324b28088057e",
+      "sha256": "a3e1438320b93671885a1ac6424ff6e964109748e7e207fd0d594f06e2c2f42d",
+      "dimensions": [
+        1024,
+        692
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_093_SRF_4_LR.png",
+      "size": 111080,
+      "git_blob": "b82a6d4a1b2526c822cddc6a4343c44bf8fc8486",
+      "sha256": "8c35138a8aeb44fff4ac62856481f22e745911e459f6fbc00373ae00dae7c86b",
+      "dimensions": [
+        256,
+        192
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_093_SRF_4_HR.png",
+      "size": 1355546,
+      "git_blob": "f242a38877d86b06772fda396b2ee15db2dd0232",
+      "sha256": "378e0e49ab249f3dfc6c46f8e27c0b2761cf75a0b527411005e69680d5251df4",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_094_SRF_4_LR.png",
+      "size": 84304,
+      "git_blob": "657fb81a7a408ff7ed3259209cbf283a4e998a59",
+      "sha256": "c0e1ab246881c190a0c8d8c5f61bac5f15e77ed11f7fa3b0187af9b82126e085",
+      "dimensions": [
+        256,
+        192
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_094_SRF_4_HR.png",
+      "size": 1338270,
+      "git_blob": "638989a958a949915b154938e5afbb54783af73c",
+      "sha256": "138b6c224bacc7a4375aa257c4d213e7f93c9f476ebe1534afd60d14e555b5c3",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_095_SRF_4_LR.png",
+      "size": 67967,
+      "git_blob": "3a4f8df7dd67b0807256ffd0f592e574890eb795",
+      "sha256": "331a38928d91763ecf946560b729f18a63d317d7df45cba8efed6420ab137a2b",
+      "dimensions": [
+        256,
+        192
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_095_SRF_4_HR.png",
+      "size": 1238458,
+      "git_blob": "416ae8a19d59f77464e6c6fb8ccff23cbca8b858",
+      "sha256": "6416cc5bbdf9f0d612d98aaddab1f8a98ff6ddafec201799ca89647f79b88f4d",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_096_SRF_4_LR.png",
+      "size": 89661,
+      "git_blob": "0accd5f6e6f6799cde57eeb1e980750bc5f7bee6",
+      "sha256": "ee2a4a606fe945461640aaf15240b973e4881adc3202b62583506310aed15678",
+      "dimensions": [
+        256,
+        192
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_096_SRF_4_HR.png",
+      "size": 1307209,
+      "git_blob": "2cb6468485ee245e20a570b330476ba66133b3cd",
+      "sha256": "7391c902e4a5a7546266bdca70c5ce928132a227491d3c91688b4d617bd66f93",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_097_SRF_4_LR.png",
+      "size": 84531,
+      "git_blob": "2c4b6040d024252d0aa7cf441e3f2229afe5c34a",
+      "sha256": "566399e4f16c3d6a1593b149039d5e87c36f9be8006309e88beea7f7844c7e9f",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_097_SRF_4_HR.png",
+      "size": 1206773,
+      "git_blob": "22da0dfc774598585d73852def1a6688cb6ada47",
+      "sha256": "8ffc78b12dd06854c3c28ba8d7b7fc34a038059b1836e0c06e92fd2b8e849f5e",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_098_SRF_4_LR.png",
+      "size": 99673,
+      "git_blob": "fd1a5031abdae2e272b936764dfea719e67e1c33",
+      "sha256": "23189bb04c2283e96412d460b9c46d8e1dc233acabcb817c690676c1922bb7a7",
+      "dimensions": [
+        256,
+        170
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_098_SRF_4_HR.png",
+      "size": 1695247,
+      "git_blob": "c95f403ed310eef195fe5ebc64509012b60064c2",
+      "sha256": "97bbe2a24143a258a97368ce36ab48f2e4430e8765ec6cf51cecad50f482e603",
+      "dimensions": [
+        1024,
+        680
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_099_SRF_4_LR.png",
+      "size": 94572,
+      "git_blob": "ad320abce73babcd5056c630bebd34c81b083ad0",
+      "sha256": "ead7ace9ec3a16d4323cf2272e36896b4d4e4f3abcf79652f34357cfc6b080e6",
+      "dimensions": [
+        256,
+        201
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_099_SRF_4_HR.png",
+      "size": 1476807,
+      "git_blob": "be6881939715a0a581d86f21e2524555658094dd",
+      "sha256": "22477f5eb9af4479aae1f988ce421572d65b6d8e1aff4824336a41169e19d801",
+      "dimensions": [
+        1024,
+        804
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_100_SRF_4_LR.png",
+      "size": 148367,
+      "git_blob": "95a23211991deb7b3050a99881a4761cef8b8c1e",
+      "sha256": "7d49fea50268c21f98d006cdc3393853785864a15fca96697b6d2d31b623702a",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "Urban100/image_SRF_4/img_100_SRF_4_HR.png",
+      "size": 2341820,
+      "git_blob": "ea5165e564273c920736a6cfc68e4ca98788bdd8",
+      "sha256": "2a64511c4a2a596f9b1f50fd90a2d9613bf94f4647bcedc66e1ee170d4ac4d7a",
+      "dimensions": [
+        1024,
+        1024
+      ]
+    }
+  ]
+}

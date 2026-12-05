@@ -1,0 +1,43 @@
+{
+  "rule": "Highest average DIV2K center PSNR-Y, earliest step on ties",
+  "candidates": [
+    {
+      "step": 1200,
+      "weights": "step-1200.ckpt",
+      "sha256": "8e72e9ec5be2512e830d299458826cd37085193741a7e3d6f4d7d0b999cec91c",
+      "psnr_y": 26.769211448376744,
+      "ssim_y": 0.7297230172197651
+    },
+    {
+      "step": 2400,
+      "weights": "step-2400.ckpt",
+      "sha256": "866509d191eb50ae774bcf13657d90dce2c67345d417e4ffac958e4dcd3c846b",
+      "psnr_y": 27.28513537142775,
+      "ssim_y": 0.7330805429654071
+    },
+    {
+      "step": 3600,
+      "weights": "step-3600.ckpt",
+      "sha256": "7625af2f5b4a4dae5eee2aa9f6db08af9b9e729f29fd94e6b5c3881f12a62a90",
+      "psnr_y": 27.30766901857545,
+      "ssim_y": 0.7300408220811401
+    },
+    {
+      "step": 4800,
+      "weights": "step-4800.ckpt",
+      "sha256": "dc7670309a58775b15b8948134294dc6062faced6c7a40e77e98ddd36d693872",
+      "psnr_y": 27.549870308558926,
+      "ssim_y": 0.7441752809408892
+    },
+    {
+      "step": 6000,
+      "weights": "baseline.ckpt",
+      "sha256": "b34c757c7ae9b14ede5db859fbd100caead077a0e69b7b45ca6d09932c466e1e",
+      "psnr_y": 27.506109468973854,
+      "ssim_y": 0.7489512662274033
+    }
+  ],
+  "selected_step": 4800,
+  "selected_weights": "step-4800.ckpt",
+  "selected_sha256": "dc7670309a58775b15b8948134294dc6062faced6c7a40e77e98ddd36d693872"
+}

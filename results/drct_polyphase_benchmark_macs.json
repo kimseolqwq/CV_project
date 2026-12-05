@@ -1,0 +1,3265 @@
+{
+  "definition": "one MAC per convolution, linear, QK or AV multiply-accumulate; excludes other operators and memory movement",
+  "basis_sha256": {
+    "external_x4_manifest.json": "280b0ab0a69c592979bc188ff0cd06d1ba59eac5d4029593d1689bc6d1689e6a",
+    "drct_projection_fold_cpu.json": "4e0b513c42fa1d6ba68b7cc55555e84cd94bfa1153a93cd35320de8f8f8090c6",
+    "drct_polyphase_parity_cpu.json": "cae3de3fba9e35418653dbadccff9c7ea54b10f9f2cb47c11c380680bdffca18"
+  },
+  "datasets": {
+    "Set14": {
+      "rows": {
+        "img_001_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            125
+          ],
+          "sha256": "443210ded3c07cacf06b5e146bc67dc1133e90bee3ff610ec05d233dbd33789a",
+          "padded_hw": [
+            128,
+            128
+          ],
+          "original_mac": 575596068864,
+          "folded_mac": 508783951872,
+          "polyphase_mac": 498998820864,
+          "use_polyphase": true
+        },
+        "img_002_SRF_4_LR.png": {
+          "lr_hw": [
+            144,
+            180
+          ],
+          "sha256": "8cbedfcdddc1f74e51e0a55d1e1ba69d4f8330f5fbe6f043cf9ed9a4cba3b4fd",
+          "padded_hw": [
+            144,
+            192
+          ],
+          "original_mac": 971318366208,
+          "folded_mac": 858572918784,
+          "polyphase_mac": 841501691904,
+          "use_polyphase": true
+        },
+        "img_003_SRF_4_LR.png": {
+          "lr_hw": [
+            128,
+            128
+          ],
+          "sha256": "c1c3d0d55244256b5f6e6b22dde2c3f22f4bc1147cefc753f49d8dda4d95c7e9",
+          "padded_hw": [
+            128,
+            128
+          ],
+          "original_mac": 575596068864,
+          "folded_mac": 508783951872,
+          "polyphase_mac": 498998820864,
+          "use_polyphase": true
+        },
+        "img_004_SRF_4_LR.png": {
+          "lr_hw": [
+            72,
+            88
+          ],
+          "sha256": "f769ea1974eca6df9d8dbddfc25c313d0fb58e574cbabdb6fb1194df254d134e",
+          "padded_hw": [
+            80,
+            96
+          ],
+          "original_mac": 269810657280,
+          "folded_mac": 238492477440,
+          "polyphase_mac": 234231834624,
+          "use_polyphase": true
+        },
+        "img_005_SRF_4_LR.png": {
+          "lr_hw": [
+            90,
+            62
+          ],
+          "sha256": "234e8535710f5b3f3ab28ceb4e2f1f87b69a11eb527b864953383d07cc42aed4",
+          "padded_hw": [
+            96,
+            64
+          ],
+          "original_mac": 215848525824,
+          "folded_mac": 190793981952,
+          "polyphase_mac": 187497308160,
+          "use_polyphase": true
+        },
+        "img_006_SRF_4_LR.png": {
+          "lr_hw": [
+            69,
+            69
+          ],
+          "sha256": "6034ae7e797fdeef6df3d6f205ba8a3a4d3bb9790e64987b8ba5cfdde55eb13f",
+          "padded_hw": [
+            80,
+            80
+          ],
+          "original_mac": 224842214400,
+          "folded_mac": 198743731200,
+          "polyphase_mac": 195270896640,
+          "use_polyphase": true
+        },
+        "img_007_SRF_4_LR.png": {
+          "lr_hw": [
+            90,
+            125
+          ],
+          "sha256": "fe3207f4376bbdf32c276a9ed525b24cccc8bcd3e59f93e6a728f04b488cf6bf",
+          "padded_hw": [
+            96,
+            128
+          ],
+          "original_mac": 431697051648,
+          "folded_mac": 381587963904,
+          "polyphase_mac": 374435414016,
+          "use_polyphase": true
+        },
+        "img_008_SRF_4_LR.png": {
+          "lr_hw": [
+            72,
+            88
+          ],
+          "sha256": "b07e5b0eff060cbf3887d27fb1d12946f5115e00a531ed3f60772a769ffbb863",
+          "padded_hw": [
+            80,
+            96
+          ],
+          "original_mac": 269810657280,
+          "folded_mac": 238492477440,
+          "polyphase_mac": 234231834624,
+          "use_polyphase": true
+        },
+        "img_009_SRF_4_LR.png": {
+          "lr_hw": [
+            128,
+            128
+          ],
+          "sha256": "9bcb3b3fb82d7b280f6b95fff8f1f233532a103ea30addf00958e9a7a840148f",
+          "padded_hw": [
+            128,
+            128
+          ],
+          "original_mac": 575596068864,
+          "folded_mac": 508783951872,
+          "polyphase_mac": 498998820864,
+          "use_polyphase": true
+        },
+        "img_010_SRF_4_LR.png": {
+          "lr_hw": [
+            128,
+            128
+          ],
+          "sha256": "0af6f38b24c42f368780f91f9507af4cc586117900926896b5073560f54510ae",
+          "padded_hw": [
+            128,
+            128
+          ],
+          "original_mac": 575596068864,
+          "folded_mac": 508783951872,
+          "polyphase_mac": 498998820864,
+          "use_polyphase": true
+        },
+        "img_011_SRF_4_LR.png": {
+          "lr_hw": [
+            128,
+            192
+          ],
+          "sha256": "17f997a05453b562429ab081debfd1e9bef4aa9d1bde834d9bb218536ec39d04",
+          "padded_hw": [
+            128,
+            192
+          ],
+          "original_mac": 863394103296,
+          "folded_mac": 763175927808,
+          "polyphase_mac": 748125634560,
+          "use_polyphase": true
+        },
+        "img_012_SRF_4_LR.png": {
+          "lr_hw": [
+            128,
+            128
+          ],
+          "sha256": "a7bc5c41d8982eab729266de71244f528b7befc94b65add6e72d1421b13e4cf8",
+          "padded_hw": [
+            128,
+            128
+          ],
+          "original_mac": 575596068864,
+          "folded_mac": 508783951872,
+          "polyphase_mac": 498998820864,
+          "use_polyphase": true
+        },
+        "img_013_SRF_4_LR.png": {
+          "lr_hw": [
+            164,
+            132
+          ],
+          "sha256": "82cd44aefdd05d6b82b9e57c2544fd5b958e86c2fa6fe45d8fce0aedec639db0",
+          "padded_hw": [
+            176,
+            144
+          ],
+          "original_mac": 890375169024,
+          "folded_mac": 787025175552,
+          "polyphase_mac": 771446400000,
+          "use_polyphase": true
+        },
+        "img_014_SRF_4_LR.png": {
+          "lr_hw": [
+            97,
+            146
+          ],
+          "sha256": "77046fe97858add23277b2b4b591c9d0d770da577028dd927c4937319396d4f0",
+          "padded_hw": [
+            112,
+            160
+          ],
+          "original_mac": 629558200320,
+          "folded_mac": 556482447360,
+          "polyphase_mac": 545733347328,
+          "use_polyphase": true
+        }
+      },
+      "mac_totals": {
+        "original": 7644635289600,
+        "folded": 6757286860800,
+        "polyphase": 6627468466176
+      },
+      "reduction_vs_original_total": 0.13305629175112976,
+      "per_image_reduction_range": [
+        0.13134774748064393,
+        0.1336499739120559
+      ],
+      "images_using_new_tail": 14
+    },
+    "BSD100": {
+      "rows": {
+        "img_001_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "102872e55562a5dc8021a903f223298026b1951afd90db5be58dfd454b41ccde",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_002_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "5d8b56cb43ea65da0836f2113b0abb483cf928cbe822697cb702f49fdf03d9b2",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_003_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "f0655043d72a6ff9b7f7467939b621eb1551f1bb1b084d47f07b726b58c2b07c",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_004_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "8a7038a0042d90f2d1f411ce6b8116d40110290a87018772db16443eda50c7a7",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_005_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "2b35fee77382c2154f97c0287332da3ffa44cdbdcf1b319be43e9710299712ff",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_006_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "ce4546f47f2f0a9fc86aeb11d3440d7e3b967891889984cd8c143952f43b5147",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_007_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "c3cb7ff42923cd1b9965f33e0db7de45836f0088e707333203a2590b86d6b511",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_008_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "933e064642d9c8d4240d65847e9e7f46914404611d5ac7cf23411ff96cc4642f",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_009_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "8bc0034405af8a42fdcba37d4b38605a309cc04d56358f843715302e3a3e69d6",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_010_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "fb083d23282a547640137b37e19ba899ec008e91e45ea3aadd317a3943480861",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_011_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "ecb7a9552fcd99c9507e9724d8e6443630283a33742bae797cd765545d7765c0",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_012_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "d54f5fcbb8b51932ce3eb2891c159e141e5103fc43dfbcbf5711a4246949cf19",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_013_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "fddfe12e77153d22d877afef65dce110eeffde15d8bf93f755ce2f8f43b2cf51",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_014_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "2379d6db4b4dd6a01490e83663c3c5b6f86af1fad8ffbdc2c79c81bcc21de912",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_015_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "1ce55ee05cfdea63dfa6d5f32fc1fff2134ba24ba5c31a4b50063f41bd8d65a4",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_016_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "1adce42ec2568115c5564153ddc0071b4876ddd03fbdf5488812f804b074566d",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_017_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "0fa73888ffe3d018efb0761ab585dc234f9611c97c0dbb7efec52bcf6973f5ed",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_018_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "4c8f5f0ef8601c7ba7b6374f5b19c82c652a2f4da2b500a30744d96f35bf5e81",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_019_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "18f8b3d0001c25357e464e2cc2cbb37f63e3c0e1da40576eba4260d62051c1b6",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_020_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "68fab623cba97cbe756a99a5a6a4742d4542bd6de96d955351342caaf2c0cbb5",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_021_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "09db296b358e0cecb4bcb54426a5371a64b7b924365428ec5752a4a7f9499a47",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_022_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "e3493ff57854b7cf0757949d67ce44389159377c94a435df8083f28008bacc05",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_023_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "664e93f1f3b96eed49463594466edcbeac86a4c314d9efd426aa7491338665a0",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_024_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "8ac9566c519cad6265e70b8550f556c5ee6dbd90afd9c733d629e663a266f5d2",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_025_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "2a94226d8f3a6e049421d51bb72c813502de33af00e1ddf08e804194f3867e85",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_026_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "2fd1134e60774d4f4b0845d377a4cfb06515ad883bab3f7aa2f4f55ec51c8e8b",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_027_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "132106a846be9a5f7f38e4a9f4893c26aae17023d85445b072374fd5db44e34b",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_028_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "9d54296bd7ee0b2fbedd2be51a31cba6d2a38ab3c8bf8522c7862e597813a7e5",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_029_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "df77778c47e61571354e7016e1920675ff5c702d3878ec68068bc9949cda2742",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_030_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "75cdadeb05a93191da33282e206868caa78bb6a945a1117cc07e2fd054086ab1",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_031_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "7917d37e721c36168065f19d46a702b0bb403e4e42eab5dc18afde8cc980252d",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_032_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "17f0697fb4780c3f534723865c34514488e8f322e4834ce1aec8170d148bb18f",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_033_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "3df3b36462c9cbba425f725c358be44a18dc3863e3b9899a489a5a302f3a8724",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_034_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "e59e4309f3f78d3ee6a365306a7bffab4bfe380cf7f1544f0148ede5fe2823c4",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_035_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "c7f7731eb20db0fbaee42001d8f8b0903eafdfd5f8ff1291c3a117e8ab632ab0",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_036_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "c6318b3c71662b33554ce030a3c0e6dae9bef549a4cd361ed58df32d28563e65",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_037_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "f034099abbfdcad881990ea6aaf91e99f92fffe0413c3294fb2e83539b2330e4",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_038_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "7f4452968dadcc9187f7e7ba106a7896799fa0368bbaef2c7975ade339a9f331",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_039_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "2a235d073df2b13aa59b5ab865f1e7d9de5b71e3a4f3a1a564acc6efca1712eb",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_040_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "3612a9aec6acdda6742c6c8f4d0f8a0695325228aae500ea61468368adcd4d4e",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_041_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "6ca43be6eee1036bb3c29a57ddea735f113d21b14c297d889bfc6691a592031a",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_042_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "0ef12921ce408b6cb057505382cc03092c3ce783eefd18d22766d10846211b8d",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_043_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "62f57bdc87aea8e6a606f2d644a3a179f7b3fd3c9133ae7816fac02578ed23a0",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_044_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "967a172ef1384a73bd342774e71075e16040361a3c2a7bf316d95e32970c6de9",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_045_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "67d075bfc84adab4ff864754b89616b3629fc5ec65abadab301bfd10e861f8bb",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_046_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "9ecc03cb6b7de1f0dda7570847609f1657117d02f3918b9146ac859eb82a9044",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_047_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "25b9c5eeac4d8745017a10634331cfe1cb48333e5fd3c131a11378e097148e58",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_048_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "9691b72d7b6f1e3c470234e7ae01f061c07c446971fa457ba1f8a55dc4a8f103",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_049_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "1bae7f25fdc59bc1e2fc49785c38825e0d7846e39ad2ea0897d2cccd05a6dd1b",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_050_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "448f0b9b7c1889abf6ec7f1585871c75d67773799980ea4b71714d267269d18d",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_051_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "fce121e74cc7e7e6e166f67662c45506ccb41276fabb81ac91a067cd878dfefa",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_052_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "0d30457c9ae4fed40c26e82843ab5ffb104df4965583f5f1a9792fb5f90a529a",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_053_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "12b873343716587308ac357912322754928d6987384d840d756b4d563b071312",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_054_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "1c67708d9549ec3a398ce12128495dc919ccd9b24281caffc25e51de65b98d95",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_055_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "67ee8e7beb35336c1b979104addf02465fbbc08d83e1fba0a56a1a7fb44ffcc1",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_056_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "03a38dab7b5affa5d4bcef6392729c94b9b60950466dfecd02c2a53b7ae6b208",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_057_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "076d648c6c8e25f29bdda0bca9ede4f3bc33c1a739ba8efb8d76b6c7ed5c2e18",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_058_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "a7addd0c69467726c385cf2c61ff13a875655bd483def33f1a3c90b39a12cf91",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_059_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "2ff6c8cf336cf192cd9fde1619a0e05f4889473a90add563895c0b2499e3314b",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_060_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "ddb899be37c91afdd9d8210dedc76f971544188b879a7d0ac257cdde8a418773",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_061_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "07428ab1e6777b4d7421ada22f2cb7240101d01e2c3fecf81d4a0c1c38442e27",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_062_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "67f63f14ab64ff879290f44fdfc07d8a742755edc2dca1f77a36bc9da6f2a419",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_063_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "d4cd61f75268068c9d9c42070fc9b9396897e293952ab348e27457c44a38fb82",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_064_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "7b9dc8f90cd337467839d43024b4347f065033e82de64346d64e2d7512e1acb3",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_065_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "5c8b028a5cc8d5010f0e7556f70c8d94b1f94774ed523bdf133dd19549f28d5f",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_066_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "529cb1a88a8aa333dec1f00b9cd8b97ffcd000cf7a8a8f423d5e05092bee3063",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_067_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "4b1a869059669815070d37831048cb13823ef959c19b20fbb4355fd8d5edc134",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_068_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "c96c6fa8ccfbe2d635cc2a5286494eea6a1373ccf878ba17543096dc48391b62",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_069_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "af69801188098fc184114d8135a76c64d2a2a0b543890cdad81f1ad16b04588d",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_070_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "dc4c99335b02edcf4869fd9cf09ae99dd35b6e79d96ce41a25860df4e2dcdfd7",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_071_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "c9b047e00bd798383747a116d91c213fd8c9feebcfc06bc78bee2c1ff03adc1e",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_072_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "7ea33598f4d5804a4f31af4578e98bbc30752111399a289cf29f518e7092317d",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_073_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "c3eb5816291cc0e6993d167d05c99584c5a64ffbfe12c3223e7e6bf7a200d23d",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_074_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "b7051f2089877f41092fe6c44dbfc72a946a4d1e167fd1672959c8d1517b4398",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_075_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "353128eb5ab599affdf6ce1e147b8f482eebc2431a28eeb69b6905e422f835e5",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_076_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "4ff21ceb4875153f79fd81d53dc98f2dbe18977cf8fbdc45e5d4249608e15409",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_077_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "4c4a2efe86a6b8eb2a39bca729a715a37387725515f208ccd05d7e9d07f1821c",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_078_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "10343a9a01ec699cc84f93041e93306ec19882fde09f135e6c9a06df8a62b1d1",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_079_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "2d98941f44759a68cfe2f601165e253c85cd0172f0f338bf9af9685ac7254e3b",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_080_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "ca144f0b84f506592c3efc10591c425522db2563d3e2521d8e70292e6d4f4fa5",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_081_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "31d9a9894bb4ad685e5587eea74218983fc8f70c21b439f580bb056f62036c94",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_082_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "ca19e36485608347756cd562bf164ee8769790795f52a146827742190bccc680",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_083_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "89a4b818aa7f6368bf0cb914c661fa3aa43113d9d9010c1a91bc520fae7d79be",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_084_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "5dcec163337ecfb4648323e489d6a22f4ddf75f2b375efadf0448ec1ad73c9c8",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_085_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "94d4a7da1ae8b1b103ce7c525e13270c9e76cd86041ba301edd61b04d56b1177",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_086_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "49477e4daa8a6f6754765f94bd0487af8541edfac9fb7fff5c7bb069fc2c2cce",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_087_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "b06cb17bffe42f74b9b2d44da5fc827b46db3dbc14e3ea0847778cc141a23df4",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_088_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "79f97c2aaddb664b805473ab37009a801e03ac97d2ebaad0e7810e92fc1ad17b",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_089_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "c7497add7b70e805e4100a2e9cbdeae482f8f097be16813160f9832098e8b866",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_090_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "1545e2f58b21825a6d3c362b4b255082b7edf6d1fa37408cdfb4763666a0f190",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_091_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "101f1bbb52ffc3a3bd3c670199fcb841ee97650d7b8bfc067f9ed278c555ab00",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_092_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "4aa718fdb9455d183c2cd19493d2d00f2759b30de7a48f23c5e5b9c56eaae9c1",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_093_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "2efef86e9def71bc62c2770ef16cce25d7c4d2002cadddfe3b88320dd4027c8c",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_094_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "3fff98eb1cdfdc2f68208f99573cf07ebdad64e37a69e3d26e8d6d86286530b5",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_095_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "f013675e7f88c82648a595ee8a89139d1794754ac12e9ac04a658752401d72f4",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_096_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "b4460d480327234a2920e3470c9dbd1cd92989405d96840c777b81731e8a07d1",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_097_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "692819276a4be36aa2e7b50b385dbde7b5857c043832c9b28e94a76441795823",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_098_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "efdb35bffaba0a7f92571ec42ef85efbb0d10bb0eff8b61a5a677f7b0a757a9d",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_099_SRF_4_LR.png": {
+          "lr_hw": [
+            120,
+            80
+          ],
+          "sha256": "98ef2292ac58a814deeed8f408616c56ffc4a9ff25a112d53754de9c212f0ceb",
+          "padded_hw": [
+            128,
+            80
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        },
+        "img_100_SRF_4_LR.png": {
+          "lr_hw": [
+            80,
+            120
+          ],
+          "sha256": "8170e587ffcce81582efc8b2eaa9173eeacfb7db0a9ff80f3eb15affacd9e0db",
+          "padded_hw": [
+            80,
+            128
+          ],
+          "original_mac": 359747543040,
+          "folded_mac": 317989969920,
+          "polyphase_mac": 312153710592,
+          "use_polyphase": true
+        }
+      },
+      "mac_totals": {
+        "original": 35974754304000,
+        "folded": 31798996992000,
+        "polyphase": 31215371059200
+      },
+      "reduction_vs_original_total": 0.1322978665700243,
+      "per_image_reduction_range": [
+        0.1322978665700243,
+        0.1322978665700243
+      ],
+      "images_using_new_tail": 100
+    },
+    "Urban100": {
+      "rows": {
+        "img_001_SRF_4_LR.png": {
+          "lr_hw": [
+            161,
+            256
+          ],
+          "sha256": "9ced683e2dc9bb55af656e9aad6b0c229ecdfb3df65c1b89fabcf4164b9b1fec",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_002_SRF_4_LR.png": {
+          "lr_hw": [
+            192,
+            256
+          ],
+          "sha256": "a6b249e67ff78a80f5b58681176a0de59f39a58222008cc342c5d7762f9e9d74",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_003_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "c40a7bf2f61e5567abbba9a8e0a26783c9b37e2ad5d8b9d863dc37ccc5eabd0b",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_004_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "2896fe6c42baef7d002bca462b30fffaf560c10b7467574c11d96fe3acb8f990",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_005_SRF_4_LR.png": {
+          "lr_hw": [
+            192,
+            256
+          ],
+          "sha256": "5edcc235531f30fda8f66a0ab1694c20f8e2717df3cb77be9bbf0523c58fc381",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_006_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            256
+          ],
+          "sha256": "af67053f26fda092e261ee851ab17740cc911c5cfba512fda7563785bd6bcd7b",
+          "padded_hw": [
+            256,
+            256
+          ],
+          "original_mac": 2302384275456,
+          "folded_mac": 2035135807488,
+          "polyphase_mac": 1993015738368,
+          "use_polyphase": true
+        },
+        "img_007_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "1f5e44cb6d00ad3d24d59e7cd9858de175b6b7b946f1a9140d4241e37cdeac13",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_008_SRF_4_LR.png": {
+          "lr_hw": [
+            143,
+            256
+          ],
+          "sha256": "8342b24e148918859944a244474f55fc59ed86bd4f53fdb6fb2b7ad216b7eef3",
+          "padded_hw": [
+            144,
+            256
+          ],
+          "original_mac": 1295091154944,
+          "folded_mac": 1144763891712,
+          "polyphase_mac": 1121722859520,
+          "use_polyphase": true
+        },
+        "img_009_SRF_4_LR.png": {
+          "lr_hw": [
+            199,
+            256
+          ],
+          "sha256": "10ef207c6c56d6e7070215c6cc84d9b3bc8ff8073e1469d95173daf897a278da",
+          "padded_hw": [
+            208,
+            256
+          ],
+          "original_mac": 1870687223808,
+          "folded_mac": 1653547843584,
+          "polyphase_mac": 1619604504576,
+          "use_polyphase": true
+        },
+        "img_010_SRF_4_LR.png": {
+          "lr_hw": [
+            204,
+            256
+          ],
+          "sha256": "04b97980e974320e6137ae0b0cc4a77b8ccb726c63c5152002db5465b51c555b",
+          "padded_hw": [
+            208,
+            256
+          ],
+          "original_mac": 1870687223808,
+          "folded_mac": 1653547843584,
+          "polyphase_mac": 1619604504576,
+          "use_polyphase": true
+        },
+        "img_011_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            141
+          ],
+          "sha256": "23364691baf75a6bf9f6278e598c8ee11d1ea291efb4726b14f458a68fcdffc6",
+          "padded_hw": [
+            256,
+            144
+          ],
+          "original_mac": 1295091154944,
+          "folded_mac": 1144763891712,
+          "polyphase_mac": 1121722859520,
+          "use_polyphase": true
+        },
+        "img_012_SRF_4_LR.png": {
+          "lr_hw": [
+            192,
+            256
+          ],
+          "sha256": "4ad7b3c94def11e8a8c849466a1d7ded19a7615e7714f735f0c1b5c933170f10",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_013_SRF_4_LR.png": {
+          "lr_hw": [
+            191,
+            256
+          ],
+          "sha256": "f9b77bbddd2d22e1d99c8a073a8038dd3c451fa69828ecdc32b063d5b8e7fd06",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_014_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            256
+          ],
+          "sha256": "201b7b3e20a1756300ffb59f953436d5d4974016c530d5ec94856256a4a0e573",
+          "padded_hw": [
+            256,
+            256
+          ],
+          "original_mac": 2302384275456,
+          "folded_mac": 2035135807488,
+          "polyphase_mac": 1993015738368,
+          "use_polyphase": true
+        },
+        "img_015_SRF_4_LR.png": {
+          "lr_hw": [
+            193,
+            256
+          ],
+          "sha256": "74525fad159c022c4dffdb595645ece3c63af81bd7b37f23f6dfd6f9e00eea23",
+          "padded_hw": [
+            208,
+            256
+          ],
+          "original_mac": 1870687223808,
+          "folded_mac": 1653547843584,
+          "polyphase_mac": 1619604504576,
+          "use_polyphase": true
+        },
+        "img_016_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            256
+          ],
+          "sha256": "62c200c6b1b00e34e8ef634b325971d988dbf4dc7ed138b360128bfa4bd39842",
+          "padded_hw": [
+            256,
+            256
+          ],
+          "original_mac": 2302384275456,
+          "folded_mac": 2035135807488,
+          "polyphase_mac": 1993015738368,
+          "use_polyphase": true
+        },
+        "img_017_SRF_4_LR.png": {
+          "lr_hw": [
+            173,
+            256
+          ],
+          "sha256": "a5d30d3ba735cf49206b13b4319f888f133e6d2c561f73cdb5457c683707672c",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_018_SRF_4_LR.png": {
+          "lr_hw": [
+            192,
+            256
+          ],
+          "sha256": "26467a09e7760b128e8d36fdd477c303cb49c4607f0b96d62f3fb868b4275a1b",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_019_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "38bcc051cbf3f09d5b84a33e09f402eca70034519b5c6f445654368b6978aaa2",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_020_SRF_4_LR.png": {
+          "lr_hw": [
+            240,
+            320
+          ],
+          "sha256": "9cf9bc8f7e1ba71f751ba1ed64be22197e26e96cf17e570fc8a9f53c376e3330",
+          "padded_hw": [
+            240,
+            320
+          ],
+          "original_mac": 2698106572800,
+          "folded_mac": 2384924774400,
+          "polyphase_mac": 2335332618240,
+          "use_polyphase": true
+        },
+        "img_021_SRF_4_LR.png": {
+          "lr_hw": [
+            300,
+            199
+          ],
+          "sha256": "f6831ec2d3dd4322b745700380c052ae6d9c0df845c7257e0f71463b1e26cae0",
+          "padded_hw": [
+            304,
+            208
+          ],
+          "original_mac": 2221441078272,
+          "folded_mac": 1963588064256,
+          "polyphase_mac": 1923053442048,
+          "use_polyphase": true
+        },
+        "img_022_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "60b86d88757426feb791e9b711b47a7f746ee6680b8723fc49bd768adab18706",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_023_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            256
+          ],
+          "sha256": "491ffd7f7a724e3e4c03b3352594f095f06e362dff316809111b8faaaea361b2",
+          "padded_hw": [
+            256,
+            256
+          ],
+          "original_mac": 2302384275456,
+          "folded_mac": 2035135807488,
+          "polyphase_mac": 1993015738368,
+          "use_polyphase": true
+        },
+        "img_024_SRF_4_LR.png": {
+          "lr_hw": [
+            165,
+            256
+          ],
+          "sha256": "efb736ec8e3c6ef384e26c9dd2d3a86290ff41577922cd6d55b6aa89068d86e6",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_025_SRF_4_LR.png": {
+          "lr_hw": [
+            184,
+            256
+          ],
+          "sha256": "e21545e864d87ae704ece5bf0f492ed97ae3bc16c7373265a889ef71f52c24af",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_026_SRF_4_LR.png": {
+          "lr_hw": [
+            192,
+            256
+          ],
+          "sha256": "23577eca0eb6a02f2f8a4bc51deaf65e273573e305cfc87498a5ac4ef0c0343b",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_027_SRF_4_LR.png": {
+          "lr_hw": [
+            208,
+            256
+          ],
+          "sha256": "414d2d9e9640bc901ed59e4bae03e4cfe934f131ad36b0461708820157f1079a",
+          "padded_hw": [
+            208,
+            256
+          ],
+          "original_mac": 1870687223808,
+          "folded_mac": 1653547843584,
+          "polyphase_mac": 1619604504576,
+          "use_polyphase": true
+        },
+        "img_028_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "68fe0aa5e9caefeaf9cf4a196928ddd4ec3a9c87078a7d8c3670400b7cf4298c",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_029_SRF_4_LR.png": {
+          "lr_hw": [
+            169,
+            256
+          ],
+          "sha256": "a3fce374f6598e7387cbfa7537dc5ca9ba27763cd657a138202c5906a0acfe51",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_030_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            170
+          ],
+          "sha256": "6608395e8fd56f4d6ef48fc2706c950b4ee5f293ad81484485779f7d360d7c52",
+          "padded_hw": [
+            256,
+            176
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_031_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "c5d4bc057f34052c054b79f5324014fc7fa2e8a70042d20cdbc8b0e9fc1a5fdf",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_032_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "1437579131e2be24cf7221080254e547fabf358a5069cc8f66a615e7264dacdd",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_033_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "6a66de98c64d39a19e1e3bbe7f8d9f04b97fcac0f43a91ef6b6e2fc5543ffaf6",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_034_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "c149b1ff2cc57e71fe80fcf8a132a842f228d1227bd77cf1ec9afa5e452ed125",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_035_SRF_4_LR.png": {
+          "lr_hw": [
+            172,
+            256
+          ],
+          "sha256": "edcb57f654b1e02d54c1f1ded294bcfd3bc5660b1659c647056cb2bfb8bdc08f",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_036_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            175
+          ],
+          "sha256": "cb85a348ef14460a70a60c41f10dafecdf48eb62e44570e7b9a3a181e50d2261",
+          "padded_hw": [
+            256,
+            176
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_037_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            185
+          ],
+          "sha256": "3201ad87f562de888f1faf74dce70fcc9e14a165a9064f5a32e80a4e63583e53",
+          "padded_hw": [
+            256,
+            192
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_038_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            192
+          ],
+          "sha256": "ff54ec99aa35660b983c8f647e4165326c377974046c0767cf78471db6c5c758",
+          "padded_hw": [
+            256,
+            192
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_039_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            192
+          ],
+          "sha256": "126c318d48558725b8ca74e50224d45812ba498b2a3c4f4c3a3c9b9f914bda98",
+          "padded_hw": [
+            256,
+            192
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_040_SRF_4_LR.png": {
+          "lr_hw": [
+            144,
+            256
+          ],
+          "sha256": "4b28555df185413f47bba20179a2e0e94c87655db7f66de6733b4ec2d3b877bd",
+          "padded_hw": [
+            144,
+            256
+          ],
+          "original_mac": 1295091154944,
+          "folded_mac": 1144763891712,
+          "polyphase_mac": 1121722859520,
+          "use_polyphase": true
+        },
+        "img_041_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "0b9bf7f74687d410581d7271f0b7986ab1e0a504c2f1abe6123c07bf09bb92b3",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_042_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "43265efeacadb3cad2e2ff0bf1f7d7dcc1fb4395281b4810089a5ce060d90615",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_043_SRF_4_LR.png": {
+          "lr_hw": [
+            168,
+            256
+          ],
+          "sha256": "9661f8ad25b0451f2cb9f8bd415e17cd1aac8942c0587b4a3357317101c62636",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_044_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "d43c2cdf5ca3b7a5b820215439b4e5375018e3059d4f23376088fb2624dc2395",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_045_SRF_4_LR.png": {
+          "lr_hw": [
+            192,
+            256
+          ],
+          "sha256": "01447334dc9cd38a48c04e42c2183c1f2d2744495b815a52908405412eb4f31c",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_046_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            173
+          ],
+          "sha256": "6132e5fab0b1cc21890d525cfd128c858a02829c74c332ff1b09072ab95c7882",
+          "padded_hw": [
+            256,
+            176
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_047_SRF_4_LR.png": {
+          "lr_hw": [
+            154,
+            256
+          ],
+          "sha256": "df760ca359fd8c45a428ad707a0160ee0c51ff7dfa102001249b3a17a4628cd6",
+          "padded_hw": [
+            160,
+            256
+          ],
+          "original_mac": 1438990172160,
+          "folded_mac": 1271959879680,
+          "polyphase_mac": 1246193270784,
+          "use_polyphase": true
+        },
+        "img_048_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            171
+          ],
+          "sha256": "70bbf273de4cb92a4326d286a1a25b725c774f1036dd54a3e0d28f98caba8af8",
+          "padded_hw": [
+            256,
+            176
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_049_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "a9cb8157ce536835d336cc2c08ce75c044d2287333827e0ad9cfd65a57d294e9",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_050_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            170
+          ],
+          "sha256": "0512b96e4a86e9979ba8aa2108df572f5d9a266ebac711a6c4406725ecb6adef",
+          "padded_hw": [
+            256,
+            176
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_051_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "733f092fd1d75fb6f7ceef0cc0006c0cda199e21e7f1c71549170f083f0bcdf7",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_052_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "c193d8156c9bf81f57428bfb21fba8b56e03ae60f6a4781d5b17bf1e5a27d37a",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_053_SRF_4_LR.png": {
+          "lr_hw": [
+            164,
+            256
+          ],
+          "sha256": "fabc1c56e001cd0661dc22bb077cc00384719b6a02cb82d562b89fa452dbde41",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_054_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "c1e84d29c3b21aaca979b630c5c55dbaf560e7a97e7cd6eae7a7d9020ed4cc6a",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_055_SRF_4_LR.png": {
+          "lr_hw": [
+            192,
+            256
+          ],
+          "sha256": "d2c8ab0d40746a2923dcce975c6677bca9104e9af22b4634ef53ae9f8a32cced",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_056_SRF_4_LR.png": {
+          "lr_hw": [
+            192,
+            256
+          ],
+          "sha256": "32cdd2a86015d474750ef6834025eb6f3628ea83eae56c28761e2bec45cafd4b",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_057_SRF_4_LR.png": {
+          "lr_hw": [
+            181,
+            256
+          ],
+          "sha256": "530600f95bc867a66dc59b8132e0a8afe6a271c42c8dfd5f95d9cdef4f62569f",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_058_SRF_4_LR.png": {
+          "lr_hw": [
+            173,
+            256
+          ],
+          "sha256": "9cffeeb953030b1c979bc3e030fdd77217125e83fa869b05c9ddfeb57c13e3c5",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_059_SRF_4_LR.png": {
+          "lr_hw": [
+            166,
+            256
+          ],
+          "sha256": "2512437ef8ad5ab8f584a941db467375be73747d0b59213426135305bada512e",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_060_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "d2d72bbc7896784fd22f559fc649f1ade1873dd94614f29740a67e9d88f1b1e4",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_061_SRF_4_LR.png": {
+          "lr_hw": [
+            168,
+            256
+          ],
+          "sha256": "604e9fbef9e3d6c1767bc7bf11a368baf86b383cba85f7c71b5d717f749da38b",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_062_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "7b4557aa3dac2019b3b931856807a18c91744bac1321f130138984695e2d34e7",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_063_SRF_4_LR.png": {
+          "lr_hw": [
+            245,
+            250
+          ],
+          "sha256": "5e3939976cd093183610b9feafcfe6f73d989b569defc2739e5369954b4cd09f",
+          "padded_hw": [
+            256,
+            256
+          ],
+          "original_mac": 2302384275456,
+          "folded_mac": 2035135807488,
+          "polyphase_mac": 1993015738368,
+          "use_polyphase": true
+        },
+        "img_064_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "d9c4111a103d9143d7af978bcd66e8d2a86c920acefd760d100fa2a49d0214c1",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_065_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "6bcb3f854ae13c3e4f0d9a5a6502cb22db1f7095028afc9c368164dc53bd5e35",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_066_SRF_4_LR.png": {
+          "lr_hw": [
+            216,
+            256
+          ],
+          "sha256": "586743fd8c3965aeac1f6bc6e2052e67d4f853755bab739ab37ef0e143a43d1b",
+          "padded_hw": [
+            224,
+            256
+          ],
+          "original_mac": 2014586241024,
+          "folded_mac": 1780743831552,
+          "polyphase_mac": 1744074915840,
+          "use_polyphase": true
+        },
+        "img_067_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "606f222dd04236d7ba33e699ff7fb6b8f1aed7168d004ca45b650420a2d8ed5c",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_068_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            256
+          ],
+          "sha256": "f078370fd934dcfee5a2715688a5fb5007a985a0e497117082fb91980cadd667",
+          "padded_hw": [
+            256,
+            256
+          ],
+          "original_mac": 2302384275456,
+          "folded_mac": 2035135807488,
+          "polyphase_mac": 1993015738368,
+          "use_polyphase": true
+        },
+        "img_069_SRF_4_LR.png": {
+          "lr_hw": [
+            206,
+            300
+          ],
+          "sha256": "4928804e3f6ee0ec3dc3869b544f824e0349a8b4b39da9152f8a995b1ddf4ce3",
+          "padded_hw": [
+            208,
+            304
+          ],
+          "original_mac": 2221441078272,
+          "folded_mac": 1963588064256,
+          "polyphase_mac": 1923053442048,
+          "use_polyphase": true
+        },
+        "img_070_SRF_4_LR.png": {
+          "lr_hw": [
+            192,
+            256
+          ],
+          "sha256": "8c7e65e206589573048211867bd722c4ee872417a31461055225b9d94d3d16b2",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_071_SRF_4_LR.png": {
+          "lr_hw": [
+            192,
+            256
+          ],
+          "sha256": "058bd6b65517ab08e7240089c2c819548318911c9f51ed4882ed6aa3adfa8790",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_072_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            170
+          ],
+          "sha256": "5038371fda55601f67980514fe29a874c863d09e28dbbedd556581163d7c8be9",
+          "padded_hw": [
+            256,
+            176
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_073_SRF_4_LR.png": {
+          "lr_hw": [
+            191,
+            256
+          ],
+          "sha256": "b74f50cee799c98df5bda24aebe3bc7f75438462e25d6407657e70068b1e1355",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_074_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            170
+          ],
+          "sha256": "44aa96434a211aaf908290e5a3beb6512199cacd49f34c32249facbcb9b280cd",
+          "padded_hw": [
+            256,
+            176
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_075_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "58bff8e9ceb49be806139b87379465ad4fa411209547bc7e64bd8ec17112baff",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_076_SRF_4_LR.png": {
+          "lr_hw": [
+            169,
+            256
+          ],
+          "sha256": "60d86d2b4621e80ae1f8ead36da286c08b0b4747525f851149394593483434a8",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_077_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "480c7d62c2481cc3adce2631a02d89f4a8e0ccd10dc1a482559a0ca5c4b6d9ba",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_078_SRF_4_LR.png": {
+          "lr_hw": [
+            183,
+            256
+          ],
+          "sha256": "301a952b467a7e708138f426cdb38801df033e701e6db43d8e32edf44c616c9e",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_079_SRF_4_LR.png": {
+          "lr_hw": [
+            192,
+            256
+          ],
+          "sha256": "ffa1aad10a105407602dd34fcaaa444c716ed3ee96e6b0004c97878a2c5a9c12",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_080_SRF_4_LR.png": {
+          "lr_hw": [
+            259,
+            194
+          ],
+          "sha256": "71efa04a6651d29216951ca3250d5a0c156967b23c38df36a63d88daf13b9c17",
+          "padded_hw": [
+            272,
+            208
+          ],
+          "original_mac": 1987605175296,
+          "folded_mac": 1756894583808,
+          "polyphase_mac": 1720754150400,
+          "use_polyphase": true
+        },
+        "img_081_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            256
+          ],
+          "sha256": "0818e365e12772ea45373d67f8f66e5d22d8aacc2a01f2f7ee8985dfc896fe87",
+          "padded_hw": [
+            256,
+            256
+          ],
+          "original_mac": 2302384275456,
+          "folded_mac": 2035135807488,
+          "polyphase_mac": 1993015738368,
+          "use_polyphase": true
+        },
+        "img_082_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            256
+          ],
+          "sha256": "d7bef8fec471514266c1cc610edde785fceee55c85920cf2d247e63c062e198e",
+          "padded_hw": [
+            256,
+            256
+          ],
+          "original_mac": 2302384275456,
+          "folded_mac": 2035135807488,
+          "polyphase_mac": 1993015738368,
+          "use_polyphase": true
+        },
+        "img_083_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            251
+          ],
+          "sha256": "3ce3c15fb8b832507b15fe38086d2b91d391a11a2666a1e3561785af4c68ac1e",
+          "padded_hw": [
+            256,
+            256
+          ],
+          "original_mac": 2302384275456,
+          "folded_mac": 2035135807488,
+          "polyphase_mac": 1993015738368,
+          "use_polyphase": true
+        },
+        "img_084_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            256
+          ],
+          "sha256": "bd4940768ae5ffb5027e905f1be06dc84656becd24eb8653265982bd89438bf7",
+          "padded_hw": [
+            256,
+            256
+          ],
+          "original_mac": 2302384275456,
+          "folded_mac": 2035135807488,
+          "polyphase_mac": 1993015738368,
+          "use_polyphase": true
+        },
+        "img_085_SRF_4_LR.png": {
+          "lr_hw": [
+            169,
+            256
+          ],
+          "sha256": "c41aff444feb54d7cc2ef90e897ff3f5a65fcfeb3b3e1c01dfddb32863faed64",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_086_SRF_4_LR.png": {
+          "lr_hw": [
+            192,
+            256
+          ],
+          "sha256": "9bbcabc75b29264cf8cedb74b6ad91d2d2bdf069d350d930930874dbe0fd5db2",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_087_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            256
+          ],
+          "sha256": "ed977037397a82e93d2284d75a82468dccbb3372102b9fe16aed62a1cf62b21d",
+          "padded_hw": [
+            256,
+            256
+          ],
+          "original_mac": 2302384275456,
+          "folded_mac": 2035135807488,
+          "polyphase_mac": 1993015738368,
+          "use_polyphase": true
+        },
+        "img_088_SRF_4_LR.png": {
+          "lr_hw": [
+            168,
+            256
+          ],
+          "sha256": "e84312248f01cfcb7ccd9c110414932fad5aa634aa53043a28671d35e9ca8557",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_089_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            192
+          ],
+          "sha256": "419302bcb8cfe81dfb09417bb2b75cfd1485b83e17bb3c01d3d04bb50d339ffc",
+          "padded_hw": [
+            256,
+            192
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_090_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "b4c7f313221e440eefd0d5172a2945b7c21d53ccef50ac8a52c4aaf232139943",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_091_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "1c90fa00dd20dd5c7fa306dba3c81f17b00af3b3cdf234451cb111c302dc20f2",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_092_SRF_4_LR.png": {
+          "lr_hw": [
+            173,
+            256
+          ],
+          "sha256": "2120745ff0751fe90abd321cd7a5aad6a6b5a89a1e28937e8f57929da974d9dc",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_093_SRF_4_LR.png": {
+          "lr_hw": [
+            192,
+            256
+          ],
+          "sha256": "8c35138a8aeb44fff4ac62856481f22e745911e459f6fbc00373ae00dae7c86b",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_094_SRF_4_LR.png": {
+          "lr_hw": [
+            192,
+            256
+          ],
+          "sha256": "c0e1ab246881c190a0c8d8c5f61bac5f15e77ed11f7fa3b0187af9b82126e085",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_095_SRF_4_LR.png": {
+          "lr_hw": [
+            192,
+            256
+          ],
+          "sha256": "331a38928d91763ecf946560b729f18a63d317d7df45cba8efed6420ab137a2b",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_096_SRF_4_LR.png": {
+          "lr_hw": [
+            192,
+            256
+          ],
+          "sha256": "ee2a4a606fe945461640aaf15240b973e4881adc3202b62583506310aed15678",
+          "padded_hw": [
+            192,
+            256
+          ],
+          "original_mac": 1726788206592,
+          "folded_mac": 1526351855616,
+          "polyphase_mac": 1495134093312,
+          "use_polyphase": true
+        },
+        "img_097_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "566399e4f16c3d6a1593b149039d5e87c36f9be8006309e88beea7f7844c7e9f",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_098_SRF_4_LR.png": {
+          "lr_hw": [
+            170,
+            256
+          ],
+          "sha256": "23189bb04c2283e96412d460b9c46d8e1dc233acabcb817c690676c1922bb7a7",
+          "padded_hw": [
+            176,
+            256
+          ],
+          "original_mac": 1582889189376,
+          "folded_mac": 1399155867648,
+          "polyphase_mac": 1370663682048,
+          "use_polyphase": true
+        },
+        "img_099_SRF_4_LR.png": {
+          "lr_hw": [
+            201,
+            256
+          ],
+          "sha256": "ead7ace9ec3a16d4323cf2272e36896b4d4e4f3abcf79652f34357cfc6b080e6",
+          "padded_hw": [
+            208,
+            256
+          ],
+          "original_mac": 1870687223808,
+          "folded_mac": 1653547843584,
+          "polyphase_mac": 1619604504576,
+          "use_polyphase": true
+        },
+        "img_100_SRF_4_LR.png": {
+          "lr_hw": [
+            256,
+            256
+          ],
+          "sha256": "7d49fea50268c21f98d006cdc3393853785864a15fca96697b6d2d31b623702a",
+          "padded_hw": [
+            256,
+            256
+          ],
+          "original_mac": 2302384275456,
+          "folded_mac": 2035135807488,
+          "polyphase_mac": 1993015738368,
+          "use_polyphase": true
+        }
+      },
+      "mac_totals": {
+        "original": 174180766651392,
+        "folded": 153962793686016,
+        "polyphase": 150812714554368
+      },
+      "reduction_vs_original_total": 0.134159772897275,
+      "per_image_reduction_range": [
+        0.13386570880525894,
+        0.13445501308850305
+      ],
+      "images_using_new_tail": 100
+    }
+  }
+}

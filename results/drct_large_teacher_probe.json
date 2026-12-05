@@ -1,0 +1,42 @@
+{
+  "id": "0802",
+  "image": {
+    "lr_xy": [
+      176,
+      96
+    ],
+    "lr_sha256": "5e2dbf0e5c78e4641185e11dcd1374c9a901d1f67c63fea73e70191e741b9f3d",
+    "hr_sha256": "82f0ca389d7c31eb362b0c6209c4e86c507bb656e9b38611505e6e0d2dcebc69"
+  },
+  "source_sha256": "ed13dff29cd83a905accb9123c9f506adb0e5df3f19c4588ea2a06d829e1ab6b",
+  "official_arch_sha256": "d70fee3763fab71fc8af44f0a476ebd847de1b10d4da110323df803904de18ca",
+  "official_weight_sha256": "a99044c0275699d1a296ae21b8f322fa8c65d7b9be2213ee2a3dcc280ab8d64b",
+  "torch": "2.15.0",
+  "protocol_sha256": "d28d9d310c809a5a15111d5e98dc8deb8a985c362bf8e89ee61b23cc8b1da327",
+  "agreement": {
+    "single": {
+      "mean_absolute": 2.0601620083956126e-07,
+      "max_absolute": 1.6391277313232422e-06,
+      "max_uint8": 1,
+      "changed_channels": 30,
+      "channels": 786432
+    },
+    "flip4": {
+      "mean_absolute": 1.0443247807264318e-07,
+      "max_absolute": 9.313225746154785e-07,
+      "max_uint8": 1,
+      "changed_channels": 28,
+      "channels": 786432
+    }
+  },
+  "hat_operator_macs": {
+    "aten::conv2d": 305743093632,
+    "aten::addmm": 356725555200,
+    "aten::bmm": 149484994560
+  },
+  "mac_128": {
+    "single": 498998820864,
+    "flip4": 1995995283456,
+    "hat_l": 811953643392
+  }
+}

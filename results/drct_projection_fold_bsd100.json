@@ -1,0 +1,2637 @@
+{
+  "dataset": "BSD100 x4",
+  "device": "CPU",
+  "mindspore": "2.11.0",
+  "protocol": "FP32, single view, full image, RGB uint8, Y with four-HR-pixel shave",
+  "manifest_sha256": "280b0ab0a69c592979bc188ff0cd06d1ba59eac5d4029593d1689bc6d1689e6a",
+  "original_sha256": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+  "folded_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+  "implementation": {
+    "drct_l.py": "99c50c727a2c07c704d35d552c00fcfdef8ca1074136f6f4d240643c1eb53ec4",
+    "evaluate_set14.py": "07946bf2138643771dacbf54e22763f638179d4048102beabcd45bc1b4556ae0"
+  },
+  "metrics": [
+    "PSNR-Y dB",
+    "SSIM-Y"
+  ],
+  "image_count": 100,
+  "mean": {
+    "original": [
+      28.112808290601375,
+      0.7537267625918359
+    ],
+    "folded": [
+      28.112808650203156,
+      0.7537267892964999
+    ]
+  },
+  "mean_delta": [
+    3.5960178124128106e-07,
+    2.6704664035648307e-08
+  ],
+  "changed_channels": 395,
+  "total_channels": 46080000,
+  "max_uint8_error": 1,
+  "rows": {
+    "img_001_SRF_4": {
+      "scores": {
+        "original": [
+          24.315973456791255,
+          0.5961689576323889
+        ],
+        "folded": [
+          24.315975560759014,
+          0.5961699762939812
+        ]
+      },
+      "delta": [
+        2.103967759126135e-06,
+        1.0186615923002407e-06
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "bcb81a1f674ee445291d9e53c928a56a36d9b0d77e934e39d84225abd2f32ff1",
+        "folded": "b9c026887f7c13f6f63fe0ca3dcbdbd89ce9c9c1a270c8ac6d2266f77ded1e94"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1
+    },
+    "img_002_SRF_4": {
+      "scores": {
+        "original": [
+          29.084692774119333,
+          0.8204477398513238
+        ],
+        "folded": [
+          29.08470359954722,
+          0.8204481223555729
+        ]
+      },
+      "delta": [
+        1.082542788566343e-05,
+        3.8250424905239555e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "7d2479d765d9e077d7acc0e5c1914896bbb2d3e44fbd14792f7a59b7b179c419",
+        "folded": "92760816fea7b6f1d9f2699768ccadd870b060ae8828c13fe3abe05a70713c7b"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1
+    },
+    "img_003_SRF_4": {
+      "scores": {
+        "original": [
+          27.69730336834135,
+          0.838618775019589
+        ],
+        "folded": [
+          27.697301756390292,
+          0.838618599679324
+        ]
+      },
+      "delta": [
+        -1.611951056190719e-06,
+        -1.753402650850333e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "fbb013acde435022f0612a7bc7c4265d69572b678350a6f25bc4533d1745320b",
+        "folded": "8ec1baf1960419b1888e373cc0f905e67302b18b7720d38a28adcd1abeeda039"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1
+    },
+    "img_004_SRF_4": {
+      "scores": {
+        "original": [
+          30.960824196914114,
+          0.8521179222430609
+        ],
+        "folded": [
+          30.960823681839088,
+          0.8521178874698565
+        ]
+      },
+      "delta": [
+        -5.150750261861958e-07,
+        -3.477320442701881e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "020c08cecf97def7737fba9293bf11aaadd2e7d58165ac84fa1ff5a6d64ea041",
+        "folded": "e6441c52aa0d53ffdba52f4634068964617a3ceaf729ea1b2be7f015723995df"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1
+    },
+    "img_005_SRF_4": {
+      "scores": {
+        "original": [
+          26.42060773398413,
+          0.7190739043076055
+        ],
+        "folded": [
+          26.420613512323538,
+          0.7190741707003373
+        ]
+      },
+      "delta": [
+        5.778339406958821e-06,
+        2.6639273176254363e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "12768bdd3ce5745f1831b542cb800862d0c293e01ebee7d711bb9ac43ea34d05",
+        "folded": "72cd207a65622ad5e373c67edd868d7f5320cb6f3b800c97b8bddd48cfc77dd0"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1
+    },
+    "img_006_SRF_4": {
+      "scores": {
+        "original": [
+          34.38989243097565,
+          0.9005351218010166
+        ],
+        "folded": [
+          34.38988841232228,
+          0.9005352418354704
+        ]
+      },
+      "delta": [
+        -4.018653370962966e-06,
+        1.200344538210274e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "a784900ad8082fedc31db4645fddf25c707f8f1bfacf7b4581701e2c27c69bde",
+        "folded": "c53ced52b025a92419971b718158469d9026accfe42d163c651787048a4033ad"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1
+    },
+    "img_007_SRF_4": {
+      "scores": {
+        "original": [
+          26.882658578870128,
+          0.7701085637964902
+        ],
+        "folded": [
+          26.882659900201112,
+          0.770108930122186
+        ]
+      },
+      "delta": [
+        1.3213309841830778e-06,
+        3.6632569577754737e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "5e85cc6c1dacbb901d9151353d548433c007d38ae77b08e2f9317677b9f32e37",
+        "folded": "a0031d6e668299832ff26a07748545de6793c19c47db33313ad685c03d904c20"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1
+    },
+    "img_008_SRF_4": {
+      "scores": {
+        "original": [
+          23.286211441020278,
+          0.6046606501879703
+        ],
+        "folded": [
+          23.2862080080273,
+          0.6046605756489732
+        ]
+      },
+      "delta": [
+        -3.4329929761156563e-06,
+        -7.453899708576017e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "42bcf957ca5dada197792d46c52f724c3b714ce3abc3462f21d841567bbb718f",
+        "folded": "5f79998655b4bf511df5a7d49001e9c4997cdd6a257624ed2b8d5883bf75812b"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_009_SRF_4": {
+      "scores": {
+        "original": [
+          27.77904708499777,
+          0.7975269188947203
+        ],
+        "folded": [
+          27.779047222886923,
+          0.7975269733706222
+        ]
+      },
+      "delta": [
+        1.378891525405379e-07,
+        5.4475901900552515e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "4f5e40b888ff28ca4f788f5dd5711e8b8b082c41c42aa11e51291dcc8cc2a002",
+        "folded": "1a565c3272f99eee9246fe5d08403ea3fcc334857ef60861a94391fb3409ddef"
+      },
+      "changed_channels": 1,
+      "max_uint8_error": 1
+    },
+    "img_010_SRF_4": {
+      "scores": {
+        "original": [
+          29.5252954260342,
+          0.8104561468945762
+        ],
+        "folded": [
+          29.52529177920691,
+          0.8104559652113623
+        ]
+      },
+      "delta": [
+        -3.646827291703403e-06,
+        -1.8168321391787146e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "b20e3f8a17c205b8236b6364b819535160e585c84bc74c9127985bc248d85f17",
+        "folded": "7379decf74e3a37159c2f79c3e02f1fc2eb5a6c38b72d5bf9ef24bb5db6b3853"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_011_SRF_4": {
+      "scores": {
+        "original": [
+          26.55033780386131,
+          0.8203666287859498
+        ],
+        "folded": [
+          26.550338129356284,
+          0.820366682872622
+        ]
+      },
+      "delta": [
+        3.2549497319678267e-07,
+        5.408667225204056e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "6dfd5867b5cc979b1d3d64f2a66be68427bb13c611d6261c895d84bd19e88c7e",
+        "folded": "6dccff1577bd16f2ad8352326427d830277ec68c1ccd38bdbc8b14417b09e3c7"
+      },
+      "changed_channels": 7,
+      "max_uint8_error": 1
+    },
+    "img_012_SRF_4": {
+      "scores": {
+        "original": [
+          28.760563340440317,
+          0.7822656240724463
+        ],
+        "folded": [
+          28.76056586647023,
+          0.7822657183280705
+        ]
+      },
+      "delta": [
+        2.5260299132412456e-06,
+        9.425562419451694e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "1a1d16756ffd8beb86eb76609475866535ca6ee8609429766babb86e541f24fb",
+        "folded": "5099d56baac82510470b9ef35396b16e3539ea389faad73d4b77a27fe0c9c325"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1
+    },
+    "img_013_SRF_4": {
+      "scores": {
+        "original": [
+          30.208166208746945,
+          0.8158284080629461
+        ],
+        "folded": [
+          30.208164881068807,
+          0.815828382077971
+        ]
+      },
+      "delta": [
+        -1.327678138096644e-06,
+        -2.598497506056674e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "d766660ba49b026bb6d986f4e98fec622796994e25e9d5210bf1eda6f96244f7",
+        "folded": "89b13ffb3f1ffe65644b46fb798d4203b83b86bc880b2042935c5d6481b021fb"
+      },
+      "changed_channels": 1,
+      "max_uint8_error": 1
+    },
+    "img_014_SRF_4": {
+      "scores": {
+        "original": [
+          30.557511292263268,
+          0.8537733484235311
+        ],
+        "folded": [
+          30.557515388868914,
+          0.8537733178535696
+        ]
+      },
+      "delta": [
+        4.09660564670844e-06,
+        -3.056996156214353e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "42140bd5e6f166d2c11c479505b02553b2765fce120cee2462e01b4797493ac6",
+        "folded": "7eda5a147706d848015ecf898848808c4b85b639506433651fa3e0f2c0e77482"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1
+    },
+    "img_015_SRF_4": {
+      "scores": {
+        "original": [
+          25.260199493248404,
+          0.6834009209920292
+        ],
+        "folded": [
+          25.260200076309424,
+          0.6834009922263441
+        ]
+      },
+      "delta": [
+        5.830610199097919e-07,
+        7.12343148911998e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "475f5b2afff824832f8fa6af3872d378892f8f664ed16b72d4327e0558aa19ec",
+        "folded": "fa8104d4a59e741da0a86b00758098b00f26c8a5d9adf9a7ccfba960e56afd24"
+      },
+      "changed_channels": 1,
+      "max_uint8_error": 1
+    },
+    "img_016_SRF_4": {
+      "scores": {
+        "original": [
+          25.804445716692513,
+          0.7891771339586889
+        ],
+        "folded": [
+          25.804442643357657,
+          0.7891769024534399
+        ]
+      },
+      "delta": [
+        -3.073334855940857e-06,
+        -2.31505249081998e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "16427ec2c4ad131c89eabfa1af9bf6663fd0aa1ec84166915f9a782d1b5f6fbd",
+        "folded": "7522675b5a48f09ee209ad5bc30ab0728657d2aaea52fa8b6f9bc1dbf65c2124"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_017_SRF_4": {
+      "scores": {
+        "original": [
+          35.23190725991013,
+          0.9022946392191086
+        ],
+        "folded": [
+          35.23191630719176,
+          0.9022948330805762
+        ]
+      },
+      "delta": [
+        9.047281629648296e-06,
+        1.9386146765665302e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "3a26b105bfab8addd665d4e697c854810bae9b815e142958822ef9a7ca364155",
+        "folded": "4797c23e438ff49109b97d75f608093b9fa5069228344164faf0f6291d89721d"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1
+    },
+    "img_018_SRF_4": {
+      "scores": {
+        "original": [
+          33.85385044182153,
+          0.9041719033098605
+        ],
+        "folded": [
+          33.85385488018666,
+          0.9041720072007718
+        ]
+      },
+      "delta": [
+        4.438365131420596e-06,
+        1.0389091131823847e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "6d9d546c6b6df7b343faf866f82eb30a22696e1b999ccbfafebd2b5eee8d91df",
+        "folded": "34380cc321bb9c96404a82a0ad0bf81e25dfc40c123123042341f40932710900"
+      },
+      "changed_channels": 7,
+      "max_uint8_error": 1
+    },
+    "img_019_SRF_4": {
+      "scores": {
+        "original": [
+          26.632163015833918,
+          0.7530005457137394
+        ],
+        "folded": [
+          26.632165763136282,
+          0.7530008687823004
+        ]
+      },
+      "delta": [
+        2.747302364269899e-06,
+        3.2306856101449455e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "3edbbe32dac1305a49a63d687b4b0f145871887833ef6e47bd419f5990db7533",
+        "folded": "bae547a5cf5d650fe839fac4ea668d2d12de2c265f2ce749203eece57562689b"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1
+    },
+    "img_020_SRF_4": {
+      "scores": {
+        "original": [
+          26.530995421660677,
+          0.8095472784565869
+        ],
+        "folded": [
+          26.530983734805197,
+          0.8095466599009683
+        ]
+      },
+      "delta": [
+        -1.1686855479808855e-05,
+        -6.185556186144581e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "873b4bacd030499e89ab8f7da1310768aed673c3428a59d11f4bba034721594c",
+        "folded": "9f48ba1a118ddfc655740f9da0c01f31064775f8b9aed87d67aad984f3046f2f"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1
+    },
+    "img_021_SRF_4": {
+      "scores": {
+        "original": [
+          22.888923645489786,
+          0.7392209937948996
+        ],
+        "folded": [
+          22.88892293263427,
+          0.7392210201654101
+        ]
+      },
+      "delta": [
+        -7.128555168378625e-07,
+        2.637051055298656e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "f63c248765412ab73091df20fedf5b4e5806a4b60ebe79b19bb08c534664b6ce",
+        "folded": "5b4aa8059189722f414853045d5462a0499ce1f401663227d3afd22faeafcca5"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1
+    },
+    "img_022_SRF_4": {
+      "scores": {
+        "original": [
+          24.859313058989223,
+          0.6842040089590727
+        ],
+        "folded": [
+          24.85931062240323,
+          0.6842039011660356
+        ]
+      },
+      "delta": [
+        -2.4365859943031865e-06,
+        -1.0779303716290656e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "fdd026d5381cd61d08555cde1593b73065781fa7f7fd7cd40d22d544ed9758db",
+        "folded": "ec17f9f3f712f8b090dedf59bc2de7d0bd020f1e23c78701a0752423d7d4c03d"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1
+    },
+    "img_023_SRF_4": {
+      "scores": {
+        "original": [
+          24.9164582686323,
+          0.5748212225494695
+        ],
+        "folded": [
+          24.916458254731406,
+          0.5748212911793819
+        ]
+      },
+      "delta": [
+        -1.3900894657581375e-08,
+        6.862991230871529e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "fae3fc4ed01fadb5c58c8153839a8b0dd24de0898630a3a148ef7df07908e19d",
+        "folded": "8320511620605fd01d3f0686c2c988b752bdbd00ce1448d8c04cb5cb1252eb44"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_024_SRF_4": {
+      "scores": {
+        "original": [
+          27.134856395270234,
+          0.8219113917056895
+        ],
+        "folded": [
+          27.134861009101314,
+          0.8219115857747522
+        ]
+      },
+      "delta": [
+        4.613831080746422e-06,
+        1.9406906270891255e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "427b53e8ebacf268ec7062c66b5bf3b57d8d9b44bc1d3b7d22b0381b60c3f647",
+        "folded": "d9e7bc273a10467063a2c7a191befa0107751ecd8e0324535266981667b2c5b6"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_025_SRF_4": {
+      "scores": {
+        "original": [
+          28.0026553224818,
+          0.8366799623693414
+        ],
+        "folded": [
+          28.002656500175,
+          0.8366800023546842
+        ]
+      },
+      "delta": [
+        1.1776931998497275e-06,
+        3.9985342814574665e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "4f6666967c46bb64712d3dadb2b8621d07a5ad371254cb13d6d16711e67fa872",
+        "folded": "dc131b7c3461b3dfbfc6e4666e33509089de14447d6454e1ca65d3036ae9d7e8"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1
+    },
+    "img_026_SRF_4": {
+      "scores": {
+        "original": [
+          27.469754151170747,
+          0.8443078400914956
+        ],
+        "folded": [
+          27.469753014442283,
+          0.8443077738913701
+        ]
+      },
+      "delta": [
+        -1.1367284642460618e-06,
+        -6.620012549252152e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "35c24a81c080aefa7605b981d6d6a2cecd06a88f9b8a3fda1c457e98ff272f05",
+        "folded": "f2e3eee48395444a9340f4b99304737b31ddd1d8c0e3a029df373d020c71daf7"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1
+    },
+    "img_027_SRF_4": {
+      "scores": {
+        "original": [
+          28.103654823984016,
+          0.7520847195866277
+        ],
+        "folded": [
+          28.103654531082736,
+          0.7520846507159498
+        ]
+      },
+      "delta": [
+        -2.929012801189401e-07,
+        -6.887067793837076e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "298b67c883f1e8da8c78c9d1587eb7c106b9c0c0758dc30db674c4da250431d3",
+        "folded": "bf02fe898fd5af7150b9597a3a55f1d411b7d3c4defcd5d47a916900685f6012"
+      },
+      "changed_channels": 1,
+      "max_uint8_error": 1
+    },
+    "img_028_SRF_4": {
+      "scores": {
+        "original": [
+          29.905500256705523,
+          0.8106582572374098
+        ],
+        "folded": [
+          29.905500004403653,
+          0.8106582049102022
+        ]
+      },
+      "delta": [
+        -2.523018700628654e-07,
+        -5.232720756698228e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "33729b9da2d91b5e25d395317118b2bdc882a29984fcd7065069387d6aae6331",
+        "folded": "d89055bd39fdc794d9cfb85d226b7b65681bf28b5f44b18e0223382b673acbe7"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_029_SRF_4": {
+      "scores": {
+        "original": [
+          33.46066570270716,
+          0.9095546839869861
+        ],
+        "folded": [
+          33.460666506639235,
+          0.9095546731465907
+        ]
+      },
+      "delta": [
+        8.039320746888734e-07,
+        -1.0840395470168573e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "028818948ad0872c986dd15dd8ab1a895b0e475dc6b04c3d1f4ebab97b24035c",
+        "folded": "f164f46120c53de990c2ce2606ccbec2703e671676f021314f67ca872e9f4c38"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1
+    },
+    "img_030_SRF_4": {
+      "scores": {
+        "original": [
+          20.050311345056777,
+          0.5132663415453685
+        ],
+        "folded": [
+          20.050304262504596,
+          0.5132659649885607
+        ]
+      },
+      "delta": [
+        -7.082552180293078e-06,
+        -3.765568078462067e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "56d37d2075d68e772042d4eaba836b00ed82eba4a32169b149a692db456cc8b3",
+        "folded": "ddb9df206eb4d80fbe37eed95a121271d9f883eea433f6574b9af671ccd35208"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1
+    },
+    "img_031_SRF_4": {
+      "scores": {
+        "original": [
+          30.236812247925123,
+          0.827999616284488
+        ],
+        "folded": [
+          30.236804294367232,
+          0.8279996573121111
+        ]
+      },
+      "delta": [
+        -7.95355789051655e-06,
+        4.1027623076672626e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "c884e98f464c23652620d510daff626fff201a328e3a524c8418662f34c7fc5d",
+        "folded": "494a684262a73990e37b4570265860e62a01e8308f6abe059868e5e94e3cd40c"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1
+    },
+    "img_032_SRF_4": {
+      "scores": {
+        "original": [
+          21.1381491582336,
+          0.45960890424124473
+        ],
+        "folded": [
+          21.138149768386686,
+          0.459608965900939
+        ]
+      },
+      "delta": [
+        6.101530871660543e-07,
+        6.165969429483553e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "d22579c9255a14b8b89d5de7dd66a598d9715567f47b7df5014eac3777734ede",
+        "folded": "c2baa74696ec34bbc70e66bafa34ac10fca61046ac98193eb4e03ac92528b557"
+      },
+      "changed_channels": 9,
+      "max_uint8_error": 1
+    },
+    "img_033_SRF_4": {
+      "scores": {
+        "original": [
+          25.446158515953968,
+          0.6866654986183651
+        ],
+        "folded": [
+          25.446154998202324,
+          0.6866652923059228
+        ]
+      },
+      "delta": [
+        -3.5177516437556733e-06,
+        -2.0631244235236323e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "0bea97c8cceb34cb80a49546f66483aa0261e1ec8672f2db66e0c1778512d98c",
+        "folded": "b76304f7c857f78eba0982b083644c4b17fddb9fb387646e72f1ce627fdf7e35"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1
+    },
+    "img_034_SRF_4": {
+      "scores": {
+        "original": [
+          25.228178692156938,
+          0.7904747458971487
+        ],
+        "folded": [
+          25.22817757894023,
+          0.7904746413054003
+        ]
+      },
+      "delta": [
+        -1.1132167081484567e-06,
+        -1.0459174837329499e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "165bc0cf1ab5135be4a099ca74dc6010656622de907665fd63c93e22f4ccd5a9",
+        "folded": "1bae036f653431f34f793fb1fba07975c488a2412f0597c25e7c4e4574d00450"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1
+    },
+    "img_035_SRF_4": {
+      "scores": {
+        "original": [
+          35.63673010291348,
+          0.8983241295159672
+        ],
+        "folded": [
+          35.63673010291348,
+          0.8983241295159672
+        ]
+      },
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "4e16e4ac1fc4df7c363f0c7decef230d5b9c5cb3f8c3627273b9be72c8c7eb32",
+        "folded": "4e16e4ac1fc4df7c363f0c7decef230d5b9c5cb3f8c3627273b9be72c8c7eb32"
+      },
+      "changed_channels": 0,
+      "max_uint8_error": 0
+    },
+    "img_036_SRF_4": {
+      "scores": {
+        "original": [
+          27.46528367123346,
+          0.7619257587010291
+        ],
+        "folded": [
+          27.465283719427017,
+          0.761925712141872
+        ]
+      },
+      "delta": [
+        4.819355581275886e-08,
+        -4.655915708529079e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "9ead998cc24a671adb74b08c52064c68fca9f38e1bb5aec9a2a96e9fb2b05fb6",
+        "folded": "8941669b6118be57da16a42f72d5861eed92fab8c6a1b6309d06b66dea9ca6e8"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_037_SRF_4": {
+      "scores": {
+        "original": [
+          28.038056304501623,
+          0.5156205621380051
+        ],
+        "folded": [
+          28.038059082675897,
+          0.515620641761881
+        ]
+      },
+      "delta": [
+        2.7781742737431614e-06,
+        7.962387593707376e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "068845f4da9b72cd130c3ea5f12f51fb796ad307f9a71915eabe574dee53cf73",
+        "folded": "5aedfee5133e1519898d7d234e6c837bf5e07229b6736017b54161bdddeb31cb"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_038_SRF_4": {
+      "scores": {
+        "original": [
+          28.613953460209945,
+          0.7357626044481532
+        ],
+        "folded": [
+          28.61395350932099,
+          0.7357626255334737
+        ]
+      },
+      "delta": [
+        4.911104412030909e-08,
+        2.1085320489611092e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "fc0dc52655a0192917414a3f51b63f8f69eeafa4f1315e773909e90a5a1653bf",
+        "folded": "3c6ca88c2ce3b3c6f21e7f0deaaff3a9a0459379b3844ccb842242faeddf692c"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1
+    },
+    "img_039_SRF_4": {
+      "scores": {
+        "original": [
+          28.971001327538467,
+          0.7693230103421258
+        ],
+        "folded": [
+          28.970999620329188,
+          0.7693228210407721
+        ]
+      },
+      "delta": [
+        -1.7072092788339432e-06,
+        -1.893013537035415e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "ecc8d03ae0401b1f29adce65d41124c87fd3b92774b8d7466181cb807d0f78ec",
+        "folded": "6e54e645841d84a8d499e9e32a5626635cb03660d82641a92f2281b118bd5d68"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1
+    },
+    "img_040_SRF_4": {
+      "scores": {
+        "original": [
+          38.054011695207834,
+          0.9695378637188867
+        ],
+        "folded": [
+          38.05400767736247,
+          0.9695378065880657
+        ]
+      },
+      "delta": [
+        -4.017845363080141e-06,
+        -5.71308210739474e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "19185847d7b43b00ed905d622452d972c081dae5c0da22f8e6dbbb414605f083",
+        "folded": "14920f7a22ec6ec4758a3e4b99bcd77ffd5976c198235718c96feb544cdbb9f3"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1
+    },
+    "img_041_SRF_4": {
+      "scores": {
+        "original": [
+          27.81663058962526,
+          0.7739872167865061
+        ],
+        "folded": [
+          27.81663173271145,
+          0.7739870977814209
+        ]
+      },
+      "delta": [
+        1.143086191035536e-06,
+        -1.1900508511963892e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "cf6319a05372266e14a9660aa8bf0025ab45ad73688a557bfb6d23ea267997de",
+        "folded": "f0c3f3f251735c5195ae6481af86d488182f4d995fb7a4c26cfd2aa8e94aacd3"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1
+    },
+    "img_042_SRF_4": {
+      "scores": {
+        "original": [
+          26.491196293607423,
+          0.748491632917406
+        ],
+        "folded": [
+          26.491194144175946,
+          0.748491362808832
+        ]
+      },
+      "delta": [
+        -2.1494314772496637e-06,
+        -2.701085739520437e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "eb59cf922929524685b2183d6eccce6fe362e1ed907019eb30b2bc54f470c9ad",
+        "folded": "7cd17b73f6033a74676435422660ad4314fee6ece0afd50374982100231ae48b"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1
+    },
+    "img_043_SRF_4": {
+      "scores": {
+        "original": [
+          27.362461851837953,
+          0.7735813575594367
+        ],
+        "folded": [
+          27.362459781215506,
+          0.7735809631664847
+        ]
+      },
+      "delta": [
+        -2.0706224468369783e-06,
+        -3.9439295196341817e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "ddb22a1e1a070ea32edb59fed06424746d9d15417b7088d258a5c009e011691b",
+        "folded": "63bd43291059cce284ecda6d11de78b2195feadc9e9fced1c8eed76e986bc076"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_044_SRF_4": {
+      "scores": {
+        "original": [
+          28.668899925500043,
+          0.8896019582502969
+        ],
+        "folded": [
+          28.668895247801988,
+          0.8896018368331513
+        ]
+      },
+      "delta": [
+        -4.677698054678103e-06,
+        -1.2141714555991e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "aa29d25b7d3c1f115a7aac8cefb4a858055f626bddd420ca30c2490e7f3cc680",
+        "folded": "a6ab955783fdc5554ace67d647026128017f2d070c2b65114fef2c2836837169"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1
+    },
+    "img_045_SRF_4": {
+      "scores": {
+        "original": [
+          25.80322188803635,
+          0.7451306067178873
+        ],
+        "folded": [
+          25.80322328656279,
+          0.7451306881326502
+        ]
+      },
+      "delta": [
+        1.398526439544412e-06,
+        8.14147628203088e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "bcec6256498db0ab20274985eab1a281e41d536f0c4272f65e90c875c566657e",
+        "folded": "d888603190209c6d0cdc3946b1eb6a876f3c841081bd6d4ef30353d2292cc1cf"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1
+    },
+    "img_046_SRF_4": {
+      "scores": {
+        "original": [
+          35.17444751567868,
+          0.8779999873387094
+        ],
+        "folded": [
+          35.17444304195272,
+          0.8779998486348242
+        ]
+      },
+      "delta": [
+        -4.473725958575869e-06,
+        -1.3870388526626698e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "a699200b40d95638fb23557203f19d191ba1ef6b77ff80346cafd96f2dc43d1a",
+        "folded": "aa1c16bdef9eb369c373eed8bc0d7bf1e8d56f0b42900689353aadea62bced20"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_047_SRF_4": {
+      "scores": {
+        "original": [
+          23.293567090912255,
+          0.6500482212886705
+        ],
+        "folded": [
+          23.29356914992359,
+          0.6500485118609078
+        ]
+      },
+      "delta": [
+        2.0590113365415164e-06,
+        2.905722373824915e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "1c99c3fe72e8e2b86f865d2fd14b0487f0128d0d89ab81555036c1e77abb9bf4",
+        "folded": "65983b2d811a3c1a3aea76035ebabe0950481089eb48f0c27c3e7df17d1d919f"
+      },
+      "changed_channels": 8,
+      "max_uint8_error": 1
+    },
+    "img_048_SRF_4": {
+      "scores": {
+        "original": [
+          25.15468425252855,
+          0.6453702958985086
+        ],
+        "folded": [
+          25.15468357098916,
+          0.6453702240505234
+        ]
+      },
+      "delta": [
+        -6.815393902570577e-07,
+        -7.184798522796854e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "dba3adc35a1576e4c34afe9e6c101c350cd5a4f0331c432242fcf9de6d413aa0",
+        "folded": "47e04cd29f2587c5d08ae5bbd56705e4188e3f427574323469718d498a76cc6b"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1
+    },
+    "img_049_SRF_4": {
+      "scores": {
+        "original": [
+          28.71482860278643,
+          0.9021121733574975
+        ],
+        "folded": [
+          28.71482828828735,
+          0.9021122484072522
+        ]
+      },
+      "delta": [
+        -3.144990792236513e-07,
+        7.504975474414977e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "a28f1d3449f23f5a03bbedd761e671f0e10df356d0059d9ca21aea64257d378a",
+        "folded": "9e058ba587c09bef2ae4e5162c2ba48c2c1119d2cca3e30db686c19f9bf589fb"
+      },
+      "changed_channels": 8,
+      "max_uint8_error": 1
+    },
+    "img_050_SRF_4": {
+      "scores": {
+        "original": [
+          32.47339340157542,
+          0.8458281072432712
+        ],
+        "folded": [
+          32.47339738280041,
+          0.8458283502951623
+        ]
+      },
+      "delta": [
+        3.981224985238896e-06,
+        2.4305189116891057e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "fc93c9babdd08e0cc58a2871796e33ffe1c6e95a5362709156cfd7576eb672c0",
+        "folded": "721fc075d1fd2cbf7f615dbf1f83063bf72c94706dd9f9f79a3677cd59c28584"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1
+    },
+    "img_051_SRF_4": {
+      "scores": {
+        "original": [
+          25.210803605531503,
+          0.635162108150235
+        ],
+        "folded": [
+          25.210807082455602,
+          0.6351625060830901
+        ]
+      },
+      "delta": [
+        3.476924099743428e-06,
+        3.9793285511180443e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "0c7c26e5e99f0b28b0a33dca3983da345f3a8da529346323ee17a7633d96212a",
+        "folded": "e6c379acc4fb5b49ea16653ae971b82f99e73c645e3ed5161dad070935e67557"
+      },
+      "changed_channels": 9,
+      "max_uint8_error": 1
+    },
+    "img_052_SRF_4": {
+      "scores": {
+        "original": [
+          24.266199577064555,
+          0.7455883377097756
+        ],
+        "folded": [
+          24.266199779177633,
+          0.7455881819420728
+        ]
+      },
+      "delta": [
+        2.021130782736691e-07,
+        -1.5576770284742025e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "748665cf8abe0ae4148578d3d8389dbda515e9cb6fffa816530d025d4832a6e5",
+        "folded": "2747cbb7b24f891c8147028b2e8d2981ecf39da1dd89b955978767fe5cc94046"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1
+    },
+    "img_053_SRF_4": {
+      "scores": {
+        "original": [
+          32.99982457220389,
+          0.8577033983247073
+        ],
+        "folded": [
+          32.999821651812184,
+          0.8577032669527876
+        ]
+      },
+      "delta": [
+        -2.920391708016723e-06,
+        -1.3137191967604878e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "1424dad0b0e2031d149082950fe55e5176d81290f8b5da30f9c4ee7f69275513",
+        "folded": "2a61a95b547d795524ccb552a1415776020806a553709c8c312768f7da95361d"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_054_SRF_4": {
+      "scores": {
+        "original": [
+          32.73409373943156,
+          0.8045747737326727
+        ],
+        "folded": [
+          32.734098599145945,
+          0.8045750240189329
+        ]
+      },
+      "delta": [
+        4.8597143873507775e-06,
+        2.5028626016165845e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "51198b93fc68cb31d5aac4843d151f5e533443b1971844958a6828fb610a3ebe",
+        "folded": "854b9871a567518c7883235af06e249798d7278a3f0b31c5c384b8462522cb65"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_055_SRF_4": {
+      "scores": {
+        "original": [
+          28.56996643219758,
+          0.8027417752380992
+        ],
+        "folded": [
+          28.569967865149806,
+          0.8027417456244684
+        ]
+      },
+      "delta": [
+        1.4329522244338477e-06,
+        -2.9613630769809163e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "d49fe3125c4cdf039d368dbee4865f3b972b78996bedf34b400d501cbf4bca81",
+        "folded": "aedaad51d7e8d0588c8ff2fc622b710e3e986f5c194e540018e0b1f93932efc1"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1
+    },
+    "img_056_SRF_4": {
+      "scores": {
+        "original": [
+          26.093954657863794,
+          0.7158390669428065
+        ],
+        "folded": [
+          26.093962294602417,
+          0.7158397902675592
+        ]
+      },
+      "delta": [
+        7.636738622807115e-06,
+        7.233247526494679e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "32aca4a702fe1294e415c7863ebb04a9f46cb049c2e3c1633a71109c94e41a58",
+        "folded": "6736b8623c9a17210f06faca2c3aa98350b94a4890a9db2e275edf48a5a1e2b7"
+      },
+      "changed_channels": 7,
+      "max_uint8_error": 1
+    },
+    "img_057_SRF_4": {
+      "scores": {
+        "original": [
+          21.67723848491763,
+          0.4553777852040017
+        ],
+        "folded": [
+          21.677237884128424,
+          0.4553781051526034
+        ]
+      },
+      "delta": [
+        -6.007892068282672e-07,
+        3.199486017235742e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "37feeeab9d9ee2064a5a8f60182ec8b2553dc159c1c78357ffce33c81b5a0391",
+        "folded": "857df2d6171f9bd5efc71e43c6cca453c54726ba0307d6ac94c63f8c8ac2ad65"
+      },
+      "changed_channels": 8,
+      "max_uint8_error": 1
+    },
+    "img_058_SRF_4": {
+      "scores": {
+        "original": [
+          27.74460768309041,
+          0.7373166969957461
+        ],
+        "folded": [
+          27.74459868541324,
+          0.7373162678978835
+        ]
+      },
+      "delta": [
+        -8.99767717044142e-06,
+        -4.290978625753894e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "e3f78661b09bc055a9b18caa6c5bc942f2e6e77cfaf58ec06c5bec66be10ed8f",
+        "folded": "e6f80d40829e565005dc327dc41da1ef3a51f2cdbb6ce510205d3b82e70c6ef8"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1
+    },
+    "img_059_SRF_4": {
+      "scores": {
+        "original": [
+          32.11661914580829,
+          0.7965992663521487
+        ],
+        "folded": [
+          32.11661914580829,
+          0.7965992663521487
+        ]
+      },
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "2c0671670c67a2e67b273ccbd1d44257a8b7186a3802952e158678831577d070",
+        "folded": "2c0671670c67a2e67b273ccbd1d44257a8b7186a3802952e158678831577d070"
+      },
+      "changed_channels": 0,
+      "max_uint8_error": 0
+    },
+    "img_060_SRF_4": {
+      "scores": {
+        "original": [
+          31.53410680541303,
+          0.7946815286581796
+        ],
+        "folded": [
+          31.53410680541303,
+          0.7946815286581796
+        ]
+      },
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "2ebbb28ff0490031a4f1d65e22ca10bbd99832c3d98734f11f2ad4801f335c59",
+        "folded": "2ebbb28ff0490031a4f1d65e22ca10bbd99832c3d98734f11f2ad4801f335c59"
+      },
+      "changed_channels": 0,
+      "max_uint8_error": 0
+    },
+    "img_061_SRF_4": {
+      "scores": {
+        "original": [
+          32.00730781201777,
+          0.8213340951571866
+        ],
+        "folded": [
+          32.007310651144984,
+          0.8213342635225339
+        ]
+      },
+      "delta": [
+        2.8391272124395073e-06,
+        1.6836534733055686e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "8927ee64fea44ef20de8f2790f53ce39c56203f1bd790039ddce5e655f9e467e",
+        "folded": "276a9719c84b5389de8533f4081faea795802583ee37c29327a50b1af86bdcde"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1
+    },
+    "img_062_SRF_4": {
+      "scores": {
+        "original": [
+          29.507627139659725,
+          0.7985906887587021
+        ],
+        "folded": [
+          29.507626435485278,
+          0.7985906133034342
+        ]
+      },
+      "delta": [
+        -7.041744467528588e-07,
+        -7.54552679227416e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "01ad0ecb71937b1a8f90da571f037bc37146bed5e3e7c8b65ee9d9d57631aef9",
+        "folded": "c72a015d4301830db86eb1ff9cfe0726afddc2f2a44d876c0c1cf3d20ca3c5b1"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1
+    },
+    "img_063_SRF_4": {
+      "scores": {
+        "original": [
+          35.28898658572076,
+          0.9557416761651392
+        ],
+        "folded": [
+          35.2889915430852,
+          0.9557417133723305
+        ]
+      },
+      "delta": [
+        4.957364446056545e-06,
+        3.720719132793704e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "36d8280913cf1c76a5a924b90bd8d6f40879d454d7dea9bf68402724de2bc239",
+        "folded": "1b14fd3b3a96439fe1aca2598a15afe1c12f98e18d90acf67bdb83263b9c05e3"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_064_SRF_4": {
+      "scores": {
+        "original": [
+          24.637050683618785,
+          0.6875317962215017
+        ],
+        "folded": [
+          24.637049835257088,
+          0.6875317306916482
+        ]
+      },
+      "delta": [
+        -8.48361697336486e-07,
+        -6.552985354346674e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "45398d7eb75c997ec6383dbfddb1d3f4f832db73c13716629ca04d0f8d44b692",
+        "folded": "e3b1fe40c82a685dc10c0c936145d2a7ebc5ddc7fb96c30724de02bc1a911a12"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1
+    },
+    "img_065_SRF_4": {
+      "scores": {
+        "original": [
+          26.273165592597763,
+          0.6331601809078211
+        ],
+        "folded": [
+          26.273165553924947,
+          0.6331600837896904
+        ]
+      },
+      "delta": [
+        -3.867281606062534e-08,
+        -9.711813075963249e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "46e7919206857e4317210c2df2b6682647aa4e671f411267ff7947d1bdbbcc9c",
+        "folded": "d3a3dcf0439dc76dfb7a1842a8dbfcba4f206a05bfb83e3c399349be8a08dfde"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_066_SRF_4": {
+      "scores": {
+        "original": [
+          28.64485083199042,
+          0.8014442834165242
+        ],
+        "folded": [
+          28.64485264609361,
+          0.801444232006462
+        ]
+      },
+      "delta": [
+        1.8141031894458592e-06,
+        -5.141006220732436e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "d3f9ed7f62b7e11a8677e04ccfcb06a1909d46a9d581c2a86bd818a8bd5224f3",
+        "folded": "c41ba52f4b923154ae119abadbf41e01cc7aef5342aef0dbc4310e32c6af9901"
+      },
+      "changed_channels": 7,
+      "max_uint8_error": 1
+    },
+    "img_067_SRF_4": {
+      "scores": {
+        "original": [
+          41.3089533713576,
+          0.9833885161805954
+        ],
+        "folded": [
+          41.308984198335075,
+          0.9833885817869661
+        ]
+      },
+      "delta": [
+        3.082697747203156e-05,
+        6.560637066943542e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "1975011b9fa0940ebcea383be2183a516653bc70ca32235f18a55982300387e9",
+        "folded": "235e8e886553ad692137647954aa893a2f344d7232c193f8d9f1c65c0c9500db"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1
+    },
+    "img_068_SRF_4": {
+      "scores": {
+        "original": [
+          21.491241032271514,
+          0.6098090398301764
+        ],
+        "folded": [
+          21.491242751503364,
+          0.6098091598751029
+        ]
+      },
+      "delta": [
+        1.7192318502168291e-06,
+        1.2004492644379638e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "746671a050b9e8348a7a60510548b0738a52edf0ae3012d6213c977f32efbc19",
+        "folded": "a2908ebd8e795dc8f3b2cfb863e3188bc5136baefd6f29eb1ea308dcba9641d6"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1
+    },
+    "img_069_SRF_4": {
+      "scores": {
+        "original": [
+          23.026800039430704,
+          0.6611977431117142
+        ],
+        "folded": [
+          23.026800209355507,
+          0.6611977056364007
+        ]
+      },
+      "delta": [
+        1.6992480311728286e-07,
+        -3.747531351905309e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "ba71446969b0f565f215167c387b9d870fabc96199699389644a8477825d9a7c",
+        "folded": "ae1672f799dcb8f0071929df86ca58434410927faa3003340974525ac729b776"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1
+    },
+    "img_070_SRF_4": {
+      "scores": {
+        "original": [
+          29.611028339188966,
+          0.8303879086178725
+        ],
+        "folded": [
+          29.611020254245393,
+          0.8303877780659075
+        ]
+      },
+      "delta": [
+        -8.084943573294368e-06,
+        -1.3055196501632338e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "d5d6729d410dcb53a99aae7c0177293dd3fe6881479b0f38892473955dc1e30a",
+        "folded": "90e0772aeac35248a49291bc0a6e76a00dba284bc015818c76f4edda5569fa2e"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1
+    },
+    "img_071_SRF_4": {
+      "scores": {
+        "original": [
+          31.747617036945663,
+          0.8447231760375958
+        ],
+        "folded": [
+          31.747615201565765,
+          0.8447232190669574
+        ]
+      },
+      "delta": [
+        -1.835379897840994e-06,
+        4.3029361518343023e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "0e57ecb2931d2948e159ab654a7a4e957b12fdec0c1dcaa9d93200d07d79cf15",
+        "folded": "3b815486e8956aea65fb37277873af0bed9d058a3222ac35b27aff8b206fe773"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1
+    },
+    "img_072_SRF_4": {
+      "scores": {
+        "original": [
+          25.691768920833432,
+          0.608353025415955
+        ],
+        "folded": [
+          25.69176977809643,
+          0.6083534051392406
+        ]
+      },
+      "delta": [
+        8.572629965897249e-07,
+        3.7972328559288115e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "c7e5a3234371cb4308c88433c15ea90077dec991e9d64a1e8d7fa71afe0e6c49",
+        "folded": "b81c0493343e55e07615fedc4fbec51c6baf6e468e1c91476713020a4cc4d008"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1
+    },
+    "img_073_SRF_4": {
+      "scores": {
+        "original": [
+          27.29561692856209,
+          0.6102647933343545
+        ],
+        "folded": [
+          27.295618114658055,
+          0.6102649940732217
+        ]
+      },
+      "delta": [
+        1.1860959645559888e-06,
+        2.0073886719540468e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "200cf7110386399d3c08f1f742f629a633fc7551a896905749cc93cc4fe267a7",
+        "folded": "aeb3f45c722915af06fdf9af83daccb2f51e6bacb94fbd518bfc145ba484a237"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_074_SRF_4": {
+      "scores": {
+        "original": [
+          26.471281160166853,
+          0.7047061585882989
+        ],
+        "folded": [
+          26.471277335253024,
+          0.7047060680508966
+        ]
+      },
+      "delta": [
+        -3.824913829220122e-06,
+        -9.05374022419636e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "4cdfa46e043a857b6e93a308d6b75dc3911028b63a4ba25b5db8d5c7e996cf8f",
+        "folded": "b1135a8179d2407a6176f6cff1d701b96e6ac7cf4a4373ae37443a187b87a6dd"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1
+    },
+    "img_075_SRF_4": {
+      "scores": {
+        "original": [
+          24.648227980371505,
+          0.720184416046613
+        ],
+        "folded": [
+          24.648225098644566,
+          0.7201844251029166
+        ]
+      },
+      "delta": [
+        -2.88172693885258e-06,
+        9.056303595933457e-09
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "e3a16e1496e4d173a850f9fc690ef176450046e9c6ac512b4a0e09e8b27a2a1d",
+        "folded": "9d269d2d462ecf9707f58e856429c56df751d1b2ec23c89b5c825b61c5cd6854"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_076_SRF_4": {
+      "scores": {
+        "original": [
+          30.85150014021819,
+          0.7943347789883107
+        ],
+        "folded": [
+          30.851497973264692,
+          0.7943346533466771
+        ]
+      },
+      "delta": [
+        -2.1669534966406445e-06,
+        -1.2564163365258452e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "bbe2439e684546a74717d0809ed5f5727fe90c24bc86cd2313f5610f479a7286",
+        "folded": "77a6d70498a36b625225be562f42106b8fd358741fc2d8b62a00d07eab305b4f"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1
+    },
+    "img_077_SRF_4": {
+      "scores": {
+        "original": [
+          23.745025350022445,
+          0.48598717658767243
+        ],
+        "folded": [
+          23.745025772097136,
+          0.4859870019649467
+        ]
+      },
+      "delta": [
+        4.220746916416829e-07,
+        -1.7462272572377202e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "8fab0d4b269f9f16a9215720cbf0b081eae9d42f1b0394b487d8d5f8a967abde",
+        "folded": "d2f42cb76d2163f4770262bdb7c540242c29373acafc146f97323cf9405ebb21"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1
+    },
+    "img_078_SRF_4": {
+      "scores": {
+        "original": [
+          30.275451568936237,
+          0.8270607995597855
+        ],
+        "folded": [
+          30.275461582732405,
+          0.8270617846608646
+        ]
+      },
+      "delta": [
+        1.001379616738518e-05,
+        9.85101079042927e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "7a08a62456cfaa2fb2b86cbee73ca7ec5094f20df7e43f756fda0c9787b4cad3",
+        "folded": "df73c08ff24b316bf0ead608205a5d1537817b031796ecdf5ec6aa33c8cbfd9a"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1
+    },
+    "img_079_SRF_4": {
+      "scores": {
+        "original": [
+          33.75724947236567,
+          0.9569324132945398
+        ],
+        "folded": [
+          33.75724917555891,
+          0.9569323157604809
+        ]
+      },
+      "delta": [
+        -2.968067605024771e-07,
+        -9.753405894041833e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "96b34212c93eb9bfbe6aa35e65ee62698cd39ed68421056b412aa80e6af0f4bc",
+        "folded": "83dc0f005292f0c80d3dc874c82b99d0532a9ac1f02b05d49bff6a7bc9da3fa7"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1
+    },
+    "img_080_SRF_4": {
+      "scores": {
+        "original": [
+          29.866526162324767,
+          0.8237425928692963
+        ],
+        "folded": [
+          29.866525655323866,
+          0.8237426087073556
+        ]
+      },
+      "delta": [
+        -5.070009017060784e-07,
+        1.5838059308492802e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "190eb39e719b47c1ea3503e479464c333058735f3eff40e3743030e0e0936f42",
+        "folded": "7f2fecd8f9d060491b1f92bb31937f44a9e84f0c53edb4820008405c2c119e8d"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1
+    },
+    "img_081_SRF_4": {
+      "scores": {
+        "original": [
+          36.35631188004442,
+          0.9429985194352831
+        ],
+        "folded": [
+          36.356316349279176,
+          0.9429985562284056
+        ]
+      },
+      "delta": [
+        4.4692347529462495e-06,
+        3.679312243765054e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "d3d55c471363820f0e922917122f48410a72745717432544783cca9cd8b6edfa",
+        "folded": "c29c961db4eaa191993e0a97e300d4d60e76bcd5bebc728fde0ab634ec15d4ce"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1
+    },
+    "img_082_SRF_4": {
+      "scores": {
+        "original": [
+          28.790015007526538,
+          0.7268236969248402
+        ],
+        "folded": [
+          28.79001474255077,
+          0.7268237140729811
+        ]
+      },
+      "delta": [
+        -2.6497576754991314e-07,
+        1.7148140907252696e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "0158308cd16606933c093f04ff98bb71ab9fbf3fd1982773357b43c3799b2829",
+        "folded": "2f68e11c60b751bc39729befefb47189b2063e4d2f8e47d761229aa28291acf1"
+      },
+      "changed_channels": 1,
+      "max_uint8_error": 1
+    },
+    "img_083_SRF_4": {
+      "scores": {
+        "original": [
+          22.467024775167616,
+          0.5471566952558132
+        ],
+        "folded": [
+          22.46702658403735,
+          0.5471569781846383
+        ]
+      },
+      "delta": [
+        1.808869733110896e-06,
+        2.829288250350004e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "37d4b7984ab4f1c4bf71e031203e81bd8a66809de664610318432ed5e04154d1",
+        "folded": "729de78419c8b8cf1f6f1786abf79a7c732fde2df495da9fbffda342ce7d48c3"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1
+    },
+    "img_084_SRF_4": {
+      "scores": {
+        "original": [
+          21.33431670940151,
+          0.6321193874962068
+        ],
+        "folded": [
+          21.33431945064509,
+          0.632119421728786
+        ]
+      },
+      "delta": [
+        2.7412435805729274e-06,
+        3.4232579215753844e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "534fb4e3f670da0851302362931fbe0bc2ffdf149698e99be2092e408ac7fb80",
+        "folded": "532e0af67235b6db9be2cf593c5495483d952d6ae400470d401105e537ce6e96"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1
+    },
+    "img_085_SRF_4": {
+      "scores": {
+        "original": [
+          26.160313799983037,
+          0.8150613022622489
+        ],
+        "folded": [
+          26.16031742936236,
+          0.815061618279971
+        ]
+      },
+      "delta": [
+        3.629379325076343e-06,
+        3.1601772210176904e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "8942d0fe917587b4c92c94c2dff9bfea92742039d18a6f2b1f1866c99f73577f",
+        "folded": "f3345265aec34317606b274ceafacfdb9a1ce3a6cb494484a4073d662f2ec6b1"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1
+    },
+    "img_086_SRF_4": {
+      "scores": {
+        "original": [
+          25.30672351946677,
+          0.619919142156485
+        ],
+        "folded": [
+          25.30672404951602,
+          0.6199191172301111
+        ]
+      },
+      "delta": [
+        5.30049248936848e-07,
+        -2.4926373964895276e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "d8eb1ee1e8c45ecfa1244ef4ea878c0d7225d1d3012e080e58d52e0447e06bb5",
+        "folded": "1103d55d886915cc729269fafab6e976991698f75deffddd6863bdc6c07d55a4"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_087_SRF_4": {
+      "scores": {
+        "original": [
+          27.593683644758308,
+          0.7128911893466963
+        ],
+        "folded": [
+          27.593684158852025,
+          0.7128912119884739
+        ]
+      },
+      "delta": [
+        5.140937169301196e-07,
+        2.2641777674969887e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "d4a82b92a0cf8c4af21f842b321216fbc90f07b552241c1a6b33689b8da57950",
+        "folded": "221c8b74864a3c250ab3f4b1a7ebed8ac8ea2f002f4a0bbdca822fcb0afa1c18"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1
+    },
+    "img_088_SRF_4": {
+      "scores": {
+        "original": [
+          31.12817725866613,
+          0.8183690431075284
+        ],
+        "folded": [
+          31.128177145187998,
+          0.8183690972094582
+        ]
+      },
+      "delta": [
+        -1.134781335565549e-07,
+        5.4101929714001074e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "fba73a939cd0a5301e8e206dca147d1763873941d340276d8f359bbffc177126",
+        "folded": "c6126365a2fce10f7f79c1b9f8a30b1021177784f06fd5971862b99dc05cd359"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_089_SRF_4": {
+      "scores": {
+        "original": [
+          27.334434080753162,
+          0.5699611877795411
+        ],
+        "folded": [
+          27.334434080753162,
+          0.5699611877795411
+        ]
+      },
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "4b4a794dc4cb4bf9f3dc87a28455cd89c9dd0e01402ffcafca883c91de7fe42a",
+        "folded": "df92dda4a2341540c7918fd4926a7ce1ea844e32db7771cc29515233387a61f2"
+      },
+      "changed_channels": 1,
+      "max_uint8_error": 1
+    },
+    "img_090_SRF_4": {
+      "scores": {
+        "original": [
+          25.551654365150878,
+          0.6779396509971878
+        ],
+        "folded": [
+          25.551653936803895,
+          0.6779396786831012
+        ]
+      },
+      "delta": [
+        -4.283469827726094e-07,
+        2.768591345070348e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "3b9b6e123ec9f3c04de0ef03b8e8f359f9ca400054ddbc2feb0869431146323f",
+        "folded": "5871293cc4bf7cf41bef5cdf4e705f8b41805da821042dba66f5efb8f1b235ec"
+      },
+      "changed_channels": 8,
+      "max_uint8_error": 1
+    },
+    "img_091_SRF_4": {
+      "scores": {
+        "original": [
+          29.460808829224206,
+          0.7260856997374446
+        ],
+        "folded": [
+          29.46080810346212,
+          0.7260856163517014
+        ]
+      },
+      "delta": [
+        -7.257620850964486e-07,
+        -8.338574319921577e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "3cd60c2f2584dc6be4a276ce7738c9af87f5fee2de948ccdaa55a231242f5ae7",
+        "folded": "ab62a0215a7ac172e0f587dbb4291ec59ba7d2d9c9f8f2b85270ed7707f72ac4"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1
+    },
+    "img_092_SRF_4": {
+      "scores": {
+        "original": [
+          28.37690211134145,
+          0.8053910990385711
+        ],
+        "folded": [
+          28.376901739313304,
+          0.8053911313953731
+        ]
+      },
+      "delta": [
+        -3.7202814695547204e-07,
+        3.2356802015520714e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "69644b2309e557fd029e85b45504afc228562312b5a36abf7bfe4aa97a2ebafd",
+        "folded": "61d14f0537435aa5e87ab450d7c3fca6eee00cc52a566fdf6b02781f2cdb2fd9"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_093_SRF_4": {
+      "scores": {
+        "original": [
+          31.53344816551622,
+          0.884225846048873
+        ],
+        "folded": [
+          31.533442840192375,
+          0.8842256484522073
+        ]
+      },
+      "delta": [
+        -5.325323844118657e-06,
+        -1.97596665696409e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "3a53bdca22be2a52ff07c05976f0dcf587f6f416434cd17acafabb15731dfdd5",
+        "folded": "f557074998caada254bf4aca61847b38749ac65c8e5c8bc23f6f491c73daeb58"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_094_SRF_4": {
+      "scores": {
+        "original": [
+          26.51781609781044,
+          0.7390891474129759
+        ],
+        "folded": [
+          26.51781386124182,
+          0.7390891363993871
+        ]
+      },
+      "delta": [
+        -2.2365686191960776e-06,
+        -1.1013588818720166e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "57b77e34ce0228bc911e15997ff976a127534decb9f64bd93a598138338efddc",
+        "folded": "69f7dbbc4c3d7f80d2201a54854cb36166357e1ada82b1e7bfb6f7d7bb9c404d"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1
+    },
+    "img_095_SRF_4": {
+      "scores": {
+        "original": [
+          29.06519100372382,
+          0.8715261265915303
+        ],
+        "folded": [
+          29.065180438319057,
+          0.8715261824482642
+        ]
+      },
+      "delta": [
+        -1.0565404764406594e-05,
+        5.585673390484658e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "29776943b74fadb873630c73c433d57e594b88db69f1dd931741c8b211ba8b36",
+        "folded": "3c457bdccfdc87b3853b10ca8444e68a7ee83a05b863f4d86ff7bef366ca004c"
+      },
+      "changed_channels": 7,
+      "max_uint8_error": 1
+    },
+    "img_096_SRF_4": {
+      "scores": {
+        "original": [
+          22.089620633436468,
+          0.34182468608536243
+        ],
+        "folded": [
+          22.089620402532,
+          0.3418246174218787
+        ]
+      },
+      "delta": [
+        -2.3090446887863436e-07,
+        -6.866348373213427e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "7c1f5eac7deddfb93e4b3f3767ce1b538334d2cf44d77b719b7dbeb3e0d3591b",
+        "folded": "eea62623a0ed5eda4d32939c6eecf3fe4c45ea43a57b463c3ac079448dc10844"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_097_SRF_4": {
+      "scores": {
+        "original": [
+          27.140111058799636,
+          0.5694877551969838
+        ],
+        "folded": [
+          27.140120841221197,
+          0.5694883104595208
+        ]
+      },
+      "delta": [
+        9.782421560800003e-06,
+        5.552625369498188e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "13bf1ab66d2ebac9897fdf6a6c05f37d923a6a602a7b9e13d47c2ce5666a8556",
+        "folded": "102f2474800e31ffa3fb725bf74f773db618e35a81d953b153061b9295c0f71b"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1
+    },
+    "img_098_SRF_4": {
+      "scores": {
+        "original": [
+          26.714537181602434,
+          0.7893451181310884
+        ],
+        "folded": [
+          26.714536190001787,
+          0.7893450232877949
+        ]
+      },
+      "delta": [
+        -9.916006469268268e-07,
+        -9.484329355213816e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "f0c8e3fbe3673594137267397436f284f6522529323b7e5ff908a168c3abf653",
+        "folded": "1f2f57a615314bbbaa3e42f742450d54df5d37b9058ef7587a36f93b0c720e47"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1
+    },
+    "img_099_SRF_4": {
+      "scores": {
+        "original": [
+          27.22439284059267,
+          0.7492988882924468
+        ],
+        "folded": [
+          27.22438788153066,
+          0.749297930820189
+        ]
+      },
+      "delta": [
+        -4.9590620108119765e-06,
+        -9.574722578120642e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "ce277930c30ffa2c0b7f7ef9e7b43fd9e31b56fac38d322cfb5aa0918ba16575",
+        "folded": "e8ec69e6185f999901e94c8ddf84bc04e3bc7a15c84ee24ce2694c06109aea2f"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1
+    },
+    "img_100_SRF_4": {
+      "scores": {
+        "original": [
+          25.73424920007108,
+          0.7510572767748799
+        ],
+        "folded": [
+          25.734260516062445,
+          0.7510574292195944
+        ]
+      },
+      "delta": [
+        1.1315991365279388e-05,
+        1.5244471451847375e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "10ffdfe7854c3644988b815ca64961d7dece158a50fd3cfc300d9d18a67fd9ee",
+        "folded": "65773654379752f408e958c16f5aeb60bfc57dbd95330ffb3f886fb57521743f"
+      },
+      "changed_channels": 8,
+      "max_uint8_error": 1
+    }
+  }
+}

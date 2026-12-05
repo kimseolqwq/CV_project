@@ -1,0 +1,715 @@
+{
+  "device": "CPU",
+  "attention": "explicit",
+  "mindspore": "2.11.0",
+  "lr_hw": [
+    95,
+    93
+  ],
+  "code_sha256": "0822dba9c1c7c82274192431155e7d726c3f66711a7792c87893147978eddf20",
+  "locked_code_sha256": "e17a408b0d8e8d27f9c24b82438caf73a4d493863278da102bbc836a203e4314",
+  "weights": {
+    "teacher-folded.ckpt": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+    "upsample-interior.npz": "e29468442a97c2cf7a3faca9d34204398a61933ba370176fd83ebd6161459538"
+  },
+  "rows": {
+    "0813": {
+      "lr_box_xyxy": [
+        208,
+        135,
+        301,
+        230
+      ],
+      "scores": {
+        "single": {
+          "psnr_ssim": [
+            28.391914437923397,
+            0.8333511241935958
+          ],
+          "correction_l2": 0.0,
+          "correction_cosine_to_same_canvas": null,
+          "float_y_oracle_alpha_0_1": 0.0,
+          "float_y_oracle_delta_psnr": 0.0
+        },
+        "group_early_mix": {
+          "psnr_ssim": [
+            28.37447838168876,
+            0.8327815226441132
+          ],
+          "correction_l2": 0.9709500074386597,
+          "correction_cosine_to_same_canvas": 0.03731165587723704,
+          "float_y_oracle_alpha_0_1": 0.09877574728895754,
+          "float_y_oracle_delta_psnr": 0.0002037571033750231
+        },
+        "decode_replay": {
+          "psnr_ssim": [
+            27.05306717891218,
+            0.788195771096799
+          ],
+          "correction_l2": 8.5992431640625,
+          "correction_cosine_to_same_canvas": 0.0158950510796196,
+          "float_y_oracle_alpha_0_1": 0.01834236957255779,
+          "float_y_oracle_delta_psnr": 0.000551147150092314
+        },
+        "group_replay": {
+          "psnr_ssim": [
+            27.09207039991555,
+            0.7899254276768825
+          ],
+          "correction_l2": 8.467937469482422,
+          "correction_cosine_to_same_canvas": 0.01648236088538577,
+          "float_y_oracle_alpha_0_1": 0.020320062325473634,
+          "float_y_oracle_delta_psnr": 0.0006559140176241059
+        },
+        "same_canvas": {
+          "psnr_ssim": [
+            28.416222929842153,
+            0.8340919485416317
+          ],
+          "correction_l2": 0.9816403388977051,
+          "correction_cosine_to_same_canvas": 0.9999999866237559,
+          "float_y_oracle_alpha_0_1": 1.0,
+          "float_y_oracle_delta_psnr": 0.0244796792287737
+        },
+        "phase_only": {
+          "psnr_ssim": [
+            28.402443377829186,
+            0.833943838857538
+          ],
+          "correction_l2": 1.0642969608306885,
+          "correction_cosine_to_same_canvas": 0.13642854902981746,
+          "float_y_oracle_alpha_0_1": 0.7130626890417158,
+          "float_y_oracle_delta_psnr": 0.012776990639805905
+        },
+        "phase_and_rotation": {
+          "psnr_ssim": [
+            28.426979575424323,
+            0.8342970644678371
+          ],
+          "correction_l2": 1.3020795583724976,
+          "correction_cosine_to_same_canvas": 0.6207127842801683,
+          "float_y_oracle_alpha_0_1": 0.9675659396664387,
+          "float_y_oracle_delta_psnr": 0.03530272338337204
+        }
+      }
+    },
+    "0825": {
+      "lr_box_xyxy": [
+        208,
+        122,
+        301,
+        217
+      ],
+      "scores": {
+        "single": {
+          "psnr_ssim": [
+            25.858867427265047,
+            0.8254900586894591
+          ],
+          "correction_l2": 0.0,
+          "correction_cosine_to_same_canvas": null,
+          "float_y_oracle_alpha_0_1": 0.0,
+          "float_y_oracle_delta_psnr": 0.0
+        },
+        "group_early_mix": {
+          "psnr_ssim": [
+            25.80916109741592,
+            0.8245667049694984
+          ],
+          "correction_l2": 1.633866310119629,
+          "correction_cosine_to_same_canvas": 0.12350780744298404,
+          "float_y_oracle_alpha_0_1": 0.0,
+          "float_y_oracle_delta_psnr": 0.0
+        },
+        "decode_replay": {
+          "psnr_ssim": [
+            24.19937331460919,
+            0.7562538742399344
+          ],
+          "correction_l2": 13.497282981872559,
+          "correction_cosine_to_same_canvas": 0.10889846325343633,
+          "float_y_oracle_alpha_0_1": 0.04060886409634482,
+          "float_y_oracle_delta_psnr": 0.003715578499938068
+        },
+        "group_replay": {
+          "psnr_ssim": [
+            24.202150418493808,
+            0.7571778259424182
+          ],
+          "correction_l2": 13.472681045532227,
+          "correction_cosine_to_same_canvas": 0.11015384990998271,
+          "float_y_oracle_alpha_0_1": 0.04039036985475118,
+          "float_y_oracle_delta_psnr": 0.0036622912572305483
+        },
+        "same_canvas": {
+          "psnr_ssim": [
+            25.902350636418102,
+            0.826228232308142
+          ],
+          "correction_l2": 1.7660913467407227,
+          "correction_cosine_to_same_canvas": 0.9999999971584475,
+          "float_y_oracle_alpha_0_1": 1.0,
+          "float_y_oracle_delta_psnr": 0.04375099307019556
+        },
+        "phase_only": {
+          "psnr_ssim": [
+            25.916431837018802,
+            0.8264041575553106
+          ],
+          "correction_l2": 1.7671276330947876,
+          "correction_cosine_to_same_canvas": 0.13026164961985706,
+          "float_y_oracle_alpha_0_1": 1.0,
+          "float_y_oracle_delta_psnr": 0.057121735259304356
+        },
+        "phase_and_rotation": {
+          "psnr_ssim": [
+            25.900795988783894,
+            0.8262109852423234
+          ],
+          "correction_l2": 2.1235265731811523,
+          "correction_cosine_to_same_canvas": 0.6021220222229082,
+          "float_y_oracle_alpha_0_1": 0.8719034473892591,
+          "float_y_oracle_delta_psnr": 0.04258788724128465
+        }
+      }
+    },
+    "0837": {
+      "lr_box_xyxy": [
+        208,
+        122,
+        301,
+        217
+      ],
+      "scores": {
+        "single": {
+          "psnr_ssim": [
+            28.089693306900113,
+            0.8580467505065967
+          ],
+          "correction_l2": 0.0,
+          "correction_cosine_to_same_canvas": null,
+          "float_y_oracle_alpha_0_1": 0.0,
+          "float_y_oracle_delta_psnr": 0.0
+        },
+        "group_early_mix": {
+          "psnr_ssim": [
+            28.036607244190744,
+            0.8552897266094736
+          ],
+          "correction_l2": 1.888975977897644,
+          "correction_cosine_to_same_canvas": 0.06619185229884163,
+          "float_y_oracle_alpha_0_1": 0.13324961486988207,
+          "float_y_oracle_delta_psnr": 0.001309448068631714
+        },
+        "decode_replay": {
+          "psnr_ssim": [
+            26.32435787324411,
+            0.7892862345540212
+          ],
+          "correction_l2": 10.410112380981445,
+          "correction_cosine_to_same_canvas": 0.054794338368375696,
+          "float_y_oracle_alpha_0_1": 0.012178169282411886,
+          "float_y_oracle_delta_psnr": 0.0003321453285444959
+        },
+        "group_replay": {
+          "psnr_ssim": [
+            26.35005448715143,
+            0.7906729792253394
+          ],
+          "correction_l2": 10.356863021850586,
+          "correction_cosine_to_same_canvas": 0.055604646926012385,
+          "float_y_oracle_alpha_0_1": 0.015799442973044253,
+          "float_y_oracle_delta_psnr": 0.0005533559326388016
+        },
+        "same_canvas": {
+          "psnr_ssim": [
+            28.13819695390617,
+            0.8593356017533653
+          ],
+          "correction_l2": 1.5145559310913086,
+          "correction_cosine_to_same_canvas": 0.999999930496924,
+          "float_y_oracle_alpha_0_1": 1.0,
+          "float_y_oracle_delta_psnr": 0.04817040356366617
+        },
+        "phase_only": {
+          "psnr_ssim": [
+            28.104818428632207,
+            0.8578337138664204
+          ],
+          "correction_l2": 1.5845853090286255,
+          "correction_cosine_to_same_canvas": 0.1728763206627192,
+          "float_y_oracle_alpha_0_1": 0.6431760276620144,
+          "float_y_oracle_delta_psnr": 0.02151814129701929
+        },
+        "phase_and_rotation": {
+          "psnr_ssim": [
+            28.12595257877534,
+            0.8586826363497814
+          ],
+          "correction_l2": 1.8824198246002197,
+          "correction_cosine_to_same_canvas": 0.6006379618181579,
+          "float_y_oracle_alpha_0_1": 0.7458755121925775,
+          "float_y_oracle_delta_psnr": 0.04093054308328212
+        }
+      }
+    },
+    "0849": {
+      "lr_box_xyxy": [
+        208,
+        122,
+        301,
+        217
+      ],
+      "scores": {
+        "single": {
+          "psnr_ssim": [
+            24.33257297611041,
+            0.82303575047266
+          ],
+          "correction_l2": 0.0,
+          "correction_cosine_to_same_canvas": null,
+          "float_y_oracle_alpha_0_1": 0.0,
+          "float_y_oracle_delta_psnr": 0.0
+        },
+        "group_early_mix": {
+          "psnr_ssim": [
+            24.32061128233725,
+            0.8215729541551793
+          ],
+          "correction_l2": 1.8516254425048828,
+          "correction_cosine_to_same_canvas": 0.15726411786177102,
+          "float_y_oracle_alpha_0_1": 0.2990548730649057,
+          "float_y_oracle_delta_psnr": 0.0026677774532744454
+        },
+        "decode_replay": {
+          "psnr_ssim": [
+            22.83732183073503,
+            0.7388566868503602
+          ],
+          "correction_l2": 14.775580406188965,
+          "correction_cosine_to_same_canvas": 0.11561735374240102,
+          "float_y_oracle_alpha_0_1": 0.02366160486957133,
+          "float_y_oracle_delta_psnr": 0.0010632583895051925
+        },
+        "group_replay": {
+          "psnr_ssim": [
+            22.837226559628302,
+            0.7396075468867457
+          ],
+          "correction_l2": 14.752124786376953,
+          "correction_cosine_to_same_canvas": 0.11433939486713267,
+          "float_y_oracle_alpha_0_1": 0.022703531603245806,
+          "float_y_oracle_delta_psnr": 0.0009757824175588978
+        },
+        "same_canvas": {
+          "psnr_ssim": [
+            24.366174446529328,
+            0.8242666273368926
+          ],
+          "correction_l2": 2.1249334812164307,
+          "correction_cosine_to_same_canvas": 1.00000009142336,
+          "float_y_oracle_alpha_0_1": 0.9276409329632143,
+          "float_y_oracle_delta_psnr": 0.033927666136821764
+        },
+        "phase_only": {
+          "psnr_ssim": [
+            24.379405360755527,
+            0.824150378892122
+          ],
+          "correction_l2": 2.027451992034912,
+          "correction_cosine_to_same_canvas": 0.21666799928622366,
+          "float_y_oracle_alpha_0_1": 1.0,
+          "float_y_oracle_delta_psnr": 0.04716593771443817
+        },
+        "phase_and_rotation": {
+          "psnr_ssim": [
+            24.391380641563213,
+            0.8249257474360212
+          ],
+          "correction_l2": 2.5960047245025635,
+          "correction_cosine_to_same_canvas": 0.6633598603023727,
+          "float_y_oracle_alpha_0_1": 1.0,
+          "float_y_oracle_delta_psnr": 0.05934284732003274
+        }
+      }
+    },
+    "0861": {
+      "lr_box_xyxy": [
+        208,
+        122,
+        301,
+        217
+      ],
+      "scores": {
+        "single": {
+          "psnr_ssim": [
+            23.83373475522335,
+            0.7520156951867935
+          ],
+          "correction_l2": 0.0,
+          "correction_cosine_to_same_canvas": null,
+          "float_y_oracle_alpha_0_1": 0.0,
+          "float_y_oracle_delta_psnr": 0.0
+        },
+        "group_early_mix": {
+          "psnr_ssim": [
+            23.83288286973366,
+            0.750061397030345
+          ],
+          "correction_l2": 2.08964204788208,
+          "correction_cosine_to_same_canvas": 0.17840766463789184,
+          "float_y_oracle_alpha_0_1": 0.4894759031468241,
+          "float_y_oracle_delta_psnr": 0.008119862049816507
+        },
+        "decode_replay": {
+          "psnr_ssim": [
+            22.76094015945144,
+            0.6748857131104764
+          ],
+          "correction_l2": 14.599377632141113,
+          "correction_cosine_to_same_canvas": 0.12000390825483281,
+          "float_y_oracle_alpha_0_1": 0.12315355580783498,
+          "float_y_oracle_delta_psnr": 0.025139409836540248
+        },
+        "group_replay": {
+          "psnr_ssim": [
+            22.724148682319854,
+            0.6736476782122248
+          ],
+          "correction_l2": 14.842477798461914,
+          "correction_cosine_to_same_canvas": 0.11790807972561572,
+          "float_y_oracle_alpha_0_1": 0.1221116493861175,
+          "float_y_oracle_delta_psnr": 0.025546994335306075
+        },
+        "same_canvas": {
+          "psnr_ssim": [
+            23.913967701928854,
+            0.7555513389734781
+          ],
+          "correction_l2": 2.759727716445923,
+          "correction_cosine_to_same_canvas": 1.0000000500698083,
+          "float_y_oracle_alpha_0_1": 1.0,
+          "float_y_oracle_delta_psnr": 0.08029453035027098
+        },
+        "phase_only": {
+          "psnr_ssim": [
+            23.91553499752898,
+            0.7557887793840823
+          ],
+          "correction_l2": 2.820152759552002,
+          "correction_cosine_to_same_canvas": 0.2766277588622918,
+          "float_y_oracle_alpha_0_1": 1.0,
+          "float_y_oracle_delta_psnr": 0.08152674766566376
+        },
+        "phase_and_rotation": {
+          "psnr_ssim": [
+            23.943590622959967,
+            0.7561921586587431
+          ],
+          "correction_l2": 3.456827163696289,
+          "correction_cosine_to_same_canvas": 0.6402277564853275,
+          "float_y_oracle_alpha_0_1": 1.0,
+          "float_y_oracle_delta_psnr": 0.10952166765155298
+        }
+      }
+    },
+    "0873": {
+      "lr_box_xyxy": [
+        208,
+        122,
+        301,
+        217
+      ],
+      "scores": {
+        "single": {
+          "psnr_ssim": [
+            24.402394634138144,
+            0.6979236812595935
+          ],
+          "correction_l2": 0.0,
+          "correction_cosine_to_same_canvas": null,
+          "float_y_oracle_alpha_0_1": 0.0,
+          "float_y_oracle_delta_psnr": 0.0
+        },
+        "group_early_mix": {
+          "psnr_ssim": [
+            24.398900384069265,
+            0.696617598741445
+          ],
+          "correction_l2": 1.469325065612793,
+          "correction_cosine_to_same_canvas": 0.09872800924024543,
+          "float_y_oracle_alpha_0_1": 0.3936662268551826,
+          "float_y_oracle_delta_psnr": 0.0029583026786463517
+        },
+        "decode_replay": {
+          "psnr_ssim": [
+            23.526954292760358,
+            0.6309756923962349
+          ],
+          "correction_l2": 10.982606887817383,
+          "correction_cosine_to_same_canvas": 0.09311130542227748,
+          "float_y_oracle_alpha_0_1": 0.044515277302745564,
+          "float_y_oracle_delta_psnr": 0.002113183811618406
+        },
+        "group_replay": {
+          "psnr_ssim": [
+            23.50833903431316,
+            0.6315464552261986
+          ],
+          "correction_l2": 11.118424415588379,
+          "correction_cosine_to_same_canvas": 0.09416184711046655,
+          "float_y_oracle_alpha_0_1": 0.04509453033476202,
+          "float_y_oracle_delta_psnr": 0.002222529615282467
+        },
+        "same_canvas": {
+          "psnr_ssim": [
+            24.46155696112147,
+            0.7008519471933454
+          ],
+          "correction_l2": 1.9050344228744507,
+          "correction_cosine_to_same_canvas": 1.0000000547655923,
+          "float_y_oracle_alpha_0_1": 1.0,
+          "float_y_oracle_delta_psnr": 0.05945218855625724
+        },
+        "phase_only": {
+          "psnr_ssim": [
+            24.44853583245695,
+            0.7002297805099071
+          ],
+          "correction_l2": 1.8691937923431396,
+          "correction_cosine_to_same_canvas": 0.2340203717144818,
+          "float_y_oracle_alpha_0_1": 1.0,
+          "float_y_oracle_delta_psnr": 0.04639859116444864
+        },
+        "phase_and_rotation": {
+          "psnr_ssim": [
+            24.49248312800725,
+            0.7022304092845906
+          ],
+          "correction_l2": 2.3065342903137207,
+          "correction_cosine_to_same_canvas": 0.6738687388208183,
+          "float_y_oracle_alpha_0_1": 1.0,
+          "float_y_oracle_delta_psnr": 0.09029949036708577
+        }
+      }
+    },
+    "0885": {
+      "lr_box_xyxy": [
+        208,
+        122,
+        301,
+        217
+      ],
+      "scores": {
+        "single": {
+          "psnr_ssim": [
+            24.056346252827137,
+            0.6312280278702016
+          ],
+          "correction_l2": 0.0,
+          "correction_cosine_to_same_canvas": null,
+          "float_y_oracle_alpha_0_1": 0.0,
+          "float_y_oracle_delta_psnr": 0.0
+        },
+        "group_early_mix": {
+          "psnr_ssim": [
+            24.03017379703619,
+            0.6273977163688519
+          ],
+          "correction_l2": 1.5992414951324463,
+          "correction_cosine_to_same_canvas": 0.05192310121837143,
+          "float_y_oracle_alpha_0_1": 0.0,
+          "float_y_oracle_delta_psnr": 0.0
+        },
+        "decode_replay": {
+          "psnr_ssim": [
+            23.190568669334326,
+            0.557546576744438
+          ],
+          "correction_l2": 11.01716136932373,
+          "correction_cosine_to_same_canvas": 0.055902319445073866,
+          "float_y_oracle_alpha_0_1": 0.016457022634502334,
+          "float_y_oracle_delta_psnr": 0.0002683391533082328
+        },
+        "group_replay": {
+          "psnr_ssim": [
+            23.168955263823644,
+            0.5561990867510526
+          ],
+          "correction_l2": 11.163717269897461,
+          "correction_cosine_to_same_canvas": 0.056907267936917035,
+          "float_y_oracle_alpha_0_1": 0.015957188148634276,
+          "float_y_oracle_delta_psnr": 0.00025904307386506357
+        },
+        "same_canvas": {
+          "psnr_ssim": [
+            24.10599495626817,
+            0.633315275258313
+          ],
+          "correction_l2": 1.698659896850586,
+          "correction_cosine_to_same_canvas": 0.9999999692250551,
+          "float_y_oracle_alpha_0_1": 1.0,
+          "float_y_oracle_delta_psnr": 0.04956526516364253
+        },
+        "phase_only": {
+          "psnr_ssim": [
+            24.069920925137268,
+            0.6314488162551355
+          ],
+          "correction_l2": 1.6246181726455688,
+          "correction_cosine_to_same_canvas": 0.21820311085898017,
+          "float_y_oracle_alpha_0_1": 0.8125019694726774,
+          "float_y_oracle_delta_psnr": 0.014245974994023403
+        },
+        "phase_and_rotation": {
+          "psnr_ssim": [
+            24.101531858796633,
+            0.6337252117358314
+          ],
+          "correction_l2": 2.1005210876464844,
+          "correction_cosine_to_same_canvas": 0.5926907906609022,
+          "float_y_oracle_alpha_0_1": 1.0,
+          "float_y_oracle_delta_psnr": 0.045057946482377965
+        }
+      }
+    },
+    "0897": {
+      "lr_box_xyxy": [
+        208,
+        123,
+        301,
+        218
+      ],
+      "scores": {
+        "single": {
+          "psnr_ssim": [
+            23.281118628211324,
+            0.7385508813664771
+          ],
+          "correction_l2": 0.0,
+          "correction_cosine_to_same_canvas": null,
+          "float_y_oracle_alpha_0_1": 0.0,
+          "float_y_oracle_delta_psnr": 0.0
+        },
+        "group_early_mix": {
+          "psnr_ssim": [
+            23.280513400305654,
+            0.7379084785821715
+          ],
+          "correction_l2": 1.1614062786102295,
+          "correction_cosine_to_same_canvas": 0.10760256187647861,
+          "float_y_oracle_alpha_0_1": 0.46080608516699284,
+          "float_y_oracle_delta_psnr": 0.001956083523911945
+        },
+        "decode_replay": {
+          "psnr_ssim": [
+            22.534254399911756,
+            0.6801146128368125
+          ],
+          "correction_l2": 11.444153785705566,
+          "correction_cosine_to_same_canvas": 0.1288151829832664,
+          "float_y_oracle_alpha_0_1": 0.03452837264171984,
+          "float_y_oracle_delta_psnr": 0.001066246769027737
+        },
+        "group_replay": {
+          "psnr_ssim": [
+            22.541500134666638,
+            0.6807648440517057
+          ],
+          "correction_l2": 11.392351150512695,
+          "correction_cosine_to_same_canvas": 0.1307381810557761,
+          "float_y_oracle_alpha_0_1": 0.03568691238188285,
+          "float_y_oracle_delta_psnr": 0.0011287199411836374
+        },
+        "same_canvas": {
+          "psnr_ssim": [
+            23.288546576334284,
+            0.7387992450467464
+          ],
+          "correction_l2": 1.4625778198242188,
+          "correction_cosine_to_same_canvas": 1.000000023918341,
+          "float_y_oracle_alpha_0_1": 0.7559888659060617,
+          "float_y_oracle_delta_psnr": 0.008355482401595482
+        },
+        "phase_only": {
+          "psnr_ssim": [
+            23.294709844746958,
+            0.7391306139097383
+          ],
+          "correction_l2": 1.4988765716552734,
+          "correction_cosine_to_same_canvas": 0.17984103388033298,
+          "float_y_oracle_alpha_0_1": 0.9402002545025351,
+          "float_y_oracle_delta_psnr": 0.013581150730482931
+        },
+        "phase_and_rotation": {
+          "psnr_ssim": [
+            23.29390480685359,
+            0.7390278225560396
+          ],
+          "correction_l2": 1.9213743209838867,
+          "correction_cosine_to_same_canvas": 0.628802312033467,
+          "float_y_oracle_alpha_0_1": 0.7587770640285258,
+          "float_y_oracle_delta_psnr": 0.014536643067406976
+        }
+      }
+    }
+  },
+  "summary": {
+    "single": {
+      "mean_delta_psnr_ssim": [
+        0.0,
+        0.0
+      ],
+      "psnr_wins": 0,
+      "mean_float_y_oracle_delta_psnr": 0.0
+    },
+    "group_early_mix": {
+      "mean_delta_psnr_ssim": [
+        -0.020414245227684535,
+        -0.0016807338055374321
+      ],
+      "psnr_wins": 0,
+      "mean_float_y_oracle_delta_psnr": 0.0021519038597069984
+    },
+    "decode_replay": {
+      "mean_delta_psnr_ssim": [
+        -1.2274755874550665,
+        -0.06794085096453759
+      ],
+      "psnr_wins": 0,
+      "mean_float_y_oracle_delta_psnr": 0.004281163617321837
+    },
+    "group_replay": {
+      "mean_delta_psnr_ssim": [
+        -1.2277746797858171,
+        -0.06751251569660123
+      ],
+      "psnr_wins": 0,
+      "mean_float_y_oracle_delta_psnr": 0.0043755788238361995
+    },
+    "same_canvas": {
+      "mean_delta_psnr_ssim": [
+        0.043296092968701405,
+        0.0015997808583171763
+      ],
+      "psnr_wins": 8,
+      "mean_float_y_oracle_delta_psnr": 0.043499526058902935
+    },
+    "phase_only": {
+      "mean_delta_psnr_ssim": [
+        0.03564477318836978,
+        0.0011610137106096152
+      ],
+      "psnr_wins": 8,
+      "mean_float_y_oracle_delta_psnr": 0.0367919086831483
+    },
+    "phase_and_rotation": {
+      "mean_delta_psnr_ssim": [
+        0.05374709782066134,
+        0.001956258273223821
+      ],
+      "psnr_wins": 8,
+      "mean_float_y_oracle_delta_psnr": 0.0546974685745494
+    }
+  }
+}

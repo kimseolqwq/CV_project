@@ -1,0 +1,83 @@
+{
+  "device": "CPU",
+  "mindspore": "2.11.0",
+  "checkpoint_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+  "coefficients_sha256": "e29468442a97c2cf7a3faca9d34204398a61933ba370176fd83ebd6161459538",
+  "rows": [
+    {
+      "id": "0810",
+      "lr_hw": [
+        13,
+        15
+      ],
+      "float_peak": 0.0,
+      "changed": 0,
+      "channels": 9360,
+      "max_uint8_error": 0,
+      "base": [
+        22.54876081995952,
+        0.5062068631995664
+      ],
+      "candidate": [
+        22.54876081995952,
+        0.5062068631995664
+      ]
+    },
+    {
+      "id": "0846",
+      "lr_hw": [
+        62,
+        93
+      ],
+      "float_peak": 8.940696716308594e-07,
+      "changed": 8,
+      "channels": 276768,
+      "max_uint8_error": 1,
+      "base": [
+        26.35198117450502,
+        0.8598004490897941
+      ],
+      "candidate": [
+        26.351982545008813,
+        0.8598012507745778
+      ]
+    },
+    {
+      "id": "0898",
+      "lr_hw": [
+        79,
+        111
+      ],
+      "float_peak": 9.5367431640625e-07,
+      "changed": 8,
+      "channels": 420912,
+      "max_uint8_error": 1,
+      "base": [
+        30.688491794472796,
+        0.9061070478033308
+      ],
+      "candidate": [
+        30.688488997414467,
+        0.906106883559523
+      ]
+    }
+  ],
+  "parameters": {
+    "folded": 23488191,
+    "polyphase": 23565039
+  },
+  "profile_64": {
+    "parameters": 23565039,
+    "mac": {
+      "convolution": 2698739712,
+      "linear": 91721564160,
+      "attention_qk_and_av": 30702305280
+    },
+    "calls": {
+      "convolution": 16,
+      "linear": 300,
+      "attention_qk_and_av": 60
+    },
+    "total_mac": 125122609152
+  }
+}

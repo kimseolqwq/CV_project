@@ -1,0 +1,210 @@
+{
+  "dataset": "Set14 x4, complete images, CPU",
+  "metrics": [
+    "PSNR-Y dB",
+    "SSIM-Y"
+  ],
+  "original_sha256": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+  "folded_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+  "mean": {
+    "original": [
+      29.57982667356384,
+      0.8008818633898469
+    ],
+    "folded": [
+      29.579830255512118,
+      0.8008819308441293
+    ]
+  },
+  "mean_delta": [
+    3.581948277542324e-06,
+    6.745428238197348e-08
+  ],
+  "changed_channels": 110,
+  "total_channels": 9653040,
+  "max_uint8_error": 1,
+  "rows": {
+    "img_001": {
+      "original": [
+        23.285171716733757,
+        0.5588437262647626
+      ],
+      "folded": [
+        23.285169786048655,
+        0.5588436994585236
+      ],
+      "changed_channels": 8,
+      "total_channels": 720000,
+      "max_uint8_error": 1
+    },
+    "img_002": {
+      "original": [
+        27.136651175205305,
+        0.7908439709357546
+      ],
+      "folded": [
+        27.136653614061686,
+        0.7908441042026988
+      ],
+      "changed_channels": 14,
+      "total_channels": 1244160,
+      "max_uint8_error": 1
+    },
+    "img_003": {
+      "original": [
+        25.738003759756538,
+        0.6573737641321491
+      ],
+      "folded": [
+        25.73800934094477,
+        0.6573741600150069
+      ],
+      "changed_channels": 7,
+      "total_channels": 786432,
+      "max_uint8_error": 1
+    },
+    "img_004": {
+      "original": [
+        26.81976986968101,
+        0.5915678304827859
+      ],
+      "folded": [
+        26.819770582961038,
+        0.5915679467372347
+      ],
+      "changed_channels": 1,
+      "total_channels": 304128,
+      "max_uint8_error": 1
+    },
+    "img_005": {
+      "original": [
+        24.19478596320309,
+        0.7686394824972834
+      ],
+      "folded": [
+        24.194786195988524,
+        0.7686394342273792
+      ],
+      "changed_channels": 5,
+      "total_channels": 267840,
+      "max_uint8_error": 1
+    },
+    "img_006": {
+      "original": [
+        33.17800649490911,
+        0.8025539820388509
+      ],
+      "folded": [
+        33.17802362992603,
+        0.8025547446898679
+      ],
+      "changed_channels": 3,
+      "total_channels": 228528,
+      "max_uint8_error": 1
+    },
+    "img_007": {
+      "original": [
+        29.363609779374862,
+        0.8445995546835269
+      ],
+      "folded": [
+        29.363610895989392,
+        0.8445995655412358
+      ],
+      "changed_channels": 5,
+      "total_channels": 540000,
+      "max_uint8_error": 1
+    },
+    "img_008": {
+      "original": [
+        34.670963128339956,
+        0.9376336249947615
+      ],
+      "folded": [
+        34.67095816372455,
+        0.9376333688002431
+      ],
+      "changed_channels": 1,
+      "total_channels": 304128,
+      "max_uint8_error": 1
+    },
+    "img_009": {
+      "original": [
+        33.39837311305881,
+        0.8757682158776747
+      ],
+      "folded": [
+        33.398392121663974,
+        0.8757685049598095
+      ],
+      "changed_channels": 7,
+      "total_channels": 786432,
+      "max_uint8_error": 1
+    },
+    "img_010": {
+      "original": [
+        27.709982311331135,
+        0.7613791174401647
+      ],
+      "folded": [
+        27.709981305037218,
+        0.7613790140918586
+      ],
+      "changed_channels": 6,
+      "total_channels": 786432,
+      "max_uint8_error": 1
+    },
+    "img_011": {
+      "original": [
+        34.957689308016484,
+        0.956297893268185
+      ],
+      "folded": [
+        34.957697086669164,
+        0.9562979527712461
+      ],
+      "changed_channels": 22,
+      "total_channels": 1179648,
+      "max_uint8_error": 1
+    },
+    "img_012": {
+      "original": [
+        34.861112355066666,
+        0.8862208561315423
+      ],
+      "folded": [
+        34.86110488958126,
+        0.8862205493536693
+      ],
+      "changed_channels": 9,
+      "total_channels": 786432,
+      "max_uint8_error": 1
+    },
+    "img_013": {
+      "original": [
+        29.988156389231598,
+        0.9773850745365872
+      ],
+      "folded": [
+        29.988162334919398,
+        0.9773850915860757
+      ],
+      "changed_channels": 13,
+      "total_channels": 1039104,
+      "max_uint8_error": 1
+    },
+    "img_014": {
+      "original": [
+        28.815298065985438,
+        0.8032389941738255
+      ],
+      "folded": [
+        28.815303629653943,
+        0.8032388953829607
+      ],
+      "changed_channels": 9,
+      "total_channels": 679776,
+      "max_uint8_error": 1
+    }
+  }
+}

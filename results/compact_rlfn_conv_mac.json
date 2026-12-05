@@ -1,0 +1,981 @@
+{
+  "definition": "One kernel coefficient times one input accumulated for one output counts as one MAC. Includes convolutions only. Bias, interpolation, pooling, nonlinearities and data movement excluded.",
+  "lr_shape": [
+    1,
+    3,
+    64,
+    64
+  ],
+  "compact": {
+    "parameters": 926723,
+    "conv_mac": 5707137024,
+    "convolutions": [
+      {
+        "layer": "head",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          3,
+          3,
+          3
+        ],
+        "mac": 7077888
+      },
+      {
+        "layer": "blocks.0.layers.0",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "mac": 150994944
+      },
+      {
+        "layer": "blocks.0.layers.2",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "mac": 150994944
+      },
+      {
+        "layer": "blocks.1.layers.0",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "mac": 150994944
+      },
+      {
+        "layer": "blocks.1.layers.2",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "mac": 150994944
+      },
+      {
+        "layer": "blocks.2.layers.0",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "mac": 150994944
+      },
+      {
+        "layer": "blocks.2.layers.2",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "mac": 150994944
+      },
+      {
+        "layer": "blocks.3.layers.0",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "mac": 150994944
+      },
+      {
+        "layer": "blocks.3.layers.2",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "mac": 150994944
+      },
+      {
+        "layer": "blocks.4.layers.0",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "mac": 150994944
+      },
+      {
+        "layer": "blocks.4.layers.2",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "mac": 150994944
+      },
+      {
+        "layer": "blocks.5.layers.0",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "mac": 150994944
+      },
+      {
+        "layer": "blocks.5.layers.2",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "mac": 150994944
+      },
+      {
+        "layer": "blocks.6.layers.0",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "mac": 150994944
+      },
+      {
+        "layer": "blocks.6.layers.2",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "mac": 150994944
+      },
+      {
+        "layer": "blocks.7.layers.0",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "mac": 150994944
+      },
+      {
+        "layer": "blocks.7.layers.2",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "mac": 150994944
+      },
+      {
+        "layer": "tail",
+        "output": [
+          1,
+          64,
+          64,
+          64
+        ],
+        "kernel": [
+          64,
+          64,
+          3,
+          3
+        ],
+        "mac": 150994944
+      },
+      {
+        "layer": "up.0",
+        "output": [
+          1,
+          256,
+          64,
+          64
+        ],
+        "kernel": [
+          256,
+          64,
+          3,
+          3
+        ],
+        "mac": 603979776
+      },
+      {
+        "layer": "up.2",
+        "output": [
+          1,
+          256,
+          128,
+          128
+        ],
+        "kernel": [
+          256,
+          64,
+          3,
+          3
+        ],
+        "mac": 2415919104
+      },
+      {
+        "layer": "up.4",
+        "output": [
+          1,
+          3,
+          256,
+          256
+        ],
+        "kernel": [
+          3,
+          64,
+          3,
+          3
+        ],
+        "mac": 113246208
+      }
+    ]
+  },
+  "rlfn": {
+    "parameters": 317218,
+    "conv_mac": 1227974656,
+    "convolutions": [
+      {
+        "layer": "conv_1",
+        "output": [
+          1,
+          46,
+          64,
+          64
+        ],
+        "kernel": [
+          46,
+          3,
+          3,
+          3
+        ],
+        "mac": 5087232
+      },
+      {
+        "layer": "block_1.c1_r",
+        "output": [
+          1,
+          48,
+          64,
+          64
+        ],
+        "kernel": [
+          48,
+          46,
+          3,
+          3
+        ],
+        "mac": 81395712
+      },
+      {
+        "layer": "block_1.c2_r",
+        "output": [
+          1,
+          48,
+          64,
+          64
+        ],
+        "kernel": [
+          48,
+          48,
+          3,
+          3
+        ],
+        "mac": 84934656
+      },
+      {
+        "layer": "block_1.c3_r",
+        "output": [
+          1,
+          46,
+          64,
+          64
+        ],
+        "kernel": [
+          46,
+          48,
+          3,
+          3
+        ],
+        "mac": 81395712
+      },
+      {
+        "layer": "block_1.c5",
+        "output": [
+          1,
+          46,
+          64,
+          64
+        ],
+        "kernel": [
+          46,
+          46,
+          1,
+          1
+        ],
+        "mac": 8667136
+      },
+      {
+        "layer": "block_1.esa.conv1",
+        "output": [
+          1,
+          16,
+          64,
+          64
+        ],
+        "kernel": [
+          16,
+          46,
+          1,
+          1
+        ],
+        "mac": 3014656
+      },
+      {
+        "layer": "block_1.esa.conv2",
+        "output": [
+          1,
+          16,
+          31,
+          31
+        ],
+        "kernel": [
+          16,
+          16,
+          3,
+          3
+        ],
+        "mac": 2214144
+      },
+      {
+        "layer": "block_1.esa.conv3",
+        "output": [
+          1,
+          16,
+          9,
+          9
+        ],
+        "kernel": [
+          16,
+          16,
+          3,
+          3
+        ],
+        "mac": 186624
+      },
+      {
+        "layer": "block_1.esa.conv_f",
+        "output": [
+          1,
+          16,
+          64,
+          64
+        ],
+        "kernel": [
+          16,
+          16,
+          1,
+          1
+        ],
+        "mac": 1048576
+      },
+      {
+        "layer": "block_1.esa.conv4",
+        "output": [
+          1,
+          46,
+          64,
+          64
+        ],
+        "kernel": [
+          46,
+          16,
+          1,
+          1
+        ],
+        "mac": 3014656
+      },
+      {
+        "layer": "block_2.c1_r",
+        "output": [
+          1,
+          48,
+          64,
+          64
+        ],
+        "kernel": [
+          48,
+          46,
+          3,
+          3
+        ],
+        "mac": 81395712
+      },
+      {
+        "layer": "block_2.c2_r",
+        "output": [
+          1,
+          48,
+          64,
+          64
+        ],
+        "kernel": [
+          48,
+          48,
+          3,
+          3
+        ],
+        "mac": 84934656
+      },
+      {
+        "layer": "block_2.c3_r",
+        "output": [
+          1,
+          46,
+          64,
+          64
+        ],
+        "kernel": [
+          46,
+          48,
+          3,
+          3
+        ],
+        "mac": 81395712
+      },
+      {
+        "layer": "block_2.c5",
+        "output": [
+          1,
+          46,
+          64,
+          64
+        ],
+        "kernel": [
+          46,
+          46,
+          1,
+          1
+        ],
+        "mac": 8667136
+      },
+      {
+        "layer": "block_2.esa.conv1",
+        "output": [
+          1,
+          16,
+          64,
+          64
+        ],
+        "kernel": [
+          16,
+          46,
+          1,
+          1
+        ],
+        "mac": 3014656
+      },
+      {
+        "layer": "block_2.esa.conv2",
+        "output": [
+          1,
+          16,
+          31,
+          31
+        ],
+        "kernel": [
+          16,
+          16,
+          3,
+          3
+        ],
+        "mac": 2214144
+      },
+      {
+        "layer": "block_2.esa.conv3",
+        "output": [
+          1,
+          16,
+          9,
+          9
+        ],
+        "kernel": [
+          16,
+          16,
+          3,
+          3
+        ],
+        "mac": 186624
+      },
+      {
+        "layer": "block_2.esa.conv_f",
+        "output": [
+          1,
+          16,
+          64,
+          64
+        ],
+        "kernel": [
+          16,
+          16,
+          1,
+          1
+        ],
+        "mac": 1048576
+      },
+      {
+        "layer": "block_2.esa.conv4",
+        "output": [
+          1,
+          46,
+          64,
+          64
+        ],
+        "kernel": [
+          46,
+          16,
+          1,
+          1
+        ],
+        "mac": 3014656
+      },
+      {
+        "layer": "block_3.c1_r",
+        "output": [
+          1,
+          48,
+          64,
+          64
+        ],
+        "kernel": [
+          48,
+          46,
+          3,
+          3
+        ],
+        "mac": 81395712
+      },
+      {
+        "layer": "block_3.c2_r",
+        "output": [
+          1,
+          48,
+          64,
+          64
+        ],
+        "kernel": [
+          48,
+          48,
+          3,
+          3
+        ],
+        "mac": 84934656
+      },
+      {
+        "layer": "block_3.c3_r",
+        "output": [
+          1,
+          46,
+          64,
+          64
+        ],
+        "kernel": [
+          46,
+          48,
+          3,
+          3
+        ],
+        "mac": 81395712
+      },
+      {
+        "layer": "block_3.c5",
+        "output": [
+          1,
+          46,
+          64,
+          64
+        ],
+        "kernel": [
+          46,
+          46,
+          1,
+          1
+        ],
+        "mac": 8667136
+      },
+      {
+        "layer": "block_3.esa.conv1",
+        "output": [
+          1,
+          16,
+          64,
+          64
+        ],
+        "kernel": [
+          16,
+          46,
+          1,
+          1
+        ],
+        "mac": 3014656
+      },
+      {
+        "layer": "block_3.esa.conv2",
+        "output": [
+          1,
+          16,
+          31,
+          31
+        ],
+        "kernel": [
+          16,
+          16,
+          3,
+          3
+        ],
+        "mac": 2214144
+      },
+      {
+        "layer": "block_3.esa.conv3",
+        "output": [
+          1,
+          16,
+          9,
+          9
+        ],
+        "kernel": [
+          16,
+          16,
+          3,
+          3
+        ],
+        "mac": 186624
+      },
+      {
+        "layer": "block_3.esa.conv_f",
+        "output": [
+          1,
+          16,
+          64,
+          64
+        ],
+        "kernel": [
+          16,
+          16,
+          1,
+          1
+        ],
+        "mac": 1048576
+      },
+      {
+        "layer": "block_3.esa.conv4",
+        "output": [
+          1,
+          46,
+          64,
+          64
+        ],
+        "kernel": [
+          46,
+          16,
+          1,
+          1
+        ],
+        "mac": 3014656
+      },
+      {
+        "layer": "block_4.c1_r",
+        "output": [
+          1,
+          48,
+          64,
+          64
+        ],
+        "kernel": [
+          48,
+          46,
+          3,
+          3
+        ],
+        "mac": 81395712
+      },
+      {
+        "layer": "block_4.c2_r",
+        "output": [
+          1,
+          48,
+          64,
+          64
+        ],
+        "kernel": [
+          48,
+          48,
+          3,
+          3
+        ],
+        "mac": 84934656
+      },
+      {
+        "layer": "block_4.c3_r",
+        "output": [
+          1,
+          46,
+          64,
+          64
+        ],
+        "kernel": [
+          46,
+          48,
+          3,
+          3
+        ],
+        "mac": 81395712
+      },
+      {
+        "layer": "block_4.c5",
+        "output": [
+          1,
+          46,
+          64,
+          64
+        ],
+        "kernel": [
+          46,
+          46,
+          1,
+          1
+        ],
+        "mac": 8667136
+      },
+      {
+        "layer": "block_4.esa.conv1",
+        "output": [
+          1,
+          16,
+          64,
+          64
+        ],
+        "kernel": [
+          16,
+          46,
+          1,
+          1
+        ],
+        "mac": 3014656
+      },
+      {
+        "layer": "block_4.esa.conv2",
+        "output": [
+          1,
+          16,
+          31,
+          31
+        ],
+        "kernel": [
+          16,
+          16,
+          3,
+          3
+        ],
+        "mac": 2214144
+      },
+      {
+        "layer": "block_4.esa.conv3",
+        "output": [
+          1,
+          16,
+          9,
+          9
+        ],
+        "kernel": [
+          16,
+          16,
+          3,
+          3
+        ],
+        "mac": 186624
+      },
+      {
+        "layer": "block_4.esa.conv_f",
+        "output": [
+          1,
+          16,
+          64,
+          64
+        ],
+        "kernel": [
+          16,
+          16,
+          1,
+          1
+        ],
+        "mac": 1048576
+      },
+      {
+        "layer": "block_4.esa.conv4",
+        "output": [
+          1,
+          46,
+          64,
+          64
+        ],
+        "kernel": [
+          46,
+          16,
+          1,
+          1
+        ],
+        "mac": 3014656
+      },
+      {
+        "layer": "conv_2",
+        "output": [
+          1,
+          46,
+          64,
+          64
+        ],
+        "kernel": [
+          46,
+          46,
+          3,
+          3
+        ],
+        "mac": 78004224
+      },
+      {
+        "layer": "upsampler.0",
+        "output": [
+          1,
+          48,
+          64,
+          64
+        ],
+        "kernel": [
+          48,
+          46,
+          3,
+          3
+        ],
+        "mac": 81395712
+      }
+    ]
+  }
+}

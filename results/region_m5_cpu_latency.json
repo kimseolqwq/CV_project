@@ -1,0 +1,898 @@
+{
+  "hardware": "Apple M5, 10 CPU cores, 16 GiB total system memory",
+  "os": "macOS 26.5.1",
+  "power": "battery, low-power mode disabled",
+  "cpu_runtime_threads": 3,
+  "conditions": "Sequential PYNATIVE processes, no project training job running. Foreground OS activity and CPU frequency not controlled. P95 is the empirical 95th percentile of 48 measurements.",
+  "runs": {
+    "rlfn": {
+      "policy": "rlfn",
+      "fast_model": null,
+      "device": "CPU",
+      "mindspore": "2.11.0",
+      "mode": "PYNATIVE",
+      "scope": "in-memory LR RGB image through host RGB output; excludes file I/O and model load",
+      "mindspore_device_memory_pool": null,
+      "smoke": false,
+      "warmup": 10,
+      "passes": 3,
+      "weights": {
+        "rlfn": "7ccabed01fc056a17d8fa80b811aa3a0912cd7c530db30dccf218334e02be8c6"
+      },
+      "selector_file_sha256": null,
+      "median_ms": 53.8946875,
+      "p95_ms": 57.6297,
+      "lr_rgb_sha256": {
+        "801": "4e938fb5f14b79b26da56675db1594c35146f8e08fa7e210985dec4910b4b670",
+        "807": "e817969447932031ccd7caf1b4c89b93316039a93111f94c27f9f5dca80a6564",
+        "813": "99c6f3d26e1f6f6c54d2e101431ddddb20ac55350ab60ae78f0c570e463c8000",
+        "819": "6d81d7ddfbd07d081a3040488eff666c2a57d1d50b6bbdf0b6e64903f9d7c0a3",
+        "825": "cec96f578170f85c8d45c387482366fcd464542c77152d8ceafd262209ab439e",
+        "831": "2d618c3c704fcec5b72c57912fc6377a11dd4763c8a6b92bef6f995ef182ddb2",
+        "837": "3c50b7e3758632eef84b8824ded4bd3938d2818480c6280382db603e7dd176b7",
+        "843": "0dd3e72c340336a3fbd9decb9afdcc65cc02d090515b1a086d09555b2c9ca8bf",
+        "849": "b1127fc12856e0ee12c1bd2b64de6311e6aa8dc63f40fa097009f00a81187494",
+        "855": "6ea5437b9e90c8f16e8b1fb523854e174e85523ad27cca5cb0de73711d776d2c",
+        "861": "441b3f1786fd9c514558773cf0164c2fd8c75a69592ac8667889263199eda36a",
+        "867": "e1daf0a3ed968e5766363268ed2be769cde7b9c85033eea76449618efae059a9",
+        "873": "cd84bb07934d55f50304d678b0efaaa96d44f4d1056ad5fb69d5671ad4c8187b",
+        "879": "c4be176c7f5d9b3288851e341d5e55722d8f04fc8b0a7bd9390380733ff7e7a3",
+        "885": "434a42fd6143a55a84c6dfb6aefdd885c22962914d77c0090e1d7503c2981ff6",
+        "891": "e81479386874324b2604ac3596194ac38b00f74053a3c48daeb9bb637db6667b"
+      },
+      "output_rgb_sha256": {
+        "843": "d3dbb5a7eb2567bec3e28c2265299534490919f5929e617b827cb78cccf159fc",
+        "807": "7d9c7dc8c80ad6e8c44fac45cc1bf0e08ec13428deca69d068fe4da1bb75b6bb",
+        "813": "3e55a7f8fae4ad643b1151de60d55837fc0cdf47cb5b3e9f9cc33f46df0e5b22",
+        "891": "3e0f28f7b7a6e3c3c2d318eeae9d2f38b047b4c531ad140f76f1501804f717a2",
+        "849": "b5c01e6db473a39af0ff35b518449a83696e725ef68122a6dbe4e8c572e07a3c",
+        "801": "af503604f228c4b820b77af9d4566d42fa714086c33deaa421c2c4b44cef08ef",
+        "825": "3ac11249ff7f58aedc8d717ac31c822d3d1560b38021c6b10e6887208f7510e2",
+        "837": "918b9a72f970d103a1e24a57bda554fe520b0de3cb3b85ca3d2c97ae930f9f80",
+        "831": "87bd71f79af0f4736ad01cebefa2b10179913a63790346976af34198035ee0cf",
+        "867": "28b4d7dac491dc4fbb9c576f90fc15e8d88f90a59da06929f0360c2aacd4e489",
+        "819": "fdba0a3a488e1d32e44819add284b8a54c127529bc1ca060ab115518023cebbb",
+        "861": "3fda5676ae65bfb789d005ef2fdf1f90abce769ab6600cb4aff8c1dede2244fa",
+        "879": "1054a3ae761c4b71b2a652763534123a6f03bae6070de20bdbfde3ebd8e4dbd7",
+        "885": "1b62c72acee7755faab8173f607c25bc30dfd089239619ed81fd7e42b60bc4cc",
+        "855": "b66486ef4cf41cb383100fd8f5f45f59b09479524c8a24b9f6be99c7c1649770",
+        "873": "1acc021e86bc50dd1abd6ae88de3d1970a7d562296bb43d07cc451a119ee4f10"
+      },
+      "measurements": [
+        {
+          "image": 843,
+          "region": null,
+          "elapsed_ms": 53.346792
+        },
+        {
+          "image": 807,
+          "region": null,
+          "elapsed_ms": 53.832834
+        },
+        {
+          "image": 813,
+          "region": null,
+          "elapsed_ms": 53.468208
+        },
+        {
+          "image": 891,
+          "region": null,
+          "elapsed_ms": 53.824209
+        },
+        {
+          "image": 849,
+          "region": null,
+          "elapsed_ms": 53.389542
+        },
+        {
+          "image": 801,
+          "region": null,
+          "elapsed_ms": 53.29425
+        },
+        {
+          "image": 825,
+          "region": null,
+          "elapsed_ms": 53.296667
+        },
+        {
+          "image": 837,
+          "region": null,
+          "elapsed_ms": 53.72225
+        },
+        {
+          "image": 831,
+          "region": null,
+          "elapsed_ms": 53.514791
+        },
+        {
+          "image": 867,
+          "region": null,
+          "elapsed_ms": 53.602625
+        },
+        {
+          "image": 819,
+          "region": null,
+          "elapsed_ms": 53.596125
+        },
+        {
+          "image": 861,
+          "region": null,
+          "elapsed_ms": 53.586292
+        },
+        {
+          "image": 879,
+          "region": null,
+          "elapsed_ms": 53.484125
+        },
+        {
+          "image": 885,
+          "region": null,
+          "elapsed_ms": 54.039334
+        },
+        {
+          "image": 855,
+          "region": null,
+          "elapsed_ms": 53.505958
+        },
+        {
+          "image": 873,
+          "region": null,
+          "elapsed_ms": 55.464125
+        },
+        {
+          "image": 807,
+          "region": null,
+          "elapsed_ms": 55.319834
+        },
+        {
+          "image": 837,
+          "region": null,
+          "elapsed_ms": 53.865584
+        },
+        {
+          "image": 801,
+          "region": null,
+          "elapsed_ms": 53.771333
+        },
+        {
+          "image": 867,
+          "region": null,
+          "elapsed_ms": 53.980792
+        },
+        {
+          "image": 861,
+          "region": null,
+          "elapsed_ms": 53.81
+        },
+        {
+          "image": 813,
+          "region": null,
+          "elapsed_ms": 53.8825
+        },
+        {
+          "image": 885,
+          "region": null,
+          "elapsed_ms": 54.1545
+        },
+        {
+          "image": 819,
+          "region": null,
+          "elapsed_ms": 53.79575
+        },
+        {
+          "image": 849,
+          "region": null,
+          "elapsed_ms": 53.742125
+        },
+        {
+          "image": 873,
+          "region": null,
+          "elapsed_ms": 53.730625
+        },
+        {
+          "image": 879,
+          "region": null,
+          "elapsed_ms": 54.072542
+        },
+        {
+          "image": 825,
+          "region": null,
+          "elapsed_ms": 53.906875
+        },
+        {
+          "image": 891,
+          "region": null,
+          "elapsed_ms": 53.79925
+        },
+        {
+          "image": 831,
+          "region": null,
+          "elapsed_ms": 53.85475
+        },
+        {
+          "image": 843,
+          "region": null,
+          "elapsed_ms": 54.052042
+        },
+        {
+          "image": 855,
+          "region": null,
+          "elapsed_ms": 53.693584
+        },
+        {
+          "image": 807,
+          "region": null,
+          "elapsed_ms": 54.017792
+        },
+        {
+          "image": 825,
+          "region": null,
+          "elapsed_ms": 55.56875
+        },
+        {
+          "image": 867,
+          "region": null,
+          "elapsed_ms": 59.666292
+        },
+        {
+          "image": 855,
+          "region": null,
+          "elapsed_ms": 54.130291
+        },
+        {
+          "image": 879,
+          "region": null,
+          "elapsed_ms": 54.284583
+        },
+        {
+          "image": 801,
+          "region": null,
+          "elapsed_ms": 54.151125
+        },
+        {
+          "image": 819,
+          "region": null,
+          "elapsed_ms": 55.896292
+        },
+        {
+          "image": 873,
+          "region": null,
+          "elapsed_ms": 56.417041
+        },
+        {
+          "image": 813,
+          "region": null,
+          "elapsed_ms": 57.91425
+        },
+        {
+          "image": 849,
+          "region": null,
+          "elapsed_ms": 56.603958
+        },
+        {
+          "image": 837,
+          "region": null,
+          "elapsed_ms": 58.357542
+        },
+        {
+          "image": 831,
+          "region": null,
+          "elapsed_ms": 56.934875
+        },
+        {
+          "image": 891,
+          "region": null,
+          "elapsed_ms": 56.984417
+        },
+        {
+          "image": 843,
+          "region": null,
+          "elapsed_ms": 57.10125
+        },
+        {
+          "image": 861,
+          "region": null,
+          "elapsed_ms": 54.6735
+        },
+        {
+          "image": 885,
+          "region": null,
+          "elapsed_ms": 54.821125
+        }
+      ]
+    },
+    "edge": {
+      "policy": "edge",
+      "fast_model": "rlfn",
+      "device": "CPU",
+      "mindspore": "2.11.0",
+      "mode": "PYNATIVE",
+      "scope": "in-memory LR RGB image through host RGB output; excludes file I/O and model load",
+      "mindspore_device_memory_pool": null,
+      "smoke": false,
+      "warmup": 10,
+      "passes": 3,
+      "weights": {
+        "drct": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+        "rlfn": "7ccabed01fc056a17d8fa80b811aa3a0912cd7c530db30dccf218334e02be8c6"
+      },
+      "selector_file_sha256": null,
+      "median_ms": 4445.8530835,
+      "p95_ms": 4692.0554204,
+      "lr_rgb_sha256": {
+        "801": "4e938fb5f14b79b26da56675db1594c35146f8e08fa7e210985dec4910b4b670",
+        "807": "e817969447932031ccd7caf1b4c89b93316039a93111f94c27f9f5dca80a6564",
+        "813": "99c6f3d26e1f6f6c54d2e101431ddddb20ac55350ab60ae78f0c570e463c8000",
+        "819": "6d81d7ddfbd07d081a3040488eff666c2a57d1d50b6bbdf0b6e64903f9d7c0a3",
+        "825": "cec96f578170f85c8d45c387482366fcd464542c77152d8ceafd262209ab439e",
+        "831": "2d618c3c704fcec5b72c57912fc6377a11dd4763c8a6b92bef6f995ef182ddb2",
+        "837": "3c50b7e3758632eef84b8824ded4bd3938d2818480c6280382db603e7dd176b7",
+        "843": "0dd3e72c340336a3fbd9decb9afdcc65cc02d090515b1a086d09555b2c9ca8bf",
+        "849": "b1127fc12856e0ee12c1bd2b64de6311e6aa8dc63f40fa097009f00a81187494",
+        "855": "6ea5437b9e90c8f16e8b1fb523854e174e85523ad27cca5cb0de73711d776d2c",
+        "861": "441b3f1786fd9c514558773cf0164c2fd8c75a69592ac8667889263199eda36a",
+        "867": "e1daf0a3ed968e5766363268ed2be769cde7b9c85033eea76449618efae059a9",
+        "873": "cd84bb07934d55f50304d678b0efaaa96d44f4d1056ad5fb69d5671ad4c8187b",
+        "879": "c4be176c7f5d9b3288851e341d5e55722d8f04fc8b0a7bd9390380733ff7e7a3",
+        "885": "434a42fd6143a55a84c6dfb6aefdd885c22962914d77c0090e1d7503c2981ff6",
+        "891": "e81479386874324b2604ac3596194ac38b00f74053a3c48daeb9bb637db6667b"
+      },
+      "output_rgb_sha256": {
+        "843": "2094978e41f590b6a6ad739ea909a8b4255c42391f77beb07c7ce98d5d8c22bb",
+        "807": "1acd833548fbbbe3ae1516c88b2c16bdfd82f86872771abf6e1fd7104ec7a164",
+        "813": "40f2c2541842e6884e8ca5dcc01ff4d8cf8e11b98390750637d54c0ac91a2215",
+        "891": "8f845209fa278418b6a10b2dafd60776f518bbd3c954ed0218baf895c8191caa",
+        "849": "ba50b755be4005e98f8d389e6212e8c7ea67fa029dadaa81bbe6babf064bb6c9",
+        "801": "2f3ec038a4bafa15fc5f8ebd126170b13426e5de02ece865858c171a7ffe2068",
+        "825": "5ad5d13c95f8fde19c9f3eec1734347364e4b327d9c9a7e009f8aadfbf7085b7",
+        "837": "9faa6d00582ff925d0500b7f305c4c35a4aa5f8b886680f751bb2b12dc96b4dc",
+        "831": "06e5c7aea7f35b426f94e9fc3deda342db111f8b3baa3bb1353b921c7d01037b",
+        "867": "9f98c2993566863575293e9be401a9c976a9149fb1500c5eab3ff661e7245f55",
+        "819": "172c1c6071bdd415717818a0c5c6f514aa9306b1631283d2005159832f10d7a3",
+        "861": "df14a53596d2812bebcaf983b2ae9e5244b5d6da1f33309c308cdb1fcb1c4a93",
+        "879": "fbfd5f101482860438f35c0f07f37a9c403d3633c91429419e3d0da4f9fd4a82",
+        "885": "09861d75258ec5c0a8d08a1ac58f2874fe9b62363852f3d589230ec82f513097",
+        "855": "a1ae6ed9e93870ddd1bd7e54b199448b77cdb64e30ee949391963de5d4d1417e",
+        "873": "e7f6dee943b86f5fbccd585503ee4e729167b320689c83d0770b36b0dbd42b4b"
+      },
+      "measurements": [
+        {
+          "image": 843,
+          "region": "bottom",
+          "elapsed_ms": 4154.633416
+        },
+        {
+          "image": 807,
+          "region": "left",
+          "elapsed_ms": 4635.614292
+        },
+        {
+          "image": 813,
+          "region": "left",
+          "elapsed_ms": 4389.208625
+        },
+        {
+          "image": 891,
+          "region": "left",
+          "elapsed_ms": 4319.111292
+        },
+        {
+          "image": 849,
+          "region": "top",
+          "elapsed_ms": 4320.928458
+        },
+        {
+          "image": 801,
+          "region": "right",
+          "elapsed_ms": 4335.475042
+        },
+        {
+          "image": 825,
+          "region": "right",
+          "elapsed_ms": 4328.041292
+        },
+        {
+          "image": 837,
+          "region": "bottom",
+          "elapsed_ms": 4364.854125
+        },
+        {
+          "image": 831,
+          "region": "top",
+          "elapsed_ms": 4375.102375
+        },
+        {
+          "image": 867,
+          "region": "left",
+          "elapsed_ms": 4360.758916
+        },
+        {
+          "image": 819,
+          "region": "top",
+          "elapsed_ms": 4379.573042
+        },
+        {
+          "image": 861,
+          "region": "bottom",
+          "elapsed_ms": 4407.302292
+        },
+        {
+          "image": 879,
+          "region": "bottom",
+          "elapsed_ms": 4671.74525
+        },
+        {
+          "image": 885,
+          "region": "left",
+          "elapsed_ms": 4405.91725
+        },
+        {
+          "image": 855,
+          "region": "bottom",
+          "elapsed_ms": 4397.191375
+        },
+        {
+          "image": 873,
+          "region": "bottom",
+          "elapsed_ms": 4702.991666
+        },
+        {
+          "image": 807,
+          "region": "left",
+          "elapsed_ms": 4396.465
+        },
+        {
+          "image": 837,
+          "region": "bottom",
+          "elapsed_ms": 4425.145833
+        },
+        {
+          "image": 801,
+          "region": "right",
+          "elapsed_ms": 4508.75
+        },
+        {
+          "image": 867,
+          "region": "left",
+          "elapsed_ms": 4432.481167
+        },
+        {
+          "image": 861,
+          "region": "bottom",
+          "elapsed_ms": 4416.654458
+        },
+        {
+          "image": 813,
+          "region": "left",
+          "elapsed_ms": 4450.432583
+        },
+        {
+          "image": 885,
+          "region": "left",
+          "elapsed_ms": 4479.325917
+        },
+        {
+          "image": 819,
+          "region": "top",
+          "elapsed_ms": 4405.434792
+        },
+        {
+          "image": 849,
+          "region": "top",
+          "elapsed_ms": 4446.364208
+        },
+        {
+          "image": 873,
+          "region": "bottom",
+          "elapsed_ms": 4483.313708
+        },
+        {
+          "image": 879,
+          "region": "bottom",
+          "elapsed_ms": 4445.341959
+        },
+        {
+          "image": 825,
+          "region": "right",
+          "elapsed_ms": 4466.895958
+        },
+        {
+          "image": 891,
+          "region": "left",
+          "elapsed_ms": 4735.809167
+        },
+        {
+          "image": 831,
+          "region": "top",
+          "elapsed_ms": 4450.780833
+        },
+        {
+          "image": 843,
+          "region": "bottom",
+          "elapsed_ms": 4499.024375
+        },
+        {
+          "image": 855,
+          "region": "bottom",
+          "elapsed_ms": 4504.77525
+        },
+        {
+          "image": 807,
+          "region": "left",
+          "elapsed_ms": 4519.531292
+        },
+        {
+          "image": 825,
+          "region": "right",
+          "elapsed_ms": 4512.214375
+        },
+        {
+          "image": 867,
+          "region": "left",
+          "elapsed_ms": 4568.70225
+        },
+        {
+          "image": 855,
+          "region": "bottom",
+          "elapsed_ms": 4538.315042
+        },
+        {
+          "image": 879,
+          "region": "bottom",
+          "elapsed_ms": 4532.469667
+        },
+        {
+          "image": 801,
+          "region": "right",
+          "elapsed_ms": 4478.966791
+        },
+        {
+          "image": 819,
+          "region": "top",
+          "elapsed_ms": 4493.750833
+        },
+        {
+          "image": 873,
+          "region": "bottom",
+          "elapsed_ms": 4499.571833
+        },
+        {
+          "image": 813,
+          "region": "left",
+          "elapsed_ms": 4489.91875
+        },
+        {
+          "image": 849,
+          "region": "top",
+          "elapsed_ms": 4496.149083
+        },
+        {
+          "image": 837,
+          "region": "bottom",
+          "elapsed_ms": 5162.927333
+        },
+        {
+          "image": 831,
+          "region": "top",
+          "elapsed_ms": 4273.46675
+        },
+        {
+          "image": 891,
+          "region": "left",
+          "elapsed_ms": 4292.915041
+        },
+        {
+          "image": 843,
+          "region": "bottom",
+          "elapsed_ms": 4219.433791
+        },
+        {
+          "image": 861,
+          "region": "bottom",
+          "elapsed_ms": 4209.422667
+        },
+        {
+          "image": 885,
+          "region": "left",
+          "elapsed_ms": 4368.501959
+        }
+      ]
+    },
+    "dense_drct": {
+      "policy": "dense_drct",
+      "fast_model": null,
+      "device": "CPU",
+      "mindspore": "2.11.0",
+      "mode": "PYNATIVE",
+      "scope": "in-memory LR RGB image through host RGB output; excludes file I/O and model load",
+      "mindspore_device_memory_pool": null,
+      "smoke": false,
+      "warmup": 10,
+      "passes": 3,
+      "weights": {
+        "drct": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c"
+      },
+      "selector_file_sha256": null,
+      "median_ms": 5564.3170835,
+      "p95_ms": 5626.714317,
+      "lr_rgb_sha256": {
+        "801": "4e938fb5f14b79b26da56675db1594c35146f8e08fa7e210985dec4910b4b670",
+        "807": "e817969447932031ccd7caf1b4c89b93316039a93111f94c27f9f5dca80a6564",
+        "813": "99c6f3d26e1f6f6c54d2e101431ddddb20ac55350ab60ae78f0c570e463c8000",
+        "819": "6d81d7ddfbd07d081a3040488eff666c2a57d1d50b6bbdf0b6e64903f9d7c0a3",
+        "825": "cec96f578170f85c8d45c387482366fcd464542c77152d8ceafd262209ab439e",
+        "831": "2d618c3c704fcec5b72c57912fc6377a11dd4763c8a6b92bef6f995ef182ddb2",
+        "837": "3c50b7e3758632eef84b8824ded4bd3938d2818480c6280382db603e7dd176b7",
+        "843": "0dd3e72c340336a3fbd9decb9afdcc65cc02d090515b1a086d09555b2c9ca8bf",
+        "849": "b1127fc12856e0ee12c1bd2b64de6311e6aa8dc63f40fa097009f00a81187494",
+        "855": "6ea5437b9e90c8f16e8b1fb523854e174e85523ad27cca5cb0de73711d776d2c",
+        "861": "441b3f1786fd9c514558773cf0164c2fd8c75a69592ac8667889263199eda36a",
+        "867": "e1daf0a3ed968e5766363268ed2be769cde7b9c85033eea76449618efae059a9",
+        "873": "cd84bb07934d55f50304d678b0efaaa96d44f4d1056ad5fb69d5671ad4c8187b",
+        "879": "c4be176c7f5d9b3288851e341d5e55722d8f04fc8b0a7bd9390380733ff7e7a3",
+        "885": "434a42fd6143a55a84c6dfb6aefdd885c22962914d77c0090e1d7503c2981ff6",
+        "891": "e81479386874324b2604ac3596194ac38b00f74053a3c48daeb9bb637db6667b"
+      },
+      "output_rgb_sha256": {
+        "843": "ebb77f82c73f68ed40be9ac435fa4d929edaf6c3fb569b49b3f117aea48f7a09",
+        "807": "d7e5e12bb2495127a516aeda445a72619817f12c9a68c52eb9581adbec2f5841",
+        "813": "2901d231ddc24f49c2eea1d888e85187f6e7cf1798ad915d4c3ca506be0a2e49",
+        "891": "9300023414855d32a6e03b8c5755d4fbf07f1929210388a11eaa0c207113bb28",
+        "849": "b8aa5a73948b13295bc04e364e5a51a83d2e17a52bd241bb74a182fc8853c44e",
+        "801": "d856f5667540dc5c3bd7cf21015a3ca6d0e88138be38909f004dd9f70d563c35",
+        "825": "b43955423ef29d6876c1c122f3e5ea177f7884eb6e2f5e97c7afa1333619726f",
+        "837": "2d932042510a082eb40d9774d2ca8a2336e574c697f48025eefb835a1f5f3a32",
+        "831": "d69945481986fe5b8a1dc1a69187b456f837db5188851e528294eb36274d8b90",
+        "867": "9ff67aa715f4ea9f3644ec300cd5bf0a9a2cb6db9450fef8717c15e4cc39559d",
+        "819": "84041a4089fd06fbebdeef6ffa926ffad896a7c7df3b3bb19a20e3d51293e9f8",
+        "861": "10292aa1498494e74eb768b6c3ab3c91de25ba2b3a9c4b1f63127f46ade0fc39",
+        "879": "9ab61fba98b2759dad31db6d86e3007144a18669da9192525730f42868c18ef0",
+        "885": "0b744f9a5f9ebddbec5323654e45a37f65da62834414fa46b5998ade7e4e821c",
+        "855": "8ccb425204b8a374fbc24407d090c0c617968e597eae4dd0a4c6677ecd2f17a2",
+        "873": "95f35785aed1e39a60b35c204092024391f923a3e580aaa48b80f3b6f2aef2c7"
+      },
+      "measurements": [
+        {
+          "image": 843,
+          "region": null,
+          "elapsed_ms": 5562.179125
+        },
+        {
+          "image": 807,
+          "region": null,
+          "elapsed_ms": 5565.424667
+        },
+        {
+          "image": 813,
+          "region": null,
+          "elapsed_ms": 5583.207042
+        },
+        {
+          "image": 891,
+          "region": null,
+          "elapsed_ms": 5576.938875
+        },
+        {
+          "image": 849,
+          "region": null,
+          "elapsed_ms": 5686.824042
+        },
+        {
+          "image": 801,
+          "region": null,
+          "elapsed_ms": 5572.026917
+        },
+        {
+          "image": 825,
+          "region": null,
+          "elapsed_ms": 5643.841042
+        },
+        {
+          "image": 837,
+          "region": null,
+          "elapsed_ms": 5583.748875
+        },
+        {
+          "image": 831,
+          "region": null,
+          "elapsed_ms": 5678.862916
+        },
+        {
+          "image": 867,
+          "region": null,
+          "elapsed_ms": 5543.662667
+        },
+        {
+          "image": 819,
+          "region": null,
+          "elapsed_ms": 5540.865833
+        },
+        {
+          "image": 861,
+          "region": null,
+          "elapsed_ms": 5535.128167
+        },
+        {
+          "image": 879,
+          "region": null,
+          "elapsed_ms": 5537.539959
+        },
+        {
+          "image": 885,
+          "region": null,
+          "elapsed_ms": 5558.532833
+        },
+        {
+          "image": 855,
+          "region": null,
+          "elapsed_ms": 5553.553458
+        },
+        {
+          "image": 873,
+          "region": null,
+          "elapsed_ms": 5563.931667
+        },
+        {
+          "image": 807,
+          "region": null,
+          "elapsed_ms": 5552.762875
+        },
+        {
+          "image": 837,
+          "region": null,
+          "elapsed_ms": 5550.936666
+        },
+        {
+          "image": 801,
+          "region": null,
+          "elapsed_ms": 5540.537667
+        },
+        {
+          "image": 867,
+          "region": null,
+          "elapsed_ms": 5564.26525
+        },
+        {
+          "image": 861,
+          "region": null,
+          "elapsed_ms": 5573.995125
+        },
+        {
+          "image": 813,
+          "region": null,
+          "elapsed_ms": 5565.21275
+        },
+        {
+          "image": 885,
+          "region": null,
+          "elapsed_ms": 5560.905625
+        },
+        {
+          "image": 819,
+          "region": null,
+          "elapsed_ms": 5576.717833
+        },
+        {
+          "image": 849,
+          "region": null,
+          "elapsed_ms": 5565.854708
+        },
+        {
+          "image": 873,
+          "region": null,
+          "elapsed_ms": 5556.597125
+        },
+        {
+          "image": 879,
+          "region": null,
+          "elapsed_ms": 5545.894667
+        },
+        {
+          "image": 825,
+          "region": null,
+          "elapsed_ms": 5540.634667
+        },
+        {
+          "image": 891,
+          "region": null,
+          "elapsed_ms": 5539.152625
+        },
+        {
+          "image": 831,
+          "region": null,
+          "elapsed_ms": 5549.298875
+        },
+        {
+          "image": 843,
+          "region": null,
+          "elapsed_ms": 5549.876875
+        },
+        {
+          "image": 855,
+          "region": null,
+          "elapsed_ms": 5561.094916
+        },
+        {
+          "image": 807,
+          "region": null,
+          "elapsed_ms": 5563.312959
+        },
+        {
+          "image": 825,
+          "region": null,
+          "elapsed_ms": 5555.172458
+        },
+        {
+          "image": 867,
+          "region": null,
+          "elapsed_ms": 5594.907542
+        },
+        {
+          "image": 855,
+          "region": null,
+          "elapsed_ms": 5552.920667
+        },
+        {
+          "image": 879,
+          "region": null,
+          "elapsed_ms": 5580.14875
+        },
+        {
+          "image": 801,
+          "region": null,
+          "elapsed_ms": 5567.30175
+        },
+        {
+          "image": 819,
+          "region": null,
+          "elapsed_ms": 5562.653917
+        },
+        {
+          "image": 873,
+          "region": null,
+          "elapsed_ms": 5579.876958
+        },
+        {
+          "image": 813,
+          "region": null,
+          "elapsed_ms": 5582.266667
+        },
+        {
+          "image": 849,
+          "region": null,
+          "elapsed_ms": 5580.395625
+        },
+        {
+          "image": 837,
+          "region": null,
+          "elapsed_ms": 5564.368917
+        },
+        {
+          "image": 831,
+          "region": null,
+          "elapsed_ms": 5572.14025
+        },
+        {
+          "image": 891,
+          "region": null,
+          "elapsed_ms": 5567.005167
+        },
+        {
+          "image": 843,
+          "region": null,
+          "elapsed_ms": 5581.661917
+        },
+        {
+          "image": 861,
+          "region": null,
+          "elapsed_ms": 5567.053334
+        },
+        {
+          "image": 885,
+          "region": null,
+          "elapsed_ms": 5580.445125
+        }
+      ]
+    }
+  }
+}

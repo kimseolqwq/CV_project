@@ -1,0 +1,1744 @@
+{
+  "method": "IET classical x4, authors' released PNGs",
+  "sha256": "e2cba97087eb9c7a9d218c4424ba433f0cb517db7c394f43d90f2e02d10cde0a",
+  "source": "https://drive.google.com/drive/folders/1qS8iY-sBZbikDOnDaWNFQehnB99D67rV",
+  "protocol": "project metrics(), 8-bit RGB to Y, shave 4 HR pixels; strict dimensions",
+  "datasets": {
+    "Set14": {
+      "images": [
+        {
+          "source": "visualization/Set14/baboon_IET-SR-x4-classical.png",
+          "local_reference": "img_001_SRF_4_HR.png",
+          "psnr": 23.26911817620956,
+          "ssim": 0.561488551396307,
+          "lr_match_mae": 1.7096354166666667,
+          "next_match_mae": 46.453125
+        },
+        {
+          "source": "visualization/Set14/barbara_IET-SR-x4-classical.png",
+          "local_reference": "img_002_SRF_4_HR.png",
+          "psnr": 27.234340319072846,
+          "ssim": 0.7958740581096906,
+          "lr_match_mae": 0.7903645833333334,
+          "next_match_mae": 37.678385416666664
+        },
+        {
+          "source": "visualization/Set14/bridge_IET-SR-x4-classical.png",
+          "local_reference": "img_003_SRF_4_HR.png",
+          "psnr": 25.72189503918635,
+          "ssim": 0.6578632670440707,
+          "lr_match_mae": 0.4947916666666667,
+          "next_match_mae": 46.28125
+        },
+        {
+          "source": "visualization/Set14/coastguard_IET-SR-x4-classical.png",
+          "local_reference": "img_004_SRF_4_HR.png",
+          "psnr": 26.016899661510244,
+          "ssim": 0.5671816674356903,
+          "lr_match_mae": 2.3229166666666665,
+          "next_match_mae": 50.795572916666664
+        },
+        {
+          "source": "visualization/Set14/comic_IET-SR-x4-classical.png",
+          "local_reference": "img_005_SRF_4_HR.png",
+          "psnr": 24.23374421240236,
+          "ssim": 0.7725244634242124,
+          "lr_match_mae": 3.1263020833333335,
+          "next_match_mae": 51.41796875
+        },
+        {
+          "source": "visualization/Set14/face_IET-SR-x4-classical.png",
+          "local_reference": "img_006_SRF_4_HR.png",
+          "psnr": 33.170295978505195,
+          "ssim": 0.8027593294231005,
+          "lr_match_mae": 1.6002604166666667,
+          "next_match_mae": 58.673177083333336
+        },
+        {
+          "source": "visualization/Set14/flowers_IET-SR-x4-classical.png",
+          "local_reference": "img_007_SRF_4_HR.png",
+          "psnr": 29.20799065130673,
+          "ssim": 0.8452566179293775,
+          "lr_match_mae": 1.7317708333333333,
+          "next_match_mae": 47.018229166666664
+        },
+        {
+          "source": "visualization/Set14/foreman_IET-SR-x4-classical.png",
+          "local_reference": "img_008_SRF_4_HR.png",
+          "psnr": 34.48306760745868,
+          "ssim": 0.9368907552624038,
+          "lr_match_mae": 2.36328125,
+          "next_match_mae": 61.842447916666664
+        },
+        {
+          "source": "visualization/Set14/lenna_IET-SR-x4-classical.png",
+          "local_reference": "img_009_SRF_4_HR.png",
+          "psnr": 33.349287670290856,
+          "ssim": 0.8757967729278141,
+          "lr_match_mae": 0.20703125,
+          "next_match_mae": 42.77734375
+        },
+        {
+          "source": "visualization/Set14/man_IET-SR-x4-classical.png",
+          "local_reference": "img_010_SRF_4_HR.png",
+          "psnr": 27.649068547497034,
+          "ssim": 0.7606046607364351,
+          "lr_match_mae": 0.34375,
+          "next_match_mae": 46.84375
+        },
+        {
+          "source": "visualization/Set14/monarch_IET-SR-x4-classical.png",
+          "local_reference": "img_011_SRF_4_HR.png",
+          "psnr": 34.92510990848807,
+          "ssim": 0.9568036216943501,
+          "lr_match_mae": 0.12369791666666667,
+          "next_match_mae": 37.68359375
+        },
+        {
+          "source": "visualization/Set14/pepper_IET-SR-x4-classical.png",
+          "local_reference": "img_012_SRF_4_HR.png",
+          "psnr": 34.86017912314148,
+          "ssim": 0.886544326605375,
+          "lr_match_mae": 0.24479166666666666,
+          "next_match_mae": 44.734375
+        },
+        {
+          "source": "visualization/Set14/ppt3_IET-SR-x4-classical.png",
+          "local_reference": "img_013_SRF_4_HR.png",
+          "psnr": 28.27450282139813,
+          "ssim": 0.9717039980778958,
+          "lr_match_mae": 1.64453125,
+          "next_match_mae": 78.2890625
+        },
+        {
+          "source": "visualization/Set14/zebra_IET-SR-x4-classical.png",
+          "local_reference": "img_014_SRF_4_HR.png",
+          "psnr": 28.562358221148347,
+          "ssim": 0.799964884429971,
+          "lr_match_mae": 1.55078125,
+          "next_match_mae": 44.157552083333336
+        }
+      ],
+      "mean": [
+        29.35413270982971,
+        0.7993754981783353
+      ]
+    },
+    "BSD100": {
+      "images": [
+        {
+          "source": "visualization/BSD100/101085_IET-SR-x4-classical.png",
+          "local_reference": "img_001_SRF_4_HR.png",
+          "psnr": 24.309694495697638,
+          "ssim": 0.5962071982266869,
+          "lr_match_mae": 1.38671875,
+          "next_match_mae": 38.290364583333336
+        },
+        {
+          "source": "visualization/BSD100/101087_IET-SR-x4-classical.png",
+          "local_reference": "img_002_SRF_4_HR.png",
+          "psnr": 29.058632851722024,
+          "ssim": 0.8208193061318727,
+          "lr_match_mae": 1.2565104166666667,
+          "next_match_mae": 48.920572916666664
+        },
+        {
+          "source": "visualization/BSD100/102061_IET-SR-x4-classical.png",
+          "local_reference": "img_003_SRF_4_HR.png",
+          "psnr": 27.362673152143753,
+          "ssim": 0.8337991851187423,
+          "lr_match_mae": 0.8372395833333334,
+          "next_match_mae": 42.098958333333336
+        },
+        {
+          "source": "visualization/BSD100/103070_IET-SR-x4-classical.png",
+          "local_reference": "img_004_SRF_4_HR.png",
+          "psnr": 30.95303825739395,
+          "ssim": 0.8532118854905093,
+          "lr_match_mae": 0.9739583333333334,
+          "next_match_mae": 28.21875
+        },
+        {
+          "source": "visualization/BSD100/105025_IET-SR-x4-classical.png",
+          "local_reference": "img_005_SRF_4_HR.png",
+          "psnr": 26.410500581110952,
+          "ssim": 0.7192896942002001,
+          "lr_match_mae": 1.1927083333333333,
+          "next_match_mae": 49.10546875
+        },
+        {
+          "source": "visualization/BSD100/106024_IET-SR-x4-classical.png",
+          "local_reference": "img_006_SRF_4_HR.png",
+          "psnr": 34.326819495727754,
+          "ssim": 0.9007052190937936,
+          "lr_match_mae": 0.69921875,
+          "next_match_mae": 34.666666666666664
+        },
+        {
+          "source": "visualization/BSD100/108005_IET-SR-x4-classical.png",
+          "local_reference": "img_007_SRF_4_HR.png",
+          "psnr": 26.830042227517403,
+          "ssim": 0.7699118702832456,
+          "lr_match_mae": 1.0494791666666667,
+          "next_match_mae": 22.9375
+        },
+        {
+          "source": "visualization/BSD100/108070_IET-SR-x4-classical.png",
+          "local_reference": "img_008_SRF_4_HR.png",
+          "psnr": 23.225415809700625,
+          "ssim": 0.6034752952670835,
+          "lr_match_mae": 1.2005208333333333,
+          "next_match_mae": 26.40234375
+        },
+        {
+          "source": "visualization/BSD100/108082_IET-SR-x4-classical.png",
+          "local_reference": "img_009_SRF_4_HR.png",
+          "psnr": 27.699302649034347,
+          "ssim": 0.7978963730556315,
+          "lr_match_mae": 1.0625,
+          "next_match_mae": 27.80078125
+        },
+        {
+          "source": "visualization/BSD100/109053_IET-SR-x4-classical.png",
+          "local_reference": "img_010_SRF_4_HR.png",
+          "psnr": 29.570568943912768,
+          "ssim": 0.8112425395571758,
+          "lr_match_mae": 0.8919270833333334,
+          "next_match_mae": 22.489583333333332
+        },
+        {
+          "source": "visualization/BSD100/119082_IET-SR-x4-classical.png",
+          "local_reference": "img_011_SRF_4_HR.png",
+          "psnr": 26.072172111954835,
+          "ssim": 0.793821310447556,
+          "lr_match_mae": 1.83203125,
+          "next_match_mae": 46.649739583333336
+        },
+        {
+          "source": "visualization/BSD100/12084_IET-SR-x4-classical.png",
+          "local_reference": "img_012_SRF_4_HR.png",
+          "psnr": 28.582520548928102,
+          "ssim": 0.7797371051260185,
+          "lr_match_mae": 0.97265625,
+          "next_match_mae": 22.986979166666668
+        },
+        {
+          "source": "visualization/BSD100/123074_IET-SR-x4-classical.png",
+          "local_reference": "img_013_SRF_4_HR.png",
+          "psnr": 30.221944463175276,
+          "ssim": 0.8163472754294088,
+          "lr_match_mae": 0.8619791666666666,
+          "next_match_mae": 32.231770833333336
+        },
+        {
+          "source": "visualization/BSD100/126007_IET-SR-x4-classical.png",
+          "local_reference": "img_014_SRF_4_HR.png",
+          "psnr": 30.391479194804162,
+          "ssim": 0.8531793930754994,
+          "lr_match_mae": 0.8893229166666666,
+          "next_match_mae": 30.408854166666668
+        },
+        {
+          "source": "visualization/BSD100/130026_IET-SR-x4-classical.png",
+          "local_reference": "img_015_SRF_4_HR.png",
+          "psnr": 25.238396174529903,
+          "ssim": 0.6830102510433318,
+          "lr_match_mae": 1.1041666666666667,
+          "next_match_mae": 36.048177083333336
+        },
+        {
+          "source": "visualization/BSD100/134035_IET-SR-x4-classical.png",
+          "local_reference": "img_016_SRF_4_HR.png",
+          "psnr": 25.59546171730952,
+          "ssim": 0.7903062565299764,
+          "lr_match_mae": 1.5481770833333333,
+          "next_match_mae": 30.243489583333332
+        },
+        {
+          "source": "visualization/BSD100/14037_IET-SR-x4-classical.png",
+          "local_reference": "img_017_SRF_4_HR.png",
+          "psnr": 35.28781033657416,
+          "ssim": 0.9038386059131424,
+          "lr_match_mae": 0.5299479166666666,
+          "next_match_mae": 43.4453125
+        },
+        {
+          "source": "visualization/BSD100/143090_IET-SR-x4-classical.png",
+          "local_reference": "img_018_SRF_4_HR.png",
+          "psnr": 33.755864129980274,
+          "ssim": 0.9021171473643099,
+          "lr_match_mae": 0.5885416666666666,
+          "next_match_mae": 42.997395833333336
+        },
+        {
+          "source": "visualization/BSD100/145086_IET-SR-x4-classical.png",
+          "local_reference": "img_019_SRF_4_HR.png",
+          "psnr": 26.531535231689706,
+          "ssim": 0.7536553607684747,
+          "lr_match_mae": 1.3828125,
+          "next_match_mae": 42.002604166666664
+        },
+        {
+          "source": "visualization/BSD100/147091_IET-SR-x4-classical.png",
+          "local_reference": "img_020_SRF_4_HR.png",
+          "psnr": 26.32419118094227,
+          "ssim": 0.8095861630128871,
+          "lr_match_mae": 1.1380208333333333,
+          "next_match_mae": 52.412760416666664
+        },
+        {
+          "source": "visualization/BSD100/148026_IET-SR-x4-classical.png",
+          "local_reference": "img_021_SRF_4_HR.png",
+          "psnr": 22.794714159114427,
+          "ssim": 0.7396271106802451,
+          "lr_match_mae": 2.3424479166666665,
+          "next_match_mae": 47.06640625
+        },
+        {
+          "source": "visualization/BSD100/148089_IET-SR-x4-classical.png",
+          "local_reference": "img_022_SRF_4_HR.png",
+          "psnr": 24.70561905397893,
+          "ssim": 0.6813007569695809,
+          "lr_match_mae": 1.5559895833333333,
+          "next_match_mae": 35.959635416666664
+        },
+        {
+          "source": "visualization/BSD100/156065_IET-SR-x4-classical.png",
+          "local_reference": "img_023_SRF_4_HR.png",
+          "psnr": 24.910575202283262,
+          "ssim": 0.5744028907269451,
+          "lr_match_mae": 1.1328125,
+          "next_match_mae": 33.044270833333336
+        },
+        {
+          "source": "visualization/BSD100/157055_IET-SR-x4-classical.png",
+          "local_reference": "img_024_SRF_4_HR.png",
+          "psnr": 27.149509445320707,
+          "ssim": 0.8283879218119423,
+          "lr_match_mae": 1.83203125,
+          "next_match_mae": 44.936197916666664
+        },
+        {
+          "source": "visualization/BSD100/159008_IET-SR-x4-classical.png",
+          "local_reference": "img_025_SRF_4_HR.png",
+          "psnr": 28.060645393466643,
+          "ssim": 0.8390600712144914,
+          "lr_match_mae": 1.6497395833333333,
+          "next_match_mae": 42.522135416666664
+        },
+        {
+          "source": "visualization/BSD100/160068_IET-SR-x4-classical.png",
+          "local_reference": "img_026_SRF_4_HR.png",
+          "psnr": 27.421540171760682,
+          "ssim": 0.844688196434302,
+          "lr_match_mae": 0.79296875,
+          "next_match_mae": 30.223958333333332
+        },
+        {
+          "source": "visualization/BSD100/16077_IET-SR-x4-classical.png",
+          "local_reference": "img_027_SRF_4_HR.png",
+          "psnr": 28.137485103844526,
+          "ssim": 0.7532538864992517,
+          "lr_match_mae": 1.39453125,
+          "next_match_mae": 36.095052083333336
+        },
+        {
+          "source": "visualization/BSD100/163085_IET-SR-x4-classical.png",
+          "local_reference": "img_028_SRF_4_HR.png",
+          "psnr": 29.986259902107424,
+          "ssim": 0.8131350178312937,
+          "lr_match_mae": 0.9088541666666666,
+          "next_match_mae": 23.9453125
+        },
+        {
+          "source": "visualization/BSD100/167062_IET-SR-x4-classical.png",
+          "local_reference": "img_029_SRF_4_HR.png",
+          "psnr": 33.28480321231288,
+          "ssim": 0.9083828353290442,
+          "lr_match_mae": 0.6002604166666666,
+          "next_match_mae": 73.67578125
+        },
+        {
+          "source": "visualization/BSD100/167083_IET-SR-x4-classical.png",
+          "local_reference": "img_030_SRF_4_HR.png",
+          "psnr": 19.99164129315166,
+          "ssim": 0.5143326686506614,
+          "lr_match_mae": 1.7552083333333333,
+          "next_match_mae": 42.096354166666664
+        },
+        {
+          "source": "visualization/BSD100/170057_IET-SR-x4-classical.png",
+          "local_reference": "img_031_SRF_4_HR.png",
+          "psnr": 30.193624898396777,
+          "ssim": 0.8288311460905664,
+          "lr_match_mae": 0.7252604166666666,
+          "next_match_mae": 28.37109375
+        },
+        {
+          "source": "visualization/BSD100/175032_IET-SR-x4-classical.png",
+          "local_reference": "img_032_SRF_4_HR.png",
+          "psnr": 21.094779660629783,
+          "ssim": 0.4650286806910413,
+          "lr_match_mae": 1.01953125,
+          "next_match_mae": 22.653645833333332
+        },
+        {
+          "source": "visualization/BSD100/175043_IET-SR-x4-classical.png",
+          "local_reference": "img_033_SRF_4_HR.png",
+          "psnr": 25.477976080257744,
+          "ssim": 0.6868244214606302,
+          "lr_match_mae": 1.0390625,
+          "next_match_mae": 21.580729166666668
+        },
+        {
+          "source": "visualization/BSD100/182053_IET-SR-x4-classical.png",
+          "local_reference": "img_034_SRF_4_HR.png",
+          "psnr": 24.958880897428127,
+          "ssim": 0.7876920490279976,
+          "lr_match_mae": 0.8528645833333334,
+          "next_match_mae": 34.463541666666664
+        },
+        {
+          "source": "visualization/BSD100/189080_IET-SR-x4-classical.png",
+          "local_reference": "img_035_SRF_4_HR.png",
+          "psnr": 35.80019910089434,
+          "ssim": 0.8982426825482128,
+          "lr_match_mae": 0.8919270833333334,
+          "next_match_mae": 57.705729166666664
+        },
+        {
+          "source": "visualization/BSD100/19021_IET-SR-x4-classical.png",
+          "local_reference": "img_036_SRF_4_HR.png",
+          "psnr": 27.488202871275092,
+          "ssim": 0.7633737919160736,
+          "lr_match_mae": 1.2942708333333333,
+          "next_match_mae": 29.436197916666668
+        },
+        {
+          "source": "visualization/BSD100/196073_IET-SR-x4-classical.png",
+          "local_reference": "img_037_SRF_4_HR.png",
+          "psnr": 28.01368825231863,
+          "ssim": 0.5143670683374487,
+          "lr_match_mae": 0.2799479166666667,
+          "next_match_mae": 20.623697916666668
+        },
+        {
+          "source": "visualization/BSD100/197017_IET-SR-x4-classical.png",
+          "local_reference": "img_038_SRF_4_HR.png",
+          "psnr": 28.629892651534355,
+          "ssim": 0.7355338864522073,
+          "lr_match_mae": 0.87109375,
+          "next_match_mae": 37.259114583333336
+        },
+        {
+          "source": "visualization/BSD100/208001_IET-SR-x4-classical.png",
+          "local_reference": "img_039_SRF_4_HR.png",
+          "psnr": 28.930017199329253,
+          "ssim": 0.7711854522641081,
+          "lr_match_mae": 1.0442708333333333,
+          "next_match_mae": 33.118489583333336
+        },
+        {
+          "source": "visualization/BSD100/210088_IET-SR-x4-classical.png",
+          "local_reference": "img_040_SRF_4_HR.png",
+          "psnr": 38.302392857285604,
+          "ssim": 0.9713716435300086,
+          "lr_match_mae": 1.3776041666666667,
+          "next_match_mae": 27.75390625
+        },
+        {
+          "source": "visualization/BSD100/21077_IET-SR-x4-classical.png",
+          "local_reference": "img_041_SRF_4_HR.png",
+          "psnr": 27.623170859865404,
+          "ssim": 0.7718941893641208,
+          "lr_match_mae": 0.9244791666666666,
+          "next_match_mae": 30.877604166666668
+        },
+        {
+          "source": "visualization/BSD100/216081_IET-SR-x4-classical.png",
+          "local_reference": "img_042_SRF_4_HR.png",
+          "psnr": 26.359158817786184,
+          "ssim": 0.7475396711827244,
+          "lr_match_mae": 1.1640625,
+          "next_match_mae": 42.040364583333336
+        },
+        {
+          "source": "visualization/BSD100/219090_IET-SR-x4-classical.png",
+          "local_reference": "img_043_SRF_4_HR.png",
+          "psnr": 27.326311061433962,
+          "ssim": 0.7735923470429557,
+          "lr_match_mae": 0.7109375,
+          "next_match_mae": 29.536458333333332
+        },
+        {
+          "source": "visualization/BSD100/220075_IET-SR-x4-classical.png",
+          "local_reference": "img_044_SRF_4_HR.png",
+          "psnr": 28.642444880413883,
+          "ssim": 0.8909188039043443,
+          "lr_match_mae": 1.31640625,
+          "next_match_mae": 33.095052083333336
+        },
+        {
+          "source": "visualization/BSD100/223061_IET-SR-x4-classical.png",
+          "local_reference": "img_045_SRF_4_HR.png",
+          "psnr": 25.750740934759623,
+          "ssim": 0.7476663897094554,
+          "lr_match_mae": 0.66015625,
+          "next_match_mae": 38.712239583333336
+        },
+        {
+          "source": "visualization/BSD100/227092_IET-SR-x4-classical.png",
+          "local_reference": "img_046_SRF_4_HR.png",
+          "psnr": 35.13474084580568,
+          "ssim": 0.8776050558938253,
+          "lr_match_mae": 0.6119791666666666,
+          "next_match_mae": 25.561197916666668
+        },
+        {
+          "source": "visualization/BSD100/229036_IET-SR-x4-classical.png",
+          "local_reference": "img_047_SRF_4_HR.png",
+          "psnr": 23.192302234457816,
+          "ssim": 0.6496440190851164,
+          "lr_match_mae": 1.6484375,
+          "next_match_mae": 34.770833333333336
+        },
+        {
+          "source": "visualization/BSD100/236037_IET-SR-x4-classical.png",
+          "local_reference": "img_048_SRF_4_HR.png",
+          "psnr": 25.13396914588837,
+          "ssim": 0.6445709209229724,
+          "lr_match_mae": 0.91015625,
+          "next_match_mae": 23.59765625
+        },
+        {
+          "source": "visualization/BSD100/24077_IET-SR-x4-classical.png",
+          "local_reference": "img_049_SRF_4_HR.png",
+          "psnr": 28.67038903820284,
+          "ssim": 0.9028964609765024,
+          "lr_match_mae": 1.640625,
+          "next_match_mae": 51.4453125
+        },
+        {
+          "source": "visualization/BSD100/241004_IET-SR-x4-classical.png",
+          "local_reference": "img_050_SRF_4_HR.png",
+          "psnr": 32.51037499777504,
+          "ssim": 0.8462394245365699,
+          "lr_match_mae": 0.6510416666666666,
+          "next_match_mae": 42.85546875
+        },
+        {
+          "source": "visualization/BSD100/241048_IET-SR-x4-classical.png",
+          "local_reference": "img_051_SRF_4_HR.png",
+          "psnr": 25.154824791029633,
+          "ssim": 0.6348292279399146,
+          "lr_match_mae": 0.7682291666666666,
+          "next_match_mae": 49.268229166666664
+        },
+        {
+          "source": "visualization/BSD100/253027_IET-SR-x4-classical.png",
+          "local_reference": "img_052_SRF_4_HR.png",
+          "psnr": 23.635824395093977,
+          "ssim": 0.7346753339279863,
+          "lr_match_mae": 0.796875,
+          "next_match_mae": 22.998697916666668
+        },
+        {
+          "source": "visualization/BSD100/253055_IET-SR-x4-classical.png",
+          "local_reference": "img_053_SRF_4_HR.png",
+          "psnr": 32.823311068942296,
+          "ssim": 0.8560618678658501,
+          "lr_match_mae": 0.3697916666666667,
+          "next_match_mae": 34.545572916666664
+        },
+        {
+          "source": "visualization/BSD100/260058_IET-SR-x4-classical.png",
+          "local_reference": "img_054_SRF_4_HR.png",
+          "psnr": 32.764999728392034,
+          "ssim": 0.8049545794284553,
+          "lr_match_mae": 0.3997395833333333,
+          "next_match_mae": 34.33203125
+        },
+        {
+          "source": "visualization/BSD100/271035_IET-SR-x4-classical.png",
+          "local_reference": "img_055_SRF_4_HR.png",
+          "psnr": 28.383373617630685,
+          "ssim": 0.8005042221879642,
+          "lr_match_mae": 1.3515625,
+          "next_match_mae": 34.591145833333336
+        },
+        {
+          "source": "visualization/BSD100/285079_IET-SR-x4-classical.png",
+          "local_reference": "img_056_SRF_4_HR.png",
+          "psnr": 26.036862127618146,
+          "ssim": 0.714549622138098,
+          "lr_match_mae": 1.72265625,
+          "next_match_mae": 27.12890625
+        },
+        {
+          "source": "visualization/BSD100/291000_IET-SR-x4-classical.png",
+          "local_reference": "img_057_SRF_4_HR.png",
+          "psnr": 21.65207001378548,
+          "ssim": 0.454192289604957,
+          "lr_match_mae": 1.1471354166666667,
+          "next_match_mae": 30.751302083333332
+        },
+        {
+          "source": "visualization/BSD100/295087_IET-SR-x4-classical.png",
+          "local_reference": "img_058_SRF_4_HR.png",
+          "psnr": 27.72568977359159,
+          "ssim": 0.7376720106697658,
+          "lr_match_mae": 0.8880208333333334,
+          "next_match_mae": 34.899739583333336
+        },
+        {
+          "source": "visualization/BSD100/296007_IET-SR-x4-classical.png",
+          "local_reference": "img_059_SRF_4_HR.png",
+          "psnr": 32.11607565122767,
+          "ssim": 0.7962756681341557,
+          "lr_match_mae": 0.3177083333333333,
+          "next_match_mae": 27.66796875
+        },
+        {
+          "source": "visualization/BSD100/296059_IET-SR-x4-classical.png",
+          "local_reference": "img_060_SRF_4_HR.png",
+          "psnr": 31.559520872765518,
+          "ssim": 0.7960348680033298,
+          "lr_match_mae": 0.9283854166666666,
+          "next_match_mae": 31.41796875
+        },
+        {
+          "source": "visualization/BSD100/299086_IET-SR-x4-classical.png",
+          "local_reference": "img_061_SRF_4_HR.png",
+          "psnr": 32.03330433199709,
+          "ssim": 0.8217075390759824,
+          "lr_match_mae": 0.5260416666666666,
+          "next_match_mae": 21.6484375
+        },
+        {
+          "source": "visualization/BSD100/300091_IET-SR-x4-classical.png",
+          "local_reference": "img_062_SRF_4_HR.png",
+          "psnr": 29.41997931651219,
+          "ssim": 0.7973772578262057,
+          "lr_match_mae": 1.0260416666666667,
+          "next_match_mae": 31.876302083333332
+        },
+        {
+          "source": "visualization/BSD100/302008_IET-SR-x4-classical.png",
+          "local_reference": "img_063_SRF_4_HR.png",
+          "psnr": 35.50032544773294,
+          "ssim": 0.9562401448855599,
+          "lr_match_mae": 1.0768229166666667,
+          "next_match_mae": 40.798177083333336
+        },
+        {
+          "source": "visualization/BSD100/304034_IET-SR-x4-classical.png",
+          "local_reference": "img_064_SRF_4_HR.png",
+          "psnr": 24.588175742189726,
+          "ssim": 0.6861373221144617,
+          "lr_match_mae": 1.2604166666666667,
+          "next_match_mae": 28.8984375
+        },
+        {
+          "source": "visualization/BSD100/304074_IET-SR-x4-classical.png",
+          "local_reference": "img_065_SRF_4_HR.png",
+          "psnr": 26.278942526545602,
+          "ssim": 0.6324826986474938,
+          "lr_match_mae": 1.1184895833333333,
+          "next_match_mae": 32.348958333333336
+        },
+        {
+          "source": "visualization/BSD100/306005_IET-SR-x4-classical.png",
+          "local_reference": "img_066_SRF_4_HR.png",
+          "psnr": 28.581112972215344,
+          "ssim": 0.799913847132178,
+          "lr_match_mae": 1.31640625,
+          "next_match_mae": 43.0859375
+        },
+        {
+          "source": "visualization/BSD100/3096_IET-SR-x4-classical.png",
+          "local_reference": "img_067_SRF_4_HR.png",
+          "psnr": 41.54084897631372,
+          "ssim": 0.9838836020164347,
+          "lr_match_mae": 0.4075520833333333,
+          "next_match_mae": 23.30078125
+        },
+        {
+          "source": "visualization/BSD100/33039_IET-SR-x4-classical.png",
+          "local_reference": "img_068_SRF_4_HR.png",
+          "psnr": 21.43553448886197,
+          "ssim": 0.6131970784386112,
+          "lr_match_mae": 2.3684895833333335,
+          "next_match_mae": 23.880208333333332
+        },
+        {
+          "source": "visualization/BSD100/351093_IET-SR-x4-classical.png",
+          "local_reference": "img_069_SRF_4_HR.png",
+          "psnr": 22.95364336534022,
+          "ssim": 0.6608496564163757,
+          "lr_match_mae": 1.5455729166666667,
+          "next_match_mae": 45.734375
+        },
+        {
+          "source": "visualization/BSD100/361010_IET-SR-x4-classical.png",
+          "local_reference": "img_070_SRF_4_HR.png",
+          "psnr": 29.52040385066599,
+          "ssim": 0.8313581133268804,
+          "lr_match_mae": 1.1966145833333333,
+          "next_match_mae": 24.833333333333332
+        },
+        {
+          "source": "visualization/BSD100/37073_IET-SR-x4-classical.png",
+          "local_reference": "img_071_SRF_4_HR.png",
+          "psnr": 31.772149578539892,
+          "ssim": 0.847785811457085,
+          "lr_match_mae": 0.5807291666666666,
+          "next_match_mae": 24.188802083333332
+        },
+        {
+          "source": "visualization/BSD100/376043_IET-SR-x4-classical.png",
+          "local_reference": "img_072_SRF_4_HR.png",
+          "psnr": 25.637873326597933,
+          "ssim": 0.6069387507112911,
+          "lr_match_mae": 1.1432291666666667,
+          "next_match_mae": 27.64453125
+        },
+        {
+          "source": "visualization/BSD100/38082_IET-SR-x4-classical.png",
+          "local_reference": "img_073_SRF_4_HR.png",
+          "psnr": 27.28968513265381,
+          "ssim": 0.6102031590548698,
+          "lr_match_mae": 0.8658854166666666,
+          "next_match_mae": 27.151041666666668
+        },
+        {
+          "source": "visualization/BSD100/38092_IET-SR-x4-classical.png",
+          "local_reference": "img_074_SRF_4_HR.png",
+          "psnr": 26.47091032310618,
+          "ssim": 0.7053006611653789,
+          "lr_match_mae": 0.9309895833333334,
+          "next_match_mae": 45.25
+        },
+        {
+          "source": "visualization/BSD100/385039_IET-SR-x4-classical.png",
+          "local_reference": "img_075_SRF_4_HR.png",
+          "psnr": 24.574868321429072,
+          "ssim": 0.7214503510170054,
+          "lr_match_mae": 1.62890625,
+          "next_match_mae": 40.44921875
+        },
+        {
+          "source": "visualization/BSD100/41033_IET-SR-x4-classical.png",
+          "local_reference": "img_076_SRF_4_HR.png",
+          "psnr": 30.823267135711063,
+          "ssim": 0.7928431338708425,
+          "lr_match_mae": 0.85546875,
+          "next_match_mae": 42.147135416666664
+        },
+        {
+          "source": "visualization/BSD100/41069_IET-SR-x4-classical.png",
+          "local_reference": "img_077_SRF_4_HR.png",
+          "psnr": 23.73798541039809,
+          "ssim": 0.48764614774406123,
+          "lr_match_mae": 1.0846354166666667,
+          "next_match_mae": 33.720052083333336
+        },
+        {
+          "source": "visualization/BSD100/42012_IET-SR-x4-classical.png",
+          "local_reference": "img_078_SRF_4_HR.png",
+          "psnr": 30.254769480873488,
+          "ssim": 0.8283387290985303,
+          "lr_match_mae": 1.21484375,
+          "next_match_mae": 38.924479166666664
+        },
+        {
+          "source": "visualization/BSD100/42049_IET-SR-x4-classical.png",
+          "local_reference": "img_079_SRF_4_HR.png",
+          "psnr": 33.99011588872986,
+          "ssim": 0.9580486992301963,
+          "lr_match_mae": 1.2630208333333333,
+          "next_match_mae": 41.677083333333336
+        },
+        {
+          "source": "visualization/BSD100/43074_IET-SR-x4-classical.png",
+          "local_reference": "img_080_SRF_4_HR.png",
+          "psnr": 29.854473059951296,
+          "ssim": 0.8238855426136167,
+          "lr_match_mae": 0.5807291666666666,
+          "next_match_mae": 25.365885416666668
+        },
+        {
+          "source": "visualization/BSD100/45096_IET-SR-x4-classical.png",
+          "local_reference": "img_081_SRF_4_HR.png",
+          "psnr": 36.17767213450426,
+          "ssim": 0.9426473398976435,
+          "lr_match_mae": 0.4947916666666667,
+          "next_match_mae": 39.71875
+        },
+        {
+          "source": "visualization/BSD100/54082_IET-SR-x4-classical.png",
+          "local_reference": "img_082_SRF_4_HR.png",
+          "psnr": 28.81855059983094,
+          "ssim": 0.7288252392820439,
+          "lr_match_mae": 0.7330729166666666,
+          "next_match_mae": 22.408854166666668
+        },
+        {
+          "source": "visualization/BSD100/55073_IET-SR-x4-classical.png",
+          "local_reference": "img_083_SRF_4_HR.png",
+          "psnr": 22.410581529593742,
+          "ssim": 0.5492898434395379,
+          "lr_match_mae": 1.5924479166666667,
+          "next_match_mae": 25.743489583333332
+        },
+        {
+          "source": "visualization/BSD100/58060_IET-SR-x4-classical.png",
+          "local_reference": "img_084_SRF_4_HR.png",
+          "psnr": 21.219435291333344,
+          "ssim": 0.6335678272612009,
+          "lr_match_mae": 1.5859375,
+          "next_match_mae": 33.309895833333336
+        },
+        {
+          "source": "visualization/BSD100/62096_IET-SR-x4-classical.png",
+          "local_reference": "img_085_SRF_4_HR.png",
+          "psnr": 26.027526983782153,
+          "ssim": 0.8167579165139791,
+          "lr_match_mae": 1.48828125,
+          "next_match_mae": 46.013020833333336
+        },
+        {
+          "source": "visualization/BSD100/65033_IET-SR-x4-classical.png",
+          "local_reference": "img_086_SRF_4_HR.png",
+          "psnr": 25.299478084951133,
+          "ssim": 0.6219704915946559,
+          "lr_match_mae": 0.94140625,
+          "next_match_mae": 28.641927083333332
+        },
+        {
+          "source": "visualization/BSD100/66053_IET-SR-x4-classical.png",
+          "local_reference": "img_087_SRF_4_HR.png",
+          "psnr": 27.611899232848614,
+          "ssim": 0.713858791785569,
+          "lr_match_mae": 0.7838541666666666,
+          "next_match_mae": 28.88671875
+        },
+        {
+          "source": "visualization/BSD100/69015_IET-SR-x4-classical.png",
+          "local_reference": "img_088_SRF_4_HR.png",
+          "psnr": 31.18821279646005,
+          "ssim": 0.8204073566261476,
+          "lr_match_mae": 0.9244791666666666,
+          "next_match_mae": 29.794270833333332
+        },
+        {
+          "source": "visualization/BSD100/69020_IET-SR-x4-classical.png",
+          "local_reference": "img_089_SRF_4_HR.png",
+          "psnr": 27.331226131821644,
+          "ssim": 0.5692041602852664,
+          "lr_match_mae": 0.8723958333333334,
+          "next_match_mae": 23.389322916666668
+        },
+        {
+          "source": "visualization/BSD100/69040_IET-SR-x4-classical.png",
+          "local_reference": "img_090_SRF_4_HR.png",
+          "psnr": 25.626146499013053,
+          "ssim": 0.6837130450307415,
+          "lr_match_mae": 0.7083333333333334,
+          "next_match_mae": 22.854166666666668
+        },
+        {
+          "source": "visualization/BSD100/76053_IET-SR-x4-classical.png",
+          "local_reference": "img_091_SRF_4_HR.png",
+          "psnr": 29.557049067630956,
+          "ssim": 0.7303021459313717,
+          "lr_match_mae": 0.6302083333333334,
+          "next_match_mae": 25.747395833333332
+        },
+        {
+          "source": "visualization/BSD100/78004_IET-SR-x4-classical.png",
+          "local_reference": "img_092_SRF_4_HR.png",
+          "psnr": 27.79485016532645,
+          "ssim": 0.7955486748824291,
+          "lr_match_mae": 1.43359375,
+          "next_match_mae": 43.13671875
+        },
+        {
+          "source": "visualization/BSD100/8023_IET-SR-x4-classical.png",
+          "local_reference": "img_093_SRF_4_HR.png",
+          "psnr": 31.433891221396205,
+          "ssim": 0.8843879855683762,
+          "lr_match_mae": 0.6341145833333334,
+          "next_match_mae": 22.127604166666668
+        },
+        {
+          "source": "visualization/BSD100/85048_IET-SR-x4-classical.png",
+          "local_reference": "img_094_SRF_4_HR.png",
+          "psnr": 26.54171565922525,
+          "ssim": 0.7418541973922379,
+          "lr_match_mae": 1.2200520833333333,
+          "next_match_mae": 42.1640625
+        },
+        {
+          "source": "visualization/BSD100/86000_IET-SR-x4-classical.png",
+          "local_reference": "img_095_SRF_4_HR.png",
+          "psnr": 28.642743921614027,
+          "ssim": 0.8660538102599381,
+          "lr_match_mae": 0.9466145833333334,
+          "next_match_mae": 34.125
+        },
+        {
+          "source": "visualization/BSD100/86016_IET-SR-x4-classical.png",
+          "local_reference": "img_096_SRF_4_HR.png",
+          "psnr": 22.05699461391514,
+          "ssim": 0.3352510692086838,
+          "lr_match_mae": 0.4518229166666667,
+          "next_match_mae": 41.51953125
+        },
+        {
+          "source": "visualization/BSD100/86068_IET-SR-x4-classical.png",
+          "local_reference": "img_097_SRF_4_HR.png",
+          "psnr": 27.14460619453899,
+          "ssim": 0.5673250745731607,
+          "lr_match_mae": 0.7408854166666666,
+          "next_match_mae": 20.514322916666668
+        },
+        {
+          "source": "visualization/BSD100/87046_IET-SR-x4-classical.png",
+          "local_reference": "img_098_SRF_4_HR.png",
+          "psnr": 26.638924855222324,
+          "ssim": 0.7896635867160168,
+          "lr_match_mae": 1.1888020833333333,
+          "next_match_mae": 33.885416666666664
+        },
+        {
+          "source": "visualization/BSD100/89072_IET-SR-x4-classical.png",
+          "local_reference": "img_099_SRF_4_HR.png",
+          "psnr": 27.237572770808747,
+          "ssim": 0.7512763435835815,
+          "lr_match_mae": 1.5130208333333333,
+          "next_match_mae": 32.302083333333336
+        },
+        {
+          "source": "visualization/BSD100/97033_IET-SR-x4-classical.png",
+          "local_reference": "img_100_SRF_4_HR.png",
+          "psnr": 25.665825100889602,
+          "ssim": 0.7540213021439738,
+          "lr_match_mae": 1.2669270833333333,
+          "next_match_mae": 45.575520833333336
+        }
+      ],
+      "mean": [
+        28.059599373480783,
+        0.753550110339403
+      ]
+    },
+    "Urban100": {
+      "images": [
+        {
+          "source": "visualization/Urban100/img_001_IET-SR-x4-classical.png",
+          "local_reference": "img_001_SRF_4_HR.png",
+          "psnr": 29.62863248574418,
+          "ssim": 0.8175559450896672,
+          "lr_match_mae": 0.7513020833333334,
+          "next_match_mae": 38.864583333333336
+        },
+        {
+          "source": "visualization/Urban100/img_002_IET-SR-x4-classical.png",
+          "local_reference": "img_002_SRF_4_HR.png",
+          "psnr": 30.14075106009947,
+          "ssim": 0.9044976686415717,
+          "lr_match_mae": 0.109375,
+          "next_match_mae": 28.709635416666668
+        },
+        {
+          "source": "visualization/Urban100/img_003_IET-SR-x4-classical.png",
+          "local_reference": "img_003_SRF_4_HR.png",
+          "psnr": 24.879381747677446,
+          "ssim": 0.7431645140748265,
+          "lr_match_mae": 0.7760416666666666,
+          "next_match_mae": 35.962239583333336
+        },
+        {
+          "source": "visualization/Urban100/img_004_IET-SR-x4-classical.png",
+          "local_reference": "img_004_SRF_4_HR.png",
+          "psnr": 27.925588457164796,
+          "ssim": 0.9251791820842364,
+          "lr_match_mae": 0.8958333333333334,
+          "next_match_mae": 40.875
+        },
+        {
+          "source": "visualization/Urban100/img_005_IET-SR-x4-classical.png",
+          "local_reference": "img_005_SRF_4_HR.png",
+          "psnr": 34.10916905337392,
+          "ssim": 0.979495507927763,
+          "lr_match_mae": 0.17057291666666666,
+          "next_match_mae": 40.82421875
+        },
+        {
+          "source": "visualization/Urban100/img_006_IET-SR-x4-classical.png",
+          "local_reference": "img_006_SRF_4_HR.png",
+          "psnr": 23.69456290882033,
+          "ssim": 0.6893673126437078,
+          "lr_match_mae": 0.1796875,
+          "next_match_mae": 27.890625
+        },
+        {
+          "source": "visualization/Urban100/img_007_IET-SR-x4-classical.png",
+          "local_reference": "img_007_SRF_4_HR.png",
+          "psnr": 30.90852972978815,
+          "ssim": 0.8914817984064447,
+          "lr_match_mae": 0.71875,
+          "next_match_mae": 40.946614583333336
+        },
+        {
+          "source": "visualization/Urban100/img_008_IET-SR-x4-classical.png",
+          "local_reference": "img_008_SRF_4_HR.png",
+          "psnr": 23.42102879187483,
+          "ssim": 0.7801404094992062,
+          "lr_match_mae": 0.578125,
+          "next_match_mae": 37.729166666666664
+        },
+        {
+          "source": "visualization/Urban100/img_009_IET-SR-x4-classical.png",
+          "local_reference": "img_009_SRF_4_HR.png",
+          "psnr": 36.729839454456645,
+          "ssim": 0.9574857268942213,
+          "lr_match_mae": 0.2604166666666667,
+          "next_match_mae": 38.463541666666664
+        },
+        {
+          "source": "visualization/Urban100/img_010_IET-SR-x4-classical.png",
+          "local_reference": "img_010_SRF_4_HR.png",
+          "psnr": 31.454887708657886,
+          "ssim": 0.9373532369310213,
+          "lr_match_mae": 0.23567708333333334,
+          "next_match_mae": 42.2734375
+        },
+        {
+          "source": "visualization/Urban100/img_011_IET-SR-x4-classical.png",
+          "local_reference": "img_011_SRF_4_HR.png",
+          "psnr": 22.02290810333929,
+          "ssim": 0.9047588942238977,
+          "lr_match_mae": 2.3138020833333335,
+          "next_match_mae": 35.916666666666664
+        },
+        {
+          "source": "visualization/Urban100/img_012_IET-SR-x4-classical.png",
+          "local_reference": "img_012_SRF_4_HR.png",
+          "psnr": 25.55296104647145,
+          "ssim": 0.8212226199605012,
+          "lr_match_mae": 0.18880208333333334,
+          "next_match_mae": 41.47265625
+        },
+        {
+          "source": "visualization/Urban100/img_013_IET-SR-x4-classical.png",
+          "local_reference": "img_013_SRF_4_HR.png",
+          "psnr": 31.198100668964003,
+          "ssim": 0.8822660589364109,
+          "lr_match_mae": 0.859375,
+          "next_match_mae": 44.127604166666664
+        },
+        {
+          "source": "visualization/Urban100/img_014_IET-SR-x4-classical.png",
+          "local_reference": "img_014_SRF_4_HR.png",
+          "psnr": 23.73688887709865,
+          "ssim": 0.7678242390199604,
+          "lr_match_mae": 0.24088541666666666,
+          "next_match_mae": 35.252604166666664
+        },
+        {
+          "source": "visualization/Urban100/img_015_IET-SR-x4-classical.png",
+          "local_reference": "img_015_SRF_4_HR.png",
+          "psnr": 28.16872982338683,
+          "ssim": 0.7864381079672411,
+          "lr_match_mae": 0.6263020833333334,
+          "next_match_mae": 38.977864583333336
+        },
+        {
+          "source": "visualization/Urban100/img_016_IET-SR-x4-classical.png",
+          "local_reference": "img_016_SRF_4_HR.png",
+          "psnr": 34.16974039934026,
+          "ssim": 0.9389955138540874,
+          "lr_match_mae": 0.09505208333333333,
+          "next_match_mae": 47.28515625
+        },
+        {
+          "source": "visualization/Urban100/img_017_IET-SR-x4-classical.png",
+          "local_reference": "img_017_SRF_4_HR.png",
+          "psnr": 27.472236585050208,
+          "ssim": 0.8829398714337408,
+          "lr_match_mae": 0.7786458333333334,
+          "next_match_mae": 39.614583333333336
+        },
+        {
+          "source": "visualization/Urban100/img_018_IET-SR-x4-classical.png",
+          "local_reference": "img_018_SRF_4_HR.png",
+          "psnr": 26.855434604737347,
+          "ssim": 0.739470061340381,
+          "lr_match_mae": 0.23567708333333334,
+          "next_match_mae": 39.579427083333336
+        },
+        {
+          "source": "visualization/Urban100/img_019_IET-SR-x4-classical.png",
+          "local_reference": "img_019_SRF_4_HR.png",
+          "psnr": 25.3676965585121,
+          "ssim": 0.8945062341585202,
+          "lr_match_mae": 0.5989583333333334,
+          "next_match_mae": 33.93359375
+        },
+        {
+          "source": "visualization/Urban100/img_020_IET-SR-x4-classical.png",
+          "local_reference": "img_020_SRF_4_HR.png",
+          "psnr": 23.085300168924,
+          "ssim": 0.7716106678802355,
+          "lr_match_mae": 0.4921875,
+          "next_match_mae": 32.736979166666664
+        },
+        {
+          "source": "visualization/Urban100/img_021_IET-SR-x4-classical.png",
+          "local_reference": "img_021_SRF_4_HR.png",
+          "psnr": 31.095969548400653,
+          "ssim": 0.8229615088831146,
+          "lr_match_mae": 0.921875,
+          "next_match_mae": 34.5546875
+        },
+        {
+          "source": "visualization/Urban100/img_022_IET-SR-x4-classical.png",
+          "local_reference": "img_022_SRF_4_HR.png",
+          "psnr": 26.66604646797261,
+          "ssim": 0.7876937672159154,
+          "lr_match_mae": 0.40234375,
+          "next_match_mae": 28.986979166666668
+        },
+        {
+          "source": "visualization/Urban100/img_023_IET-SR-x4-classical.png",
+          "local_reference": "img_023_SRF_4_HR.png",
+          "psnr": 33.48305532680537,
+          "ssim": 0.95279953428039,
+          "lr_match_mae": 0.13802083333333334,
+          "next_match_mae": 45.37109375
+        },
+        {
+          "source": "visualization/Urban100/img_024_IET-SR-x4-classical.png",
+          "local_reference": "img_024_SRF_4_HR.png",
+          "psnr": 23.013975140120504,
+          "ssim": 0.7829706523176179,
+          "lr_match_mae": 0.671875,
+          "next_match_mae": 32.7265625
+        },
+        {
+          "source": "visualization/Urban100/img_025_IET-SR-x4-classical.png",
+          "local_reference": "img_025_SRF_4_HR.png",
+          "psnr": 34.58564100878877,
+          "ssim": 0.9277665525388932,
+          "lr_match_mae": 1.2174479166666667,
+          "next_match_mae": 31.26953125
+        },
+        {
+          "source": "visualization/Urban100/img_026_IET-SR-x4-classical.png",
+          "local_reference": "img_026_SRF_4_HR.png",
+          "psnr": 29.855813761986,
+          "ssim": 0.7489690483856577,
+          "lr_match_mae": 0.09765625,
+          "next_match_mae": 37.342447916666664
+        },
+        {
+          "source": "visualization/Urban100/img_027_IET-SR-x4-classical.png",
+          "local_reference": "img_027_SRF_4_HR.png",
+          "psnr": 29.63519712273005,
+          "ssim": 0.8368939323700004,
+          "lr_match_mae": 0.16666666666666666,
+          "next_match_mae": 38.282552083333336
+        },
+        {
+          "source": "visualization/Urban100/img_028_IET-SR-x4-classical.png",
+          "local_reference": "img_028_SRF_4_HR.png",
+          "psnr": 33.73569763739697,
+          "ssim": 0.9069955681833205,
+          "lr_match_mae": 0.56640625,
+          "next_match_mae": 27.83984375
+        },
+        {
+          "source": "visualization/Urban100/img_029_IET-SR-x4-classical.png",
+          "local_reference": "img_029_SRF_4_HR.png",
+          "psnr": 29.56437503652699,
+          "ssim": 0.9234967451097046,
+          "lr_match_mae": 0.3932291666666667,
+          "next_match_mae": 41.557291666666664
+        },
+        {
+          "source": "visualization/Urban100/img_030_IET-SR-x4-classical.png",
+          "local_reference": "img_030_SRF_4_HR.png",
+          "psnr": 28.338797946224208,
+          "ssim": 0.915981743824679,
+          "lr_match_mae": 0.9518229166666666,
+          "next_match_mae": 27.643229166666668
+        },
+        {
+          "source": "visualization/Urban100/img_031_IET-SR-x4-classical.png",
+          "local_reference": "img_031_SRF_4_HR.png",
+          "psnr": 24.983586994072414,
+          "ssim": 0.8282371331450834,
+          "lr_match_mae": 0.6432291666666666,
+          "next_match_mae": 38.1640625
+        },
+        {
+          "source": "visualization/Urban100/img_032_IET-SR-x4-classical.png",
+          "local_reference": "img_032_SRF_4_HR.png",
+          "psnr": 31.46524595315143,
+          "ssim": 0.9069334769725831,
+          "lr_match_mae": 0.3697916666666667,
+          "next_match_mae": 47.466145833333336
+        },
+        {
+          "source": "visualization/Urban100/img_033_IET-SR-x4-classical.png",
+          "local_reference": "img_033_SRF_4_HR.png",
+          "psnr": 30.557956055863997,
+          "ssim": 0.9057699204909617,
+          "lr_match_mae": 0.4947916666666667,
+          "next_match_mae": 33.471354166666664
+        },
+        {
+          "source": "visualization/Urban100/img_034_IET-SR-x4-classical.png",
+          "local_reference": "img_034_SRF_4_HR.png",
+          "psnr": 24.14158746313976,
+          "ssim": 0.6322523544839126,
+          "lr_match_mae": 1.02734375,
+          "next_match_mae": 44.848958333333336
+        },
+        {
+          "source": "visualization/Urban100/img_035_IET-SR-x4-classical.png",
+          "local_reference": "img_035_SRF_4_HR.png",
+          "psnr": 33.19377600186173,
+          "ssim": 0.9335867762577212,
+          "lr_match_mae": 0.51171875,
+          "next_match_mae": 35.177083333333336
+        },
+        {
+          "source": "visualization/Urban100/img_036_IET-SR-x4-classical.png",
+          "local_reference": "img_036_SRF_4_HR.png",
+          "psnr": 30.923120834883694,
+          "ssim": 0.9168612266883869,
+          "lr_match_mae": 0.4192708333333333,
+          "next_match_mae": 25.463541666666668
+        },
+        {
+          "source": "visualization/Urban100/img_037_IET-SR-x4-classical.png",
+          "local_reference": "img_037_SRF_4_HR.png",
+          "psnr": 27.48691340207568,
+          "ssim": 0.8311697336073273,
+          "lr_match_mae": 0.6354166666666666,
+          "next_match_mae": 37.904947916666664
+        },
+        {
+          "source": "visualization/Urban100/img_038_IET-SR-x4-classical.png",
+          "local_reference": "img_038_SRF_4_HR.png",
+          "psnr": 28.688977679939946,
+          "ssim": 0.7594441585793437,
+          "lr_match_mae": 0.18359375,
+          "next_match_mae": 40.67578125
+        },
+        {
+          "source": "visualization/Urban100/img_039_IET-SR-x4-classical.png",
+          "local_reference": "img_039_SRF_4_HR.png",
+          "psnr": 25.619868626017137,
+          "ssim": 0.8582727612212797,
+          "lr_match_mae": 0.15234375,
+          "next_match_mae": 43.466145833333336
+        },
+        {
+          "source": "visualization/Urban100/img_040_IET-SR-x4-classical.png",
+          "local_reference": "img_040_SRF_4_HR.png",
+          "psnr": 32.26196427052158,
+          "ssim": 0.9765289933893905,
+          "lr_match_mae": 0.20052083333333334,
+          "next_match_mae": 28.381510416666668
+        },
+        {
+          "source": "visualization/Urban100/img_041_IET-SR-x4-classical.png",
+          "local_reference": "img_041_SRF_4_HR.png",
+          "psnr": 31.191403261206627,
+          "ssim": 0.9442743332721341,
+          "lr_match_mae": 0.6223958333333334,
+          "next_match_mae": 26.697916666666668
+        },
+        {
+          "source": "visualization/Urban100/img_042_IET-SR-x4-classical.png",
+          "local_reference": "img_042_SRF_4_HR.png",
+          "psnr": 31.720561693068724,
+          "ssim": 0.9314786247573172,
+          "lr_match_mae": 0.7369791666666666,
+          "next_match_mae": 39.346354166666664
+        },
+        {
+          "source": "visualization/Urban100/img_043_IET-SR-x4-classical.png",
+          "local_reference": "img_043_SRF_4_HR.png",
+          "psnr": 35.74680211614971,
+          "ssim": 0.9522617212481076,
+          "lr_match_mae": 2.734375,
+          "next_match_mae": 41.83203125
+        },
+        {
+          "source": "visualization/Urban100/img_044_IET-SR-x4-classical.png",
+          "local_reference": "img_044_SRF_4_HR.png",
+          "psnr": 37.380374187732464,
+          "ssim": 0.9527359127065467,
+          "lr_match_mae": 0.9049479166666666,
+          "next_match_mae": 38.454427083333336
+        },
+        {
+          "source": "visualization/Urban100/img_045_IET-SR-x4-classical.png",
+          "local_reference": "img_045_SRF_4_HR.png",
+          "psnr": 26.56242040262488,
+          "ssim": 0.8102613483809656,
+          "lr_match_mae": 0.14192708333333334,
+          "next_match_mae": 26.276041666666668
+        },
+        {
+          "source": "visualization/Urban100/img_046_IET-SR-x4-classical.png",
+          "local_reference": "img_046_SRF_4_HR.png",
+          "psnr": 25.252642034454283,
+          "ssim": 0.8407067224328313,
+          "lr_match_mae": 0.58203125,
+          "next_match_mae": 39.993489583333336
+        },
+        {
+          "source": "visualization/Urban100/img_047_IET-SR-x4-classical.png",
+          "local_reference": "img_047_SRF_4_HR.png",
+          "psnr": 24.485300827258186,
+          "ssim": 0.879402016195069,
+          "lr_match_mae": 0.4166666666666667,
+          "next_match_mae": 38.59375
+        },
+        {
+          "source": "visualization/Urban100/img_048_IET-SR-x4-classical.png",
+          "local_reference": "img_048_SRF_4_HR.png",
+          "psnr": 24.104625883721866,
+          "ssim": 0.9190565837777442,
+          "lr_match_mae": 0.6640625,
+          "next_match_mae": 34.5
+        },
+        {
+          "source": "visualization/Urban100/img_049_IET-SR-x4-classical.png",
+          "local_reference": "img_049_SRF_4_HR.png",
+          "psnr": 25.15286342081684,
+          "ssim": 0.8163031784426882,
+          "lr_match_mae": 0.9114583333333334,
+          "next_match_mae": 39.046875
+        },
+        {
+          "source": "visualization/Urban100/img_050_IET-SR-x4-classical.png",
+          "local_reference": "img_050_SRF_4_HR.png",
+          "psnr": 26.25131182117386,
+          "ssim": 0.8307746789499226,
+          "lr_match_mae": 0.65234375,
+          "next_match_mae": 46.251302083333336
+        },
+        {
+          "source": "visualization/Urban100/img_051_IET-SR-x4-classical.png",
+          "local_reference": "img_051_SRF_4_HR.png",
+          "psnr": 28.79333463954294,
+          "ssim": 0.8823060695894516,
+          "lr_match_mae": 0.5690104166666666,
+          "next_match_mae": 36.70703125
+        },
+        {
+          "source": "visualization/Urban100/img_052_IET-SR-x4-classical.png",
+          "local_reference": "img_052_SRF_4_HR.png",
+          "psnr": 32.749690089132535,
+          "ssim": 0.9509154980118678,
+          "lr_match_mae": 0.9205729166666666,
+          "next_match_mae": 32.8046875
+        },
+        {
+          "source": "visualization/Urban100/img_053_IET-SR-x4-classical.png",
+          "local_reference": "img_053_SRF_4_HR.png",
+          "psnr": 24.020725273118586,
+          "ssim": 0.8005373072622088,
+          "lr_match_mae": 0.9596354166666666,
+          "next_match_mae": 33.01953125
+        },
+        {
+          "source": "visualization/Urban100/img_054_IET-SR-x4-classical.png",
+          "local_reference": "img_054_SRF_4_HR.png",
+          "psnr": 22.49880192642495,
+          "ssim": 0.7268434730292876,
+          "lr_match_mae": 0.6575520833333334,
+          "next_match_mae": 34.389322916666664
+        },
+        {
+          "source": "visualization/Urban100/img_055_IET-SR-x4-classical.png",
+          "local_reference": "img_055_SRF_4_HR.png",
+          "psnr": 34.696331978798504,
+          "ssim": 0.9592181240793762,
+          "lr_match_mae": 0.11458333333333333,
+          "next_match_mae": 31.475260416666668
+        },
+        {
+          "source": "visualization/Urban100/img_056_IET-SR-x4-classical.png",
+          "local_reference": "img_056_SRF_4_HR.png",
+          "psnr": 27.135181848231063,
+          "ssim": 0.8534960302416696,
+          "lr_match_mae": 0.1953125,
+          "next_match_mae": 37.31640625
+        },
+        {
+          "source": "visualization/Urban100/img_057_IET-SR-x4-classical.png",
+          "local_reference": "img_057_SRF_4_HR.png",
+          "psnr": 34.15446651270229,
+          "ssim": 0.9428678756679381,
+          "lr_match_mae": 0.5924479166666666,
+          "next_match_mae": 42.052083333333336
+        },
+        {
+          "source": "visualization/Urban100/img_058_IET-SR-x4-classical.png",
+          "local_reference": "img_058_SRF_4_HR.png",
+          "psnr": 29.45152124576523,
+          "ssim": 0.9233496458278813,
+          "lr_match_mae": 0.8177083333333334,
+          "next_match_mae": 36.282552083333336
+        },
+        {
+          "source": "visualization/Urban100/img_059_IET-SR-x4-classical.png",
+          "local_reference": "img_059_SRF_4_HR.png",
+          "psnr": 24.866414291946185,
+          "ssim": 0.8442955710806483,
+          "lr_match_mae": 0.5846354166666666,
+          "next_match_mae": 49.03125
+        },
+        {
+          "source": "visualization/Urban100/img_060_IET-SR-x4-classical.png",
+          "local_reference": "img_060_SRF_4_HR.png",
+          "psnr": 23.406654911119876,
+          "ssim": 0.6354207128801584,
+          "lr_match_mae": 0.9283854166666666,
+          "next_match_mae": 40.557291666666664
+        },
+        {
+          "source": "visualization/Urban100/img_061_IET-SR-x4-classical.png",
+          "local_reference": "img_061_SRF_4_HR.png",
+          "psnr": 26.420402030127008,
+          "ssim": 0.8358535965332597,
+          "lr_match_mae": 0.8619791666666666,
+          "next_match_mae": 34.65625
+        },
+        {
+          "source": "visualization/Urban100/img_062_IET-SR-x4-classical.png",
+          "local_reference": "img_062_SRF_4_HR.png",
+          "psnr": 26.3798941543878,
+          "ssim": 0.926922652933006,
+          "lr_match_mae": 0.7109375,
+          "next_match_mae": 49.040364583333336
+        },
+        {
+          "source": "visualization/Urban100/img_063_IET-SR-x4-classical.png",
+          "local_reference": "img_063_SRF_4_HR.png",
+          "psnr": 23.933601108305723,
+          "ssim": 0.6585688824941285,
+          "lr_match_mae": 0.7786458333333334,
+          "next_match_mae": 44.225260416666664
+        },
+        {
+          "source": "visualization/Urban100/img_064_IET-SR-x4-classical.png",
+          "local_reference": "img_064_SRF_4_HR.png",
+          "psnr": 28.83693493495929,
+          "ssim": 0.852123838312532,
+          "lr_match_mae": 0.4166666666666667,
+          "next_match_mae": 32.03125
+        },
+        {
+          "source": "visualization/Urban100/img_065_IET-SR-x4-classical.png",
+          "local_reference": "img_065_SRF_4_HR.png",
+          "psnr": 27.035182289423815,
+          "ssim": 0.8101500985276509,
+          "lr_match_mae": 0.4114583333333333,
+          "next_match_mae": 32.760416666666664
+        },
+        {
+          "source": "visualization/Urban100/img_066_IET-SR-x4-classical.png",
+          "local_reference": "img_066_SRF_4_HR.png",
+          "psnr": 23.620276862176674,
+          "ssim": 0.7188254459106499,
+          "lr_match_mae": 0.578125,
+          "next_match_mae": 33.421875
+        },
+        {
+          "source": "visualization/Urban100/img_067_IET-SR-x4-classical.png",
+          "local_reference": "img_067_SRF_4_HR.png",
+          "psnr": 22.941376022974307,
+          "ssim": 0.9394179903810398,
+          "lr_match_mae": 1.2630208333333333,
+          "next_match_mae": 45.247395833333336
+        },
+        {
+          "source": "visualization/Urban100/img_068_IET-SR-x4-classical.png",
+          "local_reference": "img_068_SRF_4_HR.png",
+          "psnr": 33.59952277590526,
+          "ssim": 0.9382549717881276,
+          "lr_match_mae": 0.0703125,
+          "next_match_mae": 29.696614583333332
+        },
+        {
+          "source": "visualization/Urban100/img_069_IET-SR-x4-classical.png",
+          "local_reference": "img_069_SRF_4_HR.png",
+          "psnr": 26.09807651787991,
+          "ssim": 0.8126496474499081,
+          "lr_match_mae": 0.8723958333333334,
+          "next_match_mae": 37.752604166666664
+        },
+        {
+          "source": "visualization/Urban100/img_070_IET-SR-x4-classical.png",
+          "local_reference": "img_070_SRF_4_HR.png",
+          "psnr": 22.675913645996424,
+          "ssim": 0.637572886029456,
+          "lr_match_mae": 0.3020833333333333,
+          "next_match_mae": 28.514322916666668
+        },
+        {
+          "source": "visualization/Urban100/img_071_IET-SR-x4-classical.png",
+          "local_reference": "img_071_SRF_4_HR.png",
+          "psnr": 29.341709672015096,
+          "ssim": 0.7186243053832376,
+          "lr_match_mae": 0.12630208333333334,
+          "next_match_mae": 32.55859375
+        },
+        {
+          "source": "visualization/Urban100/img_072_IET-SR-x4-classical.png",
+          "local_reference": "img_072_SRF_4_HR.png",
+          "psnr": 23.09512206409702,
+          "ssim": 0.9038258602516454,
+          "lr_match_mae": 1.234375,
+          "next_match_mae": 32.790364583333336
+        },
+        {
+          "source": "visualization/Urban100/img_073_IET-SR-x4-classical.png",
+          "local_reference": "img_073_SRF_4_HR.png",
+          "psnr": 22.295170814226395,
+          "ssim": 0.6837544292797981,
+          "lr_match_mae": 0.8346354166666666,
+          "next_match_mae": 32.2890625
+        },
+        {
+          "source": "visualization/Urban100/img_074_IET-SR-x4-classical.png",
+          "local_reference": "img_074_SRF_4_HR.png",
+          "psnr": 27.27059732123535,
+          "ssim": 0.8789779552812365,
+          "lr_match_mae": 0.58984375,
+          "next_match_mae": 35.270833333333336
+        },
+        {
+          "source": "visualization/Urban100/img_075_IET-SR-x4-classical.png",
+          "local_reference": "img_075_SRF_4_HR.png",
+          "psnr": 34.62352896035589,
+          "ssim": 0.9163283295148752,
+          "lr_match_mae": 0.5338541666666666,
+          "next_match_mae": 39.963541666666664
+        },
+        {
+          "source": "visualization/Urban100/img_076_IET-SR-x4-classical.png",
+          "local_reference": "img_076_SRF_4_HR.png",
+          "psnr": 25.92413210067081,
+          "ssim": 0.8531850197621171,
+          "lr_match_mae": 0.7369791666666666,
+          "next_match_mae": 37.73828125
+        },
+        {
+          "source": "visualization/Urban100/img_077_IET-SR-x4-classical.png",
+          "local_reference": "img_077_SRF_4_HR.png",
+          "psnr": 23.325863998899536,
+          "ssim": 0.7174830732570633,
+          "lr_match_mae": 1.0638020833333333,
+          "next_match_mae": 46.450520833333336
+        },
+        {
+          "source": "visualization/Urban100/img_078_IET-SR-x4-classical.png",
+          "local_reference": "img_078_SRF_4_HR.png",
+          "psnr": 30.259548343192932,
+          "ssim": 0.8398326013417926,
+          "lr_match_mae": 0.3385416666666667,
+          "next_match_mae": 43.861979166666664
+        },
+        {
+          "source": "visualization/Urban100/img_079_IET-SR-x4-classical.png",
+          "local_reference": "img_079_SRF_4_HR.png",
+          "psnr": 26.711001684977123,
+          "ssim": 0.7508259877870754,
+          "lr_match_mae": 0.203125,
+          "next_match_mae": 33.854166666666664
+        },
+        {
+          "source": "visualization/Urban100/img_080_IET-SR-x4-classical.png",
+          "local_reference": "img_080_SRF_4_HR.png",
+          "psnr": 38.218409437557625,
+          "ssim": 0.9713012267013948,
+          "lr_match_mae": 0.4895833333333333,
+          "next_match_mae": 39.967447916666664
+        },
+        {
+          "source": "visualization/Urban100/img_081_IET-SR-x4-classical.png",
+          "local_reference": "img_081_SRF_4_HR.png",
+          "psnr": 40.95013383575853,
+          "ssim": 0.9835569870217642,
+          "lr_match_mae": 0.19010416666666666,
+          "next_match_mae": 35.875
+        },
+        {
+          "source": "visualization/Urban100/img_082_IET-SR-x4-classical.png",
+          "local_reference": "img_082_SRF_4_HR.png",
+          "psnr": 35.51418009304375,
+          "ssim": 0.9562344695633005,
+          "lr_match_mae": 0.12630208333333334,
+          "next_match_mae": 46.040364583333336
+        },
+        {
+          "source": "visualization/Urban100/img_083_IET-SR-x4-classical.png",
+          "local_reference": "img_083_SRF_4_HR.png",
+          "psnr": 23.670140412148967,
+          "ssim": 0.7864852884734824,
+          "lr_match_mae": 0.8528645833333334,
+          "next_match_mae": 44.71484375
+        },
+        {
+          "source": "visualization/Urban100/img_084_IET-SR-x4-classical.png",
+          "local_reference": "img_084_SRF_4_HR.png",
+          "psnr": 30.393612827271955,
+          "ssim": 0.8568090363407695,
+          "lr_match_mae": 0.18359375,
+          "next_match_mae": 32.779947916666664
+        },
+        {
+          "source": "visualization/Urban100/img_085_IET-SR-x4-classical.png",
+          "local_reference": "img_085_SRF_4_HR.png",
+          "psnr": 30.030704307730897,
+          "ssim": 0.9308948228128398,
+          "lr_match_mae": 0.47265625,
+          "next_match_mae": 35.118489583333336
+        },
+        {
+          "source": "visualization/Urban100/img_086_IET-SR-x4-classical.png",
+          "local_reference": "img_086_SRF_4_HR.png",
+          "psnr": 32.51229642036466,
+          "ssim": 0.9166579164181158,
+          "lr_match_mae": 0.0859375,
+          "next_match_mae": 39.680989583333336
+        },
+        {
+          "source": "visualization/Urban100/img_087_IET-SR-x4-classical.png",
+          "local_reference": "img_087_SRF_4_HR.png",
+          "psnr": 32.2853000747991,
+          "ssim": 0.949026932734974,
+          "lr_match_mae": 0.1328125,
+          "next_match_mae": 37.755208333333336
+        },
+        {
+          "source": "visualization/Urban100/img_088_IET-SR-x4-classical.png",
+          "local_reference": "img_088_SRF_4_HR.png",
+          "psnr": 20.502296626632216,
+          "ssim": 0.638226087364886,
+          "lr_match_mae": 1.6276041666666667,
+          "next_match_mae": 40.81640625
+        },
+        {
+          "source": "visualization/Urban100/img_089_IET-SR-x4-classical.png",
+          "local_reference": "img_089_SRF_4_HR.png",
+          "psnr": 27.635188765062516,
+          "ssim": 0.7730203997437246,
+          "lr_match_mae": 0.16276041666666666,
+          "next_match_mae": 35.955729166666664
+        },
+        {
+          "source": "visualization/Urban100/img_090_IET-SR-x4-classical.png",
+          "local_reference": "img_090_SRF_4_HR.png",
+          "psnr": 42.66382790101439,
+          "ssim": 0.9872993063208941,
+          "lr_match_mae": 0.2955729166666667,
+          "next_match_mae": 37.989583333333336
+        },
+        {
+          "source": "visualization/Urban100/img_091_IET-SR-x4-classical.png",
+          "local_reference": "img_091_SRF_4_HR.png",
+          "psnr": 25.469012782444615,
+          "ssim": 0.7799577639460226,
+          "lr_match_mae": 1.0651041666666667,
+          "next_match_mae": 40.194010416666664
+        },
+        {
+          "source": "visualization/Urban100/img_092_IET-SR-x4-classical.png",
+          "local_reference": "img_092_SRF_4_HR.png",
+          "psnr": 21.115027592725305,
+          "ssim": 0.7610833790905853,
+          "lr_match_mae": 0.5546875,
+          "next_match_mae": 38.010416666666664
+        },
+        {
+          "source": "visualization/Urban100/img_093_IET-SR-x4-classical.png",
+          "local_reference": "img_093_SRF_4_HR.png",
+          "psnr": 33.80934515210323,
+          "ssim": 0.9531378183376775,
+          "lr_match_mae": 0.2682291666666667,
+          "next_match_mae": 26.854166666666668
+        },
+        {
+          "source": "visualization/Urban100/img_094_IET-SR-x4-classical.png",
+          "local_reference": "img_094_SRF_4_HR.png",
+          "psnr": 28.293489379553304,
+          "ssim": 0.823882628364166,
+          "lr_match_mae": 0.17317708333333334,
+          "next_match_mae": 42.470052083333336
+        },
+        {
+          "source": "visualization/Urban100/img_095_IET-SR-x4-classical.png",
+          "local_reference": "img_095_SRF_4_HR.png",
+          "psnr": 21.26380376567582,
+          "ssim": 0.5436783902557522,
+          "lr_match_mae": 0.5065104166666666,
+          "next_match_mae": 32.501302083333336
+        },
+        {
+          "source": "visualization/Urban100/img_096_IET-SR-x4-classical.png",
+          "local_reference": "img_096_SRF_4_HR.png",
+          "psnr": 29.68781567316401,
+          "ssim": 0.9409042745162275,
+          "lr_match_mae": 0.08854166666666667,
+          "next_match_mae": 33.819010416666664
+        },
+        {
+          "source": "visualization/Urban100/img_097_IET-SR-x4-classical.png",
+          "local_reference": "img_097_SRF_4_HR.png",
+          "psnr": 26.689545485950998,
+          "ssim": 0.8345332397681019,
+          "lr_match_mae": 0.4440104166666667,
+          "next_match_mae": 26.213541666666668
+        },
+        {
+          "source": "visualization/Urban100/img_098_IET-SR-x4-classical.png",
+          "local_reference": "img_098_SRF_4_HR.png",
+          "psnr": 21.76708098498546,
+          "ssim": 0.6237553913013745,
+          "lr_match_mae": 0.7395833333333334,
+          "next_match_mae": 28.891927083333332
+        },
+        {
+          "source": "visualization/Urban100/img_099_IET-SR-x4-classical.png",
+          "local_reference": "img_099_SRF_4_HR.png",
+          "psnr": 29.116963587503456,
+          "ssim": 0.8807645468282239,
+          "lr_match_mae": 0.8450520833333334,
+          "next_match_mae": 46.092447916666664
+        },
+        {
+          "source": "visualization/Urban100/img_100_IET-SR-x4-classical.png",
+          "local_reference": "img_100_SRF_4_HR.png",
+          "psnr": 27.815932051331117,
+          "ssim": 0.7914769658901554,
+          "lr_match_mae": 0.19140625,
+          "next_match_mae": 25.516927083333332
+        }
+      ],
+      "mean": [
+        28.432333253355793,
+        0.8464370903075982
+      ]
+    }
+  }
+}

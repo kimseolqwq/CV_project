@@ -1,0 +1,336 @@
+{
+  "device": "Ascend 910B4",
+  "metrics": [
+    "PSNR-Y dB",
+    "SSIM-Y"
+  ],
+  "mean": {
+    "original": [
+      29.96373392466468,
+      0.8540457608380196
+    ],
+    "folded": [
+      29.96375977866348,
+      0.8540457478112542
+    ]
+  },
+  "mean_delta": [
+    2.5853998799618694e-05,
+    -1.3026765444124067e-08
+  ],
+  "timings": {
+    "0804": {
+      "lr_hw": [
+        300,
+        510
+      ],
+      "median_ms": {
+        "original": 3157.570656388998,
+        "folded": 2951.665273401886
+      },
+      "latency_reduction": 0.06521006349311131
+    },
+    "0888": {
+      "lr_hw": [
+        339,
+        510
+      ],
+      "median_ms": {
+        "original": 3672.143063042313,
+        "folded": 3396.5922337956727
+      },
+      "latency_reduction": 0.07503815197721375
+    }
+  },
+  "local_folded_checkpoint_matches_cloud": true,
+  "baseline_max_metric_difference_from_context_run": 0.0,
+  "max_u8_error": 1,
+  "changed_channels": 240944,
+  "total_channels": 62938080,
+  "rows": {
+    "0804": {
+      "id": "0804",
+      "device": "Ascend",
+      "mindspore": "2.7.2",
+      "groups": 12,
+      "lr_hw": [
+        300,
+        510
+      ],
+      "warmups": 2,
+      "passes": 6,
+      "timed_scope": "batch-1 FP32 PyNative in-memory RGB input to quantized RGB host output, alternating order",
+      "times_ms": {
+        "original": [
+          3160.551300738007,
+          3157.20484405756,
+          3158.5835362784564,
+          3154.1852853260934,
+          3153.992631006986,
+          3157.936468720436
+        ],
+        "folded": [
+          2951.8268718384206,
+          2953.535761218518,
+          2944.0938560292125,
+          2951.2312691658735,
+          2954.308159183711,
+          2951.503674965352
+        ]
+      },
+      "uint8_channels": 7344000,
+      "changed_channels": 25964,
+      "max_u8_error": 1,
+      "original_sha256": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+      "folded_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+      "scores": {
+        "original": [
+          29.731574429377066,
+          0.8355090286456194
+        ],
+        "folded": [
+          29.73160332330678,
+          0.8355098651539338
+        ]
+      }
+    },
+    "0816": {
+      "id": "0816",
+      "device": "Ascend",
+      "mindspore": "2.7.2",
+      "groups": 12,
+      "lr_hw": [
+        339,
+        510
+      ],
+      "warmups": 0,
+      "passes": 1,
+      "timed_scope": "batch-1 FP32 PyNative in-memory RGB input to quantized RGB host output, alternating order",
+      "times_ms": {
+        "original": [],
+        "folded": []
+      },
+      "uint8_channels": 8298720,
+      "changed_channels": 16586,
+      "max_u8_error": 1,
+      "original_sha256": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+      "folded_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+      "scores": {
+        "original": [
+          33.429663291597464,
+          0.8689254565100817
+        ],
+        "folded": [
+          33.42969008673957,
+          0.8689274110655093
+        ]
+      }
+    },
+    "0828": {
+      "id": "0828",
+      "device": "Ascend",
+      "mindspore": "2.7.2",
+      "groups": 12,
+      "lr_hw": [
+        339,
+        510
+      ],
+      "warmups": 0,
+      "passes": 1,
+      "timed_scope": "batch-1 FP32 PyNative in-memory RGB input to quantized RGB host output, alternating order",
+      "times_ms": {
+        "original": [],
+        "folded": []
+      },
+      "uint8_channels": 8298720,
+      "changed_channels": 57137,
+      "max_u8_error": 1,
+      "original_sha256": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+      "folded_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+      "scores": {
+        "original": [
+          27.71780657172227,
+          0.9746618398145973
+        ],
+        "folded": [
+          27.718102895038832,
+          0.9746629649640243
+        ]
+      }
+    },
+    "0840": {
+      "id": "0840",
+      "device": "Ascend",
+      "mindspore": "2.7.2",
+      "groups": 12,
+      "lr_hw": [
+        339,
+        510
+      ],
+      "warmups": 0,
+      "passes": 1,
+      "timed_scope": "batch-1 FP32 PyNative in-memory RGB input to quantized RGB host output, alternating order",
+      "times_ms": {
+        "original": [],
+        "folded": []
+      },
+      "uint8_channels": 8298720,
+      "changed_channels": 23907,
+      "max_u8_error": 1,
+      "original_sha256": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+      "folded_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+      "scores": {
+        "original": [
+          30.33624318182925,
+          0.8454649374394593
+        ],
+        "folded": [
+          30.33621668981528,
+          0.8454646921313849
+        ]
+      }
+    },
+    "0852": {
+      "id": "0852",
+      "device": "Ascend",
+      "mindspore": "2.7.2",
+      "groups": 12,
+      "lr_hw": [
+        288,
+        510
+      ],
+      "warmups": 0,
+      "passes": 1,
+      "timed_scope": "batch-1 FP32 PyNative in-memory RGB input to quantized RGB host output, alternating order",
+      "times_ms": {
+        "original": [],
+        "folded": []
+      },
+      "uint8_channels": 7050240,
+      "changed_channels": 21948,
+      "max_u8_error": 1,
+      "original_sha256": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+      "folded_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+      "scores": {
+        "original": [
+          31.484534036057173,
+          0.857028903153245
+        ],
+        "folded": [
+          31.484478519865448,
+          0.857027838504978
+        ]
+      }
+    },
+    "0876": {
+      "id": "0876",
+      "device": "Ascend",
+      "mindspore": "2.7.2",
+      "groups": 12,
+      "lr_hw": [
+        339,
+        510
+      ],
+      "warmups": 0,
+      "passes": 1,
+      "timed_scope": "batch-1 FP32 PyNative in-memory RGB input to quantized RGB host output, alternating order",
+      "times_ms": {
+        "original": [],
+        "folded": []
+      },
+      "uint8_channels": 8298720,
+      "changed_channels": 35141,
+      "max_u8_error": 1,
+      "original_sha256": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+      "folded_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+      "scores": {
+        "original": [
+          23.627546221104637,
+          0.6409718257976134
+        ],
+        "folded": [
+          23.62754182338469,
+          0.6409707746264293
+        ]
+      }
+    },
+    "0888": {
+      "id": "0888",
+      "device": "Ascend",
+      "mindspore": "2.7.2",
+      "groups": 12,
+      "lr_hw": [
+        339,
+        510
+      ],
+      "warmups": 2,
+      "passes": 6,
+      "timed_scope": "batch-1 FP32 PyNative in-memory RGB input to quantized RGB host output, alternating order",
+      "times_ms": {
+        "original": [
+          3640.2132869698107,
+          3730.8284770697355,
+          3704.072839114815,
+          3617.2085236757994,
+          3620.002848096192,
+          3767.772196792066
+        ],
+        "folded": [
+          3395.214617718011,
+          3490.1279560290277,
+          3453.9606627076864,
+          3386.757745873183,
+          3397.969849873334,
+          3370.1027971692383
+        ]
+      },
+      "uint8_channels": 8298720,
+      "changed_channels": 29206,
+      "max_u8_error": 1,
+      "original_sha256": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+      "folded_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+      "scores": {
+        "original": [
+          32.7905337944659,
+          0.9100319458336944
+        ],
+        "folded": [
+          32.7905334461062,
+          0.9100323174110743
+        ]
+      }
+    },
+    "0900": {
+      "id": "0900",
+      "device": "Ascend",
+      "mindspore": "2.7.2",
+      "groups": 12,
+      "lr_hw": [
+        288,
+        510
+      ],
+      "warmups": 0,
+      "passes": 1,
+      "timed_scope": "batch-1 FP32 PyNative in-memory RGB input to quantized RGB host output, alternating order",
+      "times_ms": {
+        "original": [],
+        "folded": []
+      },
+      "uint8_channels": 7050240,
+      "changed_channels": 31055,
+      "max_u8_error": 1,
+      "original_sha256": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+      "folded_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+      "scores": {
+        "original": [
+          30.59196987116367,
+          0.8997721495098469
+        ],
+        "folded": [
+          30.591911445051046,
+          0.8997701186327002
+        ]
+      }
+    }
+  }
+}

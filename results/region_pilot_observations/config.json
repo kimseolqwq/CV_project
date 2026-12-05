@@ -1,0 +1,14 @@
+{
+  "compact_sha256": "c247d440a2437b3bb6d9f516d1bf5a9fac426e0772e030710a675c53d9f3a400",
+  "drct_sha256": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+  "device": "CPU",
+  "mindspore": "2.11.0",
+  "features": [
+    "mean_abs_gradient",
+    "mean_abs_laplacian",
+    "brightness_std",
+    "compact_minus_bicubic_abs",
+    "cycle_error_abs"
+  ],
+  "implementation_sha256": "434c0d0ed0551ffcf5a29abf48d7f464f911fdafbd727ef1cfac293757bf31f6"
+}

@@ -1,0 +1,36 @@
+{
+  "prediction_manifest_sha256": "7c5affc9c98818567e223056c15234e8eaafdfce0188830a71beceb17d807631",
+  "teacher_sha256": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+  "implementation_sha256": "76c5307e0a15660b568843b826e8b973202336d9ac64481608145d80ed02e04f",
+  "group_depths": [
+    6,
+    12
+  ],
+  "center_lr": 32,
+  "rows": {
+    "0": {
+      "sha256": "1aefe0bc735c4f2aa7ede8bcbafa3c67dacfd976123ac4f076edbe4eb7713630",
+      "rmse_four_vs_single": {
+        "g6_horizontal": 0.0022247215643285256,
+        "g6_vertical": 0.00177073618340633,
+        "g12_horizontal": 0.001852510886762468,
+        "g12_vertical": 0.0014553593454911136
+      },
+      "output_peak_single": 0.0,
+      "output_peak_four": 0.0,
+      "direction_alignment_peak": 0.0
+    },
+    "1": {
+      "sha256": "f40077af499d3b165bce7938a7b553108e23e443eb5e8f8b07f9bcb35ffde97f",
+      "rmse_four_vs_single": {
+        "g6_horizontal": 0.00118693719812181,
+        "g6_vertical": 0.001157439771088095,
+        "g12_horizontal": 3.8988114437839664e-05,
+        "g12_vertical": 3.822628981114892e-05
+      },
+      "output_peak_single": 0.0,
+      "output_peak_four": 0.0,
+      "direction_alignment_peak": 0.0
+    }
+  }
+}

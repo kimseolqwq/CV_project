@@ -1,0 +1,56 @@
+{
+  "folded_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+  "coefficients_sha256": "e29468442a97c2cf7a3faca9d34204398a61933ba370176fd83ebd6161459538",
+  "rows": [
+    {
+      "source": "0001",
+      "lr_hw": [
+        32,
+        48
+      ],
+      "lr_sha256": "298669ae3b9ca2a9cd97ce09ceac427f1ea7fd006d61aead44e27433f28594dd",
+      "unfixed_peak": 0.6326813101768494,
+      "interior_peak": 7.450580596923828e-07,
+      "corrected_peak": 7.450580596923828e-07,
+      "corrected_mean": 8.497509895732946e-08,
+      "uint8_changed": 0,
+      "uint8_channels": 73728,
+      "uint8_max_error": 0
+    },
+    {
+      "source": "0002",
+      "lr_hw": [
+        48,
+        32
+      ],
+      "lr_sha256": "1f62e6e288f5a1c0a7b231458e075519ff61dfb4613c5062acdb40db03dc6e65",
+      "unfixed_peak": 0.7324177026748657,
+      "interior_peak": 7.748603820800781e-07,
+      "corrected_peak": 7.748603820800781e-07,
+      "corrected_mean": 8.431440079448294e-08,
+      "uint8_changed": 1,
+      "uint8_channels": 73728,
+      "uint8_max_error": 1
+    },
+    {
+      "source": "0003",
+      "lr_hw": [
+        64,
+        64
+      ],
+      "lr_sha256": "27bbc8e02fa8bf32ebe625c5748f7df600657cee70cfe01b23ce4e5f9709221b",
+      "unfixed_peak": 0.2612314224243164,
+      "interior_peak": 5.960464477539062e-07,
+      "corrected_peak": 5.960464477539062e-07,
+      "corrected_mean": 7.335961527132895e-08,
+      "uint8_changed": 9,
+      "uint8_channels": 196608,
+      "uint8_max_error": 1
+    }
+  ],
+  "device": "CPU",
+  "mindspore": "2.11.0",
+  "original_tail_mac_per_lr_cell": 764928,
+  "collapsed_interior_mac_per_lr_cell": 76800,
+  "strip_area_lr_cells": "8*(H+W), including repeated corners in the four strip calls"
+}

@@ -1,0 +1,317 @@
+{
+  "input_sha256": "13eae4dcbf247f056e306ee43755106cd2489d6ffa95996080d45fda878b2b5b",
+  "split": "train",
+  "eligible_area": 0.0625,
+  "rows": {
+    "0": {
+      "oracle_tile": 2,
+      "edge_tile": 6,
+      "oracle_psnr_gain": 0.017747108901282616,
+      "oracle_ssim_gain": 1.1254165909413416e-05,
+      "random_psnr_gain": 0.0023809661042926526,
+      "edge_psnr_gain": 0.002287210158173904,
+      "global_psnr_gain": 0.038114640138269484
+    },
+    "4": {
+      "oracle_tile": 13,
+      "edge_tile": 15,
+      "oracle_psnr_gain": 0.02822287975369875,
+      "oracle_ssim_gain": 2.2946642998733502e-05,
+      "random_psnr_gain": 0.0011644084046019748,
+      "edge_psnr_gain": -0.003496002584150059,
+      "global_psnr_gain": 0.018562857462061662
+    },
+    "8": {
+      "oracle_tile": 13,
+      "edge_tile": 3,
+      "oracle_psnr_gain": 0.02161855510156485,
+      "oracle_ssim_gain": 0.00030059422564754357,
+      "random_psnr_gain": 0.0009852149635388003,
+      "edge_psnr_gain": 0.00990806840665018,
+      "global_psnr_gain": 0.015705192254832547
+    },
+    "12": {
+      "oracle_tile": 8,
+      "edge_tile": 3,
+      "oracle_psnr_gain": 0.0026013932617274804,
+      "oracle_ssim_gain": 2.7212272096788226e-05,
+      "random_psnr_gain": 0.0005714703997113594,
+      "edge_psnr_gain": 0.0012737493095380957,
+      "global_psnr_gain": 0.009148558983652074
+    },
+    "16": {
+      "oracle_tile": 3,
+      "edge_tile": 4,
+      "oracle_psnr_gain": 0.004292397734424469,
+      "oracle_ssim_gain": 7.55970952823759e-05,
+      "random_psnr_gain": -0.0005384522400763111,
+      "edge_psnr_gain": -0.002250362204038572,
+      "global_psnr_gain": -0.008621040373303046
+    },
+    "20": {
+      "oracle_tile": 14,
+      "edge_tile": 13,
+      "oracle_psnr_gain": 0.0028871111306543185,
+      "oracle_ssim_gain": 1.3109874227423823e-05,
+      "random_psnr_gain": 0.0009878943627866764,
+      "edge_psnr_gain": 0.0012210070340763568,
+      "global_psnr_gain": 0.01583146870137938
+    },
+    "24": {
+      "oracle_tile": 14,
+      "edge_tile": 14,
+      "oracle_psnr_gain": 0.09572914232849428,
+      "oracle_ssim_gain": 0.0012784927144401381,
+      "random_psnr_gain": 0.010709052242937677,
+      "edge_psnr_gain": 0.09572914232849465,
+      "global_psnr_gain": 0.17278295936808238
+    },
+    "28": {
+      "oracle_tile": 14,
+      "edge_tile": 13,
+      "oracle_psnr_gain": 0.005527098833404409,
+      "oracle_ssim_gain": 0.00025067642776455124,
+      "random_psnr_gain": 0.00038034205299870946,
+      "edge_psnr_gain": -0.0028143261425410313,
+      "global_psnr_gain": 0.006079874421379862
+    },
+    "32": {
+      "oracle_tile": 1,
+      "edge_tile": 5,
+      "oracle_psnr_gain": 0.029992956318125152,
+      "oracle_ssim_gain": 0.00021050769959285454,
+      "random_psnr_gain": 0.0031505036901345175,
+      "edge_psnr_gain": 0.0025675676653260527,
+      "global_psnr_gain": 0.05059139980761313
+    },
+    "36": {
+      "oracle_tile": 4,
+      "edge_tile": 5,
+      "oracle_psnr_gain": 0.02839799639231444,
+      "oracle_ssim_gain": 0.0006566912606805753,
+      "random_psnr_gain": 0.0031218506533175435,
+      "edge_psnr_gain": 0.021824760857328502,
+      "global_psnr_gain": 0.049852412802175644
+    },
+    "40": {
+      "oracle_tile": 10,
+      "edge_tile": 15,
+      "oracle_psnr_gain": 0.0032146530111845095,
+      "oracle_ssim_gain": 3.2743925320044553e-06,
+      "random_psnr_gain": -0.00027994454017371193,
+      "edge_psnr_gain": 0.0005561059697956301,
+      "global_psnr_gain": -0.004487049514313453
+    },
+    "44": {
+      "oracle_tile": 4,
+      "edge_tile": 8,
+      "oracle_psnr_gain": 0.06284760494840924,
+      "oracle_ssim_gain": 0.00023106687646090585,
+      "random_psnr_gain": 0.021230638020349704,
+      "edge_psnr_gain": 0.03776128837898117,
+      "global_psnr_gain": 0.3522153984925396
+    },
+    "48": {
+      "oracle_tile": 10,
+      "edge_tile": 0,
+      "oracle_psnr_gain": 0.0019912928935781338,
+      "oracle_ssim_gain": 1.1596463357244069e-05,
+      "random_psnr_gain": -0.0002500899117844684,
+      "edge_psnr_gain": 0.00011881182098694731,
+      "global_psnr_gain": -0.004002485640149301
+    },
+    "52": {
+      "oracle_tile": 0,
+      "edge_tile": 7,
+      "oracle_psnr_gain": 0.008311570584744743,
+      "oracle_ssim_gain": 5.971567049667392e-05,
+      "random_psnr_gain": -0.0019219866695678871,
+      "edge_psnr_gain": -0.024165578307864623,
+      "global_psnr_gain": -0.03078061742541551
+    },
+    "56": {
+      "oracle_tile": 4,
+      "edge_tile": 0,
+      "oracle_psnr_gain": 0.027471577709029305,
+      "oracle_ssim_gain": 0.00026074720210511604,
+      "random_psnr_gain": 0.0034523759509060164,
+      "edge_psnr_gain": 0.017770508378109846,
+      "global_psnr_gain": 0.055338632350417236
+    },
+    "60": {
+      "oracle_tile": 8,
+      "edge_tile": 11,
+      "oracle_psnr_gain": 0.0044673619694535205,
+      "oracle_ssim_gain": 3.278352194158174e-06,
+      "random_psnr_gain": 5.7850181807029253e-05,
+      "edge_psnr_gain": -0.003167429778451259,
+      "global_psnr_gain": 0.000913325383169495
+    },
+    "64": {
+      "oracle_tile": 13,
+      "edge_tile": 13,
+      "oracle_psnr_gain": 0.03975618338105136,
+      "oracle_ssim_gain": -6.55195414145382e-06,
+      "random_psnr_gain": 0.0008136313728674721,
+      "edge_psnr_gain": 0.03975618338104881,
+      "global_psnr_gain": 0.01274852993522692
+    },
+    "68": {
+      "oracle_tile": 10,
+      "edge_tile": 7,
+      "oracle_psnr_gain": 0.07503449285908914,
+      "oracle_ssim_gain": 0.0011311858334303038,
+      "random_psnr_gain": 0.012682026080117478,
+      "edge_psnr_gain": 0.007807283686384161,
+      "global_psnr_gain": 0.20651301052672724
+    },
+    "72": {
+      "oracle_tile": 5,
+      "edge_tile": 2,
+      "oracle_psnr_gain": 0.0057250804228417,
+      "oracle_ssim_gain": 0.00019106871657925684,
+      "random_psnr_gain": 0.0006496607844825557,
+      "edge_psnr_gain": -0.0014941312815213129,
+      "global_psnr_gain": 0.01039093328452042
+    },
+    "76": {
+      "oracle_tile": 7,
+      "edge_tile": 12,
+      "oracle_psnr_gain": 0.012162560641733933,
+      "oracle_ssim_gain": 0.00029342899780948617,
+      "random_psnr_gain": 9.350325533406286e-06,
+      "edge_psnr_gain": 0.0005732299670778521,
+      "global_psnr_gain": 0.00011752162296160406
+    },
+    "80": {
+      "oracle_tile": 10,
+      "edge_tile": 0,
+      "oracle_psnr_gain": 0.008662133616908818,
+      "oracle_ssim_gain": 0.0001690211964716637,
+      "random_psnr_gain": 0.001805000805472655,
+      "edge_psnr_gain": 0.005111604130663918,
+      "global_psnr_gain": 0.028930137724263418
+    },
+    "84": {
+      "oracle_tile": 5,
+      "edge_tile": 4,
+      "oracle_psnr_gain": 0.06680380626686144,
+      "oracle_ssim_gain": 0.0002202638931289025,
+      "random_psnr_gain": 0.012568201243450289,
+      "edge_psnr_gain": -0.005060628535721361,
+      "global_psnr_gain": 0.20467828716694003
+    },
+    "88": {
+      "oracle_tile": 4,
+      "edge_tile": 14,
+      "oracle_psnr_gain": 0.008676964310637914,
+      "oracle_ssim_gain": 0.00013854100694576932,
+      "random_psnr_gain": 0.0020778252468251837,
+      "edge_psnr_gain": 0.004046548349920305,
+      "global_psnr_gain": 0.03333689474660845
+    },
+    "92": {
+      "oracle_tile": 10,
+      "edge_tile": 13,
+      "oracle_psnr_gain": 0.0038120828698140485,
+      "oracle_ssim_gain": 1.752734986559812e-05,
+      "random_psnr_gain": 0.00011353303976476486,
+      "edge_psnr_gain": -0.003851894472494202,
+      "global_psnr_gain": 0.0018080708474857445
+    },
+    "96": {
+      "oracle_tile": 10,
+      "edge_tile": 0,
+      "oracle_psnr_gain": 0.021807134075103818,
+      "oracle_ssim_gain": 0.00011855681632066961,
+      "random_psnr_gain": 0.0003466808985964935,
+      "edge_psnr_gain": -0.0008421679842131514,
+      "global_psnr_gain": 0.0054551357051469875
+    },
+    "100": {
+      "oracle_tile": 4,
+      "edge_tile": 12,
+      "oracle_psnr_gain": 0.008263757766385993,
+      "oracle_ssim_gain": 0.0001976075460342619,
+      "random_psnr_gain": 0.0016900846985000305,
+      "edge_psnr_gain": 0.0030789009823078534,
+      "global_psnr_gain": 0.02710454614676155
+    },
+    "104": {
+      "oracle_tile": 15,
+      "edge_tile": 15,
+      "oracle_psnr_gain": 0.003400872787295839,
+      "oracle_ssim_gain": -9.018386788461896e-07,
+      "random_psnr_gain": 0.00022622577724034314,
+      "edge_psnr_gain": 0.0034008727872935464,
+      "global_psnr_gain": 0.003615558875371373
+    },
+    "108": {
+      "oracle_tile": 8,
+      "edge_tile": 2,
+      "oracle_psnr_gain": 0.037105117338811056,
+      "oracle_ssim_gain": 0.00035444462159717194,
+      "random_psnr_gain": 0.005406517582638886,
+      "edge_psnr_gain": -0.0027116332326574274,
+      "global_psnr_gain": 0.08703182542707985
+    },
+    "112": {
+      "oracle_tile": 7,
+      "edge_tile": 7,
+      "oracle_psnr_gain": 0.02672291138394911,
+      "oracle_ssim_gain": 0.0002905708252571859,
+      "random_psnr_gain": 0.00490966717978694,
+      "edge_psnr_gain": 0.0267229113839487,
+      "global_psnr_gain": 0.07902698959122184
+    },
+    "116": {
+      "oracle_tile": 14,
+      "edge_tile": 9,
+      "oracle_psnr_gain": 0.009933179375728685,
+      "oracle_ssim_gain": 0.00047976471437605195,
+      "random_psnr_gain": 0.002014646473614003,
+      "edge_psnr_gain": -0.000221663301066645,
+      "global_psnr_gain": 0.032311794361146874
+    },
+    "120": {
+      "oracle_tile": 1,
+      "edge_tile": 14,
+      "oracle_psnr_gain": 0.013488987755788884,
+      "oracle_ssim_gain": 0.0002324202266807962,
+      "random_psnr_gain": 0.0024011745458090905,
+      "edge_psnr_gain": 0.010446391977778004,
+      "global_psnr_gain": 0.03854254631324231
+    },
+    "124": {
+      "oracle_tile": 13,
+      "edge_tile": 13,
+      "oracle_psnr_gain": 0.022267060727777732,
+      "oracle_ssim_gain": 5.25659169647863e-05,
+      "random_psnr_gain": 0.0005014560496584899,
+      "edge_psnr_gain": 0.022267060727775734,
+      "global_psnr_gain": 0.007942614206218682
+    }
+  },
+  "summary": {
+    "oracle_psnr_gain": {
+      "mean": 0.022154469576620928,
+      "wins": 32
+    },
+    "oracle_ssim_gain": {
+      "mean": 0.00022800860013837826,
+      "wins": 30
+    },
+    "random_psnr_gain": {
+      "mean": 0.002919305492816824,
+      "wins": 28
+    },
+    "edge_psnr_gain": {
+      "mean": 0.008254793433029393,
+      "wins": 21
+    },
+    "global_psnr_gain": {
+      "mean": 0.04739999761541607,
+      "wins": 28
+    }
+  }
+}

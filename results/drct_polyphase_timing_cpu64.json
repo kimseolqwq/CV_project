@@ -1,0 +1,105 @@
+{
+  "id": "0846",
+  "device": "CPU",
+  "mindspore": "2.11.0",
+  "groups": 12,
+  "lr_hw": [
+    64,
+    64
+  ],
+  "warmups": 2,
+  "passes": 6,
+  "timed_scope": "batch-1 FP32 PyNative in-memory RGB input to quantized RGB host output, all six arm orders",
+  "local_view": false,
+  "times_ms": {
+    "original": [
+      5554.385500028729,
+      5630.925916950218,
+      5676.099417032674,
+      5703.451583976857,
+      5736.882416997105,
+      5879.179499926977
+    ],
+    "folded": [
+      5208.530374919064,
+      5141.537458985113,
+      5195.444082957692,
+      5239.580749999732,
+      5247.592541971244,
+      5465.689791948535
+    ],
+    "polyphase": [
+      5030.412042047828,
+      5094.997500069439,
+      5101.175458985381,
+      5137.2352910693735,
+      5243.358584004454,
+      5342.790584079921
+    ]
+  },
+  "uint8_channels": 196608,
+  "changed_channels": 2,
+  "max_u8_error": 1,
+  "original_sha256": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+  "folded_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+  "scores": {
+    "original": [
+      26.00738359434363,
+      0.843225562835795
+    ],
+    "folded": [
+      26.007386710561093,
+      0.8432256414461569
+    ],
+    "polyphase": [
+      26.00738175404971,
+      0.843225529197278
+    ]
+  },
+  "coefficients_sha256": "e29468442a97c2cf7a3faca9d34204398a61933ba370176fd83ebd6161459538",
+  "crop_lr": 64,
+  "execution_orders": [
+    [
+      "original",
+      "folded",
+      "polyphase"
+    ],
+    [
+      "original",
+      "polyphase",
+      "folded"
+    ],
+    [
+      "folded",
+      "original",
+      "polyphase"
+    ],
+    [
+      "folded",
+      "polyphase",
+      "original"
+    ],
+    [
+      "polyphase",
+      "original",
+      "folded"
+    ],
+    [
+      "polyphase",
+      "folded",
+      "original"
+    ],
+    [
+      "original",
+      "folded",
+      "polyphase"
+    ],
+    [
+      "original",
+      "polyphase",
+      "folded"
+    ]
+  ],
+  "polyphase_changed_from_folded": 2,
+  "polyphase_max_error_from_folded": 1
+}

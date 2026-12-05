@@ -1,0 +1,216 @@
+{
+  "device": "CPU",
+  "mindspore": "2.11.0",
+  "dataset": "Set14 x4, full images",
+  "folded_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+  "coefficients_sha256": "e29468442a97c2cf7a3faca9d34204398a61933ba370176fd83ebd6161459538",
+  "reference_sha256": "de16ac459dec16b921414754778230d9479e44cea249377f51ce881c4887dc09",
+  "rows": {
+    "img_001": {
+      "base": [
+        23.285169786048655,
+        0.5588436994585236
+      ],
+      "candidate": [
+        23.28517154927595,
+        0.5588436022959445
+      ],
+      "output_sha256": "fd30bb1df0c53ad55066b025776bc009db4a4bba6f33348a194eba37b607a65c",
+      "channels": 720000,
+      "changed": 17,
+      "max_uint8_error": 1
+    },
+    "img_002": {
+      "base": [
+        27.136653614061686,
+        0.7908441042026988
+      ],
+      "candidate": [
+        27.13665357265963,
+        0.7908438880562282
+      ],
+      "output_sha256": "c1f3b46e249f61a81b6ee0e5aba0012a5c30eee1ab49c9c92aa10f71b6a26294",
+      "channels": 1244160,
+      "changed": 23,
+      "max_uint8_error": 1
+    },
+    "img_003": {
+      "base": [
+        25.73800934094477,
+        0.6573741600150069
+      ],
+      "candidate": [
+        25.73800585377008,
+        0.6573740443149785
+      ],
+      "output_sha256": "a48c5250373aa08a336a56fb000c6249878ab2c0864045bb505d5e28f2e1fd22",
+      "channels": 786432,
+      "changed": 12,
+      "max_uint8_error": 1
+    },
+    "img_004": {
+      "base": [
+        26.819770582961038,
+        0.5915679467372347
+      ],
+      "candidate": [
+        26.81977109341807,
+        0.5915681286234649
+      ],
+      "output_sha256": "bcddd0d0a727529a1b2edc6699bffa553e9e2ab3258913c45de25769f510cd56",
+      "channels": 304128,
+      "changed": 3,
+      "max_uint8_error": 1
+    },
+    "img_005": {
+      "base": [
+        24.194786195988524,
+        0.7686394342273792
+      ],
+      "candidate": [
+        24.19477816172202,
+        0.7686389784418747
+      ],
+      "output_sha256": "95318d985b324adef24eed29a90e0db516debcd3ebfd164e62d114c4b623c5a9",
+      "channels": 267840,
+      "changed": 5,
+      "max_uint8_error": 1
+    },
+    "img_006": {
+      "base": [
+        33.17802362992603,
+        0.8025547446898679
+      ],
+      "candidate": [
+        33.17802402456478,
+        0.8025545171416868
+      ],
+      "output_sha256": "8d1aa2fdcf846cda95c0aec67e5571bc98c682b72b8c252a5234d1d4582adf44",
+      "channels": 228528,
+      "changed": 7,
+      "max_uint8_error": 1
+    },
+    "img_007": {
+      "base": [
+        29.363610895989392,
+        0.8445995655412358
+      ],
+      "candidate": [
+        29.36360282553874,
+        0.8445989691932777
+      ],
+      "output_sha256": "b6c2f4bd809d806956b65130c5d3bde6d3433e2538e4521c891d68a32abdda2d",
+      "channels": 540000,
+      "changed": 17,
+      "max_uint8_error": 1
+    },
+    "img_008": {
+      "base": [
+        34.67095816372455,
+        0.9376333688002431
+      ],
+      "candidate": [
+        34.670946273615854,
+        0.9376338684273752
+      ],
+      "output_sha256": "9aa3dcd854c936e7060188b45ef53644f30c4b0ce4c88a665d48dc0a33ad50ea",
+      "channels": 304128,
+      "changed": 6,
+      "max_uint8_error": 1
+    },
+    "img_009": {
+      "base": [
+        33.398392121663974,
+        0.8757685049598095
+      ],
+      "candidate": [
+        33.39837708098485,
+        0.8757685706289792
+      ],
+      "output_sha256": "6aad65907783437c77d595ea4804db7efff3289bb33863f9439549f987d14f43",
+      "channels": 786432,
+      "changed": 15,
+      "max_uint8_error": 1
+    },
+    "img_010": {
+      "base": [
+        27.709981305037218,
+        0.7613790140918586
+      ],
+      "candidate": [
+        27.709976267154776,
+        0.761378435029624
+      ],
+      "output_sha256": "36f6d3007410d6e52748028ddf9f390e40c36c7f1a9594a491f9e32cd75d2394",
+      "channels": 786432,
+      "changed": 20,
+      "max_uint8_error": 1
+    },
+    "img_011": {
+      "base": [
+        34.957697086669164,
+        0.9562979527712461
+      ],
+      "candidate": [
+        34.95769451976247,
+        0.9562980390464422
+      ],
+      "output_sha256": "567b3da80124d4498d1484d266b86abe32fe0acd6afe10d6d80b6ea48a93cc4f",
+      "channels": 1179648,
+      "changed": 41,
+      "max_uint8_error": 1
+    },
+    "img_012": {
+      "base": [
+        34.86110488958126,
+        0.8862205493536693
+      ],
+      "candidate": [
+        34.861116637128006,
+        0.8862210561119032
+      ],
+      "output_sha256": "2c27bc8ec6f9d419dedc61f34997a9dcbfe2fbd38b65a33ed256fbc902b2eee5",
+      "channels": 786432,
+      "changed": 26,
+      "max_uint8_error": 1
+    },
+    "img_013": {
+      "base": [
+        29.988162334919398,
+        0.9773850915860757
+      ],
+      "candidate": [
+        29.98816235012519,
+        0.9773851470681402
+      ],
+      "output_sha256": "fac9a7a1c0a7caa7b11ba99346873c5c10a9de7cf54368238ee0482be0bae9b1",
+      "channels": 1039104,
+      "changed": 16,
+      "max_uint8_error": 1
+    },
+    "img_014": {
+      "base": [
+        28.815303629653943,
+        0.8032388953829607
+      ],
+      "candidate": [
+        28.815304488884262,
+        0.803239298316949
+      ],
+      "output_sha256": "593f897b511bbe247a0d8db5d386d187c5d259d727ec6981cb3d21ca42733289",
+      "channels": 679776,
+      "changed": 17,
+      "max_uint8_error": 1
+    }
+  },
+  "mean": {
+    "base": [
+      29.579830255512118,
+      0.8008819308441293
+    ],
+    "candidate": [
+      29.579827478471767,
+      0.8008818959069194
+    ]
+  }
+}

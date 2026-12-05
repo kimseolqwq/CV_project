@@ -1,0 +1,83 @@
+{
+  "device": "CPU",
+  "flash_attention": "NumPy emulation",
+  "params": 23565039,
+  "operator_checks": [
+    {
+      "head_width": 30,
+      "shifted": false,
+      "max_abs": 0.0003165006637573242,
+      "relative_l2": 0.00010108919377671555
+    },
+    {
+      "head_width": 30,
+      "shifted": true,
+      "max_abs": 0.00027191638946533203,
+      "relative_l2": 0.00011236776481382549
+    },
+    {
+      "head_width": 53,
+      "shifted": false,
+      "max_abs": 0.002833843231201172,
+      "relative_l2": 0.0002723676443565637
+    },
+    {
+      "head_width": 53,
+      "shifted": true,
+      "max_abs": 0.002833843231201172,
+      "relative_l2": 0.0002664856147021055
+    },
+    {
+      "head_width": 122,
+      "shifted": false,
+      "max_abs": 0.0013952255249023438,
+      "relative_l2": 0.0001757613936206326
+    },
+    {
+      "head_width": 122,
+      "shifted": true,
+      "max_abs": 0.0016515254974365234,
+      "relative_l2": 0.0001896352623589337
+    },
+    {
+      "head_width": 46,
+      "shifted": false,
+      "max_abs": 0.012233734130859375,
+      "relative_l2": 0.00031069747637957335
+    },
+    {
+      "head_width": 46,
+      "shifted": true,
+      "max_abs": 0.01244354248046875,
+      "relative_l2": 0.00029673706740140915
+    },
+    {
+      "head_width": 77,
+      "shifted": false,
+      "max_abs": 0.03214216232299805,
+      "relative_l2": 0.0003785041335504502
+    },
+    {
+      "head_width": 77,
+      "shifted": true,
+      "max_abs": 0.027984619140625,
+      "relative_l2": 0.0003536171861924231
+    }
+  ],
+  "lr_hw": [
+    29,
+    37
+  ],
+  "quantized_parity": {
+    "single": {
+      "max_uint8": 1,
+      "changed": 490,
+      "channels": 51504
+    },
+    "dual": {
+      "max_uint8": 1,
+      "changed": 346,
+      "channels": 51504
+    }
+  }
+}

@@ -1,0 +1,320 @@
+{
+  "device": "MindSpore CPU explicit attention",
+  "mindspore": "2.11.0",
+  "folded_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+  "kernel_sha256": "e29468442a97c2cf7a3faca9d34204398a61933ba370176fd83ebd6161459538",
+  "source_sha256": "81ac034e0c23311294c6bd25ea8fae687efaf953ccc8e3f4dd3fa350ed43a2e7",
+  "ids": [
+    "0807",
+    "0819",
+    "0831",
+    "0843",
+    "0855",
+    "0867",
+    "0879",
+    "0891"
+  ],
+  "lr_crop_hw": [
+    73,
+    91
+  ],
+  "boundary_width_lr": 16,
+  "rows": {
+    "0807": {
+      "lr_top_left": [
+        104,
+        209
+      ],
+      "lr_sha256": "ad67405429277d5efd9472e6e5a54bb09cd73eac6e36ef8c84144916407e2c2f",
+      "hr_sha256": "e5cbe4c5474248436cf0d1e5472d1b801e642f56d0ce177be02be11e9645c90f",
+      "arms": {
+        "ordinary": {
+          "full": [
+            26.283872581646893,
+            0.6745144752558614
+          ],
+          "pad_side_mse_y": 46.85312082598365,
+          "remaining_mse_y": 208.71264094783592,
+          "sr_sha256": "487d8ce217f228378ad7b51891971d0aa5fd252a5ce67f458286c5a9420fb9ca"
+        },
+        "deduplicate": {
+          "full": [
+            26.283972668150547,
+            0.6745313481692832
+          ],
+          "pad_side_mse_y": 46.856020093517664,
+          "remaining_mse_y": 208.70574264985356,
+          "sr_sha256": "e783956a96d58021e33bfc04b85510ffce37d4b9bfe39f4a63e2ce6e05ab4b4a"
+        },
+        "real_keys_only": {
+          "full": [
+            26.28528096866095,
+            0.6746805735345934
+          ],
+          "pad_side_mse_y": 46.68172047885716,
+          "remaining_mse_y": 208.72695478631238,
+          "sr_sha256": "65760c411495893ddc29277a2f05391eb85f27b5b155c2f93ff7b4c034c19337"
+        }
+      }
+    },
+    "0819": {
+      "lr_top_left": [
+        133,
+        209
+      ],
+      "lr_sha256": "3e95a9708da3e8e21ffeecd5be70721a5111f84e3dc25bfe7e223e1ed7738c50",
+      "hr_sha256": "879282c2eaf26b04dc04e84a2821a326a687e3470dc251daf8a1557d524367b0",
+      "arms": {
+        "ordinary": {
+          "full": [
+            31.836414022996003,
+            0.8888356783221214
+          ],
+          "pad_side_mse_y": 47.124996042612096,
+          "remaining_mse_y": 40.229423779930585,
+          "sr_sha256": "43d80724d806330197028cc3a2735fede01b8d055bedd2f1760c60dc8d8459e3"
+        },
+        "deduplicate": {
+          "full": [
+            31.83544181926942,
+            0.8887634440483273
+          ],
+          "pad_side_mse_y": 47.14844485357506,
+          "remaining_mse_y": 40.23166072618078,
+          "sr_sha256": "e13ac99d1f7ce92052f277f91bc1051d917fbe54ef8843c7314704bf0966cecb"
+        },
+        "real_keys_only": {
+          "full": [
+            31.970481030140384,
+            0.8896469069185857
+          ],
+          "pad_side_mse_y": 43.43271962287914,
+          "remaining_mse_y": 40.192552739502204,
+          "sr_sha256": "d5aa92742d8f352306d461714ae76145d88b4b3e73f13d8d0bebc87ceb7aed97"
+        }
+      }
+    },
+    "0831": {
+      "lr_top_left": [
+        133,
+        209
+      ],
+      "lr_sha256": "c7cb8324977a06e29836b3531112586bd4aedf3066d64472fdc76cc010a52b1d",
+      "hr_sha256": "3ad0f1c7c8972c3d9db725e35cc16878e841482269b798a226958836af5926e2",
+      "arms": {
+        "ordinary": {
+          "full": [
+            32.682392970519075,
+            0.9264898268702759
+          ],
+          "pad_side_mse_y": 30.537552258034236,
+          "remaining_mse_y": 37.43721899355203,
+          "sr_sha256": "92f264a9e11cf01a3e56fbecb0a7c956f0e6c1679fb10757a78e3f91e64d4d4f"
+        },
+        "deduplicate": {
+          "full": [
+            32.65777079729545,
+            0.926453969023794
+          ],
+          "pad_side_mse_y": 31.115766064111686,
+          "remaining_mse_y": 37.43771935987657,
+          "sr_sha256": "5f66e71ee8caceb123f4e7f536567fa5144e98e55525d4a2952ac339b34ecfd7"
+        },
+        "real_keys_only": {
+          "full": [
+            32.64001341661264,
+            0.9263745950730053
+          ],
+          "pad_side_mse_y": 31.567090413163097,
+          "remaining_mse_y": 37.42113950299773,
+          "sr_sha256": "fc82d4f1f81eee305428ae4142a6db338e74c4b8661a8ae6fde6a8caa3e845c9"
+        }
+      }
+    },
+    "0843": {
+      "lr_top_left": [
+        133,
+        209
+      ],
+      "lr_sha256": "1b94a841a707a2c7b9cac84dd0069ef72817982faacfe0305db2a86a48faa5d8",
+      "hr_sha256": "96997e6d54504b2e8396e28024bdeafae7cfba248e21753fb65bc99f196982f9",
+      "arms": {
+        "ordinary": {
+          "full": [
+            35.5181718299673,
+            0.9518558323001612
+          ],
+          "pad_side_mse_y": 16.545353024463928,
+          "remaining_mse_y": 19.144712655405517,
+          "sr_sha256": "42a43fae5e1cbfd361f8c826ed73e9414ec7f63d30a2854e9c7b4a3ef54450db"
+        },
+        "deduplicate": {
+          "full": [
+            35.526157027988596,
+            0.9519185215669198
+          ],
+          "pad_side_mse_y": 16.49837074879892,
+          "remaining_mse_y": 19.1182511802139,
+          "sr_sha256": "b04fb42427bd798776023cfcd8b4c17931dbe7f163ba851dfd5865f845c13ec0"
+        },
+        "real_keys_only": {
+          "full": [
+            35.541605372428926,
+            0.9519652177016757
+          ],
+          "pad_side_mse_y": 16.1920618114633,
+          "remaining_mse_y": 19.180386824620403,
+          "sr_sha256": "47981372ba2e25bfa22b514b621170d8bf1b611389c618437befe2d427d05aa3"
+        }
+      }
+    },
+    "0855": {
+      "lr_top_left": [
+        218,
+        209
+      ],
+      "lr_sha256": "a92b25724cf95704f2dd91b55821972c8c4017deb8e5d3d78b966126e9a365db",
+      "hr_sha256": "10e11d6f6d7c139e9e5ee1b2bff56f926bcd1ebf264da666942ac2fd21f610a7",
+      "arms": {
+        "ordinary": {
+          "full": [
+            32.932602323536436,
+            0.7381140082627712
+          ],
+          "pad_side_mse_y": 39.829423933451615,
+          "remaining_mse_y": 29.5671126980302,
+          "sr_sha256": "28750c9483cffbba6e8887b5cd566019092002f1f9012e213feccaf488629b2d"
+        },
+        "deduplicate": {
+          "full": [
+            32.93168908412656,
+            0.7380795267337179
+          ],
+          "pad_side_mse_y": 39.843950875007195,
+          "remaining_mse_y": 29.570102539523745,
+          "sr_sha256": "8a8ca9975422f7634e1b7f2faae05bd543095768447deebab9fd0f32b07ae766"
+        },
+        "real_keys_only": {
+          "full": [
+            32.95384054631662,
+            0.7385185485619157
+          ],
+          "pad_side_mse_y": 39.34919406191649,
+          "remaining_mse_y": 29.572945100733953,
+          "sr_sha256": "d7ac41b20857b364e897eca7803ac1beb8b161ab147b1e6d2f7a2d3e5c8721ef"
+        }
+      }
+    },
+    "0867": {
+      "lr_top_left": [
+        218,
+        124
+      ],
+      "lr_sha256": "703c21218644d630e5f597abd339488f7a3178aac35e958fd6a81be91afb7997",
+      "hr_sha256": "330ab5f99fd9b8c981abdcb448d491cf74b92480bd29b05e759ebab86854b16d",
+      "arms": {
+        "ordinary": {
+          "full": [
+            27.144306489014312,
+            0.8385397627179513
+          ],
+          "pad_side_mse_y": 152.4647645091426,
+          "remaining_mse_y": 111.3500405774357,
+          "sr_sha256": "4ae86148c41cc41a547de6957d4db5f65328057d322f7c1841ba5f9333600e7d"
+        },
+        "deduplicate": {
+          "full": [
+            27.1516211072333,
+            0.8386415442918582
+          ],
+          "pad_side_mse_y": 151.7501055200906,
+          "remaining_mse_y": 111.40308552770585,
+          "sr_sha256": "8af6fac7dc110a7aa302f142f00c3435185a9372f87406eb0932f636da0bf476"
+        },
+        "real_keys_only": {
+          "full": [
+            27.167319589140245,
+            0.8387447498998354
+          ],
+          "pad_side_mse_y": 150.6945011504643,
+          "remaining_mse_y": 111.26778175037889,
+          "sr_sha256": "fc32ebbc88ef741dd12542442d413a8e7047401d1a9ebc1a0241b5f9ba1196a4"
+        }
+      }
+    },
+    "0879": {
+      "lr_top_left": [
+        197,
+        209
+      ],
+      "lr_sha256": "7ec9ac0090d1f0607df4b4ff8c131e4eb9c0a200593ac9277544983f150b186b",
+      "hr_sha256": "935579293009ef9ab2045824cfdedfa47cfd71dc1aec54f2e5dc263598d4138e",
+      "arms": {
+        "ordinary": {
+          "full": [
+            25.982572280884245,
+            0.8149081999728547
+          ],
+          "pad_side_mse_y": 139.63251906053375,
+          "remaining_mse_y": 176.7774713633235,
+          "sr_sha256": "32e0fd4b785b4e5ff9ee0d45c837f569ba7bcaa8e39b2ffcc2d1acd8de2e1ced"
+        },
+        "deduplicate": {
+          "full": [
+            25.987260369302344,
+            0.8150329808344757
+          ],
+          "pad_side_mse_y": 139.4405336296198,
+          "remaining_mse_y": 176.60844405838915,
+          "sr_sha256": "20190aece1a0faffa94ddecd191dd77a6dde87d5e98a1498a31a76fa9d5d1853"
+        },
+        "real_keys_only": {
+          "full": [
+            26.002483327183896,
+            0.8156577873932732
+          ],
+          "pad_side_mse_y": 137.96245311527574,
+          "remaining_mse_y": 176.51017138609703,
+          "sr_sha256": "5ecad969859482d844f03ecce99af9135db3acf9bf7c49cd7873b4ec95ff9a17"
+        }
+      }
+    },
+    "0891": {
+      "lr_top_left": [
+        218,
+        163
+      ],
+      "lr_sha256": "7eedb07ec9007d981fb8abbb94490d07f1da5c39909ba67dd9e60e3220756a0c",
+      "hr_sha256": "72754fab5e8354656cf5530fbe51f4d66b1b5cfa1655e19a57488dc56d3f64f6",
+      "arms": {
+        "ordinary": {
+          "full": [
+            33.18061087733099,
+            0.9301454446872767
+          ],
+          "pad_side_mse_y": 62.08584890910945,
+          "remaining_mse_y": 15.084218225691993,
+          "sr_sha256": "1e23effb0966935ec34a61860ad16ac9b9750b77631d9a6d13fa6280f97d2cba"
+        },
+        "deduplicate": {
+          "full": [
+            33.177526702032246,
+            0.9301091740628773
+          ],
+          "pad_side_mse_y": 62.15889482618494,
+          "remaining_mse_y": 15.079745144756405,
+          "sr_sha256": "769c700eddd74e7ea2267685df59ee353cdb21319efb38bbbc878c0c8e112019"
+        },
+        "real_keys_only": {
+          "full": [
+            33.18266157146574,
+            0.9306146141846542
+          ],
+          "pad_side_mse_y": 61.916929948954824,
+          "remaining_mse_y": 15.150372107882585,
+          "sr_sha256": "b6c8066cfec58370ce4fc51d6fb82fd73677496605bceb20350064aeb3a8c63d"
+        }
+      }
+    }
+  }
+}

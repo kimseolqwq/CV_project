@@ -1,0 +1,116 @@
+{
+  "protocol": "For each seed select the highest mean PSNR-Y on 100 validation centers (tie: earliest of the five steps). Evaluate average of steps 3600, 4800 and 6000 on Set14 only if mean PSNR-Y improves on centers and full DIV2K validation images. Positive deltas denote average minus selected single.",
+  "seeds": [
+    {
+      "seed": 13,
+      "selected_step": 4800,
+      "single_sha256": "4e64cafc5d956beba3e012c487a758fd01fe7a364ca8324b460115f9914d33c6",
+      "average_sha256": "c247d440a2437b3bb6d9f516d1bf5a9fac426e0772e030710a675c53d9f3a400",
+      "center": {
+        "single": {
+          "psnr_y": 27.40070435861513,
+          "ssim_y": 0.7319426520240192
+        },
+        "average": {
+          "psnr_y": 27.564130729509355,
+          "ssim_y": 0.7419032154924352
+        },
+        "delta": {
+          "psnr_y": 0.16342637089422496,
+          "ssim_y": 0.009960563468416006
+        },
+        "wins": {
+          "psnr_y": 88,
+          "ssim_y": 96
+        }
+      },
+      "full_validation": {
+        "single": {
+          "psnr_y": 28.78864699343185,
+          "ssim_y": 0.7885605236314523
+        },
+        "average": {
+          "psnr_y": 29.01001582263079,
+          "ssim_y": 0.8014613377572696
+        },
+        "delta": {
+          "psnr_y": 0.22136882919894063,
+          "ssim_y": 0.012900814125817228
+        },
+        "wins": {
+          "psnr_y": 98,
+          "ssim_y": 99
+        }
+      },
+      "passed_gate": true,
+      "set14": {
+        "single": {
+          "psnr_y": 26.871867487580314,
+          "ssim_y": 0.7258607413517565
+        },
+        "average": {
+          "psnr_y": 27.048627911265687,
+          "ssim_y": 0.7402999717644104
+        },
+        "delta": {
+          "psnr_y": 0.17676042368537281,
+          "ssim_y": 0.014439230412653936
+        },
+        "wins": {
+          "psnr_y": 13,
+          "ssim_y": 14
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "selected_step": 4800,
+      "single_sha256": "dc7670309a58775b15b8948134294dc6062faced6c7a40e77e98ddd36d693872",
+      "average_sha256": "46f349073f3912c5a76cb9b6fc4067147ae78c061126bf00fd4b1b0fe615d237",
+      "center": {
+        "single": {
+          "psnr_y": 27.549870308558926,
+          "ssim_y": 0.7441752809408892
+        },
+        "average": {
+          "psnr_y": 27.05341710949263,
+          "ssim_y": 0.7436572311641881
+        },
+        "delta": {
+          "psnr_y": -0.4964531990662948,
+          "ssim_y": -0.0005180497767011127
+        },
+        "wins": {
+          "psnr_y": 1,
+          "ssim_y": 37
+        }
+      },
+      "full_validation": {
+        "single": {
+          "psnr_y": 28.979988855890046,
+          "ssim_y": 0.8038438175283987
+        },
+        "average": {
+          "psnr_y": 28.40071641502761,
+          "ssim_y": 0.8031650444241478
+        },
+        "delta": {
+          "psnr_y": -0.5792724408624359,
+          "ssim_y": -0.0006787731042509071
+        },
+        "wins": {
+          "psnr_y": 0,
+          "ssim_y": 20
+        }
+      },
+      "passed_gate": false,
+      "set14": {
+        "single": {
+          "psnr_y": 27.104840614058645,
+          "ssim_y": 0.7432808233826395
+        },
+        "average": null
+      }
+    }
+  ]
+}

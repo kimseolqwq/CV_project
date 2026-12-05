@@ -1,0 +1,4962 @@
+{
+  "dataset": "BSD100 x4",
+  "device": "CPU",
+  "mindspore": "2.11.0",
+  "protocol": "FP32, single view, full image, RGB uint8, Y with four-HR-pixel shave",
+  "manifest_sha256": "280b0ab0a69c592979bc188ff0cd06d1ba59eac5d4029593d1689bc6d1689e6a",
+  "original_sha256": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+  "folded_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+  "implementation": {
+    "drct_l.py": "99c50c727a2c07c704d35d552c00fcfdef8ca1074136f6f4d240643c1eb53ec4",
+    "evaluate_set14.py": "07946bf2138643771dacbf54e22763f638179d4048102beabcd45bc1b4556ae0"
+  },
+  "coefficients_sha256": "e29468442a97c2cf7a3faca9d34204398a61933ba370176fd83ebd6161459538",
+  "polyphase_source_sha256": "9bc4b81f67d5ff3de702a915f11837d7bf392959a15f0bd05dee705dbc392f74",
+  "baseline_result_sha256": "838e50b4c9f08453da8cf85915ae5c3289fd7edc442509f635b9f5574fe64f2e",
+  "metrics": [
+    "PSNR-Y dB",
+    "SSIM-Y"
+  ],
+  "image_count": 100,
+  "mean": {
+    "original": [
+      28.112808290601375,
+      0.7537267625918359
+    ],
+    "folded": [
+      28.112808650203156,
+      0.7537267892964999
+    ],
+    "polyphase": [
+      28.112808462029744,
+      0.7537267751549583
+    ]
+  },
+  "mean_delta": [
+    3.5960178124128106e-07,
+    2.6704664035648307e-08
+  ],
+  "changed_channels": 395,
+  "total_channels": 46080000,
+  "max_uint8_error": 1,
+  "rows": {
+    "img_001_SRF_4": {
+      "scores": {
+        "original": [
+          24.315973456791255,
+          0.5961689576323889
+        ],
+        "folded": [
+          24.315975560759014,
+          0.5961699762939812
+        ],
+        "polyphase": [
+          24.315984580070072,
+          0.5961697025715592
+        ]
+      },
+      "delta": [
+        2.103967759126135e-06,
+        1.0186615923002407e-06
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "bcb81a1f674ee445291d9e53c928a56a36d9b0d77e934e39d84225abd2f32ff1",
+        "folded": "b9c026887f7c13f6f63fe0ca3dcbdbd89ce9c9c1a270c8ac6d2266f77ded1e94",
+        "polyphase": "ce847eb629b63464bc1ec33d972dd59e592ebf579b22aadaa5b52238a374abda"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            1.1123278817137816e-05,
+            7.449391703495678e-07
+          ],
+          "changed_channels": 21,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            9.019311058011681e-06,
+            -2.7372242195067287e-07
+          ],
+          "changed_channels": 19,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_002_SRF_4": {
+      "scores": {
+        "original": [
+          29.084692774119333,
+          0.8204477398513238
+        ],
+        "folded": [
+          29.08470359954722,
+          0.8204481223555729
+        ],
+        "polyphase": [
+          29.084699347198757,
+          0.8204480506801054
+        ]
+      },
+      "delta": [
+        1.082542788566343e-05,
+        3.8250424905239555e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "7d2479d765d9e077d7acc0e5c1914896bbb2d3e44fbd14792f7a59b7b179c419",
+        "folded": "92760816fea7b6f1d9f2699768ccadd870b060ae8828c13fe3abe05a70713c7b",
+        "polyphase": "b139e250649d84306406ab0bdc34d944bdf345586535b7e6336a4b1d0a768e97"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            6.573079424754269e-06,
+            3.108287816022681e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -4.252348460909161e-06,
+            -7.167546745012743e-08
+          ],
+          "changed_channels": 6,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_003_SRF_4": {
+      "scores": {
+        "original": [
+          27.69730336834135,
+          0.838618775019589
+        ],
+        "folded": [
+          27.697301756390292,
+          0.838618599679324
+        ],
+        "polyphase": [
+          27.697301294249712,
+          0.8386184457787004
+        ]
+      },
+      "delta": [
+        -1.611951056190719e-06,
+        -1.753402650850333e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "fbb013acde435022f0612a7bc7c4265d69572b678350a6f25bc4533d1745320b",
+        "folded": "8ec1baf1960419b1888e373cc0f905e67302b18b7720d38a28adcd1abeeda039",
+        "polyphase": "2f549eebdb27664a64ed24be2922053fff321d5df8edd1d62effcedd0ec4914d"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -2.07409163621719e-06,
+            -3.2924088866348455e-07
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -4.6214058002647107e-07,
+            -1.5390062357845125e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_004_SRF_4": {
+      "scores": {
+        "original": [
+          30.960824196914114,
+          0.8521179222430609
+        ],
+        "folded": [
+          30.960823681839088,
+          0.8521178874698565
+        ],
+        "polyphase": [
+          30.960825548756603,
+          0.8521179317979213
+        ]
+      },
+      "delta": [
+        -5.150750261861958e-07,
+        -3.477320442701881e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "020c08cecf97def7737fba9293bf11aaadd2e7d58165ac84fa1ff5a6d64ea041",
+        "folded": "e6441c52aa0d53ffdba52f4634068964617a3ceaf729ea1b2be7f015723995df",
+        "polyphase": "d4b05fcfb89f1e12f317c7b88cdaadf12571304ecee78594556a7da34a362b93"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            1.3518424886171942e-06,
+            9.55486034737163e-09
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            1.86691751480339e-06,
+            4.432806477439044e-08
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_005_SRF_4": {
+      "scores": {
+        "original": [
+          26.42060773398413,
+          0.7190739043076055
+        ],
+        "folded": [
+          26.420613512323538,
+          0.7190741707003373
+        ],
+        "polyphase": [
+          26.420599740207564,
+          0.7190734703955737
+        ]
+      },
+      "delta": [
+        5.778339406958821e-06,
+        2.6639273176254363e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "12768bdd3ce5745f1831b542cb800862d0c293e01ebee7d711bb9ac43ea34d05",
+        "folded": "72cd207a65622ad5e373c67edd868d7f5320cb6f3b800c97b8bddd48cfc77dd0",
+        "polyphase": "10a80d34243a6cf4779061726823ea78e59d9effa43e72acb4b9d072fb24a457"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -7.993776566905808e-06,
+            -4.3391203186082805e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -1.377211597386463e-05,
+            -7.003047636233717e-07
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_006_SRF_4": {
+      "scores": {
+        "original": [
+          34.38989243097565,
+          0.9005351218010166
+        ],
+        "folded": [
+          34.38988841232228,
+          0.9005352418354704
+        ],
+        "polyphase": [
+          34.38988579804284,
+          0.900535067419434
+        ]
+      },
+      "delta": [
+        -4.018653370962966e-06,
+        1.200344538210274e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "a784900ad8082fedc31db4645fddf25c707f8f1bfacf7b4581701e2c27c69bde",
+        "folded": "c53ced52b025a92419971b718158469d9026accfe42d163c651787048a4033ad",
+        "polyphase": "3467f0b7a3bc0c3628145c427a37b10aac7e8c5626b75901bf8cfa917f3bb6bb"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -6.632932809225167e-06,
+            -5.438158257042858e-08
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -2.6142794382622014e-06,
+            -1.7441603639145598e-07
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_007_SRF_4": {
+      "scores": {
+        "original": [
+          26.882658578870128,
+          0.7701085637964902
+        ],
+        "folded": [
+          26.882659900201112,
+          0.770108930122186
+        ],
+        "polyphase": [
+          26.882658003233303,
+          0.7701089104122187
+        ]
+      },
+      "delta": [
+        1.3213309841830778e-06,
+        3.6632569577754737e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "5e85cc6c1dacbb901d9151353d548433c007d38ae77b08e2f9317677b9f32e37",
+        "folded": "a0031d6e668299832ff26a07748545de6793c19c47db33313ad685c03d904c20",
+        "polyphase": "fafae8e702666ea9e844d1b7363b08654f48e573e50fd8f7a7b196392b715f26"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -5.756368253173605e-07,
+            3.466157285636484e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -1.8969678095004383e-06,
+            -1.970996721389895e-08
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_008_SRF_4": {
+      "scores": {
+        "original": [
+          23.286211441020278,
+          0.6046606501879703
+        ],
+        "folded": [
+          23.2862080080273,
+          0.6046605756489732
+        ],
+        "polyphase": [
+          23.286208707389488,
+          0.6046609605079073
+        ]
+      },
+      "delta": [
+        -3.4329929761156563e-06,
+        -7.453899708576017e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "42bcf957ca5dada197792d46c52f724c3b714ce3abc3462f21d841567bbb718f",
+        "folded": "5f79998655b4bf511df5a7d49001e9c4997cdd6a257624ed2b8d5883bf75812b",
+        "polyphase": "b3adee9ffcd049d73ef51d5cded362d74dc01888d4a524cb558644903ce06b51"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -2.733630790174857e-06,
+            3.1031993696917226e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            6.993621859407995e-07,
+            3.8485893405493243e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_009_SRF_4": {
+      "scores": {
+        "original": [
+          27.77904708499777,
+          0.7975269188947203
+        ],
+        "folded": [
+          27.779047222886923,
+          0.7975269733706222
+        ],
+        "polyphase": [
+          27.77904067959982,
+          0.7975259563489882
+        ]
+      },
+      "delta": [
+        1.378891525405379e-07,
+        5.4475901900552515e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "4f5e40b888ff28ca4f788f5dd5711e8b8b082c41c42aa11e51291dcc8cc2a002",
+        "folded": "1a565c3272f99eee9246fe5d08403ea3fcc334857ef60861a94391fb3409ddef",
+        "polyphase": "675d05569921902ab9db274ce4de0cfc8b794e13083aeddeb4710bfd7c510bf5"
+      },
+      "changed_channels": 1,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -6.405397950715042e-06,
+            -9.62545732119402e-07
+          ],
+          "changed_channels": 16,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -6.5432871032555795e-06,
+            -1.0170216340199545e-06
+          ],
+          "changed_channels": 15,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_010_SRF_4": {
+      "scores": {
+        "original": [
+          29.5252954260342,
+          0.8104561468945762
+        ],
+        "folded": [
+          29.52529177920691,
+          0.8104559652113623
+        ],
+        "polyphase": [
+          29.52529333900089,
+          0.8104563086214195
+        ]
+      },
+      "delta": [
+        -3.646827291703403e-06,
+        -1.8168321391787146e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "b20e3f8a17c205b8236b6364b819535160e585c84bc74c9127985bc248d85f17",
+        "folded": "7379decf74e3a37159c2f79c3e02f1fc2eb5a6c38b72d5bf9ef24bb5db6b3853",
+        "polyphase": "d7877a76de096215fc1e5fe02557986d1d5418a122f82accce29c13b8b65d76f"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -2.08703331239235e-06,
+            1.617268432507757e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            1.5597939793110527e-06,
+            3.4341005716864714e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_011_SRF_4": {
+      "scores": {
+        "original": [
+          26.55033780386131,
+          0.8203666287859498
+        ],
+        "folded": [
+          26.550338129356284,
+          0.820366682872622
+        ],
+        "polyphase": [
+          26.550340069182447,
+          0.8203665597045795
+        ]
+      },
+      "delta": [
+        3.2549497319678267e-07,
+        5.408667225204056e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "6dfd5867b5cc979b1d3d64f2a66be68427bb13c611d6261c895d84bd19e88c7e",
+        "folded": "6dccff1577bd16f2ad8352326427d830277ec68c1ccd38bdbc8b14417b09e3c7",
+        "polyphase": "ea3581d86e7402b5e4c2b0b42edec83fd30ac4747b9eef40a0d06d3aa24ef44b"
+      },
+      "changed_channels": 7,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            2.2653211360079695e-06,
+            -6.90813702908244e-08
+          ],
+          "changed_channels": 13,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            1.939826162811187e-06,
+            -1.2316804254286495e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_012_SRF_4": {
+      "scores": {
+        "original": [
+          28.760563340440317,
+          0.7822656240724463
+        ],
+        "folded": [
+          28.76056586647023,
+          0.7822657183280705
+        ],
+        "polyphase": [
+          28.760565746535335,
+          0.7822657270534484
+        ]
+      },
+      "delta": [
+        2.5260299132412456e-06,
+        9.425562419451694e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "1a1d16756ffd8beb86eb76609475866535ca6ee8609429766babb86e541f24fb",
+        "folded": "5099d56baac82510470b9ef35396b16e3539ea389faad73d4b77a27fe0c9c325",
+        "polyphase": "2c794b155bde74eaa212e50db4d0e8947cb4cce6da5d3cb9e1231d360f31da1c"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            2.406095017448706e-06,
+            1.0298100217021045e-07
+          ],
+          "changed_channels": 5,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -1.1993489579253946e-07,
+            8.725377975693505e-09
+          ],
+          "changed_channels": 3,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_013_SRF_4": {
+      "scores": {
+        "original": [
+          30.208166208746945,
+          0.8158284080629461
+        ],
+        "folded": [
+          30.208164881068807,
+          0.815828382077971
+        ],
+        "polyphase": [
+          30.208170483003926,
+          0.8158289667760324
+        ]
+      },
+      "delta": [
+        -1.327678138096644e-06,
+        -2.598497506056674e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "d766660ba49b026bb6d986f4e98fec622796994e25e9d5210bf1eda6f96244f7",
+        "folded": "89b13ffb3f1ffe65644b46fb798d4203b83b86bc880b2042935c5d6481b021fb",
+        "polyphase": "182d43d1137a017fb3e1b3d1e2946ab582a17372823906303480d59fac8ad6a7"
+      },
+      "changed_channels": 1,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            4.27425698035222e-06,
+            5.58713086351581e-07
+          ],
+          "changed_channels": 7,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            5.601935118448864e-06,
+            5.846980614121478e-07
+          ],
+          "changed_channels": 6,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_014_SRF_4": {
+      "scores": {
+        "original": [
+          30.557511292263268,
+          0.8537733484235311
+        ],
+        "folded": [
+          30.557515388868914,
+          0.8537733178535696
+        ],
+        "polyphase": [
+          30.55750254973988,
+          0.8537722844697925
+        ]
+      },
+      "delta": [
+        4.09660564670844e-06,
+        -3.056996156214353e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "42140bd5e6f166d2c11c479505b02553b2765fce120cee2462e01b4797493ac6",
+        "folded": "7eda5a147706d848015ecf898848808c4b85b639506433651fa3e0f2c0e77482",
+        "polyphase": "265cfaeec6d6fad6b387bb8a8b4155da6ba16bee179ae56cb4ddd0b0a7066250"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -8.742523387894607e-06,
+            -1.0639537386669673e-06
+          ],
+          "changed_channels": 15,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -1.2839129034603047e-05,
+            -1.0333837771048238e-06
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_015_SRF_4": {
+      "scores": {
+        "original": [
+          25.260199493248404,
+          0.6834009209920292
+        ],
+        "folded": [
+          25.260200076309424,
+          0.6834009922263441
+        ],
+        "polyphase": [
+          25.260199581100448,
+          0.6834004553454442
+        ]
+      },
+      "delta": [
+        5.830610199097919e-07,
+        7.12343148911998e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "475f5b2afff824832f8fa6af3872d378892f8f664ed16b72d4327e0558aa19ec",
+        "folded": "fa8104d4a59e741da0a86b00758098b00f26c8a5d9adf9a7ccfba960e56afd24",
+        "polyphase": "803a591f890ca1e4308a90a70701337fae7743c6435872bbbfc08576b5688752"
+      },
+      "changed_channels": 1,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            8.785204386185796e-08,
+            -4.6564658495729105e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -4.952089760479339e-07,
+            -5.368808998484909e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_016_SRF_4": {
+      "scores": {
+        "original": [
+          25.804445716692513,
+          0.7891771339586889
+        ],
+        "folded": [
+          25.804442643357657,
+          0.7891769024534399
+        ],
+        "polyphase": [
+          25.804443174873487,
+          0.7891773167438275
+        ]
+      },
+      "delta": [
+        -3.073334855940857e-06,
+        -2.31505249081998e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "16427ec2c4ad131c89eabfa1af9bf6663fd0aa1ec84166915f9a782d1b5f6fbd",
+        "folded": "7522675b5a48f09ee209ad5bc30ab0728657d2aaea52fa8b6f9bc1dbf65c2124",
+        "polyphase": "4b6af3ee64e0e43c8c83fadd299aa0b64ec5b32e51684a8d707c0bb3482299d0"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -2.541819025481118e-06,
+            1.8278513858049905e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            5.315158304597389e-07,
+            4.1429038766249704e-07
+          ],
+          "changed_channels": 6,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_017_SRF_4": {
+      "scores": {
+        "original": [
+          35.23190725991013,
+          0.9022946392191086
+        ],
+        "folded": [
+          35.23191630719176,
+          0.9022948330805762
+        ],
+        "polyphase": [
+          35.231876041513424,
+          0.9022939489077487
+        ]
+      },
+      "delta": [
+        9.047281629648296e-06,
+        1.9386146765665302e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "3a26b105bfab8addd665d4e697c854810bae9b815e142958822ef9a7ca364155",
+        "folded": "4797c23e438ff49109b97d75f608093b9fa5069228344164faf0f6291d89721d",
+        "polyphase": "6a26e976bd9e5d5dafbafcf96fd65875178b0254f6c7804c5ba39eaad4f988ba"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -3.121839670683357e-05,
+            -6.903113598522026e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -4.026567833648187e-05,
+            -8.841728275088556e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_018_SRF_4": {
+      "scores": {
+        "original": [
+          33.85385044182153,
+          0.9041719033098605
+        ],
+        "folded": [
+          33.85385488018666,
+          0.9041720072007718
+        ],
+        "polyphase": [
+          33.85384534561214,
+          0.9041716324647207
+        ]
+      },
+      "delta": [
+        4.438365131420596e-06,
+        1.0389091131823847e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "6d9d546c6b6df7b343faf866f82eb30a22696e1b999ccbfafebd2b5eee8d91df",
+        "folded": "34380cc321bb9c96404a82a0ad0bf81e25dfc40c123123042341f40932710900",
+        "polyphase": "84a29a4ca8fed2e9ccfc9332b3021bbd7a5ca9ced0894aab64383f01a4f9f90c"
+      },
+      "changed_channels": 7,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -5.09620938515809e-06,
+            -2.708451398714118e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -9.534574516578687e-06,
+            -3.7473605118965025e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_019_SRF_4": {
+      "scores": {
+        "original": [
+          26.632163015833918,
+          0.7530005457137394
+        ],
+        "folded": [
+          26.632165763136282,
+          0.7530008687823004
+        ],
+        "polyphase": [
+          26.632166377371185,
+          0.7530005737190528
+        ]
+      },
+      "delta": [
+        2.747302364269899e-06,
+        3.2306856101449455e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "3edbbe32dac1305a49a63d687b4b0f145871887833ef6e47bd419f5990db7533",
+        "folded": "bae547a5cf5d650fe839fac4ea668d2d12de2c265f2ce749203eece57562689b",
+        "polyphase": "14ae492eb7a79f6232daa3e4c0097b1821da2d2b3ee7fba109b19ddbf16acc62"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            3.361537267210224e-06,
+            2.800531340163559e-08
+          ],
+          "changed_channels": 7,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            6.142349029403249e-07,
+            -2.9506324761285896e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_020_SRF_4": {
+      "scores": {
+        "original": [
+          26.530995421660677,
+          0.8095472784565869
+        ],
+        "folded": [
+          26.530983734805197,
+          0.8095466599009683
+        ],
+        "polyphase": [
+          26.53099155146397,
+          0.809546939272745
+        ]
+      },
+      "delta": [
+        -1.1686855479808855e-05,
+        -6.185556186144581e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "873b4bacd030499e89ab8f7da1310768aed673c3428a59d11f4bba034721594c",
+        "folded": "9f48ba1a118ddfc655740f9da0c01f31064775f8b9aed87d67aad984f3046f2f",
+        "polyphase": "65faa0a339cf3a89e35e57e137c73e3bec97874bf6430fcc1a1292c837ff0264"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -3.8701967071119725e-06,
+            -3.3918384190201323e-07
+          ],
+          "changed_channels": 16,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            7.816658772696883e-06,
+            2.7937177671244484e-07
+          ],
+          "changed_channels": 15,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_021_SRF_4": {
+      "scores": {
+        "original": [
+          22.888923645489786,
+          0.7392209937948996
+        ],
+        "folded": [
+          22.88892293263427,
+          0.7392210201654101
+        ],
+        "polyphase": [
+          22.88892222059659,
+          0.7392208453018813
+        ]
+      },
+      "delta": [
+        -7.128555168378625e-07,
+        2.637051055298656e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "f63c248765412ab73091df20fedf5b4e5806a4b60ebe79b19bb08c534664b6ce",
+        "folded": "5b4aa8059189722f414853045d5462a0499ce1f401663227d3afd22faeafcca5",
+        "polyphase": "3bedd22c34703febe4500243c361ae6a7e00c93eca1ea4173846e9078f3ea6d7"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -1.4248931954341515e-06,
+            -1.4849301832597916e-07
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -7.12037678596289e-07,
+            -1.7486352887896572e-07
+          ],
+          "changed_channels": 5,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_022_SRF_4": {
+      "scores": {
+        "original": [
+          24.859313058989223,
+          0.6842040089590727
+        ],
+        "folded": [
+          24.85931062240323,
+          0.6842039011660356
+        ],
+        "polyphase": [
+          24.859313413696334,
+          0.6842038399568444
+        ]
+      },
+      "delta": [
+        -2.4365859943031865e-06,
+        -1.0779303716290656e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "fdd026d5381cd61d08555cde1593b73065781fa7f7fd7cd40d22d544ed9758db",
+        "folded": "ec17f9f3f712f8b090dedf59bc2de7d0bd020f1e23c78701a0752423d7d4c03d",
+        "polyphase": "594279176ebf66da101e0f499f808037ae0bb6b5afa61764a7343f71df51e6d5"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            3.547071116827283e-07,
+            -1.6900222832294531e-07
+          ],
+          "changed_channels": 13,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            2.7912931059859147e-06,
+            -6.120919116003876e-08
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_023_SRF_4": {
+      "scores": {
+        "original": [
+          24.9164582686323,
+          0.5748212225494695
+        ],
+        "folded": [
+          24.916458254731406,
+          0.5748212911793819
+        ],
+        "polyphase": [
+          24.91645766060128,
+          0.5748208412393935
+        ]
+      },
+      "delta": [
+        -1.3900894657581375e-08,
+        6.862991230871529e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "fae3fc4ed01fadb5c58c8153839a8b0dd24de0898630a3a148ef7df07908e19d",
+        "folded": "8320511620605fd01d3f0686c2c988b752bdbd00ce1448d8c04cb5cb1252eb44",
+        "polyphase": "39b424065561b4f161361809d7c39fb4a87f24c7c000ef5581e809747f314d1d"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -6.080310193112837e-07,
+            -3.8131007606967415e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -5.941301246537023e-07,
+            -4.4993998837838944e-07
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_024_SRF_4": {
+      "scores": {
+        "original": [
+          27.134856395270234,
+          0.8219113917056895
+        ],
+        "folded": [
+          27.134861009101314,
+          0.8219115857747522
+        ],
+        "polyphase": [
+          27.13485777491649,
+          0.8219116022430195
+        ]
+      },
+      "delta": [
+        4.613831080746422e-06,
+        1.9406906270891255e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "427b53e8ebacf268ec7062c66b5bf3b57d8d9b44bc1d3b7d22b0381b60c3f647",
+        "folded": "d9e7bc273a10467063a2c7a191befa0107751ecd8e0324535266981667b2c5b6",
+        "polyphase": "d698c9011421deccd9ca3514e839bbb9d9a577439d6f232df3559e9cdcc23f50"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            1.379646256793876e-06,
+            2.105373300143043e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -3.234184823952546e-06,
+            1.6468267305391748e-08
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_025_SRF_4": {
+      "scores": {
+        "original": [
+          28.0026553224818,
+          0.8366799623693414
+        ],
+        "folded": [
+          28.002656500175,
+          0.8366800023546842
+        ],
+        "polyphase": [
+          28.00264685289037,
+          0.8366798093892354
+        ]
+      },
+      "delta": [
+        1.1776931998497275e-06,
+        3.9985342814574665e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "4f6666967c46bb64712d3dadb2b8621d07a5ad371254cb13d6d16711e67fa872",
+        "folded": "dc131b7c3461b3dfbfc6e4666e33509089de14447d6454e1ca65d3036ae9d7e8",
+        "polyphase": "2a7b5939c4d55374dafb031127b2a09957228e12e8551c66336cf6c346e9ee47"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -8.469591431747858e-06,
+            -1.5298010602737833e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -9.647284631597586e-06,
+            -1.92965448841953e-07
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_026_SRF_4": {
+      "scores": {
+        "original": [
+          27.469754151170747,
+          0.8443078400914956
+        ],
+        "folded": [
+          27.469753014442283,
+          0.8443077738913701
+        ],
+        "polyphase": [
+          27.46975450662582,
+          0.8443079506977179
+        ]
+      },
+      "delta": [
+        -1.1367284642460618e-06,
+        -6.620012549252152e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "35c24a81c080aefa7605b981d6d6a2cecd06a88f9b8a3fda1c457e98ff272f05",
+        "folded": "f2e3eee48395444a9340f4b99304737b31ddd1d8c0e3a029df373d020c71daf7",
+        "polyphase": "f7bef3868959a9a92cddb5a578f3451536b19a08e38143631b40f4deca683320"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            3.554550715989535e-07,
+            1.1060622229219774e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            1.4921835358450153e-06,
+            1.7680634778471926e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_027_SRF_4": {
+      "scores": {
+        "original": [
+          28.103654823984016,
+          0.7520847195866277
+        ],
+        "folded": [
+          28.103654531082736,
+          0.7520846507159498
+        ],
+        "polyphase": [
+          28.103658538753955,
+          0.7520850031263874
+        ]
+      },
+      "delta": [
+        -2.929012801189401e-07,
+        -6.887067793837076e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "298b67c883f1e8da8c78c9d1587eb7c106b9c0c0758dc30db674c4da250431d3",
+        "folded": "bf02fe898fd5af7150b9597a3a55f1d411b7d3c4defcd5d47a916900685f6012",
+        "polyphase": "ec9b0100a209f39b9eba5104243847a4205fc968f8ba348dba9bffa24e173ea4"
+      },
+      "changed_channels": 1,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            3.714769938767404e-06,
+            2.8353975967121414e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            4.007671218886344e-06,
+            3.524104376095849e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_028_SRF_4": {
+      "scores": {
+        "original": [
+          29.905500256705523,
+          0.8106582572374098
+        ],
+        "folded": [
+          29.905500004403653,
+          0.8106582049102022
+        ],
+        "polyphase": [
+          29.905499860232755,
+          0.8106582904036385
+        ]
+      },
+      "delta": [
+        -2.523018700628654e-07,
+        -5.232720756698228e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "33729b9da2d91b5e25d395317118b2bdc882a29984fcd7065069387d6aae6331",
+        "folded": "d89055bd39fdc794d9cfb85d226b7b65681bf28b5f44b18e0223382b673acbe7",
+        "polyphase": "0330ea8ce146588469450e208ce304a677297cd3ef62312a4eb0b8405fb4487a"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -3.9647276750542915e-07,
+            3.3166228652348195e-08
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -1.4417089744256373e-07,
+            8.549343621933048e-08
+          ],
+          "changed_channels": 7,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_029_SRF_4": {
+      "scores": {
+        "original": [
+          33.46066570270716,
+          0.9095546839869861
+        ],
+        "folded": [
+          33.460666506639235,
+          0.9095546731465907
+        ],
+        "polyphase": [
+          33.460664311408216,
+          0.909554392513475
+        ]
+      },
+      "delta": [
+        8.039320746888734e-07,
+        -1.0840395470168573e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "028818948ad0872c986dd15dd8ab1a895b0e475dc6b04c3d1f4ebab97b24035c",
+        "folded": "f164f46120c53de990c2ce2606ccbec2703e671676f021314f67ca872e9f4c38",
+        "polyphase": "ed3c58f2c54ed60b1afa484269d8f1e4ea7d6b0cc8ed008b487910e4a518aac8"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -1.391298944497521e-06,
+            -2.914735111048117e-07
+          ],
+          "changed_channels": 16,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -2.1952310191863944e-06,
+            -2.806331156346431e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_030_SRF_4": {
+      "scores": {
+        "original": [
+          20.050311345056777,
+          0.5132663415453685
+        ],
+        "folded": [
+          20.050304262504596,
+          0.5132659649885607
+        ],
+        "polyphase": [
+          20.05030666254839,
+          0.513266070739695
+        ]
+      },
+      "delta": [
+        -7.082552180293078e-06,
+        -3.765568078462067e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "56d37d2075d68e772042d4eaba836b00ed82eba4a32169b149a692db456cc8b3",
+        "folded": "ddb9df206eb4d80fbe37eed95a121271d9f883eea433f6574b9af671ccd35208",
+        "polyphase": "af82c13bda8d4f13d7bc92e7adf0a4633a5279e2c743b86f997c7ab3d46ea429"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -4.682508386366635e-06,
+            -2.708056735523101e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            2.400043793926443e-06,
+            1.057511342938966e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_031_SRF_4": {
+      "scores": {
+        "original": [
+          30.236812247925123,
+          0.827999616284488
+        ],
+        "folded": [
+          30.236804294367232,
+          0.8279996573121111
+        ],
+        "polyphase": [
+          30.236802967599424,
+          0.8279995250721713
+        ]
+      },
+      "delta": [
+        -7.95355789051655e-06,
+        4.1027623076672626e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "c884e98f464c23652620d510daff626fff201a328e3a524c8418662f34c7fc5d",
+        "folded": "494a684262a73990e37b4570265860e62a01e8308f6abe059868e5e94e3cd40c",
+        "polyphase": "300185f0b49ad18c6706f0eede5fb075f4f72cadbe6435b51f429fcd3f0ff88b"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -9.280325699023706e-06,
+            -9.121231669961816e-08
+          ],
+          "changed_channels": 4,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -1.3267678085071566e-06,
+            -1.3223993977629078e-07
+          ],
+          "changed_channels": 2,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_032_SRF_4": {
+      "scores": {
+        "original": [
+          21.1381491582336,
+          0.45960890424124473
+        ],
+        "folded": [
+          21.138149768386686,
+          0.459608965900939
+        ],
+        "polyphase": [
+          21.13814825445436,
+          0.459608610206013
+        ]
+      },
+      "delta": [
+        6.101530871660543e-07,
+        6.165969429483553e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "d22579c9255a14b8b89d5de7dd66a598d9715567f47b7df5014eac3777734ede",
+        "folded": "c2baa74696ec34bbc70e66bafa34ac10fca61046ac98193eb4e03ac92528b557",
+        "polyphase": "f1a04969a0e6256a2d5096b387d7a2b9c3cdbb252a02d553211a30638cc77c04"
+      },
+      "changed_channels": 9,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -9.037792381150211e-07,
+            -2.94035231718226e-07
+          ],
+          "changed_channels": 13,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -1.5139323252810755e-06,
+            -3.556949260130615e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_033_SRF_4": {
+      "scores": {
+        "original": [
+          25.446158515953968,
+          0.6866654986183651
+        ],
+        "folded": [
+          25.446154998202324,
+          0.6866652923059228
+        ],
+        "polyphase": [
+          25.44616103297259,
+          0.686665606208844
+        ]
+      },
+      "delta": [
+        -3.5177516437556733e-06,
+        -2.0631244235236323e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "0bea97c8cceb34cb80a49546f66483aa0261e1ec8672f2db66e0c1778512d98c",
+        "folded": "b76304f7c857f78eba0982b083644c4b17fddb9fb387646e72f1ce627fdf7e35",
+        "polyphase": "5fdf7e3efe013ca9b0066588fb8b20288a9e9f477697500a65c34084c11e2b13"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            2.517018621972511e-06,
+            1.0759047885944284e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            6.034770265728184e-06,
+            3.139029212118061e-07
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_034_SRF_4": {
+      "scores": {
+        "original": [
+          25.228178692156938,
+          0.7904747458971487
+        ],
+        "folded": [
+          25.22817757894023,
+          0.7904746413054003
+        ],
+        "polyphase": [
+          25.228177454755254,
+          0.7904743806444737
+        ]
+      },
+      "delta": [
+        -1.1132167081484567e-06,
+        -1.0459174837329499e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "165bc0cf1ab5135be4a099ca74dc6010656622de907665fd63c93e22f4ccd5a9",
+        "folded": "1bae036f653431f34f793fb1fba07975c488a2412f0597c25e7c4e4574d00450",
+        "polyphase": "b20c69ca860d0c30082fb6c3ba3a4541989f74d227f10bb700048a84fcaca75b"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -1.2374016833405221e-06,
+            -3.6525267499420977e-07
+          ],
+          "changed_channels": 14,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -1.241849751920654e-07,
+            -2.606609266209148e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_035_SRF_4": {
+      "scores": {
+        "original": [
+          35.63673010291348,
+          0.8983241295159672
+        ],
+        "folded": [
+          35.63673010291348,
+          0.8983241295159672
+        ],
+        "polyphase": [
+          35.636731543832695,
+          0.8983240914358678
+        ]
+      },
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "4e16e4ac1fc4df7c363f0c7decef230d5b9c5cb3f8c3627273b9be72c8c7eb32",
+        "folded": "4e16e4ac1fc4df7c363f0c7decef230d5b9c5cb3f8c3627273b9be72c8c7eb32",
+        "polyphase": "2c5bea0401cf7321ac2403dded138eee75f71f8fae1cccc0dbdc1b3cdaf0a2d9"
+      },
+      "changed_channels": 0,
+      "max_uint8_error": 0,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            1.4409192132802673e-06,
+            -3.808009940708956e-08
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            1.4409192132802673e-06,
+            -3.808009940708956e-08
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_036_SRF_4": {
+      "scores": {
+        "original": [
+          27.46528367123346,
+          0.7619257587010291
+        ],
+        "folded": [
+          27.465283719427017,
+          0.761925712141872
+        ],
+        "polyphase": [
+          27.465282279791698,
+          0.7619257168631643
+        ]
+      },
+      "delta": [
+        4.819355581275886e-08,
+        -4.655915708529079e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "9ead998cc24a671adb74b08c52064c68fca9f38e1bb5aec9a2a96e9fb2b05fb6",
+        "folded": "8941669b6118be57da16a42f72d5861eed92fab8c6a1b6309d06b66dea9ca6e8",
+        "polyphase": "96a9081af69f5294baed51b3ac1fa92d6ea7a3cdb2a180cb0882be9937471122"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -1.3914417635874088e-06,
+            -4.1837864728222485e-08
+          ],
+          "changed_channels": 14,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -1.4396353194001676e-06,
+            4.721292357068307e-09
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_037_SRF_4": {
+      "scores": {
+        "original": [
+          28.038056304501623,
+          0.5156205621380051
+        ],
+        "folded": [
+          28.038059082675897,
+          0.515620641761881
+        ],
+        "polyphase": [
+          28.038060598432494,
+          0.5156213009228701
+        ]
+      },
+      "delta": [
+        2.7781742737431614e-06,
+        7.962387593707376e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "068845f4da9b72cd130c3ea5f12f51fb796ad307f9a71915eabe574dee53cf73",
+        "folded": "5aedfee5133e1519898d7d234e6c837bf5e07229b6736017b54161bdddeb31cb",
+        "polyphase": "ccfcdcf4fe7122ec0fb5752e00519a234eed24194775e3140e8eb13b9164ff9e"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            4.293930871313023e-06,
+            7.387848649509365e-07
+          ],
+          "changed_channels": 5,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            1.5157565975698617e-06,
+            6.591609890138628e-07
+          ],
+          "changed_channels": 4,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_038_SRF_4": {
+      "scores": {
+        "original": [
+          28.613953460209945,
+          0.7357626044481532
+        ],
+        "folded": [
+          28.61395350932099,
+          0.7357626255334737
+        ],
+        "polyphase": [
+          28.613960423134884,
+          0.7357639247316369
+        ]
+      },
+      "delta": [
+        4.911104412030909e-08,
+        2.1085320489611092e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "fc0dc52655a0192917414a3f51b63f8f69eeafa4f1315e773909e90a5a1653bf",
+        "folded": "3c6ca88c2ce3b3c6f21e7f0deaaff3a9a0459379b3844ccb842242faeddf692c",
+        "polyphase": "140825a7bcf012e8077542b32255295f5b42fc0784904dc3b1ea797924b69c1e"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            6.962924938846982e-06,
+            1.320283483652318e-06
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            6.9138138947266725e-06,
+            1.299198163162707e-06
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_039_SRF_4": {
+      "scores": {
+        "original": [
+          28.971001327538467,
+          0.7693230103421258
+        ],
+        "folded": [
+          28.970999620329188,
+          0.7693228210407721
+        ],
+        "polyphase": [
+          28.971012499613064,
+          0.7693232567753004
+        ]
+      },
+      "delta": [
+        -1.7072092788339432e-06,
+        -1.893013537035415e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "ecc8d03ae0401b1f29adce65d41124c87fd3b92774b8d7466181cb807d0f78ec",
+        "folded": "6e54e645841d84a8d499e9e32a5626635cb03660d82641a92f2281b118bd5d68",
+        "polyphase": "9b30be37eabdf73f371893fcc6f67a6996b691be97c663cd0297201f752874d4"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            1.1172074596998982e-05,
+            2.464331746443449e-07
+          ],
+          "changed_channels": 20,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            1.2879283875832925e-05,
+            4.357345283478864e-07
+          ],
+          "changed_channels": 19,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_040_SRF_4": {
+      "scores": {
+        "original": [
+          38.054011695207834,
+          0.9695378637188867
+        ],
+        "folded": [
+          38.05400767736247,
+          0.9695378065880657
+        ],
+        "polyphase": [
+          38.05400832289675,
+          0.9695378013176168
+        ]
+      },
+      "delta": [
+        -4.017845363080141e-06,
+        -5.71308210739474e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "19185847d7b43b00ed905d622452d972c081dae5c0da22f8e6dbbb414605f083",
+        "folded": "14920f7a22ec6ec4758a3e4b99bcd77ffd5976c198235718c96feb544cdbb9f3",
+        "polyphase": "c6407ce763d934114e070055213d98f0bc891ea26c404d27a8bcf4f0e8570385"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -3.372311084604007e-06,
+            -6.24012699290688e-08
+          ],
+          "changed_channels": 7,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            6.455342784761342e-07,
+            -5.270448855121401e-09
+          ],
+          "changed_channels": 5,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_041_SRF_4": {
+      "scores": {
+        "original": [
+          27.81663058962526,
+          0.7739872167865061
+        ],
+        "folded": [
+          27.81663173271145,
+          0.7739870977814209
+        ],
+        "polyphase": [
+          27.81663250577305,
+          0.773987569755595
+        ]
+      },
+      "delta": [
+        1.143086191035536e-06,
+        -1.1900508511963892e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "cf6319a05372266e14a9660aa8bf0025ab45ad73688a557bfb6d23ea267997de",
+        "folded": "f0c3f3f251735c5195ae6481af86d488182f4d995fb7a4c26cfd2aa8e94aacd3",
+        "polyphase": "50522f886eaf2816064d749da240f9e8f53b0c992f2c7a956946be9c9c34b7b9"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            1.9161477915474734e-06,
+            3.529690889569892e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            7.730616005119373e-07,
+            4.719741740766281e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_042_SRF_4": {
+      "scores": {
+        "original": [
+          26.491196293607423,
+          0.748491632917406
+        ],
+        "folded": [
+          26.491194144175946,
+          0.748491362808832
+        ],
+        "polyphase": [
+          26.491194395605415,
+          0.7484912185303325
+        ]
+      },
+      "delta": [
+        -2.1494314772496637e-06,
+        -2.701085739520437e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "eb59cf922929524685b2183d6eccce6fe362e1ed907019eb30b2bc54f470c9ad",
+        "folded": "7cd17b73f6033a74676435422660ad4314fee6ece0afd50374982100231ae48b",
+        "polyphase": "608c3fac6dd4f5ea548718cc131dfea2c3aa1c0a7cdbd712f7edf3713311813d"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -1.8980020080050508e-06,
+            -4.1438707343299797e-07
+          ],
+          "changed_channels": 13,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            2.5142946924461285e-07,
+            -1.4427849948095428e-07
+          ],
+          "changed_channels": 15,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_043_SRF_4": {
+      "scores": {
+        "original": [
+          27.362461851837953,
+          0.7735813575594367
+        ],
+        "folded": [
+          27.362459781215506,
+          0.7735809631664847
+        ],
+        "polyphase": [
+          27.362453497001077,
+          0.7735802723607542
+        ]
+      },
+      "delta": [
+        -2.0706224468369783e-06,
+        -3.9439295196341817e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "ddb22a1e1a070ea32edb59fed06424746d9d15417b7088d258a5c009e011691b",
+        "folded": "63bd43291059cce284ecda6d11de78b2195feadc9e9fced1c8eed76e986bc076",
+        "polyphase": "779bead018804f1460565745f4b365c0a2e5ffb492aa165146a51b47b58983e5"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -8.35483687566807e-06,
+            -1.0851986824711446e-06
+          ],
+          "changed_channels": 7,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -6.284214428831092e-06,
+            -6.908057305077264e-07
+          ],
+          "changed_channels": 6,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_044_SRF_4": {
+      "scores": {
+        "original": [
+          28.668899925500043,
+          0.8896019582502969
+        ],
+        "folded": [
+          28.668895247801988,
+          0.8896018368331513
+        ],
+        "polyphase": [
+          28.668896460776253,
+          0.8896019513027805
+        ]
+      },
+      "delta": [
+        -4.677698054678103e-06,
+        -1.2141714555991e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "aa29d25b7d3c1f115a7aac8cefb4a858055f626bddd420ca30c2490e7f3cc680",
+        "folded": "a6ab955783fdc5554ace67d647026128017f2d070c2b65114fef2c2836837169",
+        "polyphase": "ede59e7ee77441aed31868a0c3a1356d1d782a09fab8c2d4765e1d7e1a3b96a5"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -3.4647237896479055e-06,
+            -6.947516340005677e-09
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            1.2129742650301978e-06,
+            1.1446962921990433e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_045_SRF_4": {
+      "scores": {
+        "original": [
+          25.80322188803635,
+          0.7451306067178873
+        ],
+        "folded": [
+          25.80322328656279,
+          0.7451306881326502
+        ],
+        "polyphase": [
+          25.803224703333044,
+          0.7451309079278392
+        ]
+      },
+      "delta": [
+        1.398526439544412e-06,
+        8.14147628203088e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "bcec6256498db0ab20274985eab1a281e41d536f0c4272f65e90c875c566657e",
+        "folded": "d888603190209c6d0cdc3946b1eb6a876f3c841081bd6d4ef30353d2292cc1cf",
+        "polyphase": "3b85d8d57a278e10cf2d24fa0052ee174286989cea38bd89afca66203a7b488a"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            2.8152966926597855e-06,
+            3.0120995186955213e-07
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            1.4167702531153736e-06,
+            2.1979518904924333e-07
+          ],
+          "changed_channels": 7,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_046_SRF_4": {
+      "scores": {
+        "original": [
+          35.17444751567868,
+          0.8779999873387094
+        ],
+        "folded": [
+          35.17444304195272,
+          0.8779998486348242
+        ],
+        "polyphase": [
+          35.17444663017139,
+          0.8779996744718745
+        ]
+      },
+      "delta": [
+        -4.473725958575869e-06,
+        -1.3870388526626698e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "a699200b40d95638fb23557203f19d191ba1ef6b77ff80346cafd96f2dc43d1a",
+        "folded": "aa1c16bdef9eb369c373eed8bc0d7bf1e8d56f0b42900689353aadea62bced20",
+        "polyphase": "de07c795010800ac035068253a115eeb3adfbd297191fa3a1d07b6322e9644d5"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -8.85507290604437e-07,
+            -3.128668348839625e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            3.5882186679714323e-06,
+            -1.7416294961769552e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_047_SRF_4": {
+      "scores": {
+        "original": [
+          23.293567090912255,
+          0.6500482212886705
+        ],
+        "folded": [
+          23.29356914992359,
+          0.6500485118609078
+        ],
+        "polyphase": [
+          23.293569281976666,
+          0.6500475530048906
+        ]
+      },
+      "delta": [
+        2.0590113365415164e-06,
+        2.905722373824915e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "1c99c3fe72e8e2b86f865d2fd14b0487f0128d0d89ab81555036c1e77abb9bf4",
+        "folded": "65983b2d811a3c1a3aea76035ebabe0950481089eb48f0c27c3e7df17d1d919f",
+        "polyphase": "7f6bf98fbf4b59164569c594ecd4012508fdb92705786987d5f768eaa7db9a4f"
+      },
+      "changed_channels": 8,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            2.191064410794752e-06,
+            -6.682837798699381e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            1.3205307425323554e-07,
+            -9.588560172524296e-07
+          ],
+          "changed_channels": 13,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_048_SRF_4": {
+      "scores": {
+        "original": [
+          25.15468425252855,
+          0.6453702958985086
+        ],
+        "folded": [
+          25.15468357098916,
+          0.6453702240505234
+        ],
+        "polyphase": [
+          25.154677557913068,
+          0.6453701083287702
+        ]
+      },
+      "delta": [
+        -6.815393902570577e-07,
+        -7.184798522796854e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "dba3adc35a1576e4c34afe9e6c101c350cd5a4f0331c432242fcf9de6d413aa0",
+        "folded": "47e04cd29f2587c5d08ae5bbd56705e4188e3f427574323469718d498a76cc6b",
+        "polyphase": "7fb72a4dbf5c4779734de7bf9bfaad97f9731c84f58a960f20bfb103bf452221"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -6.694615482416566e-06,
+            -1.8756973840794444e-07
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -6.013076092159508e-06,
+            -1.157217531799759e-07
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_049_SRF_4": {
+      "scores": {
+        "original": [
+          28.71482860278643,
+          0.9021121733574975
+        ],
+        "folded": [
+          28.71482828828735,
+          0.9021122484072522
+        ],
+        "polyphase": [
+          28.71483094090131,
+          0.9021124022595262
+        ]
+      },
+      "delta": [
+        -3.144990792236513e-07,
+        7.504975474414977e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "a28f1d3449f23f5a03bbedd761e671f0e10df356d0059d9ca21aea64257d378a",
+        "folded": "9e058ba587c09bef2ae4e5162c2ba48c2c1119d2cca3e30db686c19f9bf589fb",
+        "polyphase": "33326593c487a9fd6f350807fd77778fc065a5f60b56287038eefb626a909c3a"
+      },
+      "changed_channels": 8,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            2.3381148821499664e-06,
+            2.289020286649901e-07
+          ],
+          "changed_channels": 15,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            2.6526139613736177e-06,
+            1.5385227392084033e-07
+          ],
+          "changed_channels": 19,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_050_SRF_4": {
+      "scores": {
+        "original": [
+          32.47339340157542,
+          0.8458281072432712
+        ],
+        "folded": [
+          32.47339738280041,
+          0.8458283502951623
+        ],
+        "polyphase": [
+          32.47339416963135,
+          0.8458282504242147
+        ]
+      },
+      "delta": [
+        3.981224985238896e-06,
+        2.4305189116891057e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "fc93c9babdd08e0cc58a2871796e33ffe1c6e95a5362709156cfd7576eb672c0",
+        "folded": "721fc075d1fd2cbf7f615dbf1f83063bf72c94706dd9f9f79a3677cd59c28584",
+        "polyphase": "7cd756692cd38d5cbc51c675d4b05595abafe81fe2d34fb3b13c25a3a6c02a31"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            7.680559264144904e-07,
+            1.4318094354592859e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -3.2131690588244055e-06,
+            -9.987094762298199e-08
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_051_SRF_4": {
+      "scores": {
+        "original": [
+          25.210803605531503,
+          0.635162108150235
+        ],
+        "folded": [
+          25.210807082455602,
+          0.6351625060830901
+        ],
+        "polyphase": [
+          25.210804018545158,
+          0.6351620548792595
+        ]
+      },
+      "delta": [
+        3.476924099743428e-06,
+        3.9793285511180443e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "0c7c26e5e99f0b28b0a33dca3983da345f3a8da529346323ee17a7633d96212a",
+        "folded": "e6c379acc4fb5b49ea16653ae971b82f99e73c645e3ed5161dad070935e67557",
+        "polyphase": "aadfd02005180b6e058d2bbe28f5db1054aa32bbc27931e47161c59cbbb416cb"
+      },
+      "changed_channels": 9,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            4.1301365527601774e-07,
+            -5.32709755196592e-08
+          ],
+          "changed_channels": 15,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -3.0639104444674103e-06,
+            -4.5120383063146363e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_052_SRF_4": {
+      "scores": {
+        "original": [
+          24.266199577064555,
+          0.7455883377097756
+        ],
+        "folded": [
+          24.266199779177633,
+          0.7455881819420728
+        ],
+        "polyphase": [
+          24.266198924350327,
+          0.7455880586233437
+        ]
+      },
+      "delta": [
+        2.021130782736691e-07,
+        -1.5576770284742025e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "748665cf8abe0ae4148578d3d8389dbda515e9cb6fffa816530d025d4832a6e5",
+        "folded": "2747cbb7b24f891c8147028b2e8d2981ecf39da1dd89b955978767fe5cc94046",
+        "polyphase": "d4eb3d1fb1a929fe657d09a457712587b4df29b8c26743cd30736541d90412fd"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -6.527142275558617e-07,
+            -2.790864319646147e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -8.548273058295308e-07,
+            -1.2331872911719444e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_053_SRF_4": {
+      "scores": {
+        "original": [
+          32.99982457220389,
+          0.8577033983247073
+        ],
+        "folded": [
+          32.999821651812184,
+          0.8577032669527876
+        ],
+        "polyphase": [
+          32.999816764284105,
+          0.8577030455335326
+        ]
+      },
+      "delta": [
+        -2.920391708016723e-06,
+        -1.3137191967604878e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "1424dad0b0e2031d149082950fe55e5176d81290f8b5da30f9c4ee7f69275513",
+        "folded": "2a61a95b547d795524ccb552a1415776020806a553709c8c312768f7da95361d",
+        "polyphase": "7ff91ae6f22fcd3ccd0db4d0e13e4e8316f755de972a252a8a3d39f8ad0c6310"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -7.807919786273487e-06,
+            -3.527911747180923e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -4.887528078256764e-06,
+            -2.2141925504204352e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_054_SRF_4": {
+      "scores": {
+        "original": [
+          32.73409373943156,
+          0.8045747737326727
+        ],
+        "folded": [
+          32.734098599145945,
+          0.8045750240189329
+        ],
+        "polyphase": [
+          32.73409224098052,
+          0.80457459054827
+        ]
+      },
+      "delta": [
+        4.8597143873507775e-06,
+        2.5028626016165845e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "51198b93fc68cb31d5aac4843d151f5e533443b1971844958a6828fb610a3ebe",
+        "folded": "854b9871a567518c7883235af06e249798d7278a3f0b31c5c384b8462522cb65",
+        "polyphase": "a1fc8d004723bc47e41c9b6903944861eb4a68dfc5fa8ef759909fda866677cc"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -1.4984510343651891e-06,
+            -1.8318440275777448e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -6.358165421715967e-06,
+            -4.334706629194329e-07
+          ],
+          "changed_channels": 6,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_055_SRF_4": {
+      "scores": {
+        "original": [
+          28.56996643219758,
+          0.8027417752380992
+        ],
+        "folded": [
+          28.569967865149806,
+          0.8027417456244684
+        ],
+        "polyphase": [
+          28.569969245858324,
+          0.802741877146887
+        ]
+      },
+      "delta": [
+        1.4329522244338477e-06,
+        -2.9613630769809163e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "d49fe3125c4cdf039d368dbee4865f3b972b78996bedf34b400d501cbf4bca81",
+        "folded": "aedaad51d7e8d0588c8ff2fc622b710e3e986f5c194e540018e0b1f93932efc1",
+        "polyphase": "593b47f3b3d00671dab44ecadd8a24da1d45196a9d00b199a52bcf198fa78862"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            2.813660742617685e-06,
+            1.0190878785287794e-07
+          ],
+          "changed_channels": 6,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            1.3807085181838374e-06,
+            1.315224186226871e-07
+          ],
+          "changed_channels": 6,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_056_SRF_4": {
+      "scores": {
+        "original": [
+          26.093954657863794,
+          0.7158390669428065
+        ],
+        "folded": [
+          26.093962294602417,
+          0.7158397902675592
+        ],
+        "polyphase": [
+          26.093958061663976,
+          0.7158391504645218
+        ]
+      },
+      "delta": [
+        7.636738622807115e-06,
+        7.233247526494679e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "32aca4a702fe1294e415c7863ebb04a9f46cb049c2e3c1633a71109c94e41a58",
+        "folded": "6736b8623c9a17210f06faca2c3aa98350b94a4890a9db2e275edf48a5a1e2b7",
+        "polyphase": "82f01cd3bb0a0dca9a826d08525d443e91c1403f30cab9b90eb984977200690c"
+      },
+      "changed_channels": 7,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            3.403800182155692e-06,
+            8.352171532166608e-08
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -4.232938440651424e-06,
+            -6.398030373278019e-07
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_057_SRF_4": {
+      "scores": {
+        "original": [
+          21.67723848491763,
+          0.4553777852040017
+        ],
+        "folded": [
+          21.677237884128424,
+          0.4553781051526034
+        ],
+        "polyphase": [
+          21.67724219354764,
+          0.4553787233025422
+        ]
+      },
+      "delta": [
+        -6.007892068282672e-07,
+        3.199486017235742e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "37feeeab9d9ee2064a5a8f60182ec8b2553dc159c1c78357ffce33c81b5a0391",
+        "folded": "857df2d6171f9bd5efc71e43c6cca453c54726ba0307d6ac94c63f8c8ac2ad65",
+        "polyphase": "ac5462f41517779e7863b721df1cbf519e07a1666d0fe9b8c86274697cfe95e7"
+      },
+      "changed_channels": 8,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            3.7086300110900083e-06,
+            9.380985405149644e-07
+          ],
+          "changed_channels": 13,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            4.3094192179182755e-06,
+            6.181499387913902e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_058_SRF_4": {
+      "scores": {
+        "original": [
+          27.74460768309041,
+          0.7373166969957461
+        ],
+        "folded": [
+          27.74459868541324,
+          0.7373162678978835
+        ],
+        "polyphase": [
+          27.744598942685528,
+          0.7373163388241762
+        ]
+      },
+      "delta": [
+        -8.99767717044142e-06,
+        -4.290978625753894e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "e3f78661b09bc055a9b18caa6c5bc942f2e6e77cfaf58ec06c5bec66be10ed8f",
+        "folded": "e6f80d40829e565005dc327dc41da1ef3a51f2cdbb6ce510205d3b82e70c6ef8",
+        "polyphase": "3fc10bc977543129264476c81f7b4b96355498715d4b747ad19d5747be3b8551"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -8.740404883411657e-06,
+            -3.5817156984752074e-07
+          ],
+          "changed_channels": 5,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            2.572722870297639e-07,
+            7.092629272786866e-08
+          ],
+          "changed_channels": 5,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_059_SRF_4": {
+      "scores": {
+        "original": [
+          32.11661914580829,
+          0.7965992663521487
+        ],
+        "folded": [
+          32.11661914580829,
+          0.7965992663521487
+        ],
+        "polyphase": [
+          32.116620834409794,
+          0.7965995190191975
+        ]
+      },
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "2c0671670c67a2e67b273ccbd1d44257a8b7186a3802952e158678831577d070",
+        "folded": "2c0671670c67a2e67b273ccbd1d44257a8b7186a3802952e158678831577d070",
+        "polyphase": "620c9b5b9cd7e3fb6a1a73dbd8d8ef8743903b8db155788b7beccfaf2c0c2c1f"
+      },
+      "changed_channels": 0,
+      "max_uint8_error": 0,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            1.6886015004047294e-06,
+            2.526670487279503e-07
+          ],
+          "changed_channels": 2,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            1.6886015004047294e-06,
+            2.526670487279503e-07
+          ],
+          "changed_channels": 2,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_060_SRF_4": {
+      "scores": {
+        "original": [
+          31.53410680541303,
+          0.7946815286581796
+        ],
+        "folded": [
+          31.53410680541303,
+          0.7946815286581796
+        ],
+        "polyphase": [
+          31.534106826393305,
+          0.7946812969121028
+        ]
+      },
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "2ebbb28ff0490031a4f1d65e22ca10bbd99832c3d98734f11f2ad4801f335c59",
+        "folded": "2ebbb28ff0490031a4f1d65e22ca10bbd99832c3d98734f11f2ad4801f335c59",
+        "polyphase": "f4897afc69136f2262a45c8053ca45456c31716312d80a3256ca75ad22b83f9f"
+      },
+      "changed_channels": 0,
+      "max_uint8_error": 0,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            2.098027707120309e-08,
+            -2.3174607688414284e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            2.098027707120309e-08,
+            -2.3174607688414284e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_061_SRF_4": {
+      "scores": {
+        "original": [
+          32.00730781201777,
+          0.8213340951571866
+        ],
+        "folded": [
+          32.007310651144984,
+          0.8213342635225339
+        ],
+        "polyphase": [
+          32.00730885411052,
+          0.8213342353897348
+        ]
+      },
+      "delta": [
+        2.8391272124395073e-06,
+        1.6836534733055686e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "8927ee64fea44ef20de8f2790f53ce39c56203f1bd790039ddce5e655f9e467e",
+        "folded": "276a9719c84b5389de8533f4081faea795802583ee37c29327a50b1af86bdcde",
+        "polyphase": "206f3eeca4712ff408c34102e66a0e80be2eec7ddfd30d6b15cd4f5ae828f030"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            1.042092748093637e-06,
+            1.402325482402489e-07
+          ],
+          "changed_channels": 4,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -1.7970344643458702e-06,
+            -2.813279909030797e-08
+          ],
+          "changed_channels": 6,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_062_SRF_4": {
+      "scores": {
+        "original": [
+          29.507627139659725,
+          0.7985906887587021
+        ],
+        "folded": [
+          29.507626435485278,
+          0.7985906133034342
+        ],
+        "polyphase": [
+          29.507635308484737,
+          0.7985908311733517
+        ]
+      },
+      "delta": [
+        -7.041744467528588e-07,
+        -7.54552679227416e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "01ad0ecb71937b1a8f90da571f037bc37146bed5e3e7c8b65ee9d9d57631aef9",
+        "folded": "c72a015d4301830db86eb1ff9cfe0726afddc2f2a44d876c0c1cf3d20ca3c5b1",
+        "polyphase": "d4fe31e46b10f0eace924c63f1db2981260a40db568b67d68fb1fa11ef894f86"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            8.168825011978242e-06,
+            1.424146496287193e-07
+          ],
+          "changed_channels": 14,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            8.872999458731101e-06,
+            2.178699175514609e-07
+          ],
+          "changed_channels": 14,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_063_SRF_4": {
+      "scores": {
+        "original": [
+          35.28898658572076,
+          0.9557416761651392
+        ],
+        "folded": [
+          35.2889915430852,
+          0.9557417133723305
+        ],
+        "polyphase": [
+          35.28898211960816,
+          0.9557418413731009
+        ]
+      },
+      "delta": [
+        4.957364446056545e-06,
+        3.720719132793704e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "36d8280913cf1c76a5a924b90bd8d6f40879d454d7dea9bf68402724de2bc239",
+        "folded": "1b14fd3b3a96439fe1aca2598a15afe1c12f98e18d90acf67bdb83263b9c05e3",
+        "polyphase": "879e5667d9251f71995952524fe6067d736cd92390f0f115cfcfdebc389cb299"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -4.46611259974361e-06,
+            1.6520796175534258e-07
+          ],
+          "changed_channels": 14,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -9.423477045800155e-06,
+            1.2800077042740554e-07
+          ],
+          "changed_channels": 13,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_064_SRF_4": {
+      "scores": {
+        "original": [
+          24.637050683618785,
+          0.6875317962215017
+        ],
+        "folded": [
+          24.637049835257088,
+          0.6875317306916482
+        ],
+        "polyphase": [
+          24.637050622771774,
+          0.687531789174354
+        ]
+      },
+      "delta": [
+        -8.48361697336486e-07,
+        -6.552985354346674e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "45398d7eb75c997ec6383dbfddb1d3f4f832db73c13716629ca04d0f8d44b692",
+        "folded": "e3b1fe40c82a685dc10c0c936145d2a7ebc5ddc7fb96c30724de02bc1a911a12",
+        "polyphase": "31e200b2448e99514e7784331a9e6ce9657f0bbf3f75d1dc57029bafd8c701da"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -6.084701098529877e-08,
+            -7.047147754235539e-09
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            7.875146863511873e-07,
+            5.8482705789231204e-08
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_065_SRF_4": {
+      "scores": {
+        "original": [
+          26.273165592597763,
+          0.6331601809078211
+        ],
+        "folded": [
+          26.273165553924947,
+          0.6331600837896904
+        ],
+        "polyphase": [
+          26.273167481548153,
+          0.6331601929108444
+        ]
+      },
+      "delta": [
+        -3.867281606062534e-08,
+        -9.711813075963249e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "46e7919206857e4317210c2df2b6682647aa4e671f411267ff7947d1bdbbcc9c",
+        "folded": "d3a3dcf0439dc76dfb7a1842a8dbfcba4f206a05bfb83e3c399349be8a08dfde",
+        "polyphase": "c56bc79f7497a6b3c87c669fbb30f374d6a1af7863cfde2f263a8e842edf97cd"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            1.8889503898833482e-06,
+            1.2003023242002087e-08
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            1.9276232059439735e-06,
+            1.0912115400163458e-07
+          ],
+          "changed_channels": 7,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_066_SRF_4": {
+      "scores": {
+        "original": [
+          28.64485083199042,
+          0.8014442834165242
+        ],
+        "folded": [
+          28.64485264609361,
+          0.801444232006462
+        ],
+        "polyphase": [
+          28.64485786373634,
+          0.8014451862228683
+        ]
+      },
+      "delta": [
+        1.8141031894458592e-06,
+        -5.141006220732436e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "d3f9ed7f62b7e11a8677e04ccfcb06a1909d46a9d581c2a86bd818a8bd5224f3",
+        "folded": "c41ba52f4b923154ae119abadbf41e01cc7aef5342aef0dbc4310e32c6af9901",
+        "polyphase": "c065f93a2ad73c9ad31f02eafb7c9b3e775cbf47d10ad0699ceeacf08e7642cc"
+      },
+      "changed_channels": 7,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            7.031745919761079e-06,
+            9.02806344127427e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            5.2176427303152195e-06,
+            9.542164063347514e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_067_SRF_4": {
+      "scores": {
+        "original": [
+          41.3089533713576,
+          0.9833885161805954
+        ],
+        "folded": [
+          41.308984198335075,
+          0.9833885817869661
+        ],
+        "polyphase": [
+          41.308998273140745,
+          0.983388788848757
+        ]
+      },
+      "delta": [
+        3.082697747203156e-05,
+        6.560637066943542e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "1975011b9fa0940ebcea383be2183a516653bc70ca32235f18a55982300387e9",
+        "folded": "235e8e886553ad692137647954aa893a2f344d7232c193f8d9f1c65c0c9500db",
+        "polyphase": "b8e88932bc909aac8f16230f4d365cb265c1985fdab9593862373837fc7c6a9e"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            4.4901783141426677e-05,
+            2.726681616049831e-07
+          ],
+          "changed_channels": 5,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            1.4074805669395118e-05,
+            2.0706179093554766e-07
+          ],
+          "changed_channels": 5,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_068_SRF_4": {
+      "scores": {
+        "original": [
+          21.491241032271514,
+          0.6098090398301764
+        ],
+        "folded": [
+          21.491242751503364,
+          0.6098091598751029
+        ],
+        "polyphase": [
+          21.49124010784378,
+          0.6098093839509631
+        ]
+      },
+      "delta": [
+        1.7192318502168291e-06,
+        1.2004492644379638e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "746671a050b9e8348a7a60510548b0738a52edf0ae3012d6213c977f32efbc19",
+        "folded": "a2908ebd8e795dc8f3b2cfb863e3188bc5136baefd6f29eb1ea308dcba9641d6",
+        "polyphase": "69a3a099d1e5d574c6f5729060bb70aca901d0b14bae1abe1dac6b60c18e0c3a"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -9.244277343611884e-07,
+            3.4412078664392e-07
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -2.6436595845780175e-06,
+            2.240758602001236e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_069_SRF_4": {
+      "scores": {
+        "original": [
+          23.026800039430704,
+          0.6611977431117142
+        ],
+        "folded": [
+          23.026800209355507,
+          0.6611977056364007
+        ],
+        "polyphase": [
+          23.026799343934865,
+          0.6611976404717205
+        ]
+      },
+      "delta": [
+        1.6992480311728286e-07,
+        -3.747531351905309e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "ba71446969b0f565f215167c387b9d870fabc96199699389644a8477825d9a7c",
+        "folded": "ae1672f799dcb8f0071929df86ca58434410927faa3003340974525ac729b776",
+        "polyphase": "7703a17ad8fd34d73696e69c741424eebf14c9ddcc7ebb001a5965b90163587d"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -6.954958386984345e-07,
+            -1.0263999372650545e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -8.654206418157173e-07,
+            -6.516468020745236e-08
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_070_SRF_4": {
+      "scores": {
+        "original": [
+          29.611028339188966,
+          0.8303879086178725
+        ],
+        "folded": [
+          29.611020254245393,
+          0.8303877780659075
+        ],
+        "polyphase": [
+          29.611022747528448,
+          0.8303870692291153
+        ]
+      },
+      "delta": [
+        -8.084943573294368e-06,
+        -1.3055196501632338e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "d5d6729d410dcb53a99aae7c0177293dd3fe6881479b0f38892473955dc1e30a",
+        "folded": "90e0772aeac35248a49291bc0a6e76a00dba284bc015818c76f4edda5569fa2e",
+        "polyphase": "04c163b0078fe070a9605b2adc12de8eb6651851d9c47efed67bda22ba4ae1c9"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -5.591660517723085e-06,
+            -8.393887571678249e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            2.4932830555712826e-06,
+            -7.088367921515015e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_071_SRF_4": {
+      "scores": {
+        "original": [
+          31.747617036945663,
+          0.8447231760375958
+        ],
+        "folded": [
+          31.747615201565765,
+          0.8447232190669574
+        ],
+        "polyphase": [
+          31.74761815622898,
+          0.8447233269693374
+        ]
+      },
+      "delta": [
+        -1.835379897840994e-06,
+        4.3029361518343023e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "0e57ecb2931d2948e159ab654a7a4e957b12fdec0c1dcaa9d93200d07d79cf15",
+        "folded": "3b815486e8956aea65fb37277873af0bed9d058a3222ac35b27aff8b206fe773",
+        "polyphase": "608081169ba5154c8e01590ef2c41e67832e7d50bca8c9121275b97be83a9206"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            1.1192833184736628e-06,
+            1.5093174154934275e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            2.954663216314657e-06,
+            1.0790238003099972e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_072_SRF_4": {
+      "scores": {
+        "original": [
+          25.691768920833432,
+          0.608353025415955
+        ],
+        "folded": [
+          25.69176977809643,
+          0.6083534051392406
+        ],
+        "polyphase": [
+          25.69177019006601,
+          0.608353567230284
+        ]
+      },
+      "delta": [
+        8.572629965897249e-07,
+        3.7972328559288115e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "c7e5a3234371cb4308c88433c15ea90077dec991e9d64a1e8d7fa71afe0e6c49",
+        "folded": "b81c0493343e55e07615fedc4fbec51c6baf6e468e1c91476713020a4cc4d008",
+        "polyphase": "c5f5445739f3bd2b81412579f6e6c04fb12bbc41725b4b6b867fd975cf613fc6"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            1.2692325768171031e-06,
+            5.418143289581678e-07
+          ],
+          "changed_channels": 7,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            4.119695802273782e-07,
+            1.6209104336528668e-07
+          ],
+          "changed_channels": 5,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_073_SRF_4": {
+      "scores": {
+        "original": [
+          27.29561692856209,
+          0.6102647933343545
+        ],
+        "folded": [
+          27.295618114658055,
+          0.6102649940732217
+        ],
+        "polyphase": [
+          27.29561455269303,
+          0.6102644113336024
+        ]
+      },
+      "delta": [
+        1.1860959645559888e-06,
+        2.0073886719540468e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "200cf7110386399d3c08f1f742f629a633fc7551a896905749cc93cc4fe267a7",
+        "folded": "aeb3f45c722915af06fdf9af83daccb2f51e6bacb94fbd518bfc145ba484a237",
+        "polyphase": "100317d827cce362ca8dbdd23949392cfc1f72e58480d9134b94eefdaec55faa"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -2.3758690588238096e-06,
+            -3.820007520305424e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -3.5619650233797984e-06,
+            -5.827396192259471e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_074_SRF_4": {
+      "scores": {
+        "original": [
+          26.471281160166853,
+          0.7047061585882989
+        ],
+        "folded": [
+          26.471277335253024,
+          0.7047060680508966
+        ],
+        "polyphase": [
+          26.471277391391116,
+          0.7047060896050468
+        ]
+      },
+      "delta": [
+        -3.824913829220122e-06,
+        -9.05374022419636e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "4cdfa46e043a857b6e93a308d6b75dc3911028b63a4ba25b5db8d5c7e996cf8f",
+        "folded": "b1135a8179d2407a6176f6cff1d701b96e6ac7cf4a4373ae37443a187b87a6dd",
+        "polyphase": "0d2102660ed5a669d50b30ec3480304a17d1f45193701c3970d9d2b8e31d8b41"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -3.768775737711394e-06,
+            -6.89832521105771e-08
+          ],
+          "changed_channels": 6,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            5.6138091508728394e-08,
+            2.1554150131386507e-08
+          ],
+          "changed_channels": 4,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_075_SRF_4": {
+      "scores": {
+        "original": [
+          24.648227980371505,
+          0.720184416046613
+        ],
+        "folded": [
+          24.648225098644566,
+          0.7201844251029166
+        ],
+        "polyphase": [
+          24.64822554331454,
+          0.720184441652171
+        ]
+      },
+      "delta": [
+        -2.88172693885258e-06,
+        9.056303595933457e-09
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "e3a16e1496e4d173a850f9fc690ef176450046e9c6ac512b4a0e09e8b27a2a1d",
+        "folded": "9d269d2d462ecf9707f58e856429c56df751d1b2ec23c89b5c825b61c5cd6854",
+        "polyphase": "4c4919c90127e3f1500e7c0a8737d0b589d90934446137e778182d86438553fa"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -2.437056966897444e-06,
+            2.560555800723563e-08
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            4.4466997195513613e-07,
+            1.6549254411302172e-08
+          ],
+          "changed_channels": 7,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_076_SRF_4": {
+      "scores": {
+        "original": [
+          30.85150014021819,
+          0.7943347789883107
+        ],
+        "folded": [
+          30.851497973264692,
+          0.7943346533466771
+        ],
+        "polyphase": [
+          30.851504863282607,
+          0.7943354444288401
+        ]
+      },
+      "delta": [
+        -2.1669534966406445e-06,
+        -1.2564163365258452e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "bbe2439e684546a74717d0809ed5f5727fe90c24bc86cd2313f5610f479a7286",
+        "folded": "77a6d70498a36b625225be562f42106b8fd358741fc2d8b62a00d07eab305b4f",
+        "polyphase": "d4d15823f35ad5543a43e79e7aebc954b68ea5aa6c15f2f1769d914a4f7aa303"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            4.7230644177886916e-06,
+            6.654405293460286e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            6.890017914429336e-06,
+            7.910821629986131e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_077_SRF_4": {
+      "scores": {
+        "original": [
+          23.745025350022445,
+          0.48598717658767243
+        ],
+        "folded": [
+          23.745025772097136,
+          0.4859870019649467
+        ],
+        "polyphase": [
+          23.74502461274535,
+          0.48598738552312826
+        ]
+      },
+      "delta": [
+        4.220746916416829e-07,
+        -1.7462272572377202e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "8fab0d4b269f9f16a9215720cbf0b081eae9d42f1b0394b487d8d5f8a967abde",
+        "folded": "d2f42cb76d2163f4770262bdb7c540242c29373acafc146f97323cf9405ebb21",
+        "polyphase": "e8f94d37f683083d87b7cbaebb232caa36ac9fd81ca2aa218acdd4860713a550"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -7.372770944868989e-07,
+            2.0893545582545414e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -1.1593517861285818e-06,
+            3.8355818154922616e-07
+          ],
+          "changed_channels": 7,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_078_SRF_4": {
+      "scores": {
+        "original": [
+          30.275451568936237,
+          0.8270607995597855
+        ],
+        "folded": [
+          30.275461582732405,
+          0.8270617846608646
+        ],
+        "polyphase": [
+          30.275458953014965,
+          0.8270616983523649
+        ]
+      },
+      "delta": [
+        1.001379616738518e-05,
+        9.85101079042927e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "7a08a62456cfaa2fb2b86cbee73ca7ec5094f20df7e43f756fda0c9787b4cad3",
+        "folded": "df73c08ff24b316bf0ead608205a5d1537817b031796ecdf5ec6aa33c8cbfd9a",
+        "polyphase": "c1bafe20c16893051d4664cb47d53a142742e06015a3ce7e8a89bf12c370f5c4"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            7.384078728023269e-06,
+            8.987925793624285e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -2.6297174393619116e-06,
+            -8.630849968049858e-08
+          ],
+          "changed_channels": 7,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_079_SRF_4": {
+      "scores": {
+        "original": [
+          33.75724947236567,
+          0.9569324132945398
+        ],
+        "folded": [
+          33.75724917555891,
+          0.9569323157604809
+        ],
+        "polyphase": [
+          33.75725068415909,
+          0.9569321537496409
+        ]
+      },
+      "delta": [
+        -2.968067605024771e-07,
+        -9.753405894041833e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "96b34212c93eb9bfbe6aa35e65ee62698cd39ed68421056b412aa80e6af0f4bc",
+        "folded": "83dc0f005292f0c80d3dc874c82b99d0532a9ac1f02b05d49bff6a7bc9da3fa7",
+        "polyphase": "512941b0ba2114d42cac09658a4cd0ee4e709088ba3d07b7537473995de9d1e8"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            1.2117934176103518e-06,
+            -2.5954489890622767e-07
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            1.5086001781128289e-06,
+            -1.6201083996580934e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_080_SRF_4": {
+      "scores": {
+        "original": [
+          29.866526162324767,
+          0.8237425928692963
+        ],
+        "folded": [
+          29.866525655323866,
+          0.8237426087073556
+        ],
+        "polyphase": [
+          29.86653011925325,
+          0.8237425805077534
+        ]
+      },
+      "delta": [
+        -5.070009017060784e-07,
+        1.5838059308492802e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "190eb39e719b47c1ea3503e479464c333058735f3eff40e3743030e0e0936f42",
+        "folded": "7f2fecd8f9d060491b1f92bb31937f44a9e84f0c53edb4820008405c2c119e8d",
+        "polyphase": "b41f19c4fa9b54628ce97c85782d74142606982e3aa6339d2877354085581d32"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            3.956928484427635e-06,
+            -1.2361542900407585e-08
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            4.463929386133714e-06,
+            -2.8199602208900387e-08
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_081_SRF_4": {
+      "scores": {
+        "original": [
+          36.35631188004442,
+          0.9429985194352831
+        ],
+        "folded": [
+          36.356316349279176,
+          0.9429985562284056
+        ],
+        "polyphase": [
+          36.35631715127265,
+          0.9429983867960727
+        ]
+      },
+      "delta": [
+        4.4692347529462495e-06,
+        3.679312243765054e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "d3d55c471363820f0e922917122f48410a72745717432544783cca9cd8b6edfa",
+        "folded": "c29c961db4eaa191993e0a97e300d4d60e76bcd5bebc728fde0ab634ec15d4ce",
+        "polyphase": "d2f4f7f2e3d711a2d0e2ce7b96d370ca481230fc8863b4bdd71cbc5d3c833eb2"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            5.271228225467439e-06,
+            -1.3263921039285975e-07
+          ],
+          "changed_channels": 14,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            8.019934725211897e-07,
+            -1.694323328305103e-07
+          ],
+          "changed_channels": 15,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_082_SRF_4": {
+      "scores": {
+        "original": [
+          28.790015007526538,
+          0.7268236969248402
+        ],
+        "folded": [
+          28.79001474255077,
+          0.7268237140729811
+        ],
+        "polyphase": [
+          28.7900049934353,
+          0.7268230962097555
+        ]
+      },
+      "delta": [
+        -2.6497576754991314e-07,
+        1.7148140907252696e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "0158308cd16606933c093f04ff98bb71ab9fbf3fd1982773357b43c3799b2829",
+        "folded": "2f68e11c60b751bc39729befefb47189b2063e4d2f8e47d761229aa28291acf1",
+        "polyphase": "6e7753c7d0ee7cb5f02fb40dd0de3518363ba31a582ef9b8c6b4a7ca9fdbe0d1"
+      },
+      "changed_channels": 1,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -1.0014091238019773e-05,
+            -6.007150846754072e-07
+          ],
+          "changed_channels": 7,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -9.74911547046986e-06,
+            -6.178632255826599e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_083_SRF_4": {
+      "scores": {
+        "original": [
+          22.467024775167616,
+          0.5471566952558132
+        ],
+        "folded": [
+          22.46702658403735,
+          0.5471569781846383
+        ],
+        "polyphase": [
+          22.467026434083934,
+          0.5471571686151526
+        ]
+      },
+      "delta": [
+        1.808869733110896e-06,
+        2.829288250350004e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "37d4b7984ab4f1c4bf71e031203e81bd8a66809de664610318432ed5e04154d1",
+        "folded": "729de78419c8b8cf1f6f1786abf79a7c732fde2df495da9fbffda342ce7d48c3",
+        "polyphase": "641787e1d5bd637216d1097df05893d23f6ae2789792edcc7d433acee869d1f5"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            1.6589163180924515e-06,
+            4.733593393924096e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -1.499534150184445e-07,
+            1.904305143574092e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_084_SRF_4": {
+      "scores": {
+        "original": [
+          21.33431670940151,
+          0.6321193874962068
+        ],
+        "folded": [
+          21.33431945064509,
+          0.632119421728786
+        ],
+        "polyphase": [
+          21.334320088715984,
+          0.632119706931902
+        ]
+      },
+      "delta": [
+        2.7412435805729274e-06,
+        3.4232579215753844e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "534fb4e3f670da0851302362931fbe0bc2ffdf149698e99be2092e408ac7fb80",
+        "folded": "532e0af67235b6db9be2cf593c5495483d952d6ae400470d401105e537ce6e96",
+        "polyphase": "054adb502d96e5601e25893ba7dacb6d334078b3d5e4636ae9c7ab13f1f6e846"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            3.3793144744720394e-06,
+            3.1943569522852044e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            6.38070893899112e-07,
+            2.852031160127666e-07
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_085_SRF_4": {
+      "scores": {
+        "original": [
+          26.160313799983037,
+          0.8150613022622489
+        ],
+        "folded": [
+          26.16031742936236,
+          0.815061618279971
+        ],
+        "polyphase": [
+          26.160312716263874,
+          0.8150617721605843
+        ]
+      },
+      "delta": [
+        3.629379325076343e-06,
+        3.1601772210176904e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "8942d0fe917587b4c92c94c2dff9bfea92742039d18a6f2b1f1866c99f73577f",
+        "folded": "f3345265aec34317606b274ceafacfdb9a1ce3a6cb494484a4073d662f2ec6b1",
+        "polyphase": "91f00162d5f4098533377832f593004ba914e7a5ff877e6330ed72aab29b93ae"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -1.0837191624091247e-06,
+            4.6989833535349135e-07
+          ],
+          "changed_channels": 18,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -4.7130984874854676e-06,
+            1.538806132517223e-07
+          ],
+          "changed_channels": 17,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_086_SRF_4": {
+      "scores": {
+        "original": [
+          25.30672351946677,
+          0.619919142156485
+        ],
+        "folded": [
+          25.30672404951602,
+          0.6199191172301111
+        ],
+        "polyphase": [
+          25.30672641086938,
+          0.6199193088936613
+        ]
+      },
+      "delta": [
+        5.30049248936848e-07,
+        -2.4926373964895276e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "d8eb1ee1e8c45ecfa1244ef4ea878c0d7225d1d3012e080e58d52e0447e06bb5",
+        "folded": "1103d55d886915cc729269fafab6e976991698f75deffddd6863bdc6c07d55a4",
+        "polyphase": "ae4ab66a7622ea249c1ca06b496663515371f15af516f9e4c03181c496cd4086"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            2.8914026088955325e-06,
+            1.6673717628812312e-07
+          ],
+          "changed_channels": 15,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            2.3613533599586845e-06,
+            1.916635502530184e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_087_SRF_4": {
+      "scores": {
+        "original": [
+          27.593683644758308,
+          0.7128911893466963
+        ],
+        "folded": [
+          27.593684158852025,
+          0.7128912119884739
+        ],
+        "polyphase": [
+          27.59368745706958,
+          0.7128918835913304
+        ]
+      },
+      "delta": [
+        5.140937169301196e-07,
+        2.2641777674969887e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "d4a82b92a0cf8c4af21f842b321216fbc90f07b552241c1a6b33689b8da57950",
+        "folded": "221c8b74864a3c250ab3f4b1a7ebed8ac8ea2f002f4a0bbdca822fcb0afa1c18",
+        "polyphase": "2f275a3e86b383593cdb1f0ea469e3dcfc3a815ad53e1a2adc88092655d83869"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            3.8123112737764586e-06,
+            6.942446341140496e-07
+          ],
+          "changed_channels": 15,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            3.298217556846339e-06,
+            6.716028564390797e-07
+          ],
+          "changed_channels": 14,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_088_SRF_4": {
+      "scores": {
+        "original": [
+          31.12817725866613,
+          0.8183690431075284
+        ],
+        "folded": [
+          31.128177145187998,
+          0.8183690972094582
+        ],
+        "polyphase": [
+          31.128175549113415,
+          0.8183687758308763
+        ]
+      },
+      "delta": [
+        -1.134781335565549e-07,
+        5.4101929714001074e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "fba73a939cd0a5301e8e206dca147d1763873941d340276d8f359bbffc177126",
+        "folded": "c6126365a2fce10f7f79c1b9f8a30b1021177784f06fd5971862b99dc05cd359",
+        "polyphase": "449862a96e0d04054f7c4b6379d7488960a33143c8efd2b772b43d558edc154d"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -1.70955271627804e-06,
+            -2.672766521438774e-07
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -1.596074582721485e-06,
+            -3.213785818578785e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_089_SRF_4": {
+      "scores": {
+        "original": [
+          27.334434080753162,
+          0.5699611877795411
+        ],
+        "folded": [
+          27.334434080753162,
+          0.5699611877795411
+        ],
+        "polyphase": [
+          27.334432082165364,
+          0.5699608570578171
+        ]
+      },
+      "delta": [
+        0.0,
+        0.0
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "4b4a794dc4cb4bf9f3dc87a28455cd89c9dd0e01402ffcafca883c91de7fe42a",
+        "folded": "df92dda4a2341540c7918fd4926a7ce1ea844e32db7771cc29515233387a61f2",
+        "polyphase": "b7299248c295dd066fa21c569db53a8ad0f12744fb4ccf10b6be5b0c13cdf29b"
+      },
+      "changed_channels": 1,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -1.9985877983685896e-06,
+            -3.3072172400672173e-07
+          ],
+          "changed_channels": 8,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -1.9985877983685896e-06,
+            -3.3072172400672173e-07
+          ],
+          "changed_channels": 7,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_090_SRF_4": {
+      "scores": {
+        "original": [
+          25.551654365150878,
+          0.6779396509971878
+        ],
+        "folded": [
+          25.551653936803895,
+          0.6779396786831012
+        ],
+        "polyphase": [
+          25.551657502689814,
+          0.6779392072233354
+        ]
+      },
+      "delta": [
+        -4.283469827726094e-07,
+        2.768591345070348e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "3b9b6e123ec9f3c04de0ef03b8e8f359f9ca400054ddbc2feb0869431146323f",
+        "folded": "5871293cc4bf7cf41bef5cdf4e705f8b41805da821042dba66f5efb8f1b235ec",
+        "polyphase": "9bc4ac488326de314cbfc37e170ec171f74448264239a35b20fc79b2cb9720e5"
+      },
+      "changed_channels": 8,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            3.1375389362153783e-06,
+            -4.4377385233218547e-07
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            3.5658859189879877e-06,
+            -4.7145976578288895e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_091_SRF_4": {
+      "scores": {
+        "original": [
+          29.460808829224206,
+          0.7260856997374446
+        ],
+        "folded": [
+          29.46080810346212,
+          0.7260856163517014
+        ],
+        "polyphase": [
+          29.46081300740729,
+          0.7260860750334854
+        ]
+      },
+      "delta": [
+        -7.257620850964486e-07,
+        -8.338574319921577e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "3cd60c2f2584dc6be4a276ce7738c9af87f5fee2de948ccdaa55a231242f5ae7",
+        "folded": "ab62a0215a7ac172e0f587dbb4291ec59ba7d2d9c9f8f2b85270ed7707f72ac4",
+        "polyphase": "eebb58142388d37f6a2ec84e9f33a256f1b613643335da315d39a2785824d72b"
+      },
+      "changed_channels": 2,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            4.178183083070053e-06,
+            3.7529604079988843e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            4.903945168166501e-06,
+            4.586817839991042e-07
+          ],
+          "changed_channels": 9,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_092_SRF_4": {
+      "scores": {
+        "original": [
+          28.37690211134145,
+          0.8053910990385711
+        ],
+        "folded": [
+          28.376901739313304,
+          0.8053911313953731
+        ],
+        "polyphase": [
+          28.376901302859107,
+          0.8053916552618915
+        ]
+      },
+      "delta": [
+        -3.7202814695547204e-07,
+        3.2356802015520714e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "69644b2309e557fd029e85b45504afc228562312b5a36abf7bfe4aa97a2ebafd",
+        "folded": "61d14f0537435aa5e87ab450d7c3fca6eee00cc52a566fdf6b02781f2cdb2fd9",
+        "polyphase": "7258ff4f0f9a0803be3d9261fedd57d1c2c6d83f443d127d4b72f66de3321d99"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -8.084823441834033e-07,
+            5.562233204026157e-07
+          ],
+          "changed_channels": 10,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -4.364541972279312e-07,
+            5.23866518387095e-07
+          ],
+          "changed_channels": 7,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_093_SRF_4": {
+      "scores": {
+        "original": [
+          31.53344816551622,
+          0.884225846048873
+        ],
+        "folded": [
+          31.533442840192375,
+          0.8842256484522073
+        ],
+        "polyphase": [
+          31.533447236638136,
+          0.8842260800654707
+        ]
+      },
+      "delta": [
+        -5.325323844118657e-06,
+        -1.97596665696409e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "3a53bdca22be2a52ff07c05976f0dcf587f6f416434cd17acafabb15731dfdd5",
+        "folded": "f557074998caada254bf4aca61847b38749ac65c8e5c8bc23f6f491c73daeb58",
+        "polyphase": "f6b394c83bcf66482a68d825f916d41707e746efa511c2f287cd5da4b36466d0"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -9.28878083783502e-07,
+            2.3401659765553973e-07
+          ],
+          "changed_channels": 6,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            4.396445760335155e-06,
+            4.316132633519487e-07
+          ],
+          "changed_channels": 3,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_094_SRF_4": {
+      "scores": {
+        "original": [
+          26.51781609781044,
+          0.7390891474129759
+        ],
+        "folded": [
+          26.51781386124182,
+          0.7390891363993871
+        ],
+        "polyphase": [
+          26.51781906186923,
+          0.7390894536190128
+        ]
+      },
+      "delta": [
+        -2.2365686191960776e-06,
+        -1.1013588818720166e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "57b77e34ce0228bc911e15997ff976a127534decb9f64bd93a598138338efddc",
+        "folded": "69f7dbbc4c3d7f80d2201a54854cb36166357e1ada82b1e7bfb6f7d7bb9c404d",
+        "polyphase": "367966f9130724e959afca611559186376bc632cb2fc1818af8b5a2ceb0c81ca"
+      },
+      "changed_channels": 5,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            2.9640587904111726e-06,
+            3.0620603685971304e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            5.20062740960725e-06,
+            3.172196256784332e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_095_SRF_4": {
+      "scores": {
+        "original": [
+          29.06519100372382,
+          0.8715261265915303
+        ],
+        "folded": [
+          29.065180438319057,
+          0.8715261824482642
+        ],
+        "polyphase": [
+          29.065189002317243,
+          0.8715263269609596
+        ]
+      },
+      "delta": [
+        -1.0565404764406594e-05,
+        5.585673390484658e-08
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "29776943b74fadb873630c73c433d57e594b88db69f1dd931741c8b211ba8b36",
+        "folded": "3c457bdccfdc87b3853b10ca8444e68a7ee83a05b863f4d86ff7bef366ca004c",
+        "polyphase": "5c98cdf496c8f249381d2e9e066e90d2263d49db89c9f908456fd3630679f021"
+      },
+      "changed_channels": 7,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -2.0014065782447688e-06,
+            2.003694292707081e-07
+          ],
+          "changed_channels": 7,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            8.563998186161825e-06,
+            1.4451269536586153e-07
+          ],
+          "changed_channels": 4,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_096_SRF_4": {
+      "scores": {
+        "original": [
+          22.089620633436468,
+          0.34182468608536243
+        ],
+        "folded": [
+          22.089620402532,
+          0.3418246174218787
+        ],
+        "polyphase": [
+          22.089618428530294,
+          0.3418240032316985
+        ]
+      },
+      "delta": [
+        -2.3090446887863436e-07,
+        -6.866348373213427e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "7c1f5eac7deddfb93e4b3f3767ce1b538334d2cf44d77b719b7dbeb3e0d3591b",
+        "folded": "eea62623a0ed5eda4d32939c6eecf3fe4c45ea43a57b463c3ac079448dc10844",
+        "polyphase": "575de4d36c8a4749c74b9cddad26ef48e4fff09f487261821db9cf630990c70b"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -2.2049061740858633e-06,
+            -6.828536639469363e-07
+          ],
+          "changed_channels": 11,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -1.974001705207229e-06,
+            -6.14190180214802e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_097_SRF_4": {
+      "scores": {
+        "original": [
+          27.140111058799636,
+          0.5694877551969838
+        ],
+        "folded": [
+          27.140120841221197,
+          0.5694883104595208
+        ],
+        "polyphase": [
+          27.14012443907855,
+          0.569488875113451
+        ]
+      },
+      "delta": [
+        9.782421560800003e-06,
+        5.552625369498188e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "13bf1ab66d2ebac9897fdf6a6c05f37d923a6a602a7b9e13d47c2ce5666a8556",
+        "folded": "102f2474800e31ffa3fb725bf74f773db618e35a81d953b153061b9295c0f71b",
+        "polyphase": "e6aede5d62f6cb25701daf2fd66d8fd2f7ea7ccb3c0809a234d7265c25a93052"
+      },
+      "changed_channels": 6,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            1.3380278915064991e-05,
+            1.1199164672293094e-06
+          ],
+          "changed_channels": 5,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            3.5978573542649883e-06,
+            5.646539302794906e-07
+          ],
+          "changed_channels": 5,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_098_SRF_4": {
+      "scores": {
+        "original": [
+          26.714537181602434,
+          0.7893451181310884
+        ],
+        "folded": [
+          26.714536190001787,
+          0.7893450232877949
+        ],
+        "polyphase": [
+          26.714537674868332,
+          0.789345148251856
+        ]
+      },
+      "delta": [
+        -9.916006469268268e-07,
+        -9.484329355213816e-08
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "f0c8e3fbe3673594137267397436f284f6522529323b7e5ff908a168c3abf653",
+        "folded": "1f2f57a615314bbbaa3e42f742450d54df5d37b9058ef7587a36f93b0c720e47",
+        "polyphase": "3296f1d8773190360e1b3b037edd44933fe72df9937564da398cedb646330385"
+      },
+      "changed_channels": 3,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            4.932658974610149e-07,
+            3.0120767546826244e-08
+          ],
+          "changed_channels": 4,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            1.4848665443878417e-06,
+            1.249640610989644e-07
+          ],
+          "changed_channels": 5,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_099_SRF_4": {
+      "scores": {
+        "original": [
+          27.22439284059267,
+          0.7492988882924468
+        ],
+        "folded": [
+          27.22438788153066,
+          0.749297930820189
+        ],
+        "polyphase": [
+          27.224389686335186,
+          0.7492979092713357
+        ]
+      },
+      "delta": [
+        -4.9590620108119765e-06,
+        -9.574722578120642e-07
+      ],
+      "hr_wh": [
+        320,
+        480
+      ],
+      "output_sha256": {
+        "original": "ce277930c30ffa2c0b7f7ef9e7b43fd9e31b56fac38d322cfb5aa0918ba16575",
+        "folded": "e8ec69e6185f999901e94c8ddf84bc04e3bc7a15c84ee24ce2694c06109aea2f",
+        "polyphase": "a16e242a76eda3119498c7737b90e7bfeeec6368a1ae2d579bcb1f8c1588e9c0"
+      },
+      "changed_channels": 4,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            -3.1542574845389026e-06,
+            -9.790211111804226e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            1.8048045262730739e-06,
+            -2.1548853368358323e-08
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        }
+      }
+    },
+    "img_100_SRF_4": {
+      "scores": {
+        "original": [
+          25.73424920007108,
+          0.7510572767748799
+        ],
+        "folded": [
+          25.734260516062445,
+          0.7510574292195944
+        ],
+        "polyphase": [
+          25.73425485483404,
+          0.7510571348783629
+        ]
+      },
+      "delta": [
+        1.1315991365279388e-05,
+        1.5244471451847375e-07
+      ],
+      "hr_wh": [
+        480,
+        320
+      ],
+      "output_sha256": {
+        "original": "10ffdfe7854c3644988b815ca64961d7dece158a50fd3cfc300d9d18a67fd9ee",
+        "folded": "65773654379752f408e958c16f5aeb60bfc57dbd95330ffb3f886fb57521743f",
+        "polyphase": "6cc0ab648bc1849f13d82f81d0d15f583e14347bcbf3899287a2c2cf801a5239"
+      },
+      "changed_channels": 8,
+      "max_uint8_error": 1,
+      "polyphase_vs": {
+        "original": {
+          "delta": [
+            5.654762961881943e-06,
+            -1.4189651698082173e-07
+          ],
+          "changed_channels": 16,
+          "max_uint8_error": 1
+        },
+        "folded": {
+          "delta": [
+            -5.661228403397445e-06,
+            -2.943412314992955e-07
+          ],
+          "changed_channels": 12,
+          "max_uint8_error": 1
+        }
+      }
+    }
+  },
+  "polyphase_vs": {
+    "original": {
+      "mean_delta": [
+        1.714283683895701e-07,
+        1.2563122431252793e-08
+      ],
+      "changed_channels": 1025,
+      "max_uint8_error": 1
+    },
+    "folded": {
+      "mean_delta": [
+        -1.8817341285171096e-07,
+        -1.4141541604395513e-08
+      ],
+      "changed_channels": 938,
+      "max_uint8_error": 1
+    }
+  }
+}

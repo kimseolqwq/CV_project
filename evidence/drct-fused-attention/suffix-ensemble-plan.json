@@ -1,0 +1,231 @@
+{
+  "code_sha256": "e17a408b0d8e8d27f9c24b82438caf73a4d493863278da102bbc836a203e4314",
+  "fused_code_sha256": "f088c5f117a1776e245158fba31960a4fbfcb3f5bcd4f93f330975fc76d5c0ce",
+  "parameters": {
+    "original": 27580719,
+    "candidate": 23565039
+  },
+  "mac_per_64": {
+    "original": 143899017216,
+    "single": 127437864960,
+    "replay": 140531531776
+  },
+  "rows": {
+    "0811": {
+      "split": "diagnosis",
+      "lr_hw": [
+        339,
+        510
+      ],
+      "pixel_sha256": {
+        "lr": "77e974676e7d6180ca9048d26b17ea2d294eaea97dae50c139e4421d771ae48d",
+        "hr": "7137b29edd24c2e76e7b3d623081ea80b68694093c0437bf58ce0f94a6422779"
+      },
+      "windows": 704,
+      "mac": {
+        "original": 6331556757504,
+        "fused_single": 5579500535808,
+        "decoder_replay": 5670479560704,
+        "group_replay": 6127856353280
+      }
+    },
+    "0841": {
+      "split": "diagnosis",
+      "lr_hw": [
+        339,
+        510
+      ],
+      "pixel_sha256": {
+        "lr": "2e4ccd18ea97a41278b357e36b2b3da57f412bc36525df132db30e59ee89a1f6",
+        "hr": "de9388c3f8a3f07824786a20fd5c6a44194806178cdb248da8cce1ad8002ba87"
+      },
+      "windows": 704,
+      "mac": {
+        "original": 6331556757504,
+        "fused_single": 5579500535808,
+        "decoder_replay": 5670479560704,
+        "group_replay": 6127856353280
+      }
+    },
+    "0871": {
+      "split": "diagnosis",
+      "lr_hw": [
+        339,
+        510
+      ],
+      "pixel_sha256": {
+        "lr": "0bcce2788721328886f08e7d56a2e59bb3a51dc7c095e20212c45f2451d09e1d",
+        "hr": "e7a83c881b5125129cd3630b129c7e7f8bdbb264f019380a2527b9f71dcc1b28"
+      },
+      "windows": 704,
+      "mac": {
+        "original": 6331556757504,
+        "fused_single": 5579500535808,
+        "decoder_replay": 5670479560704,
+        "group_replay": 6127856353280
+      }
+    },
+    "0891": {
+      "split": "diagnosis",
+      "lr_hw": [
+        510,
+        417
+      ],
+      "pixel_sha256": {
+        "lr": "e9c55dba73f292911edefe196a69ecd2a74df4573d2f610ac4d202c8bd6319c9",
+        "hr": "e57049c0b461766624638e74d20e5b6d4342671770a0600dd08e8fed102604be"
+      },
+      "windows": 864,
+      "mac": {
+        "original": 7770546929664,
+        "fused_single": 6846892228608,
+        "decoder_replay": 6957871693824,
+        "group_replay": 7519197757440
+      }
+    },
+    "0804": {
+      "split": "confirmation",
+      "lr_hw": [
+        300,
+        510
+      ],
+      "pixel_sha256": {
+        "lr": "9d4e3b6e227cfc632b998fc5dda1a87dbb6d441de58e9a95ba1ce99a6f5624cd",
+        "hr": "c24a0821e1d8eaf46687e8803ec8dd75583d4f95b94dc79a50b42296e7c75296"
+      },
+      "windows": 608,
+      "mac": {
+        "original": 5468162654208,
+        "fused_single": 4819065520128,
+        "decoder_replay": 4898044280832,
+        "group_replay": 5293051510784
+      }
+    },
+    "0816": {
+      "split": "confirmation",
+      "lr_hw": [
+        339,
+        510
+      ],
+      "pixel_sha256": {
+        "lr": "e894255321ba27071a9712117e5a9e72fcd20314ca110eba3b88d733566564a8",
+        "hr": "af987ec6de24d2bfca8fa7a41a03131f38fff9e63b86e9f280af19909a13e18c"
+      },
+      "windows": 704,
+      "mac": {
+        "original": 6331556757504,
+        "fused_single": 5579500535808,
+        "decoder_replay": 5670479560704,
+        "group_replay": 6127856353280
+      }
+    },
+    "0828": {
+      "split": "confirmation",
+      "lr_hw": [
+        339,
+        510
+      ],
+      "pixel_sha256": {
+        "lr": "f19b9c4da65fa53a0157aa3d1e879cdcb4616ffd1396e7d030a912a8d25bc79f",
+        "hr": "d4672067d12dd57ded809283ea5e30617c88d40f12301ec53e99092107329890"
+      },
+      "windows": 704,
+      "mac": {
+        "original": 6331556757504,
+        "fused_single": 5579500535808,
+        "decoder_replay": 5670479560704,
+        "group_replay": 6127856353280
+      }
+    },
+    "0840": {
+      "split": "confirmation",
+      "lr_hw": [
+        339,
+        510
+      ],
+      "pixel_sha256": {
+        "lr": "121296f92fcc30d8bf35ca1f02ca4d11ab9503583f473645da47f7e7c09e52e4",
+        "hr": "fc369b54161da55719bfdd334ec6347c463786eef0285b6d7dcb1e6e31dc8cdc"
+      },
+      "windows": 704,
+      "mac": {
+        "original": 6331556757504,
+        "fused_single": 5579500535808,
+        "decoder_replay": 5670479560704,
+        "group_replay": 6127856353280
+      }
+    },
+    "0852": {
+      "split": "confirmation",
+      "lr_hw": [
+        288,
+        510
+      ],
+      "pixel_sha256": {
+        "lr": "8127aba1dd6ba7487c9ba94fbf8b5e4f81d42abdefaad64d28e48bd8933329fa",
+        "hr": "571e0c1b4c6dfda3dbf9fcadad74dad1aadf6d3bfad04da0642ed8c3f5382867"
+      },
+      "windows": 576,
+      "mac": {
+        "original": 5180364619776,
+        "fused_single": 4565587181568,
+        "decoder_replay": 4640565854208,
+        "group_replay": 5014783229952
+      }
+    },
+    "0876": {
+      "split": "confirmation",
+      "lr_hw": [
+        339,
+        510
+      ],
+      "pixel_sha256": {
+        "lr": "53f9bd2aa8f68ff520de284237e2e5ea80a83fc1a4658828f42ea6c2ef7a21ee",
+        "hr": "ba0f47fc66a39f568b0a479cc0a7ee3c27fb9b4e4f9c19fdb9083d43b62fd23a"
+      },
+      "windows": 704,
+      "mac": {
+        "original": 6331556757504,
+        "fused_single": 5579500535808,
+        "decoder_replay": 5670479560704,
+        "group_replay": 6127856353280
+      }
+    },
+    "0888": {
+      "split": "confirmation",
+      "lr_hw": [
+        339,
+        510
+      ],
+      "pixel_sha256": {
+        "lr": "80361ba0e33e95c2e68ad36a316df7cb3d97bb24fe77b8b52192da9186dc0181",
+        "hr": "bbe68a92ff0c5cd477fcc3da627775ef13139dc1455cfe38ab85769f5a8fabc8"
+      },
+      "windows": 704,
+      "mac": {
+        "original": 6331556757504,
+        "fused_single": 5579500535808,
+        "decoder_replay": 5670479560704,
+        "group_replay": 6127856353280
+      }
+    },
+    "0900": {
+      "split": "confirmation",
+      "lr_hw": [
+        288,
+        510
+      ],
+      "pixel_sha256": {
+        "lr": "d6b6bc670b28dc0454adc39c436acda36810e18d7b35d67d84edc8f90598f70e",
+        "hr": "6b8e2f749f6cae1e5dab2372f1b90946a29fa6a8572038c33beef353e7e9e584"
+      },
+      "windows": 576,
+      "mac": {
+        "original": 5180364619776,
+        "fused_single": 4565587181568,
+        "decoder_replay": 4640565854208,
+        "group_replay": 5014783229952
+      }
+    }
+  }
+}

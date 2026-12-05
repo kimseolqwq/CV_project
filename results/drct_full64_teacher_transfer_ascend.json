@@ -1,0 +1,288 @@
+{
+  "device": "Ascend 910B4",
+  "means": {
+    "teacher_single": [
+      29.96373392466468,
+      0.8540457608380196
+    ],
+    "teacher_four": [
+      30.06896830508926,
+      0.8551153526945341
+    ],
+    "single": [
+      29.96373452405569,
+      0.8540458285820164
+    ],
+    "four": [
+      29.959861226837766,
+      0.8538834002476586
+    ]
+  },
+  "mean_teacher_four_minus_one": [
+    0.10523438042458011,
+    0.0010695918565144513
+  ],
+  "teacher_four_psnr_wins": 8,
+  "pooled_cosine": 0.225568546804823,
+  "pooled_student_change_projection_fraction": 0.017862817783785484,
+  "pooled_mismatch_over_target_energy": 0.9705454518213109,
+  "max_metric_difference_from_prior_scores": 0.0,
+  "rows": [
+    {
+      "id": "0804",
+      "device": "Ascend",
+      "weights": {
+        "teacher": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+        "single": "6d4b6cee7bcfd3b447e761ca6e699ccb3b23f53c157644d13b94bab4ffd3cbf3",
+        "four": "b8f72e5a01009cdc0adb761f164a7b0bc708c780acdb2500875992948d36cba9"
+      },
+      "scores": {
+        "teacher_single": [
+          29.731574429377066,
+          0.8355090286456194
+        ],
+        "teacher_four": [
+          29.804762339919204,
+          0.8367470380293145
+        ],
+        "single": [
+          29.731561645760515,
+          0.8355090513619772
+        ],
+        "four": [
+          29.723636034157344,
+          0.8352209048801683
+        ]
+      },
+      "dot": 1.1475307751950787,
+      "student_energy": 0.5493566802624686,
+      "teacher_energy": 35.693709440573336,
+      "mismatch_energy": 33.94800457044566,
+      "pixels": 2422144
+    },
+    {
+      "id": "0816",
+      "device": "Ascend",
+      "weights": {
+        "teacher": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+        "single": "6d4b6cee7bcfd3b447e761ca6e699ccb3b23f53c157644d13b94bab4ffd3cbf3",
+        "four": "b8f72e5a01009cdc0adb761f164a7b0bc708c780acdb2500875992948d36cba9"
+      },
+      "scores": {
+        "teacher_single": [
+          33.429663291597464,
+          0.8689254565100817
+        ],
+        "teacher_four": [
+          33.45273762536875,
+          0.869259920168297
+        ],
+        "single": [
+          33.4296299751078,
+          0.8689269357035554
+        ],
+        "four": [
+          33.42874862393662,
+          0.8688596315356165
+        ]
+      },
+      "dot": 0.24529761897580177,
+      "student_energy": 0.21131913163499155,
+      "teacher_energy": 9.386286900722816,
+      "mismatch_energy": 9.107010794406197,
+      "pixels": 2739136
+    },
+    {
+      "id": "0828",
+      "device": "Ascend",
+      "weights": {
+        "teacher": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+        "single": "6d4b6cee7bcfd3b447e761ca6e699ccb3b23f53c157644d13b94bab4ffd3cbf3",
+        "four": "b8f72e5a01009cdc0adb761f164a7b0bc708c780acdb2500875992948d36cba9"
+      },
+      "scores": {
+        "teacher_single": [
+          27.71780657172227,
+          0.9746618398145973
+        ],
+        "teacher_four": [
+          28.20507460565206,
+          0.9768390318828343
+        ],
+        "single": [
+          27.718572504211956,
+          0.9746644205334523
+        ],
+        "four": [
+          27.696363511298227,
+          0.9745168397358311
+        ]
+      },
+      "dot": 5.66020473083696,
+      "student_energy": 1.3687860496236124,
+      "teacher_energy": 438.36784960896404,
+      "mismatch_energy": 428.41622619691344,
+      "pixels": 2739136
+    },
+    {
+      "id": "0840",
+      "device": "Ascend",
+      "weights": {
+        "teacher": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+        "single": "6d4b6cee7bcfd3b447e761ca6e699ccb3b23f53c157644d13b94bab4ffd3cbf3",
+        "four": "b8f72e5a01009cdc0adb761f164a7b0bc708c780acdb2500875992948d36cba9"
+      },
+      "scores": {
+        "teacher_single": [
+          30.33624318182925,
+          0.8454649374394593
+        ],
+        "teacher_four": [
+          30.370085830097388,
+          0.8462307385283583
+        ],
+        "single": [
+          30.33629654531101,
+          0.84546633788942
+        ],
+        "four": [
+          30.33542728417451,
+          0.8453616322787345
+        ]
+      },
+      "dot": 0.8644793003957605,
+      "student_energy": 0.4215638722437318,
+      "teacher_energy": 23.600726341530702,
+      "mismatch_energy": 22.2933316129829,
+      "pixels": 2739136
+    },
+    {
+      "id": "0852",
+      "device": "Ascend",
+      "weights": {
+        "teacher": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+        "single": "6d4b6cee7bcfd3b447e761ca6e699ccb3b23f53c157644d13b94bab4ffd3cbf3",
+        "four": "b8f72e5a01009cdc0adb761f164a7b0bc708c780acdb2500875992948d36cba9"
+      },
+      "scores": {
+        "teacher_single": [
+          31.484534036057173,
+          0.857028903153245
+        ],
+        "teacher_four": [
+          31.512367491723033,
+          0.857588050444487
+        ],
+        "single": [
+          31.48441074372291,
+          0.8570273232555247
+        ],
+        "four": [
+          31.483645393552617,
+          0.8568473573349418
+        ]
+      },
+      "dot": 0.26061874208106384,
+      "student_energy": 0.15264194438040474,
+      "teacher_energy": 8.714782810445397,
+      "mismatch_energy": 8.346187270663675,
+      "pixels": 2324608
+    },
+    {
+      "id": "0876",
+      "device": "Ascend",
+      "weights": {
+        "teacher": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+        "single": "6d4b6cee7bcfd3b447e761ca6e699ccb3b23f53c157644d13b94bab4ffd3cbf3",
+        "four": "b8f72e5a01009cdc0adb761f164a7b0bc708c780acdb2500875992948d36cba9"
+      },
+      "scores": {
+        "teacher_single": [
+          23.627546221104637,
+          0.6409718257976134
+        ],
+        "teacher_four": [
+          23.653336191981108,
+          0.6427152365617236
+        ],
+        "single": [
+          23.62751053425143,
+          0.6409724401892651
+        ],
+        "four": [
+          23.628135907950252,
+          0.6406082233838002
+        ]
+      },
+      "dot": 1.9498279823846105,
+      "student_energy": 0.6503267433092691,
+      "teacher_energy": 74.29927712629687,
+      "mismatch_energy": 71.04994790483693,
+      "pixels": 2739136
+    },
+    {
+      "id": "0888",
+      "device": "Ascend",
+      "weights": {
+        "teacher": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+        "single": "6d4b6cee7bcfd3b447e761ca6e699ccb3b23f53c157644d13b94bab4ffd3cbf3",
+        "four": "b8f72e5a01009cdc0adb761f164a7b0bc708c780acdb2500875992948d36cba9"
+      },
+      "scores": {
+        "teacher_single": [
+          32.7905337944659,
+          0.9100319458336944
+        ],
+        "teacher_four": [
+          32.83722561004274,
+          0.9106112090619141
+        ],
+        "single": [
+          32.79047339322134,
+          0.9100315677015228
+        ],
+        "four": [
+          32.78564223176888,
+          0.9099783920948918
+        ]
+      },
+      "dot": 0.5435090222553554,
+      "student_energy": 0.24999961131536855,
+      "teacher_energy": 19.142180556581042,
+      "mismatch_energy": 18.3051621233857,
+      "pixels": 2739136
+    },
+    {
+      "id": "0900",
+      "device": "Ascend",
+      "weights": {
+        "teacher": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+        "single": "6d4b6cee7bcfd3b447e761ca6e699ccb3b23f53c157644d13b94bab4ffd3cbf3",
+        "four": "b8f72e5a01009cdc0adb761f164a7b0bc708c780acdb2500875992948d36cba9"
+      },
+      "scores": {
+        "teacher_single": [
+          30.59196987116367,
+          0.8997721495098469
+        ],
+        "teacher_four": [
+          30.7161567459298,
+          0.9009315968793444
+        ],
+        "single": [
+          30.59142085085854,
+          0.8997685520214135
+        ],
+        "four": [
+          30.597290827863674,
+          0.8996742207372849
+        ]
+      },
+      "dot": 1.068293468204299,
+      "student_energy": 0.5174761665163125,
+      "teacher_energy": 48.01297795926648,
+      "mismatch_energy": 46.393867189374134,
+      "pixels": 2324608
+    }
+  ]
+}

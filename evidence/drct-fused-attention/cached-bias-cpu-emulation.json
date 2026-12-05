@@ -1,0 +1,50 @@
+{
+  "device": "CPU, NumPy emulation of fused attention",
+  "mindspore": "2.11.0",
+  "blocks_bitwise_equal": 60,
+  "bias_cache_bytes": 34603008,
+  "parameters": 23565039,
+  "weights_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+  "kernel_sha256": "e29468442a97c2cf7a3faca9d34204398a61933ba370176fd83ebd6161459538",
+  "cached_source_sha256": "dc0d76fab110ac74d24a691e5266df7015712a06383c08c587bc51eb0c34bf40",
+  "rows": {
+    "0811": {
+      "lr_hw": [
+        29,
+        37
+      ],
+      "lr_rgb_sha256": "1cd20bee5d63fbe8ced18faeecf0605d23186deb5c4013e8e15cf0f26979643f",
+      "views": {
+        "single": {
+          "rgb_values": 51504,
+          "changed": 0,
+          "rgb_sha256": "714e3c85a8401fc719c8b6e1c1f13f35aa43ab3689a2a6aa9606836d3db43d21"
+        },
+        "dual": {
+          "rgb_values": 51504,
+          "changed": 0,
+          "rgb_sha256": "eb78e02a8f370e7392c0e405be9f7213f967b20c27fd95cde89455af97b78acb"
+        }
+      }
+    },
+    "0891": {
+      "lr_hw": [
+        32,
+        48
+      ],
+      "lr_rgb_sha256": "b9c7036c07274fdbb523da9363afb85026a46e26c3b6b79b155b30f014ff77ce",
+      "views": {
+        "single": {
+          "rgb_values": 73728,
+          "changed": 0,
+          "rgb_sha256": "d37daaea4af44f0b98e164a994a59b18b1880a732ebd1adacfb320bbd7bfa304"
+        },
+        "dual": {
+          "rgb_values": 73728,
+          "changed": 0,
+          "rgb_sha256": "e5c6b5bce5047c346657c627acd88cf24ea77db5060e754200b2fe6f1d9aa2ac"
+        }
+      }
+    }
+  }
+}

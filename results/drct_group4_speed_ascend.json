@@ -1,0 +1,155 @@
+{
+  "device": "910B4",
+  "input_id": 823,
+  "stats": {
+    "teacher": {
+      "median_ms": 3566.57475233078,
+      "peak_mib": 3457.6318359375,
+      "parameters": 27580719
+    },
+    "skip": {
+      "median_ms": 3300.7124103605747,
+      "peak_mib": 3449.06201171875,
+      "parameters": 25340529
+    },
+    "hr": {
+      "median_ms": 3291.254222393036,
+      "peak_mib": 3449.1103515625,
+      "parameters": 25352581
+    }
+  },
+  "records": {
+    "teacher": {
+      "device": "Ascend",
+      "mindspore": "2.7.2",
+      "groups": 12,
+      "group4_adapter": false,
+      "mlp_widths": [
+        360,
+        424,
+        488,
+        276,
+        308
+      ],
+      "parameters": 27580719,
+      "checkpoint_sha256": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+      "warmup_per_image": 2,
+      "timed_passes": 7,
+      "timed_scope": "in-memory whole RGB input to quantized RGB host output, batch 1, FP32, PYNATIVE",
+      "images": {
+        "0823": {
+          "lr_hw": [
+            321,
+            510
+          ],
+          "psnr": 28.028702356240235,
+          "ssim": 0.8527547802940528,
+          "elapsed_ms": [
+            3504.835981875658,
+            3533.3517156541348,
+            3544.2873928695917,
+            3602.043120190501,
+            3607.450956478715,
+            3588.8511426746845,
+            3566.57475233078
+          ],
+          "rgb_sha256": "2da56d02aa07d0ea2f8f6cc5f8667978094fd479f5cab62b38a5822571839f48",
+          "peak_allocated_bytes": 3625589760,
+          "peak_reserved_bytes": 6593445888
+        }
+      },
+      "mean_quality": [
+        28.028702356240235,
+        0.8527547802940528
+      ]
+    },
+    "skip": {
+      "device": "Ascend",
+      "mindspore": "2.7.2",
+      "groups": 11,
+      "group4_adapter": false,
+      "mlp_widths": [
+        360,
+        424,
+        488,
+        276,
+        308
+      ],
+      "parameters": 25340529,
+      "checkpoint_sha256": "3e67f7729789fe99c90be16dcffaf40940f627696fa16aea5602bdd50804205d",
+      "warmup_per_image": 2,
+      "timed_passes": 7,
+      "timed_scope": "in-memory whole RGB input to quantized RGB host output, batch 1, FP32, PYNATIVE",
+      "images": {
+        "0823": {
+          "lr_hw": [
+            321,
+            510
+          ],
+          "psnr": 27.951737972596902,
+          "ssim": 0.850524546962569,
+          "elapsed_ms": [
+            3300.7124103605747,
+            3278.069345280528,
+            3294.365795329213,
+            3320.922387763858,
+            3314.7987984120846,
+            3298.0753649026155,
+            3341.5644336491823
+          ],
+          "rgb_sha256": "36d7a47e03fa792a0b74c577d5c15e119d1bbf7abb403d8e8cfa844d0e1aa630",
+          "peak_allocated_bytes": 3616603648,
+          "peak_reserved_bytes": 6593445888
+        }
+      },
+      "mean_quality": [
+        27.951737972596902,
+        0.850524546962569
+      ]
+    },
+    "hr": {
+      "device": "Ascend",
+      "mindspore": "2.7.2",
+      "groups": 11,
+      "group4_adapter": true,
+      "mlp_widths": [
+        360,
+        424,
+        488,
+        276,
+        308
+      ],
+      "parameters": 25352581,
+      "checkpoint_sha256": "75f91997083bc1dcea80f5901d8c95595ab027a8e9a8c24bd4f97ce021d91e3c",
+      "warmup_per_image": 2,
+      "timed_passes": 7,
+      "timed_scope": "in-memory whole RGB input to quantized RGB host output, batch 1, FP32, PYNATIVE",
+      "images": {
+        "0823": {
+          "lr_hw": [
+            321,
+            510
+          ],
+          "psnr": 27.966743402998837,
+          "ssim": 0.8506752948781546,
+          "elapsed_ms": [
+            3291.254222393036,
+            3283.1490505486727,
+            3296.963531523943,
+            3262.1253952383995,
+            3269.3283315747976,
+            3301.226392388344,
+            3328.797709196806
+          ],
+          "rgb_sha256": "ed2aa7947cae2796c0db2fb4d4d6d3631cf149b16aaaa5cc91474a1ec32c014a",
+          "peak_allocated_bytes": 3616654336,
+          "peak_reserved_bytes": 6593445888
+        }
+      },
+      "mean_quality": [
+        27.966743402998837,
+        0.8506752948781546
+      ]
+    }
+  }
+}

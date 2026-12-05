@@ -1,0 +1,60 @@
+{
+  "purpose": "fixed-patch pipeline check",
+  "mindspore": "2.11.0",
+  "device": "CPU",
+  "machine": "arm64",
+  "seed": 13,
+  "train_center_patches": [
+    "0001",
+    "0002"
+  ],
+  "train_lr_side": 16,
+  "validation_center_patch": "0801",
+  "validation_lr_side": 64,
+  "steps": 60,
+  "learning_rate": 0.0002,
+  "parameters": 926723,
+  "train_time_s": 4.670199082989711,
+  "initial_l1": 0.282987505197525,
+  "final_l1": 0.07173987478017807,
+  "trace": [
+    {
+      "step": 1,
+      "l1_before_update": 0.282987505197525
+    },
+    {
+      "step": 10,
+      "l1_before_update": 0.12964636087417603
+    },
+    {
+      "step": 20,
+      "l1_before_update": 0.10900101810693741
+    },
+    {
+      "step": 30,
+      "l1_before_update": 0.0921802893280983
+    },
+    {
+      "step": 40,
+      "l1_before_update": 0.08214005082845688
+    },
+    {
+      "step": 50,
+      "l1_before_update": 0.0756213441491127
+    },
+    {
+      "step": 60,
+      "l1_before_update": 0.07269047945737839
+    }
+  ],
+  "checkpoint_sha256": "3128d21a15dd5b95dd1ad46c9051d9415d4a1b851707f194d2eddf802e71b44e",
+  "max_reload_delta": 9.5367431640625e-07,
+  "validation_patch_sr": {
+    "psnr_y_db": 25.863919728219443,
+    "ssim_y": 0.5492226345304345
+  },
+  "validation_patch_bicubic": {
+    "psnr_y_db": 32.003693088435256,
+    "ssim_y": 0.8601288142841275
+  }
+}

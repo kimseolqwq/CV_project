@@ -1,0 +1,31 @@
+[WARNING] CORE(17459,ffff933c5020,python):2026-12-03-16:16:09.647.732 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(17459:281473151946784,MainProcess):2026-12-03-16:16:16.726.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(17459:281473151946784,MainProcess):2026-12-03-16:16:16.727.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(17459:281473151946784,MainProcess):2026-12-03-16:16:17.727.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(17459:281473151946784,MainProcess):2026-12-03-16:16:18.727.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(17459:281473151946784,MainProcess):2026-12-03-16:16:22.508.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(17459:281473151946784,MainProcess):2026-12-03-16:16:22.508.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(17459:281473151946784,MainProcess):2026-12-03-16:16:23.508.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(17459:281473151946784,MainProcess):2026-12-03-16:16:24.509.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(17459:281473151946784,MainProcess):2026-12-03-16:16:25.509.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(17459:281473151946784,MainProcess):2026-12-03-16:16:25.510.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(17459:281473151946784,MainProcess):2026-12-03-16:16:25.511.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(17459:281473151946784,MainProcess):2026-12-03-16:16:26.511.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(17459:281473151946784,MainProcess):2026-12-03-16:16:27.511.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+Traceback (most recent call last):
+  File "/home/ma-user/work/drct-dec03/probe_drct_fused_attention.py", line 210, in <module>
+    main()
+  File "/home/ma-user/work/drct-dec03/probe_drct_fused_attention.py", line 138, in main
+    "operator_checks": check_attention(fused), "rows": {}}
+                       ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/work/drct-dec03/probe_drct_fused_attention.py", line 77, in check_attention
+    raise ValueError(f"Attention parity failed for head width {fused.head_width}, "
+ValueError: Attention parity failed for head width 30, shifted=True: 0.012356553226709366

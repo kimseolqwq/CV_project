@@ -1,0 +1,45 @@
+{
+  "device": "CPU",
+  "purpose": "data alignment and two-step training smoke only",
+  "resampled_train_pairs_exact": 8,
+  "independent_teacher_inference_max_abs_error_first_patch": {
+    "single": 4.76837158203125e-07,
+    "four": 2.384185791015625e-07
+  },
+  "development_step_zero": [
+    30.84334107000359,
+    0.8290191553586599
+  ],
+  "arms": {
+    "hr": {
+      "training_loss": [
+        0.03344305232167244,
+        0.019277049228549004
+      ],
+      "fixed_step_development": [
+        30.84348736534254,
+        0.8290270171233769
+      ]
+    },
+    "single": {
+      "training_loss": [
+        0.03756698966026306,
+        0.02200504206120968
+      ],
+      "fixed_step_development": [
+        30.8433948036069,
+        0.8290163278484459
+      ]
+    },
+    "four": {
+      "training_loss": [
+        0.03823769837617874,
+        0.022363975644111633
+      ],
+      "fixed_step_development": [
+        30.84342968678375,
+        0.8290134502792368
+      ]
+    }
+  }
+}
