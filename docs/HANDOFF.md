@@ -34,6 +34,7 @@
 | 按输入尺寸选注意力实现 | 69×69 的折叠显式版和 144×180 的融合版都通过初筛及独立开发复查。新源图上分别快 8.48% 至 9.11% 和 13.85% 至 16.29%。 | 120×80／80×120 有一图只快 4.48%。128×128 未通过初筛。已通过两档的结论限定于测过的输入尺寸。[独立复查](../evidence/drct-fused-attention/small-shape-confirm-ascend-dec06/verified-summary.json) |
 | 反射坐标降权、屏蔽反射键 | 降权在八个中心裁剪上平均 −0.00119 dB。硬屏蔽在另八张图的实际边缘裁剪上平均 +0.02100 dB，独立整图平均 +0.00650 dB，8/8 改善。 | 整图增益低于 +0.02 dB 门槛，结束扩展。[逐图结果](../results/drct_reflection_whole_cpu.json) |
 | FP16 线性层的双视图 | 910B4 两张开发整图平均 +0.04518 dB、+0.0007951 SSIM-Y，两图均提高。双视图仍比原版慢 40.35%、44.64%。300 个线性层转精后裸权重存储少 42.87 MiB，参数量相同。 | 未通过速度门槛，结束扩大。FP16 单视图纳入小图时延对照。[原始测量与复核](../evidence/drct-fused-attention/fp16-dense-ascend-dec05/verified-summary.json) |
+| 单次前向混合两个方向的位置注意力 | 四个 128×128 LR 开发裁剪上，概率混合两种强度分别下降 0.04965 和 0.80414 dB，匹配强度的 logit 对照也下降。同批真实双视图提高 0.04208 dB。 | 结束该组合的扩大实验。[独立分支逐图证据](https://github.com/kimseolqwq/CV_project/tree/5322173/evidence/drct-fused-attention/attention-probability-ascend-dec06) |
 
 逐图证据见 [末三组昇腾对照](../evidence/drct-last-three-finetune/ascend-dec03/results/device-trained/last_three_ascend.json)、[窗口起点独立复核](../evidence/drct-fused-attention/phase-transfer-ascend-dec04/phase-transfer-20261204T140314Z-5343/verified-summary.json)、[区域预算上界](../evidence/drct-fused-attention/ascend-dec03/fused-attention/oracle-full.json)、[反射补边](../evidence/drct-fused-attention/reflection-attention-cpu.json)及 [历史结果](../results)。
 
