@@ -1,0 +1,47 @@
+{
+  "device": "MindSpore CPU, NumPy emulation of FlashAttention",
+  "mindspore": "2.11.0",
+  "source_sha256": "efa905c4a105257b72d11bc9a6adb10e908e9f9fe5d42d65f924c7c0317df051",
+  "folded_sha256": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+  "kernel_sha256": "e29468442a97c2cf7a3faca9d34204398a61933ba370176fd83ebd6161459538",
+  "fp16_dense_layers": 300,
+  "fp16_parameters": 22477488,
+  "parameters": 23565039,
+  "scope": "Fixed DIV2K LR center crops; quality parity only",
+  "score_delta_order": [
+    "PSNR-Y_dB",
+    "SSIM-Y"
+  ],
+  "rows": {
+    "0811": {
+      "lr_hw": [
+        29,
+        37
+      ],
+      "single": [
+        0.00010292669340827842,
+        -2.0262090417833e-05
+      ],
+      "dual": [
+        0.0005831781731444607,
+        -4.650491639113241e-06
+      ],
+      "max_rgb_level_error": 1
+    },
+    "0891": {
+      "lr_hw": [
+        32,
+        48
+      ],
+      "single": [
+        -7.42772871333841e-05,
+        -2.1796984910338324e-06
+      ],
+      "dual": [
+        0.0013085548027191862,
+        -6.443527660326964e-06
+      ],
+      "max_rgb_level_error": 1
+    }
+  }
+}

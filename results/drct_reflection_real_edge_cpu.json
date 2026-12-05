@@ -1,0 +1,269 @@
+{
+  "provenance": {
+    "device": "cpu",
+    "torch": "2.15.0",
+    "chunk": 32,
+    "edge_crop_bound": 96,
+    "source_sha256": "9b314a87450bcc12804952bee1f495dbe9cc775f08c8d9a4ce74c0ac9148e6e1",
+    "geometry_sha256": "9a42ffd0c804d6363410e0270cceccee0ad53f92bbcae5e45ef83dda50b7dabc",
+    "div2k_plan_sha256": "40d1d74d08d311e67b91c6f39a3b6b55749be3bfdaba43dfaa2898b5db46550c",
+    "ascend_reference_sha256": "aa57563085af00712d667473863ae470e148e87b108d10d02ded352b8fbb6ff6",
+    "official_arch_sha256": "d70fee3763fab71fc8af44f0a476ebd847de1b10d4da110323df803904de18ca",
+    "ema_sha256": "a99044c0275699d1a296ae21b8f322fa8c65d7b9be2213ee2a3dcc280ab8d64b"
+  },
+  "rows": {
+    "0804": {
+      "lr_hw": [
+        92,
+        94
+      ],
+      "lr_top_left": [
+        208,
+        416
+      ],
+      "arms": {
+        "original": {
+          "scores": [
+            29.681854848871914,
+            0.7698266267381989
+          ],
+          "sr_sha256": "092b83968dd8cdda61ea08e56781c2a3c8cfb9fadef11b4ec8ba40252fa29168",
+          "pad_side_mse_y": 86.94742075403518,
+          "remaining_mse_y": 62.60184175000828
+        },
+        "real_keys_only": {
+          "scores": [
+            29.692815392332925,
+            0.7699877575459405
+          ],
+          "sr_sha256": "1e9bd959ef69645496ce87df8e323166bf09116462553814a5ce3762e7cc85cf",
+          "pad_side_mse_y": 86.33844443730028,
+          "remaining_mse_y": 62.61313921465805
+        }
+      }
+    },
+    "0816": {
+      "lr_hw": [
+        83,
+        94
+      ],
+      "lr_top_left": [
+        256,
+        416
+      ],
+      "arms": {
+        "original": {
+          "scores": [
+            37.76413360080393,
+            0.9353039057818229
+          ],
+          "sr_sha256": "ebf209a269f71e3138d37ea98d7816a61d0a20c5f824445bda946f0df3d9646b",
+          "pad_side_mse_y": 2.7231085731155087,
+          "remaining_mse_y": 14.685381116939691
+        },
+        "real_keys_only": {
+          "scores": [
+            37.765641729469415,
+            0.9353627706457535
+          ],
+          "sr_sha256": "fc4b8929e8fff72f22aa08591654332cfdc0727274d67c4ba9f809b9ceeff70f",
+          "pad_side_mse_y": 2.711581418529492,
+          "remaining_mse_y": 14.685217156943859
+        }
+      }
+    },
+    "0828": {
+      "lr_hw": [
+        83,
+        94
+      ],
+      "lr_top_left": [
+        256,
+        416
+      ],
+      "arms": {
+        "original": {
+          "scores": [
+            32.028852390790846,
+            0.9818068266289561
+          ],
+          "sr_sha256": "68c165c853b8069b8a968bd219abcbcbc1d30b5e368c66a5b2190ca5b31b6816",
+          "pad_side_mse_y": 18.08741694878983,
+          "remaining_mse_y": 51.328026208806655
+        },
+        "real_keys_only": {
+          "scores": [
+            32.13614229450775,
+            0.9821396778352282
+          ],
+          "sr_sha256": "8e683d9733e63ebe274270ce4598503c1eba4fdb0c3fd8306aacf8c983224b9f",
+          "pad_side_mse_y": 15.803080802617153,
+          "remaining_mse_y": 50.935005284766255
+        }
+      }
+    },
+    "0840": {
+      "lr_hw": [
+        83,
+        94
+      ],
+      "lr_top_left": [
+        256,
+        416
+      ],
+      "arms": {
+        "original": {
+          "scores": [
+            30.761189185026545,
+            0.8848353295575736
+          ],
+          "sr_sha256": "e29368ef53184190d8adfb37aeb5d117cd31ceda8c58013b41e9486352330cfa",
+          "pad_side_mse_y": 23.048364600135955,
+          "remaining_mse_y": 69.27155213714987
+        },
+        "real_keys_only": {
+          "scores": [
+            30.76633659853925,
+            0.8848811794557867
+          ],
+          "sr_sha256": "46bae30a8df9f0e1b44f36b18695dddc0237554ccb84ffef04d9bbd6d7a4d3c4",
+          "pad_side_mse_y": 22.84746015867976,
+          "remaining_mse_y": 69.27045767269124
+        }
+      }
+    },
+    "0852": {
+      "lr_hw": [
+        96,
+        94
+      ],
+      "lr_top_left": [
+        192,
+        416
+      ],
+      "arms": {
+        "original": {
+          "scores": [
+            34.40487286392626,
+            0.8839608669376192
+          ],
+          "sr_sha256": "b94f17e2817ef9b0a3fdb5f8899fac37ac3c27fe4c2651a7fa621f96fe6fae1d",
+          "pad_side_mse_y": 18.524719185132714,
+          "remaining_mse_y": 25.715448416987925
+        },
+        "real_keys_only": {
+          "scores": [
+            34.4088535912804,
+            0.8840405673794504
+          ],
+          "sr_sha256": "78d50d52bf7a0d273f673fb4b086e7b3a5727c0f3a42fd0d344a82b3b9805d48",
+          "pad_side_mse_y": 18.449117233018693,
+          "remaining_mse_y": 25.71661088028368
+        }
+      }
+    },
+    "0876": {
+      "lr_hw": [
+        83,
+        94
+      ],
+      "lr_top_left": [
+        256,
+        416
+      ],
+      "arms": {
+        "original": {
+          "scores": [
+            28.244399594963554,
+            0.8546322300150742
+          ],
+          "sr_sha256": "41bfca532228d0caa3abb983a0ee7c957fa69fdd7ca41b2b66f449ba79b17e7c",
+          "pad_side_mse_y": 106.32981886724444,
+          "remaining_mse_y": 93.26234908702995
+        },
+        "real_keys_only": {
+          "scores": [
+            28.242073796168295,
+            0.854733447095056
+          ],
+          "sr_sha256": "8000bb3690afc6afec6d159156394084dc5daf3cf1707d6eb038a5cdce693086",
+          "pad_side_mse_y": 106.36824376700369,
+          "remaining_mse_y": 93.32095093032609
+        }
+      }
+    },
+    "0888": {
+      "lr_hw": [
+        83,
+        94
+      ],
+      "lr_top_left": [
+        256,
+        416
+      ],
+      "arms": {
+        "original": {
+          "scores": [
+            37.73627239919626,
+            0.934765336119409
+          ],
+          "sr_sha256": "b98bf15959b964fa3ac166948be7bd244c5833b9b7e791086b07f6005f589d36",
+          "pad_side_mse_y": 8.467004056786616,
+          "remaining_mse_y": 12.109391723801506
+        },
+        "real_keys_only": {
+          "scores": [
+            37.77746751865257,
+            0.9349207218837695
+          ],
+          "sr_sha256": "a01642d98e4e6c4d1b8c44fb587e05fa55e442af437b822d74970632ed281416",
+          "pad_side_mse_y": 8.162317239924915,
+          "remaining_mse_y": 12.099884572763527
+        }
+      }
+    },
+    "0900": {
+      "lr_hw": [
+        96,
+        94
+      ],
+      "lr_top_left": [
+        192,
+        416
+      ],
+      "arms": {
+        "original": {
+          "scores": [
+            34.12113808866634,
+            0.9077553494235064
+          ],
+          "sr_sha256": "422ea67bee510eea0e168e9e58c80937b1a833bcd7426be307c045a7e3b68273",
+          "pad_side_mse_y": 3.9065623029311025,
+          "remaining_mse_y": 34.14295582273903
+        },
+        "real_keys_only": {
+          "scores": [
+            34.12139433050629,
+            0.9077557710067269
+          ],
+          "sr_sha256": "8147e24228b57e0e7fc13609de96c5d8b2010aa2be18ad64c8448056e793fd2c",
+          "pad_side_mse_y": 3.897093883735516,
+          "remaining_mse_y": 34.14483671445771
+        }
+      }
+    }
+  },
+  "baseline_smoke_max_abs": 2.2649765014648438e-06,
+  "summary": {
+    "mean_delta": [
+      0.021001534901405883,
+      0.00011692770569390887
+    ],
+    "psnr_95_percent_interval": [
+      0.0022438869104770554,
+      0.0479262195968535
+    ],
+    "psnr_wins": 7,
+    "psnr_mean_without_best": 0.008674625070620477
+  }
+}
