@@ -1,6 +1,10 @@
 # 研究交接和当前结论
 
-最后核对日期为 2026 年 12 月 5 日。任务是经典 bicubic ×4 单图超分辨率。课程要求见 [项目要求](PROJECT_REQUIREMENTS.md)，完整实验记录见 [研究日志](../RESEARCH.md)。
+最后核对日期为 2026 年 12 月 6 日。任务是经典 bicubic ×4 单图超分辨率。课程要求见 [项目要求](PROJECT_REQUIREMENTS.md)，完整实验记录见 [研究日志](../RESEARCH.md)。
+
+HAT-L 在广州昇腾 910B4 的八张 DIV2K 整图全部高于 DRCT-L，平均 PSNR-Y 提高 0.38824 dB，去掉最大增益图后为 +0.17774 dB。数值校准、逐图分数和判据均已复核。进入等预算纯 HR 与 HAT-L 蒸馏对照，部署候选继续用折叠＋多相 DRCT-L。128 张训练源图的裁剪和 12 张验证整图已锁定，学生训练待测。广州 Notebook 已停止，云盘上的权重、数据和结果可复用。[整图复核](../evidence/hat-l-whole-ascend/20261206/verified-summary.json) · [训练登记](../RESEARCH.md#下一轮等预算学生对照)
+
+Set14、BSD100、Urban100 的 214 张标准集及同卡计时已在部署分支复核。[214 图逐图复核](https://github.com/kimseolqwq/CV_project/blob/c183c1d/evidence/drct-fused-attention/standard-ascend-dec05/verified-summary.json)
 
 ## 目前最可靠的对照
 
@@ -12,11 +16,11 @@
 | 64×64 LR 乘加 | 143.90 GMAC | 127.44 GMAC | 包含融合算子的头宽补零 |
 | 0811，339×510 LR | 2.990 s | 2.158 s | 广州 910B4，稳态中位时延下降 27.82% |
 | 0891，510×417 LR | 3.566 s | 2.630 s | 同卡同协议，下降 26.25% |
-| Set14 ×4 PSNR-Y / SSIM-Y | 29.579839 / 0.80088108 | 29.579871 / 0.80088222 | 全部 14 张的云端摘要，逐图与计时待下载独立核验 |
-| BSD100 ×4 PSNR-Y / SSIM-Y | 28.112804 / 0.75372329 | 28.112814 / 0.75372661 | 全部 100 张的云端摘要，逐图与计时待下载独立核验 |
-| Urban100 ×4 | 待核验 | 待核验 | 本机 100 对输入通过散列校验，云端评测完成情况待确认 |
+| Set14 ×4 PSNR-Y / SSIM-Y | 29.579839 / 0.80088108 | 29.579871 / 0.80088222 | 14 张已独立复核 |
+| BSD100 ×4 PSNR-Y / SSIM-Y | 28.112804 / 0.75372329 | 28.112814 / 0.75372661 | 100 张已独立复核 |
+| Urban100 ×4 PSNR-Y / SSIM-Y | 28.781927 / 0.84933017 | 28.781939 / 0.84933273 | 100 张已独立复核 |
 
-两个开发整图尺寸的稳态时延以主机内存中的 LR 为起点、主机量化 RGB 为终点，预热两次并交替实测六次，窗口掩码准备开销单列。冻结候选已确认的贡献是减少参数和这两种输入的延迟，Set14 和 BSD100 的当前画质摘要基本持平。尚无证据说明冻结候选的标准集 PSNR 实质超过 DRCT-L。[原始时延与开发整图得分](../evidence/drct-fused-attention/ascend-dec03/fused-attention/whole-images.json) · [云端均值记录及核验状态](../results/standard_x4_ascend_summary_20261205.json)
+稳态时延以主机内存中的 LR 为起点、主机量化 RGB 为终点，预热两次并交替实测六次，窗口掩码准备开销单列。三个标准集的配对 PSNR-Y 区间均包含零。表中的两种开发图尺寸有明显提速，但 BSD100 的三个小尺寸计时样本慢 7.43% 至 8.42%。[原始时延与开发整图得分](../evidence/drct-fused-attention/ascend-dec03/fused-attention/whole-images.json)
 
 ## 已试方向
 
@@ -30,15 +34,14 @@
 | 共享前缀再回放末组、首组双相位 | 共享前缀末组回放在四张整图下降 1.63938 dB，首组双相位在四张裁剪下降 0.00363 dB。 | 暂停扩大。 |
 | 用 LR 选择窗口起点 | 十二张新开发整图上，HR 事后上界为 +0.01282 dB，低于 +0.02 dB。LR 规则平均下降 0.00596 dB。 | 暂停训练起点选择器。 |
 | 只给少数整图分配双视图 | 四张开发图的事后上界 +0.01970 dB，估计整批快 6.95%。其中两图借用同尺寸计时，获选图单张仍慢 45.57%。 | 保留预算分析。 |
-| 相对位置偏置缓存 | 本机逐位验证全部 60 份偏置，缓存占用 33 MiB。两个裁剪单、双视图的量化 RGB 与未缓存版本逐值一致。 | 昇腾时延待测。 |
-| 反射坐标降权、屏蔽反射键 | 八个 DIV2K 裁剪中，降权平均 −0.00119 dB；硬屏蔽平均 +0.02284 dB，7/8 改善。去掉收益最大的一张后为 +0.00695 dB；重采样区间包含零。 | 停止软降权。硬屏蔽只保留为待独立整图检验的边界对照。 |
+| 相对位置偏置缓存 | 910B4 两张开发整图量化 RGB 与未缓存版本逐值一致，单视图再快 1.32%、0.58%。 | 未通过 5% 门槛，停止扩大。[昇腾记录](https://github.com/kimseolqwq/CV_project/blob/c183c1d/evidence/drct-fused-attention/cached-bias-dec05/verified-summary.json) |
+| 反射坐标降权、屏蔽反射键 | 降权在八个中心裁剪上平均 −0.00119 dB。硬屏蔽在独立整图平均 +0.00650 dB，8/8 改善。 | 整图增益低于 +0.02 dB 门槛，停止扩大。[逐图记录](https://github.com/kimseolqwq/CV_project/blob/c183c1d/results/drct_reflection_whole_cpu.json) |
 
 逐图证据见 [末三组昇腾对照](../evidence/drct-last-three-finetune/ascend-dec03/results/device-trained/last_three_ascend.json)、[窗口起点独立复核](../evidence/drct-fused-attention/phase-transfer-ascend-dec04/phase-transfer-20261204T140314Z-5343/verified-summary.json)、[区域预算上界](../evidence/drct-fused-attention/ascend-dec03/fused-attention/oracle-full.json)、[反射补边](../evidence/drct-fused-attention/reflection-attention-cpu.json)及 [历史结果](../results)。
 
 ## 当前待办和并行分工
 
-1. **复核正式结果。** 先确认广州 Notebook 已有的三组评测产物。取回逐图 JSON、日志和原始时延，检查设备状态。已保存的结果和完整数据直接复用。若 Urban100 文件确有缺失，按散列只补缺失文件。在同卡上串行续跑。
-2. **测试偏置缓存。** 正式评测后，在 0811 和 0891 比较原版与缓存前后的融合单、双视图。单视图两尺寸再快至少 5% 且输出逐值一致才考虑纳入。双视图两尺寸都比原版单视图快且输出逐值一致，才扩大。
-3. **检验硬屏蔽是否能迁移到整图。** 预先固定另外八张 DIV2K 整图，与同卡融合单视图比较。需要平均至少 +0.02 dB、至少 5/8 张提高、平均 SSIM 不降、去掉收益最大图后至少 +0.01 dB，才进行标准集和正式测速。
-4. **独立研究 Agent。** 阅读 [已试方向](#已试方向) 与 [文献和研究日志](../RESEARCH.md)。提出一条不同的路线，解释其相对近期方法的差异，写清一个最小对照、训练或推理预算以及失败停止条件。训练或选参使用 DIV2K。
-5. **独立复核 Agent。** 优先用 [复现说明](REPRODUCIBILITY.md) 检查数据与权重、量化、裁边和对照组计时，以逐图证据审读主结论。写明由原日志确认、由独立重算得到和仍缺的材料。
+1. **验证 HAT-L 的学生收益。** 在广州昇腾生成固定裁剪的教师标签。在折叠学生上完成已登记的纯 HR 与蒸馏对照，并用锁定的 12 张 DIV2K 整图评分。通过判据后再测标准集和同卡部署速度。
+2. **核实输入尺寸与注意力实现的关系。** 两档时延方案在独立开发裁剪上通过。继续沿用部署分支的范围和证据。[同卡测试](https://github.com/kimseolqwq/CV_project/blob/c183c1d/evidence/drct-fused-attention/small-shape-confirm-ascend-dec06/verified-summary.json)
+3. **独立研究 Agent。** 阅读 [已试方向](#已试方向) 与 [文献和研究日志](../RESEARCH.md)。提出一条不同的路线，解释其相对近期方法的差异，写清一个最小对照、训练或推理预算以及失败停止条件。训练或选参使用 DIV2K。
+4. **独立复核 Agent。** 优先用 [复现说明](REPRODUCIBILITY.md) 检查数据与权重、量化、裁边和对照组计时，以逐图证据审读主结论。写明由原日志确认、由独立重算得到和仍缺的材料。

@@ -23,5 +23,8 @@
 | `drct-fused-attention/phase-ascend-dec03/cv-ascend-window-phase-dec03.tgz` | 24363 | `f45a99b46e4c4c9a46eccec5cd2d4a663a635a861ecbee03d02c05da0a4f72df` |
 | `drct-fused-attention/suffix-ascend-dec03/cv-ascend-suffix-dec03.tgz` | 8466 | `93dd14ee7343ecce28c701ac5fe75256f7b11b4bc78fc9944e6d5b6d02958efe` |
 | `drct-hat-l-training/train64.npz` | 6244877 | `8053cff5ebdd0326466cd7ab7e3b4e4dbcafdf58c497dc642aeea6336b744eb7` |
+| `hat-l-whole-ascend/hat-l-whole-dec06-results.tgz` | 13211 | `5f11ac6a5dd9c4abd6638c8d6373d4d66f60a62ea736ed938a6b53fe597562c7` |
+| `hat-l-whole-ascend/hat-l-whole-dec06-diagnostics.tgz` | 5755 | `eba9325bbfd61f38259b40c26dd15fe53a45255d49b7fd4c16fb0c00b7cb239a` |
+| `drct-hat-value-transfer/div2k-value-transfer-crops.npz` | 23113435 | `14b2177c0ac9fc345ac0f178f5e72cbf238229787daba8e4adb7e76728b2ba69` |
 | `drct-last-three-finetune/ascend-dec03/cv-ascend-dec03-final.tgz` | 43511115 | `3ee293124511049f9889d357a40eba40297c31107c5fa46edc660d4de242780e` |
 | `hat-branch-device-kit/hat-branch-training.tar.gz` | 29899606 | `3f067552c73c2a3adcfb449b632cb88d0feaf41c075ba3b26387c3557850c103` |

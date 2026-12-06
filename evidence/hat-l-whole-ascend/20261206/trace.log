@@ -1,0 +1,54 @@
+[WARNING] CORE(25348,ffffb5e85020,python):2026-12-06-10:54:26.178.827 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+[WARNING] ME(25348:281473733644320,MainProcess):2026-12-06-10:54:26.236.000 [mindspore/run_check/_check_version.py:390] Cannot find the tbe operator implementation(need by mindspore-ascend). Please check whether the Environment Variable PYTHONPATH is set. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(25348:281473733644320,MainProcess):2026-12-06-10:54:33.791.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(25348:281473733644320,MainProcess):2026-12-06-10:54:33.791.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(25348:281473733644320,MainProcess):2026-12-06-10:54:34.791.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(25348:281473733644320,MainProcess):2026-12-06-10:54:35.792.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(25348:281473733644320,MainProcess):2026-12-06-10:54:39.513.000 [mindspore/run_check/_check_version.py:390] Cannot find the tbe operator implementation(need by mindspore-ascend). Please check whether the Environment Variable PYTHONPATH is set. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(25348:281473733644320,MainProcess):2026-12-06-10:54:39.513.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(25348:281473733644320,MainProcess):2026-12-06-10:54:39.513.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(25348:281473733644320,MainProcess):2026-12-06-10:54:40.513.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(25348:281473733644320,MainProcess):2026-12-06-10:54:41.514.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(25348:281473733644320,MainProcess):2026-12-06-10:54:42.514.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(25348:281473733644320,MainProcess):2026-12-06-10:54:42.515.000 [mindspore/run_check/_check_version.py:390] Cannot find the tbe operator implementation(need by mindspore-ascend). Please check whether the Environment Variable PYTHONPATH is set. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(25348:281473733644320,MainProcess):2026-12-06-10:54:42.515.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(25348:281473733644320,MainProcess):2026-12-06-10:54:42.515.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(25348:281473733644320,MainProcess):2026-12-06-10:54:43.516.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(25348:281473733644320,MainProcess):2026-12-06-10:54:44.516.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(25348:281473733644320,MainProcess):2026-12-06-10:54:45.516.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'ascend_config' will be deprecated and removed in a future version. Please use the api mindspore.device_context.ascend.op_precision.precision_mode(),
+                                                       mindspore.device_context.ascend.op_precision.op_precision_mode(),
+                                                       mindspore.device_context.ascend.op_precision.matmul_allow_hf32(),
+                                                       mindspore.device_context.ascend.op_precision.conv_allow_hf32(),
+                                                       mindspore.device_context.ascend.op_tuning.op_compile() instead.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4314.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+TRACE_HAT shallow 0.0001420825719833374 2.610028604976833e-05 0.20262141525745392
+TRACE_HAT patchnorm 0.0010390281677246094 0.00015186879318207502 1.4015825986862183
+TRACE_HAT norm1 0.0005133152008056641 5.408854121924378e-05 0.3354136049747467
+TRACE_HAT cab_conv1 0.0038099288940429688 0.00047997033107094467 5.118493556976318
+TRACE_HAT cab_act 0.002582073211669922 0.00023804536613170058 1.496689796447754
+TRACE_HAT qkv 0.0011433213949203491 5.888067971682176e-05 0.5450116395950317
+TRACE_HAT proj 0.00012871623039245605 1.5470041034859605e-05 0.18783652782440186
+TRACE_HAT block0 0.002069234848022461 0.0002141946752090007 2.7101826667785645
+TRACE_HAT overlap 0.00348663330078125 0.0002964726008940488 0.5136098265647888
+TRACE_HAT group0 0.023990869522094727 0.002404466737061739 3.8944787979125977
+TRACE_HAT group1 0.038329362869262695 0.005035026464611292 4.376821994781494
+TRACE_HAT group2 0.046364784240722656 0.006649888586252928 4.69514799118042
+TRACE_HAT group3 0.07654523849487305 0.010145729407668114 5.722846508026123
+TRACE_HAT group4 0.09864413738250732 0.012148469686508179 6.499770641326904
+TRACE_HAT group5 0.128875732421875 0.018056249246001244 10.729074478149414
+TRACE_HAT group6 0.17375850677490234 0.023443788290023804 12.674156188964844
+TRACE_HAT group7 0.2585906982421875 0.02835094928741455 14.554710388183594
+TRACE_HAT group8 0.4503822326660156 0.036089032888412476 28.446260452270508
+TRACE_HAT group9 1.4521026611328125 0.0774674192070961 63.893253326416016
+TRACE_HAT group10 5.24676513671875 0.24966417253017426 556.1406860351562
+TRACE_HAT group11 72.875 2.1220450401306152 45959.33984375
+TRACE_HAT output 0.00043082237243652344 4.854078724747524e-05 0.2691049575805664

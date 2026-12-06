@@ -18,6 +18,36 @@ MARGIN = (OVERLAP - WINDOW) // 2
 CHUNK_WINDOWS = 64
 
 
+class FP32Conv2d(nn.Cell):
+    """Use FP32 matrix multiplication for the teacher's stride-one convolution."""
+
+    def __init__(self, weight, bias):
+        super().__init__()
+        self.weight = ms.Parameter(weight)
+        self.bias = ms.Parameter(bias)
+        self.kernel_size = weight.shape[2]
+
+    def construct(self, x):
+        batch, channels, height, width = x.shape
+        kernel = self.kernel_size
+        matrix = self.weight.reshape(self.weight.shape[0], -1).transpose(1, 0)
+        if kernel == 1:
+            pixels = x.transpose(0, 2, 3, 1).reshape(-1, channels)
+            result = ops.matmul(pixels, matrix) + self.bias
+            return result.reshape(batch, height, width, -1).transpose(0, 3, 1, 2)
+        padded = ops.pad(x, (kernel // 2,) * 4)
+        rows_per_chunk = max(1, 8192 // (batch * width))
+        chunks = []
+        for start in range(0, height, rows_per_chunk):
+            stop = min(start + rows_per_chunk, height)
+            neighbors = [padded[:, :, start + dy:stop + dy, dx:width + dx]
+                         for dy in range(kernel) for dx in range(kernel)]
+            pixels = ops.stack(neighbors, axis=-1).transpose(0, 2, 3, 1, 4)
+            result = ops.matmul(pixels.reshape(-1, channels * kernel**2), matrix) + self.bias
+            chunks.append(result.reshape(batch, stop - start, width, -1))
+        return ops.concat(chunks, axis=1).transpose(0, 3, 1, 2)
+
+
 class Weights:
     def __init__(self, archive):
         self.archive = archive
@@ -40,10 +70,7 @@ class Weights:
                         bias_init=self.tensor(key + ".bias"))
 
     def conv(self, key):
-        weight = self.tensor(key + ".weight")
-        return nn.Conv2d(weight.shape[1], weight.shape[0], weight.shape[2], pad_mode="pad",
-                         padding=weight.shape[2] // 2, has_bias=True, weight_init=weight,
-                         bias_init=self.tensor(key + ".bias"))
+        return FP32Conv2d(self.tensor(key + ".weight"), self.tensor(key + ".bias"))
 
     def norm(self, key):
         return nn.LayerNorm((WIDTH,), epsilon=1e-5, gamma_init=self.tensor(key + ".weight"),

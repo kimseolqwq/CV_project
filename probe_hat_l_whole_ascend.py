@@ -106,7 +106,7 @@ def main():
         raise ValueError("Calibration artifacts differ")
     expected = np.load(padcheck, allow_pickle=False)
 
-    ms.set_context(device_target="Ascend", mode=ms.PYNATIVE_MODE)
+    ms.set_context(device_target="Ascend", mode=ms.PYNATIVE_MODE, ascend_config={"precision_mode": "must_keep_origin_dtype", "conv_allow_hf32": False, "matmul_allow_hf32": False})
     with np.load(ema, allow_pickle=False) as archive:
         hat = HATLarge(archive)
     hat.set_train(False)
