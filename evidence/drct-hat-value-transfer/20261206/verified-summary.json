@@ -1,0 +1,24 @@
+{
+  "device": "Ascend 910B4",
+  "steps_per_arm": 2,
+  "arms": {
+    "hr": {
+      "train_seconds": 85.54470664262772,
+      "peak_allocated_bytes": 16062881280,
+      "merge": {
+        "max_float_abs": 0.0,
+        "max_quantized_abs": 0,
+        "parameters": 23565039
+      }
+    },
+    "hat": {
+      "train_seconds": 2.5791279450058937,
+      "peak_allocated_bytes": 16178867712,
+      "merge": {
+        "max_float_abs": 0.0,
+        "max_quantized_abs": 0,
+        "parameters": 23565039
+      }
+    }
+  }
+}

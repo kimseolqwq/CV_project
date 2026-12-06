@@ -1,0 +1,100 @@
+{
+  "hr": {
+    "provenance": {
+      "device": "Ascend",
+      "mindspore": "2.7.2",
+      "protocol": "062b20403ebc9c190937ca71b78d5492ede44e4dc64901ccad9fcea39565ec42",
+      "teacher": "0bae59bd816cbe09544a9cedb851e8ccd09bfe27966c7ed3a5dc5648a98a1eb8",
+      "sources": {
+        "train_drct_hat_value_transfer.py": "2b18348e7e93d76cc87192d199eec4a339da2aa730026ac92442ce7e36a17496",
+        "drct_l.py": "99c50c727a2c07c704d35d552c00fcfdef8ca1074136f6f4d240643c1eb53ec4",
+        "drct_polyphase_tail.py": "9bc4b81f67d5ff3de702a915f11837d7bf392959a15f0bd05dee705dbc392f74",
+        "hat_l_mindspore.py": "e264056dfbdbd8c74c84ab255a4907726633d8a6cb21ff25fa4297cc7c234b22",
+        "evaluate_set14.py": "07946bf2138643771dacbf54e22763f638179d4048102beabcd45bc1b4556ae0",
+        "probe_hat_l_whole_ascend.py": "05d8c02a356329584e8a26b9e04e0264d92194cb3cc528c2057e077d62fe217a",
+        "prepare_drct_hat_value_transfer.py": "c41f538a4533de12e47a42bb81c92add1c4c93464bc7a900659de265eba64a9c"
+      },
+      "prior": {
+        "teacher-folded.ckpt": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+        "kit/upsample-interior.npz": "e29468442a97c2cf7a3faca9d34204398a61933ba370176fd83ebd6161459538"
+      }
+    },
+    "order": [
+      97,
+      41
+    ],
+    "zero_max_abs": 0.0,
+    "losses": [
+      0.6815678477287292,
+      1.0000735521316528
+    ],
+    "gradient_checks": {
+      "1": {
+        "down": 0,
+        "up": 60
+      },
+      "2": {
+        "down": 60,
+        "up": 60
+      }
+    },
+    "train_seconds": 85.54470664262772,
+    "peak_allocated_bytes": 16062881280,
+    "merge": {
+      "max_float_abs": 0.0,
+      "max_quantized_abs": 0,
+      "parameters": 23565039
+    },
+    "weights_sha256": "ccdfca37c7edf8a674ec7c80b4d8992020f7747d0b0e37b38fd22f0ec5b7de86",
+    "trainable_parameters": 234240
+  },
+  "hat": {
+    "provenance": {
+      "device": "Ascend",
+      "mindspore": "2.7.2",
+      "protocol": "062b20403ebc9c190937ca71b78d5492ede44e4dc64901ccad9fcea39565ec42",
+      "teacher": "0bae59bd816cbe09544a9cedb851e8ccd09bfe27966c7ed3a5dc5648a98a1eb8",
+      "sources": {
+        "train_drct_hat_value_transfer.py": "2b18348e7e93d76cc87192d199eec4a339da2aa730026ac92442ce7e36a17496",
+        "drct_l.py": "99c50c727a2c07c704d35d552c00fcfdef8ca1074136f6f4d240643c1eb53ec4",
+        "drct_polyphase_tail.py": "9bc4b81f67d5ff3de702a915f11837d7bf392959a15f0bd05dee705dbc392f74",
+        "hat_l_mindspore.py": "e264056dfbdbd8c74c84ab255a4907726633d8a6cb21ff25fa4297cc7c234b22",
+        "evaluate_set14.py": "07946bf2138643771dacbf54e22763f638179d4048102beabcd45bc1b4556ae0",
+        "probe_hat_l_whole_ascend.py": "05d8c02a356329584e8a26b9e04e0264d92194cb3cc528c2057e077d62fe217a",
+        "prepare_drct_hat_value_transfer.py": "c41f538a4533de12e47a42bb81c92add1c4c93464bc7a900659de265eba64a9c"
+      },
+      "prior": {
+        "teacher-folded.ckpt": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+        "kit/upsample-interior.npz": "e29468442a97c2cf7a3faca9d34204398a61933ba370176fd83ebd6161459538"
+      }
+    },
+    "order": [
+      97,
+      41
+    ],
+    "zero_max_abs": 0.0,
+    "losses": [
+      0.38398152589797974,
+      0.5186776518821716
+    ],
+    "gradient_checks": {
+      "1": {
+        "down": 0,
+        "up": 60
+      },
+      "2": {
+        "down": 60,
+        "up": 60
+      }
+    },
+    "train_seconds": 2.5791279450058937,
+    "peak_allocated_bytes": 16178867712,
+    "merge": {
+      "max_float_abs": 0.0,
+      "max_quantized_abs": 0,
+      "parameters": 23565039
+    },
+    "weights_sha256": "2a3ebb6f3af766198c568668dcb6f45c664fda2977c0edbe50b32381e848d8e9",
+    "trainable_parameters": 234240
+  }
+}
