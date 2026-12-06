@@ -1,6 +1,32 @@
 # 研究交接和当前结论
 
-最后核对日期为 2026 年 12 月 5 日。任务是经典 bicubic ×4 单图超分辨率。课程要求见 [项目要求](PROJECT_REQUIREMENTS.md)，完整实验记录见 [研究日志](../RESEARCH.md)。
+最后核对日期为 2026 年 12 月 6 日。任务是经典 bicubic ×4 单图超分辨率。课程要求见 [项目要求](PROJECT_REQUIREMENTS.md)，完整实验记录见 [研究日志](../RESEARCH.md)。
+
+## 当前串行交接（待 Codex 在昇腾 910B4 执行）
+
+当前分支 `experiment/drct-folded-stage2-finetune` 从 `main`（`c16b85d`）创建，启动 **折叠 DRCT-L 阶段二解耦全网精调 + EMA + WiSE-FT + 多相重折叠**。代码、锁定验证清单和本地 CPU 12 组全参数冒烟已全部验证通过（[CPU 冒烟记录](../results/drct_folded_stage2_cpu_smoke.json)）。
+
+请 Codex 在广州昇腾 910B4 按以下步骤串行执行并回传结果：
+
+1. **检查与准备数据（支持 DIV2K 或 DF2K）**：
+   - 如云盘已有 `DIV2K_train_HR`（及可选的 `Flickr2K_HR`），脚本会自动发现并严格排除 `val12` + `confirm8` 的 20 张验证 ID。若条件允许，强烈建议同时挂载 Flickr2K（DF2K 共 3,450 张）以获得更稳健的跨测试集泛化。
+   - 先运行输入检查与昇腾 910B4 冒烟（含 `FusedWindowAttention` 导出校验）：
+     ```bash
+     bash run_drct_folded_stage2_ascend.sh ~/work/drct-dec03 ~/work/drct-dec03/stage2-finetune-dec06 inputs
+     bash run_drct_folded_stage2_ascend.sh ~/work/drct-dec03 ~/work/drct-dec03/stage2-finetune-dec06 smoke --patch 64 --micro-batch 1 --accum-steps 2
+     ```
+2. **运行阶段二初筛训练、WiSE-FT 筛选与重折叠导出（1,500 步）**：
+   ```bash
+   bash run_drct_folded_stage2_ascend.sh ~/work/drct-dec03 ~/work/drct-dec03/stage2-finetune-dec06 all
+   ```
+   - 如需中断续跑，直接重复运行同一命令即可自动从 `resume.npz` 续训（支持 `train` / `wiseft` / `export` 分步执行）。
+   - 如果 `96×96` + `micro-batch 2` 在 910B4 上发生显存不足，可改为 `--micro-batch 1 --accum-steps 16`（保持有效批量 16 不变，并在归档中写明）。
+3. **独立复核与回传 GitHub**：
+   - 取回结果目录或 `stage2-finetune-dec06-results.tgz` 后，在本机执行独立复核并保存摘要：
+     ```bash
+     python verify_drct_folded_stage2.py path/to/stage2-finetune-dec06 . > evidence/drct-folded-stage2/verified-summary.json
+     ```
+   - 将轻量产物（`npu.txt`、`inputs.json`、`smoke/`、`train/training.json`、`wiseft/wiseft-result.json`、`export/export-summary.json`、`*.log`、`verified-summary.json`）归档至 `evidence/drct-folded-stage2/`，更新 `RESEARCH.md` 与本文件后 **push 回本分支 `experiment/drct-folded-stage2-finetune`**，不要触碰 Set14/BSD100/Urban100 直到 `val12` 与 `confirm8` 均通过门控。
 
 ## 目前最可靠的对照
 
@@ -12,11 +38,11 @@
 | 64×64 LR 乘加 | 143.90 GMAC | 127.44 GMAC | 包含融合算子的头宽补零 |
 | 0811，339×510 LR | 2.990 s | 2.158 s | 广州 910B4，稳态中位时延下降 27.82% |
 | 0891，510×417 LR | 3.566 s | 2.630 s | 同卡同协议，下降 26.25% |
-| Set14 ×4 PSNR-Y / SSIM-Y | 29.579839 / 0.80088108 | 29.579871 / 0.80088222 | 全部 14 张的云端摘要，逐图与计时待下载独立核验 |
-| BSD100 ×4 PSNR-Y / SSIM-Y | 28.112804 / 0.75372329 | 28.112814 / 0.75372661 | 全部 100 张的云端摘要，逐图与计时待下载独立核验 |
-| Urban100 ×4 | 待核验 | 待核验 | 本机 100 对输入通过散列校验，云端评测完成情况待确认 |
+| Set14 ×4 PSNR-Y / SSIM-Y | 29.579839 / 0.80088108 | 29.579871 / 0.80088222 | 14 张及 3 档计时已在部署分支 `c183c1d` 独立复核 |
+| BSD100 ×4 PSNR-Y / SSIM-Y | 28.112804 / 0.75372329 | 28.112814 / 0.75372661 | 100 张及 3 档计时已在部署分支 `c183c1d` 独立复核 |
+| Urban100 ×4 PSNR-Y / SSIM-Y | 28.781927 / 0.84933017 | 28.781939 / 0.84933273 | 100 张及 3 档计时已在部署分支 `c183c1d` 独立复核 |
 
-两个开发整图尺寸的稳态时延以主机内存中的 LR 为起点、主机量化 RGB 为终点，预热两次并交替实测六次，窗口掩码准备开销单列。冻结候选已确认的贡献是减少参数和这两种输入的延迟，Set14 和 BSD100 的当前画质摘要基本持平。尚无证据说明冻结候选的标准集 PSNR 实质超过 DRCT-L。[原始时延与开发整图得分](../evidence/drct-fused-attention/ascend-dec03/fused-attention/whole-images.json) · [云端均值记录及核验状态](../results/standard_x4_ascend_summary_20261205.json)
+稳态时延以主机内存中的 LR 为起点、主机量化 RGB 为终点，预热两次并交替实测六次，窗口掩码准备开销单列。三组标准集画质基本持平；大图显著加速，BSD100 与 Set14 最小样本慢 7.43%–10.55%。按输入尺寸选择注意力实现在独立开发裁剪上已通过 `69×69`（折叠显式快 8.48%–9.11%）和 `144×180`（融合快 13.85%–16.29%）。[开发整图记录](../evidence/drct-fused-attention/ascend-dec03/fused-attention/whole-images.json) · [214 图独立复核 (`c183c1d`)](https://github.com/kimseolqwq/CV_project/blob/c183c1d/evidence/drct-fused-attention/standard-ascend-dec05/verified-summary.json)
 
 ## 已试方向
 
@@ -25,20 +51,8 @@
 | 从头训练 CompactSR 与跨层融合 | 两种子显示权重平均效果不一致。轻量基线最好一次 Set14 27.05 dB；与 DRCT-L 仍有明显差距。 | 保留作小模型和训练成本对照。 |
 | RLFN/CompactSR 混合与局部精修 | 16 个 64×64 开发图块上，RLFN 边缘半幅精修 28.6494 dB，原版 28.9629 dB。后来的融合 DRCT 双视图区域上界在 25% 预算下为 +0.01882 dB。 | 暂停该覆盖率的区域路由。 |
 | 删除残差组、压缩前馈层、替换低秩模块 | 实际节省一部分计算，常见代价是明显画质退化。删除第 4 组在 Set14 下降 0.09631 dB。 | 保留压缩消融，避免重复相同删组训练。 |
-| 末三组微调、HR 条件蒸馏、HAT-L 教师、轻量输出修正 | 有些短程训练降低训练误差，独立开发和整图收益没有稳定出现。末三组纯 HR 和双视图监督分别下降 0.00192 与 0.00182 dB。 | 新一轮训练需有不同于这些路线的假设和独立筛选。 |
-| 原图＋180° 双视图 | 昇腾四张开发整图提高 +0.04802 dB，全部改善。两个计时尺寸比原版慢 41.92% 和 45.57%。 | 作为画质和速度取舍对照。 |
-| 共享前缀再回放末组、首组双相位 | 共享前缀末组回放在四张整图下降 1.63938 dB，首组双相位在四张裁剪下降 0.00363 dB。 | 暂停扩大。 |
-| 用 LR 选择窗口起点 | 十二张新开发整图上，HR 事后上界为 +0.01282 dB，低于 +0.02 dB。LR 规则平均下降 0.00596 dB。 | 暂停训练起点选择器。 |
-| 只给少数整图分配双视图 | 四张开发图的事后上界 +0.01970 dB，估计整批快 6.95%。其中两图借用同尺寸计时，获选图单张仍慢 45.57%。 | 保留预算分析。 |
-| 相对位置偏置缓存 | 本机逐位验证全部 60 份偏置，缓存占用 33 MiB。两个裁剪单、双视图的量化 RGB 与未缓存版本逐值一致。 | 昇腾时延待测。 |
-| 反射坐标降权、屏蔽反射键 | 八个 DIV2K 裁剪中，降权平均 −0.00119 dB；硬屏蔽平均 +0.02284 dB，7/8 改善。去掉收益最大的一张后为 +0.00695 dB；重采样区间包含零。 | 停止软降权。硬屏蔽只保留为待独立整图检验的边界对照。 |
-
-逐图证据见 [末三组昇腾对照](../evidence/drct-last-three-finetune/ascend-dec03/results/device-trained/last_three_ascend.json)、[窗口起点独立复核](../evidence/drct-fused-attention/phase-transfer-ascend-dec04/phase-transfer-20261204T140314Z-5343/verified-summary.json)、[区域预算上界](../evidence/drct-fused-attention/ascend-dec03/fused-attention/oracle-full.json)、[反射补边](../evidence/drct-fused-attention/reflection-attention-cpu.json)及 [历史结果](../results)。
-
-## 当前待办和并行分工
-
-1. **复核正式结果。** 先确认广州 Notebook 已有的三组评测产物。取回逐图 JSON、日志和原始时延，检查设备状态。已保存的结果和完整数据直接复用。若 Urban100 文件确有缺失，按散列只补缺失文件。在同卡上串行续跑。
-2. **测试偏置缓存。** 正式评测后，在 0811 和 0891 比较原版与缓存前后的融合单、双视图。单视图两尺寸再快至少 5% 且输出逐值一致才考虑纳入。双视图两尺寸都比原版单视图快且输出逐值一致，才扩大。
-3. **检验硬屏蔽是否能迁移到整图。** 预先固定另外八张 DIV2K 整图，与同卡融合单视图比较。需要平均至少 +0.02 dB、至少 5/8 张提高、平均 SSIM 不降、去掉收益最大图后至少 +0.01 dB，才进行标准集和正式测速。
-4. **独立研究 Agent。** 阅读 [已试方向](#已试方向) 与 [文献和研究日志](../RESEARCH.md)。提出一条不同的路线，解释其相对近期方法的差异，写清一个最小对照、训练或推理预算以及失败停止条件。训练或选参使用 DIV2K。
-5. **独立复核 Agent。** 优先用 [复现说明](REPRODUCIBILITY.md) 检查数据与权重、量化、裁边和对照组计时，以逐图证据审读主结论。写明由原日志确认、由独立重算得到和仍缺的材料。
+| 短程局部微调（末三组 64 步、V 投影秩-8 256 步 HAT-L 蒸馏、轻量输出修正） | HAT-L 在 8 整图领先 +0.38824 dB，但 256 步 V 投影蒸馏在 12 整图仅 +0.00094 dB（相对纯 HR +0.00011 dB），九组幅度诊断均未过门。 | 结束上述微调路线；改用本分支全网解耦阶段二配方。 |
+| 原图＋180° 双视图（含 FP16 线性层） | 昇腾四张开发整图提高 +0.04802 dB，FP16 双视图在两图提高 +0.04518 dB，但仍比原版慢 40.35%–45.57%。 | 保留作画质/速度取舍对照，停止扩大双视图。 |
+| 共享前缀再回放末组、首组双相位、单前向位置注意力混合 | 末组回放下降 1.63938 dB，首组双相位下降 0.00363 dB，方向位置注意力混合下降 0.04965–0.80414 dB。 | 结束扩大。 |
+| 用 LR 选择窗口起点、少数整图双视图预算 | 12 整图上起点 HR 事后上界 +0.01282 dB，LR 规则下降 0.00596 dB；四图双视图预算上界 +0.01970 dB。 | 暂停起点选择器，保留预算分析。 |
+| 相对位置偏置缓存、反射坐标降权／硬屏蔽 | 偏置缓存仅再快 1.32%／0.58%；反射硬屏蔽在 8 整图平均 +0.00650 dB（8/8 改善），低于 +0.02 dB 门槛。 | 结束扩大。 |

@@ -1,0 +1,47 @@
+{
+  "device": "CPU",
+  "mindspore": "2.11.0",
+  "groups": 12,
+  "trainable_parameters": 23488191,
+  "ssim_parity": {
+    "expected": 0.9951027470793746,
+    "actual": 0.9951026439666748,
+    "abs_diff": 1.0311269982299365e-07
+  },
+  "dynamic_lr_check": {
+    "delta_high": 0.09999996423721313,
+    "delta_low": 0.009999990463256836,
+    "ratio": 10.000005960470162
+  },
+  "gradient_routing": {
+    "skip_projection": true,
+    "fc2": true,
+    "qkv": true,
+    "upsample": true
+  },
+  "zero_step_refold_parity": {
+    "max_float_abs": 5.513429641723633e-07,
+    "max_uint8_diff": 1,
+    "device": "CPU",
+    "deploy_parameters": 23565039
+  },
+  "trained_ema_refold_parity": {
+    "max_float_abs": 5.364418029785156e-07,
+    "max_uint8_diff": 1,
+    "device": "CPU",
+    "deploy_parameters": 23565039
+  },
+  "steps": {
+    "step0_loss": 0.003675710489915218,
+    "step0_lr": 5e-06,
+    "step1_loss_direct": 8.855689156916924e-05,
+    "step1_loss_resumed": 8.855665510054678e-05,
+    "step1_lr": 5e-06
+  },
+  "resume_parity": {
+    "loss_abs_diff": 2.3646862246096134e-10,
+    "max_param_abs_diff": 2.9802322387695312e-08,
+    "max_ema_abs_diff": 5.960464477539063e-08
+  },
+  "peak_allocated_bytes": 0
+}
