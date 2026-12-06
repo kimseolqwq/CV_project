@@ -66,6 +66,66 @@ class HATDistillLoss(nn.Cell):
         return total
 
 
+class HATPsnrDistillLoss(nn.Cell):
+    """Scale-normalized PSNR-domain HAT-L KD + non-negative log-MSE HR anchor."""
+
+    def __init__(
+        self,
+        w_kd: float = 1.0,
+        w_hr: float = 0.25,
+        w_rgb_ratio: float = 0.25,
+        w_ssim_kd: float = 0.0,
+        w_ssim_hr: float = 0.0,
+    ):
+        super().__init__()
+        self.w_kd = float(w_kd)
+        self.w_hr = float(w_hr)
+        self.w_rgb_ratio = float(w_rgb_ratio)
+        self.w_ssim_kd = float(w_ssim_kd)
+        self.w_ssim_hr = float(w_ssim_hr)
+        self.kd_loss = Stage2Loss(w_y_mse=1.0, w_rgb_mse=w_rgb_ratio, w_ssim=w_ssim_kd, w_l1=0.0)
+        self.hr_loss = Stage2Loss(w_y_mse=1.0, w_rgb_mse=w_rgb_ratio, w_ssim=w_ssim_hr, w_l1=0.0)
+
+    def construct(self, pred, hr, hat):
+        p = pred[:, :, 4:-4, 4:-4]
+        h = hr[:, :, 4:-4, 4:-4]
+        t = hat[:, :, 4:-4, 4:-4]
+        py = self.kd_loss.to_y(p)
+        hy = self.kd_loss.to_y(h)
+        ty = self.kd_loss.to_y(t)
+
+        mse_y_kd = ops.mean((py - ty) ** 2, axis=(1, 2, 3))
+        mse_rgb_kd = ops.mean((p - t) ** 2, axis=(1, 2, 3))
+        scale_y = ops.stop_gradient(ops.mean((ty - hy) ** 2, axis=(1, 2, 3)) + 1e-5)
+        scale_rgb = ops.stop_gradient(ops.mean((t - h) ** 2, axis=(1, 2, 3)) + 1e-5)
+        l_kd = 0.5 * ops.mean(mse_y_kd / scale_y) + 0.5 * self.w_rgb_ratio * ops.mean(mse_rgb_kd / scale_rgb)
+
+        mse_y_hr = ops.mean((py - hy) ** 2, axis=(1, 2, 3))
+        mse_rgb_hr = ops.mean((p - h) ** 2, axis=(1, 2, 3))
+        l_hr = 0.5 * ops.mean(ops.log(mse_y_hr * 1e6 + 1.0)) + 0.5 * self.w_rgb_ratio * ops.mean(ops.log(mse_rgb_hr * 1e6 + 1.0))
+
+        total = self.w_kd * l_kd + self.w_hr * l_hr
+        if self.w_ssim_kd > 0.0:
+            total = total + self.w_ssim_kd * (1.0 - self.kd_loss.ssim_y(py, ty))
+        if self.w_ssim_hr > 0.0:
+            total = total + self.w_ssim_hr * (1.0 - self.hr_loss.ssim_y(py, hy))
+        return total
+
+
+def build_loss_fn(args) -> nn.Cell:
+    if args.loss_mode == "psnr_norm":
+        return HATPsnrDistillLoss(
+            w_kd=args.w_kd,
+            w_hr=args.w_hr,
+            w_rgb_ratio=args.w_rgb_mse,
+            w_ssim_kd=args.w_ssim_kd,
+            w_ssim_hr=args.w_ssim_hr,
+        )
+    return HATDistillLoss(
+        args.w_kd, args.w_hr, args.w_y_mse, args.w_rgb_mse, args.w_charb, args.w_ssim_kd, args.w_ssim_hr
+    )
+
+
 def discover_cache_files(cache_dir: Path) -> list[Path]:
     files = sorted(cache_dir.glob("crop_*.npz"))
     if not files:
@@ -182,9 +242,7 @@ def _smoke_example_lr(manifest, val_pairs, crop_files: list[Path]) -> np.ndarray
 def run_smoke(args, manifest, crop_files, val_pairs):
     work = args.output / "smoke"
     work.mkdir(parents=True, exist_ok=True)
-    loss_fn = HATDistillLoss(
-        args.w_kd, args.w_hr, args.w_y_mse, args.w_rgb_mse, args.w_charb, args.w_ssim_kd, args.w_ssim_hr
-    )
+    loss_fn = build_loss_fn(args)
 
     model = build_student(args.arch, args.prior, args.groups, args.init_folded_ckpt)
     init_state = snapshot_params(model)
@@ -325,9 +383,7 @@ def run_train(args, manifest, provenance, crop_files, val_pairs):
     for p in params:
         p.requires_grad = True
     opt = nn.Adam(params, learning_rate=args.lr, beta1=0.9, beta2=0.99, eps=1e-8)
-    loss_fn = HATDistillLoss(
-        args.w_kd, args.w_hr, args.w_y_mse, args.w_rgb_mse, args.w_charb, args.w_ssim_kd, args.w_ssim_hr
-    )
+    loss_fn = build_loss_fn(args)
     mask = ms.Tensor(shifted_mask(args.patch, args.patch))
     grad_fn = make_grad_fn(model, loss_fn, mask, opt.parameters)
 
@@ -596,6 +652,7 @@ def main():
     parser.add_argument("--min-lr", type=float, default=2e-6)
     parser.add_argument("--ema-decay", type=float, default=0.995)
     parser.add_argument("--grad-clip", type=float, default=1.0)
+    parser.add_argument("--loss-mode", choices=("mse", "psnr_norm"), default="mse")
     parser.add_argument("--w-kd", type=float, default=1.0)
     parser.add_argument("--w-hr", type=float, default=0.20)
     parser.add_argument("--w-y-mse", type=float, default=1.0)
@@ -665,6 +722,7 @@ def main():
         "min_lr": args.min_lr,
         "grad_clip": args.grad_clip,
         "ema_decay": args.ema_decay,
+        "loss_mode": args.loss_mode,
         "loss_weights": {
             "w_kd": args.w_kd,
             "w_hr": args.w_hr,
