@@ -1,0 +1,109 @@
+{
+  "assets": {
+    "kit/upsample-interior.npz": "e29468442a97c2cf7a3faca9d34204398a61933ba370176fd83ebd6161459538",
+    "teacher-folded.ckpt": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c"
+  },
+  "baseline": {
+    "0801": [
+      31.435437002191104,
+      0.8774785193077285
+    ],
+    "0807": [
+      22.097828691324764,
+      0.5709909872688237
+    ],
+    "0808": [
+      28.57429343318313,
+      0.8318116517718473
+    ],
+    "0824": [
+      30.685519836169775,
+      0.9132187687693094
+    ],
+    "0826": [
+      26.156362711193193,
+      0.8087713744355004
+    ],
+    "0827": [
+      35.92342275898797,
+      0.9128385531783894
+    ],
+    "0842": [
+      31.69601400325331,
+      0.8803312710856558
+    ],
+    "0853": [
+      37.04280154708442,
+      0.9574715418547937
+    ],
+    "0860": [
+      22.2511649865668,
+      0.6622874615126253
+    ],
+    "0877": [
+      42.66808916602811,
+      0.979040809550965
+    ],
+    "0895": [
+      21.953026607721796,
+      0.60912204746148
+    ],
+    "0896": [
+      41.76393769725247,
+      0.9626792829229881
+    ]
+  },
+  "inputs_sha256": "062b20403ebc9c190937ca71b78d5492ede44e4dc64901ccad9fcea39565ec42",
+  "pairs": {
+    "0801": {
+      "DIV2K_valid_HR/0801.png": "ab5cf6a1cac2d1c2d0792dbd274fd2e53e42118ab6537771a825fd87aa28a60c",
+      "DIV2K_valid_LR_bicubic/X4/0801x4.png": "18af746fa8a2e1f7542f2ed9bb48a7ba687157407d2ed674948f47b1f5268bc9"
+    },
+    "0807": {
+      "DIV2K_valid_HR/0807.png": "4a2493d918862f703f783dc675bacbae5bd7698aa58f81ddb8bb71cf39ac173a",
+      "DIV2K_valid_LR_bicubic/X4/0807x4.png": "9cc88cf14294584a0cd12c09690fcb9b6d38f3d4bae2ba3a6993464e90eb7be8"
+    },
+    "0808": {
+      "DIV2K_valid_HR/0808.png": "956528ab3e0fadad1ed8ce93f93a30bf9f58c36ffa9dd775e2ad362ffdcf5ace",
+      "DIV2K_valid_LR_bicubic/X4/0808x4.png": "72c52bb1459580a58c26775599ab64416443bb54206141a321fe2e6cb9e503a3"
+    },
+    "0824": {
+      "DIV2K_valid_HR/0824.png": "484316545f6b08655d30faa1bc5f29eb6821d049b62bb528319b504790c188e2",
+      "DIV2K_valid_LR_bicubic/X4/0824x4.png": "c3fe1791f7ae9769d7053f9c85c1c56fdb47691e37c14e21a1b0d8437c4a02a3"
+    },
+    "0826": {
+      "DIV2K_valid_HR/0826.png": "b0f675a14e8fe9f2ec0b705bee98d75f8a22478eafdc1a0a0afc0f820bc5ab4d",
+      "DIV2K_valid_LR_bicubic/X4/0826x4.png": "0dddb093e0fae9a18d527c85972c8e9fb44b64f76067a11fd1daa1d1632a4635"
+    },
+    "0827": {
+      "DIV2K_valid_HR/0827.png": "e8cfa94ed77a021b63da63406940de3a830fe1217e752b5929d50602a1aaa407",
+      "DIV2K_valid_LR_bicubic/X4/0827x4.png": "de7e7c4abc158b57a74e691f585005eb5de81104658bdf29d4ffcc301b9a3af0"
+    },
+    "0842": {
+      "DIV2K_valid_HR/0842.png": "c6ec845abfd696fcf5f39beadb8632ecc56ac8416318a9dbb27c4c4d294aa592",
+      "DIV2K_valid_LR_bicubic/X4/0842x4.png": "5226ee4c4acd2e2e59c76e39544498ff18bafef1d8c0457ab5c046e3b84c293f"
+    },
+    "0853": {
+      "DIV2K_valid_HR/0853.png": "854189ea5c2a325324500c6cf7168e0b78d30b09606eb5a59f938a5ae69139fe",
+      "DIV2K_valid_LR_bicubic/X4/0853x4.png": "fd5caf1f221c73036990e50237ec5e3d72c1d741df0e195ddddb5d8b0b447c94"
+    },
+    "0860": {
+      "DIV2K_valid_HR/0860.png": "eac29d623ecfab9e2299c04b49e5da3f282a576eb7f9107d0b88076c972ac3ef",
+      "DIV2K_valid_LR_bicubic/X4/0860x4.png": "d12aa7f589710ba96fda938514739f71cab9d08b6cb9c0640fd276dc9c358fe7"
+    },
+    "0877": {
+      "DIV2K_valid_HR/0877.png": "4e0fb583729accf7b93e07b2b81ce8d919f6490cee2d1f90db90b60095a59165",
+      "DIV2K_valid_LR_bicubic/X4/0877x4.png": "71fb47be6321c16ef803879b2a363c3b6e5bc2dc52ec90a20b02f9b503e0e4cd"
+    },
+    "0895": {
+      "DIV2K_valid_HR/0895.png": "a1c0888648fed4eb909c6e7f5f5db220ae98861294ebfdfa14b2c72567e96b2b",
+      "DIV2K_valid_LR_bicubic/X4/0895x4.png": "e52d99b1dafde4f4b9cdf0df2942d229afc9561da6512cf5933fbf6ff207872e"
+    },
+    "0896": {
+      "DIV2K_valid_HR/0896.png": "367c698aa344cea6e790239f04bae168ef204ae771f6ea05285e5255fad2f84f",
+      "DIV2K_valid_LR_bicubic/X4/0896x4.png": "00e7df713bf5f65dc74285b3debfe3b79e6d11f120e4a6e6f226d388ca6e9fde"
+    }
+  },
+  "reference_commit": "f05597d47f0c73e8d1c506af77f496d134f860aa",
+  "reference_sha256": "3e1d55c77e2ccfe7f55bb13e9f94916c72b924ff88da2cca1eab58570a96561a"
+}
