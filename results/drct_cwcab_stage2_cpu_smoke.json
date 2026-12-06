@@ -1,0 +1,42 @@
+{
+  "device": "CPU",
+  "mindspore": "2.11.0",
+  "arch": "cwcab",
+  "groups": 12,
+  "sed_weight": 0.25,
+  "trainable_parameters": 23980143,
+  "zero_identity_max_abs": 0.0,
+  "gradient_routing": {
+    "skip_projection": true,
+    "fc2": true,
+    "qkv": true,
+    "upsample": true,
+    "bridges_expand_step0": true,
+    "bridges_conv_gate_step1": true
+  },
+  "zero_step_refold_parity": {
+    "max_float_abs": 5.513429641723633e-07,
+    "max_uint8_diff": 1,
+    "device": "CPU",
+    "deploy_parameters": 24056991
+  },
+  "trained_ema_refold_parity": {
+    "max_float_abs": 5.066394805908203e-07,
+    "max_uint8_diff": 0,
+    "device": "CPU",
+    "deploy_parameters": 24056991
+  },
+  "steps": {
+    "step0_loss": 0.0009180637425743043,
+    "step0_lr": 2e-05,
+    "step1_loss_direct": 0.0022640097013209015,
+    "step1_loss_resumed": 0.0022640097013209015,
+    "step1_lr": 2e-05
+  },
+  "resume_parity": {
+    "loss_abs_diff": 0.0,
+    "max_param_abs_diff": 5.960464477539063e-08,
+    "max_ema_abs_diff": 5.960464477539063e-08
+  },
+  "peak_allocated_bytes": 0
+}
