@@ -73,9 +73,11 @@ def attach_adapters(model):
     rng = np.random.default_rng(SEED)
     for index, attention in enumerate(projections(model)):
         attention.qkv = ValueProjection(attention.qkv, index, rng)
+        attention.qkv.down.name = f"value_down_{index}"
+        attention.qkv.up.name = f"value_up_{index}"
     params = tuple(parameter for cell in projections(model) for parameter in (cell.qkv.down, cell.qkv.up))
     if sum(param.size for param in params) != TRAIN_PARAMS or len({p.name for p in params}) != len(params):
-        raise ValueError("Unexpected trainable value-projection parameters")
+        raise ValueError(f"Unexpected adapter count or names: {len(params)} / {sum(p.size for p in params)} / {len({p.name for p in params})}")
     return params
 
 
