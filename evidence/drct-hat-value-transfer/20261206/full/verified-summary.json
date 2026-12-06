@@ -1,0 +1,62 @@
+{
+  "device": "Ascend 910B4",
+  "steps_per_arm": 256,
+  "arms": {
+    "hr": {
+      "train_seconds": 200.9018380343914,
+      "peak_allocated_bytes": 16066125824,
+      "merge": {
+        "max_float_abs": 0.0,
+        "max_quantized_abs": 0,
+        "parameters": 23565039
+      }
+    },
+    "hat": {
+      "train_seconds": 191.44001561962068,
+      "peak_allocated_bytes": 16182112256,
+      "merge": {
+        "max_float_abs": 0.0,
+        "max_quantized_abs": 0,
+        "parameters": 23565039
+      }
+    }
+  },
+  "verified_result_sha256": "3e1d55c77e2ccfe7f55bb13e9f94916c72b924ff88da2cca1eab58570a96561a",
+  "report": {
+    "means": {
+      "zero": [
+        31.020658203413063,
+        0.8305035224266755
+      ],
+      "hr": [
+        31.021485548685423,
+        0.8304831968461507
+      ],
+      "hat": [
+        31.021599289478136,
+        0.8304636078918608
+      ]
+    },
+    "hat_minus_zero": [
+      0.0009410860650656735,
+      -3.9914534814953585e-05
+    ],
+    "hat_minus_zero_ci95": [
+      [
+        -8.555024604245028e-05,
+        0.0023601530099292144
+      ],
+      [
+        -6.588311543471286e-05,
+        -1.6317053565607922e-05
+      ]
+    ],
+    "psnr_wins": 7,
+    "psnr_gain_without_largest_db": 0.00034422125279414735,
+    "hat_minus_hr_psnr_db": 0.00011374079270876081,
+    "screen_passes": false
+  },
+  "validation_count": 12,
+  "archive_sha256": "8db0bd7ced46fed1e4d486b0b1cdb6141a01816657a5a93c6c9db6a44eb82d3d",
+  "archive_bytes": 27494124
+}

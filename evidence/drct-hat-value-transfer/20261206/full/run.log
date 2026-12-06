@@ -1,0 +1,225 @@
+[WARNING] CORE(75642,ffff8f666020,python):2026-12-06-13:02:54.370.453 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(75642:281473087594528,MainProcess):2026-12-06-13:03:01.773.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(75642:281473087594528,MainProcess):2026-12-06-13:03:01.773.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(75642:281473087594528,MainProcess):2026-12-06-13:03:02.773.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(75642:281473087594528,MainProcess):2026-12-06-13:03:03.773.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(75642:281473087594528,MainProcess):2026-12-06-13:03:08.470.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(75642:281473087594528,MainProcess):2026-12-06-13:03:08.470.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(75642:281473087594528,MainProcess):2026-12-06-13:03:09.470.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(75642:281473087594528,MainProcess):2026-12-06-13:03:10.471.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(75642:281473087594528,MainProcess):2026-12-06-13:03:11.471.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(75642:281473087594528,MainProcess):2026-12-06-13:03:11.472.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(75642:281473087594528,MainProcess):2026-12-06-13:03:11.472.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(75642:281473087594528,MainProcess):2026-12-06-13:03:12.473.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(75642:281473087594528,MainProcess):2026-12-06-13:03:13.473.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(75642:281473087594528,MainProcess):2026-12-06-13:03:14.473.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'ascend_config' will be deprecated and removed in a future version. Please use the api mindspore.device_context.ascend.op_precision.precision_mode(),
+                                                       mindspore.device_context.ascend.op_precision.op_precision_mode(),
+                                                       mindspore.device_context.ascend.op_precision.matmul_allow_hf32(),
+                                                       mindspore.device_context.ascend.op_precision.conv_allow_hf32(),
+                                                       mindspore.device_context.ascend.op_tuning.op_compile() instead.
+VALUE_TARGET 0004 {'sha256': '88a41562bbd0d79562d454b085178c44c9b81599f0ae957a332c82b8ece15b59', 'wall_seconds': 17.646036321297288, 'peak_allocated_bytes': 967690240, 'zero_mse': 7.786956302879844e-06, 'hat_mse': 7.911127795523498e-06}
+VALUE_TARGET 0018 {'sha256': 'd7930b29a1ce11ea464a51d904cb14fd2572d0e5141298ab1b723351ff89b1bb', 'wall_seconds': 1.5199153367429972, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0015438704285770655, 'hat_mse': 0.0014802643563598394}
+VALUE_TARGET 0024 {'sha256': 'e3c6e0fad0b1e5473e7f6f45af41ea29f6690d6e34c69692f60d2cf111d6d432', 'wall_seconds': 1.698219520971179, 'peak_allocated_bytes': 972294656, 'zero_mse': 8.187055209418759e-05, 'hat_mse': 8.22469883132726e-05}
+VALUE_TARGET 0033 {'sha256': 'd85d3b36fc2c29d4a4bec010fa9319489a3cb7ae86d605f1272b904a504ef9d6', 'wall_seconds': 1.7037836015224457, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0030511135701090097, 'hat_mse': 0.003049122868105769}
+VALUE_TARGET 0040 {'sha256': '0f6d02d599921233a3bb20893cf0210862b626d1f31c00e1909447a5e4a95555', 'wall_seconds': 1.7151122447103262, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.00012281672388780862, 'hat_mse': 0.00011978216207353398}
+VALUE_TARGET 0054 {'sha256': 'ac6c6e347b31bb922920d172d3e97fd1d87d2a42a9de31c25b58cbf780ca7fa1', 'wall_seconds': 1.6321447361260653, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0029486031271517277, 'hat_mse': 0.0029255631379783154}
+VALUE_TARGET 0055 {'sha256': '30508476a176c67cea61662fb641ca6e7f5ee55a9433c53089df2d94c0b821e5', 'wall_seconds': 1.5712078362703323, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.00020983484864700586, 'hat_mse': 0.00020784451044164598}
+VALUE_TARGET 0059 {'sha256': '4b8f566f46dec04c6a7fdeacc5140449ebda9a4ff158d006918f07a60b814b1e', 'wall_seconds': 1.495456913486123, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0003366453165654093, 'hat_mse': 0.00027422094717621803}
+VALUE_TARGET 0067 {'sha256': '056a1635565a3ec8170674391dd19a6b3b9f562ce45b991db54a2931112a6072', 'wall_seconds': 1.5103146638721228, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.000533571292180568, 'hat_mse': 0.0005250134272500873}
+VALUE_TARGET 0074 {'sha256': '5068d9bf7565db72ec97bbb0aeed00dbd491215aa1593ecbe2eabdb4cd67771f', 'wall_seconds': 1.6271067913621664, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.000565094465855509, 'hat_mse': 0.0005429144366644323}
+VALUE_TARGET 0076 {'sha256': '98b2fb1b27b8ce0664da6dcc82e0955e56ac4c8563c09fba898c344c99c694c8', 'wall_seconds': 1.6502926666289568, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.002923453925177455, 'hat_mse': 0.00286218523979187}
+VALUE_TARGET 0088 {'sha256': '9bb6995e237edc47bea04ee588f0e1bd40751e50b9d33258a416a9659458a49c', 'wall_seconds': 1.4880811721086502, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0007176069775596261, 'hat_mse': 0.000679974677041173}
+VALUE_TARGET 0090 {'sha256': '39043a1fd5edc5362199ffa18ce5e5c38c87043fc9d133f3d2b26fc7ae62910a', 'wall_seconds': 1.3782642967998981, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.00020620491704903543, 'hat_mse': 0.00018749479204416275}
+VALUE_TARGET 0093 {'sha256': 'ec5ecd78b18a475c44aa1365b798bd3d0964b36ea582de48acdbef14e9fa4153', 'wall_seconds': 1.3695746529847383, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.002536075422540307, 'hat_mse': 0.002499047899618745}
+VALUE_TARGET 0098 {'sha256': '84bf05e484a0b06aa6b1c8ea1fb488e48c7f0824a963ce6d82b240feb20d9ef3', 'wall_seconds': 1.4003270361572504, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.000844617432449013, 'hat_mse': 0.0008426540880464017}
+VALUE_TARGET 0105 {'sha256': 'da54d4eed0e15051d49a9eb89f8330c31968f1804ff915ccdbd8be0064801099', 'wall_seconds': 1.6529781688004732, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.00024365828721784055, 'hat_mse': 0.0002412977337371558}
+VALUE_TARGET 0111 {'sha256': '75b6743b0d4266a1f24be8d4a39343688af59593db59932d16b086e2234f350c', 'wall_seconds': 1.844924408942461, 'peak_allocated_bytes': 972294656, 'zero_mse': 8.511417945555877e-06, 'hat_mse': 8.698708370502573e-06}
+VALUE_TARGET 0116 {'sha256': 'dad4a4f7ace23139b26a77834475258fcffe3ae713975951cb4d59c3255c6fef', 'wall_seconds': 1.7381590586155653, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0006376586970873177, 'hat_mse': 0.0006357646198011935}
+VALUE_TARGET 0124 {'sha256': 'ae6ab19e00de41f074270c627d8bbc68ef522940697cab1fe0921d94defcac54', 'wall_seconds': 1.7606563735753298, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.00023515228531323373, 'hat_mse': 0.00022857997100800276}
+VALUE_TARGET 0125 {'sha256': '29f265cd83d2e0de4ddc12f38d46b91622e6ff91904485789330befdd08a4fe8', 'wall_seconds': 1.7745671141892672, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0010154035408049822, 'hat_mse': 0.0009212100994773209}
+VALUE_TARGET 0138 {'sha256': '8a20d5457ba7bd34a613c3a7e15844be31edafb9d653719caf1fe0f9d5818011', 'wall_seconds': 1.7545066736638546, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.00023311199038289487, 'hat_mse': 0.00015830052143428475}
+VALUE_TARGET 0172 {'sha256': 'a133f47de372271e28cad7252e9b22463a0b078e4c1da94697885cc7e3a09ec2', 'wall_seconds': 1.663491828367114, 'peak_allocated_bytes': 972294656, 'zero_mse': 2.8535847377497703e-05, 'hat_mse': 2.7560014132177457e-05}
+VALUE_TARGET 0176 {'sha256': '85f1a1d7f1b0b9fdb70740b877865a4bc6af6e0ecab11b93dde8ab6007ef9186', 'wall_seconds': 1.6308812405914068, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.005715507082641125, 'hat_mse': 0.00551270879805088}
+VALUE_TARGET 0179 {'sha256': '8cd95b53137f3ee701e6343288d8f2bd493f646d57fd8cc158008ff2e5c25fb4', 'wall_seconds': 1.649796523153782, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.00011228166113141924, 'hat_mse': 0.00010894331353483722}
+VALUE_TARGET 0190 {'sha256': '752e7000c71993c98f721b2fcc638065e681c36ac064421fdb43396fe29f6ba9', 'wall_seconds': 1.684287928044796, 'peak_allocated_bytes': 972294656, 'zero_mse': 9.873743692878634e-05, 'hat_mse': 7.8667959314771e-05}
+VALUE_TARGET 0205 {'sha256': '128e4029b9f5308dd9cb2bdfb8c2153b2b769da5a389e36665ba5bf5573b07a7', 'wall_seconds': 1.6877866201102734, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0015187623212113976, 'hat_mse': 0.0015195193700492382}
+VALUE_TARGET 0206 {'sha256': '9a30d57172316496e0c2e9697d91a7343a2a237530ff632e935b14384f3b7f7e', 'wall_seconds': 1.6383303347975016, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0030443824362009764, 'hat_mse': 0.0028929375112056732}
+VALUE_TARGET 0210 {'sha256': '52720a223b3cdd847679805127822da41812cfc11c35d7d3e72783107b046698', 'wall_seconds': 1.646544637158513, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0009317348012700677, 'hat_mse': 0.000878358434420079}
+VALUE_TARGET 0214 {'sha256': '0d43399b5b56db93c5533bca93fe61a9f07065d91ad04ecad944e4076dec2ae2', 'wall_seconds': 1.698797944933176, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.007309224456548691, 'hat_mse': 0.006567491218447685}
+VALUE_TARGET 0220 {'sha256': 'fccc8b62e4bdde003935f347eb1b896399373f4ab97c115fadb86445ecf58b73', 'wall_seconds': 1.6763510834425688, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0031503753270953894, 'hat_mse': 0.003026519436389208}
+VALUE_TARGET 0223 {'sha256': '0873451c4b1fc60ee0c03bdefeaff2f98d7277cd90e6960205083b8043f93f00', 'wall_seconds': 1.6727082431316376, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0003915262350346893, 'hat_mse': 0.0003878097631968558}
+VALUE_TARGET 0237 {'sha256': '146c9b36539a604b8bef49acbff8547aba198d1ef16f026762a7afb1adbf2738', 'wall_seconds': 1.5499372445046902, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0007030366105027497, 'hat_mse': 0.0006788043538108468}
+VALUE_TARGET 0242 {'sha256': '8d1129ac1525c34fa5006b0e4e58b8482e47085f8e289266a3ad7d120a1d9fee', 'wall_seconds': 1.4764672182500362, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0007553449831902981, 'hat_mse': 0.000754615175537765}
+VALUE_TARGET 0243 {'sha256': 'cd3567788d665c58fb3ef31507481783df429f49d20df0e693ed9fa36ed6b718', 'wall_seconds': 1.5262692272663116, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.005109325982630253, 'hat_mse': 0.005113793071359396}
+VALUE_TARGET 0244 {'sha256': '774569bd1db94e04454d48b2d515e90f4b59a0548c61790e7ce070458fef3e1b', 'wall_seconds': 1.7762196063995361, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0034720406401902437, 'hat_mse': 0.0033671539276838303}
+VALUE_TARGET 0252 {'sha256': '71d875f645fcbf7b7d6257145716877694bae2873acda4e6414b4b00199e8547', 'wall_seconds': 1.5968738626688719, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.000503700808621943, 'hat_mse': 0.0004385078209452331}
+VALUE_TARGET 0255 {'sha256': 'b4bb995d7f6d259cfd9c5ae1183a63285c43702fe6c1b570b25245c7020d8c16', 'wall_seconds': 1.8209498841315508, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.000488732592202723, 'hat_mse': 0.00045763724483549595}
+VALUE_TARGET 0256 {'sha256': '7a79abd9341f4a8fc6f51c262fc4a3b51154878a8cbaa13460a490ac75708d81', 'wall_seconds': 1.738537861034274, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0018136748112738132, 'hat_mse': 0.0016986178234219551}
+VALUE_TARGET 0260 {'sha256': '9078b23a1009cace730ba17685b4c139144a63b60435c9a4f9543a050084e64a', 'wall_seconds': 1.7556284554302692, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.008104130625724792, 'hat_mse': 0.007955916225910187}
+VALUE_TARGET 0266 {'sha256': '840e9c0afc4c1c6336cadbee85f336f57e1cb7788a82cf388f6735de3f3d4f22', 'wall_seconds': 1.7358076013624668, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.001800129539333284, 'hat_mse': 0.0017682440811768174}
+VALUE_TARGET 0270 {'sha256': 'f0bbbfab9dfcd1ccd385492aef886c190f159e2dbbaa2caf344fdc4341381b1a', 'wall_seconds': 1.7065482549369335, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0033581615425646305, 'hat_mse': 0.0033066619653254747}
+VALUE_TARGET 0281 {'sha256': '3d8464942f1085367e698b0ba5e923c866fdd04c358bc97e7b347832aab059ac', 'wall_seconds': 1.574350344017148, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.007745594717562199, 'hat_mse': 0.007825189270079136}
+VALUE_TARGET 0283 {'sha256': '1eb8ba8bf79286f55ecbd378b05078e23c2c73ad012c9a162feb74f61957f393', 'wall_seconds': 1.3848175033926964, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.004805419594049454, 'hat_mse': 0.004861437249928713}
+VALUE_TARGET 0287 {'sha256': '9dc0fd003ad752fee9fb436396b4126a3ba0245ab40f19e57e24b686081081f1', 'wall_seconds': 1.3660446144640446, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.00022116399486549199, 'hat_mse': 0.00020725064678117633}
+VALUE_TARGET 0289 {'sha256': '37f7e5383e6e2dc5295df3230b626c149e75f156b46f908db8d6ee31d536ab9d', 'wall_seconds': 1.4505094066262245, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0013297188561409712, 'hat_mse': 0.0013627712614834309}
+VALUE_TARGET 0305 {'sha256': '6115b0d323241538fd7d802c97c264723a980c62b6e6397cc935b51167f2cbef', 'wall_seconds': 1.4298736434429884, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.001244575483724475, 'hat_mse': 0.0012351898476481438}
+VALUE_TARGET 0312 {'sha256': '3b654fb4c9640efcb4506a32c8dbfa4e5a37a07710ad8a80031eb6a834c11e63', 'wall_seconds': 1.473628157749772, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0008480093092657626, 'hat_mse': 0.0007300639990717173}
+VALUE_TARGET 0316 {'sha256': '83576a3fe6af421a9dffa2d7e303e140b0897235cdda46882bac3e7301d9f681', 'wall_seconds': 1.4624705202877522, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0007024954538792372, 'hat_mse': 0.0006923950277268887}
+VALUE_TARGET 0317 {'sha256': 'e5bb8959cdde1fdaa31988dca77df23451837573e6c826cb2ae102b938852f63', 'wall_seconds': 1.4068952854722738, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.002320030704140663, 'hat_mse': 0.0022900167386978865}
+VALUE_TARGET 0327 {'sha256': '86f9bd5f7a1ede612807fe5ac14534c46158e4f491cd4d18e10fe19c83c0bfc7', 'wall_seconds': 1.3838745895773172, 'peak_allocated_bytes': 972294656, 'zero_mse': 2.07346261049679e-06, 'hat_mse': 2.140545120710158e-06}
+VALUE_TARGET 0330 {'sha256': '266c02ee87c9e1e64ec1c71afcf174095d06729ca7fe787efcb159388447fc41', 'wall_seconds': 1.43112375959754, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0012706703273579478, 'hat_mse': 0.0012576563749462366}
+VALUE_TARGET 0333 {'sha256': '2f53b1dd2662a3b9447ba89931cd7d5fca4f91d416c0ea568300a80b58095337', 'wall_seconds': 1.4231370761990547, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0004074574389960617, 'hat_mse': 0.00040199424256570637}
+VALUE_TARGET 0342 {'sha256': '7c692d74560aefe6b9b5b95a6f0edb7b40ff8a34a08c237e09111b7f5de35571', 'wall_seconds': 1.4817370530217886, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.005721702240407467, 'hat_mse': 0.005977395921945572}
+VALUE_TARGET 0355 {'sha256': '3e2123b55904f32f4731ca37450810ee6f8365a8c114d53de2bedcabd96e9622', 'wall_seconds': 1.4900279007852077, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.001360802911221981, 'hat_mse': 0.0013069225242361426}
+VALUE_TARGET 0361 {'sha256': '41843ea6c330ad5c19e9975fb931e320d9374a0534e7f3feb784b9e6346a6e1f', 'wall_seconds': 1.4843147303909063, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.004027524497359991, 'hat_mse': 0.0038618717808276415}
+VALUE_TARGET 0380 {'sha256': '1b67c49ee8f482ebd73cc7eb2ad2eadcdb557b56697cd8fb2fc27295965de89a', 'wall_seconds': 1.4540084674954414, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0014510515611618757, 'hat_mse': 0.0012963423505425453}
+VALUE_TARGET 0382 {'sha256': 'b71e6761546ff74ca9631ebed90dff046c050c8f868c7792b707dbffa297f883', 'wall_seconds': 1.4491299483925104, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0028038437012583017, 'hat_mse': 0.0027857176028192043}
+VALUE_TARGET 0388 {'sha256': '23e92b03d67de75e681b516682ccb625c2351992f89437742cb55bc38c6f60da', 'wall_seconds': 1.4445415921509266, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0025343182496726513, 'hat_mse': 0.002331546973437071}
+VALUE_TARGET 0390 {'sha256': 'caccdaed0d9ca9949fa22e37a0c260dfc14a591f968f7b8ddbee10cda81dbd7d', 'wall_seconds': 1.47862633690238, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0030619597528129816, 'hat_mse': 0.0028680500108748674}
+VALUE_TARGET 0399 {'sha256': '190b03b5958152da3325793ed95acaa3f234aac3a4a752ebaf1ca3401f684413', 'wall_seconds': 1.5095929522067308, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.00227797101251781, 'hat_mse': 0.0022496834862977266}
+VALUE_TARGET 0406 {'sha256': '80f247e6fdd5ae9a5f3bc28ef5964b441123bc09163af541a0606e5c0d2ef981', 'wall_seconds': 1.4592039622366428, 'peak_allocated_bytes': 972294656, 'zero_mse': 2.9875953259761445e-05, 'hat_mse': 2.6354691726737656e-05}
+VALUE_TARGET 0408 {'sha256': 'b0ad7a26fba422011bd73a571dbd1f7d937cac4af688886c4e86bb07156797ab', 'wall_seconds': 1.4133808687329292, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0003616916364990175, 'hat_mse': 0.0003149315598420799}
+VALUE_TARGET 0428 {'sha256': '0cf5728d42b23a81858de63c8d7c0c73d273d555fe481fceea09de13fdcf72b5', 'wall_seconds': 1.472141059115529, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0008513598586432636, 'hat_mse': 0.000841882370878011}
+VALUE_TARGET 0436 {'sha256': '6b2bcb16c77526b4937b8c271f50d0753ea8bed20e7ecd2bcb4ab7746b9e1ef0', 'wall_seconds': 1.4996207877993584, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.00033658326719887555, 'hat_mse': 0.0003362121933605522}
+VALUE_TARGET 0437 {'sha256': '2625dcfe7eb502b4f7df460bd58e08351ba7798a625791040a7babf33921cec0', 'wall_seconds': 1.4263759702444077, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.002113454742357135, 'hat_mse': 0.0020658504217863083}
+VALUE_TARGET 0442 {'sha256': '65eaf6a41aa55dda2a8ed74d5b7acf5b2858f5064bd56e9e13ae46fe3365ea5a', 'wall_seconds': 1.5161649398505688, 'peak_allocated_bytes': 972294656, 'zero_mse': 6.352874333970249e-05, 'hat_mse': 6.325731374090537e-05}
+VALUE_TARGET 0453 {'sha256': 'f0f2c6594d081564913589d63ec344a6b5a268302798f3ffb96fe6f371ff4cdb', 'wall_seconds': 1.5031107012182474, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0008002208196558058, 'hat_mse': 0.0008034424390643835}
+VALUE_TARGET 0460 {'sha256': 'c0d92c5ef2dc21e2a85080bff55e8ff4335bc433d38e542ee1771f2f737687f5', 'wall_seconds': 1.492392934858799, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0009305234998464584, 'hat_mse': 0.0008283825591206551}
+VALUE_TARGET 0461 {'sha256': '03d9c694570e4f187592b75f08c8e7c8bd4ac1a802184e16103c7c52cd354ae0', 'wall_seconds': 1.46585239097476, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0011699406895786524, 'hat_mse': 0.0009361864067614079}
+VALUE_TARGET 0462 {'sha256': '61baeb3ebcbb031931345d2ff7e24bc8b9204ae74c28bde510c7e4c0b6b4b6eb', 'wall_seconds': 1.4866601023823023, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.004374748095870018, 'hat_mse': 0.004363417159765959}
+VALUE_TARGET 0463 {'sha256': '2a0777ff45696d73ec00ed12256e10bac35bd78bb4a3bf14cb8689f549771243', 'wall_seconds': 1.4655456189066172, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0013537772465497255, 'hat_mse': 0.0010906163370236754}
+VALUE_TARGET 0464 {'sha256': '6235b6019479fcb28fae485d38aa41490792a542648742cdc37cacea9beaab4f', 'wall_seconds': 1.4766189251095057, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0026745833456516266, 'hat_mse': 0.0026449181605130434}
+VALUE_TARGET 0472 {'sha256': 'bfc2884b48d571f167d1a8cc9aaafbe4215c2d84cf52603fc71284eed3f6af0d', 'wall_seconds': 1.6104635912925005, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.00025002367328852415, 'hat_mse': 0.00024555757408961654}
+VALUE_TARGET 0489 {'sha256': 'ca4832f843267d2ecd4ccc7512c4e6061a1ec0fa01078f95d7b9b68728b95971', 'wall_seconds': 1.6680631134659052, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.002360086888074875, 'hat_mse': 0.002228023484349251}
+VALUE_TARGET 0495 {'sha256': 'ba6c3e512627f2cd81107cdab0d736b7f7308aadedafa2b47985453542e660f4', 'wall_seconds': 1.6977929063141346, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0037894672714173794, 'hat_mse': 0.0036790529265999794}
+VALUE_TARGET 0498 {'sha256': 'cd3f7ffde6533035eb2e24ec48dfde9e3a7d37ca897d1c03cbd68a994237ce57', 'wall_seconds': 1.7344793695956469, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0023654934484511614, 'hat_mse': 0.0023293388076126575}
+VALUE_TARGET 0501 {'sha256': '1aab5707ff4059a08b03bb195cfbd27c10450382a3287448853b9a7d68f0841a', 'wall_seconds': 1.5299928989261389, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0037882323376834393, 'hat_mse': 0.00376290176063776}
+VALUE_TARGET 0517 {'sha256': '0a51500b9b5f0c21dadd3d1acc4851e5f694d8c11b41463a3e873e2a0e1fb175', 'wall_seconds': 1.5056997332721949, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0004245166201144457, 'hat_mse': 0.00040975038427859545}
+VALUE_TARGET 0527 {'sha256': 'a155a925ee08840e676434a64a6f42c6a47acea30f26f71bfc6c01e78dc8fd7a', 'wall_seconds': 1.5121890250593424, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.001056003151461482, 'hat_mse': 0.0010214231442660093}
+VALUE_TARGET 0530 {'sha256': 'd86894b09c70108bf10c9a3b1daf05a4ed59b0216120e3f976812becc175ea79', 'wall_seconds': 1.5242713559418917, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.00088826211867854, 'hat_mse': 0.0008961702114902437}
+VALUE_TARGET 0531 {'sha256': 'f8a8d2da5f241150ad98efa158210af2a901ee633e38241a4241f8c5e063042f', 'wall_seconds': 1.415726175531745, 'peak_allocated_bytes': 972294656, 'zero_mse': 9.8694275948219e-05, 'hat_mse': 9.41600592341274e-05}
+VALUE_TARGET 0533 {'sha256': 'f5d5e198a57472ef15703be3988a19f70a69f7acd485640e25f86ec28f0598ab', 'wall_seconds': 1.4272404797375202, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.002895730547606945, 'hat_mse': 0.0027582338079810143}
+VALUE_TARGET 0544 {'sha256': '82a65bed28ffec063f830ccb493e6fb48f06500878b5ffad8d70972625e70613', 'wall_seconds': 1.4741498306393623, 'peak_allocated_bytes': 972294656, 'zero_mse': 5.483214772539213e-05, 'hat_mse': 4.808232552022673e-05}
+VALUE_TARGET 0545 {'sha256': '9e58c0f9a52c4817dc9ec9f01e58e726da6f94b4e62787ba296e9a99c00e07ff', 'wall_seconds': 1.4008053224533796, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0035732327960431576, 'hat_mse': 0.003365540411323309}
+VALUE_TARGET 0556 {'sha256': '35125fb43c2cb4652fdc1d495e2316e7eb35be56348433723bfd140da112aeff', 'wall_seconds': 1.4467995706945658, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0015969716478139162, 'hat_mse': 0.001597248250618577}
+VALUE_TARGET 0560 {'sha256': 'f74965a54830557e583e1ed88283081534530d6ea08beaf7f0a9e9d8bbde80c7', 'wall_seconds': 1.4205689150840044, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.00036269958945922554, 'hat_mse': 0.00035716837737709284}
+VALUE_TARGET 0561 {'sha256': 'a5ce40779c3f21a910469ae866e0fb6bf584aebf94b1799abc5338de7ea3035b', 'wall_seconds': 1.4666623249650002, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.009036190807819366, 'hat_mse': 0.008787255734205246}
+VALUE_TARGET 0562 {'sha256': '19a5f1970af815ed37a14a0842b32481a7c56b1c22845184981bad18c825f7e8', 'wall_seconds': 1.447418348863721, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0007150790188461542, 'hat_mse': 0.00041758420411497355}
+VALUE_TARGET 0563 {'sha256': '8b53b6e7c54362661df3686a8048117f9603cf755a898b90405f0f44696a0729', 'wall_seconds': 1.475014204159379, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0005566610489040613, 'hat_mse': 0.0005273894057609141}
+VALUE_TARGET 0570 {'sha256': '97c6f2db318ffb5b128069d25e3a2c659d9bfc4a5d4c91c1bc36bbdd381b97f5', 'wall_seconds': 1.4081561006605625, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0010294702369719744, 'hat_mse': 0.000983086763881147}
+VALUE_TARGET 0574 {'sha256': '60891453acd616e9ed753f5dab9494214c214b9ec37195b6b546c3973130d172', 'wall_seconds': 1.479285942390561, 'peak_allocated_bytes': 972294656, 'zero_mse': 5.7656667195260525e-05, 'hat_mse': 5.730763587052934e-05}
+VALUE_TARGET 0576 {'sha256': 'a94cc76fc4b44f015af6a91ad7aa2aaca83b9a037618e6bad4abd1d7cd06075f', 'wall_seconds': 1.73094149120152, 'peak_allocated_bytes': 972294656, 'zero_mse': 2.961761992992251e-06, 'hat_mse': 3.1188176308205584e-06}
+VALUE_TARGET 0580 {'sha256': 'b7bce9db843e25c6e72974f06ea6f4079529ce222b008c9b138ead9e5779106b', 'wall_seconds': 1.6378393024206161, 'peak_allocated_bytes': 972294656, 'zero_mse': 1.3359967852011323e-06, 'hat_mse': 1.6098567812150577e-06}
+VALUE_TARGET 0583 {'sha256': '0211f58f0dcf89b084588c2234eefc1652138577ca9570e590a3dc19ec47c33f', 'wall_seconds': 1.6513312608003616, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0005225088680163026, 'hat_mse': 0.00039361597737297416}
+VALUE_TARGET 0585 {'sha256': 'f8e13617da155b2b3dca11cd647e0bd230504e3801130990b5be463657220cbc', 'wall_seconds': 1.6824389044195414, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0033804343547672033, 'hat_mse': 0.0032374728471040726}
+VALUE_TARGET 0608 {'sha256': '244108909960df07ada8ae231e5f91a644a6f30040c8e80ddca2bc5a1c11f22b', 'wall_seconds': 1.638492176309228, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0004420219047460705, 'hat_mse': 0.00043395033571869135}
+VALUE_TARGET 0618 {'sha256': 'fdd47e1a3d4b8d0bd6f074d675557a631bc57fa3e4f5ac33b569206e70614c4f', 'wall_seconds': 1.5915951002389193, 'peak_allocated_bytes': 972294656, 'zero_mse': 8.036111830733716e-05, 'hat_mse': 6.801826384617016e-05}
+VALUE_TARGET 0622 {'sha256': 'a3be9faf561d7fb34ece189bc3d1dbf555b159cb3c1e31c8388b6a6d977b61f3', 'wall_seconds': 1.6508182939141989, 'peak_allocated_bytes': 972294656, 'zero_mse': 4.332865137257613e-05, 'hat_mse': 4.3323230784153566e-05}
+VALUE_TARGET 0630 {'sha256': '7f97512bd77b2a83fb3825b0971e71738b3757797665c1c561282d2868b65690', 'wall_seconds': 1.673917630687356, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0009439790155738592, 'hat_mse': 0.0009330593748018146}
+VALUE_TARGET 0637 {'sha256': '47bfedf4592b368a912020ec4aaed15518c12f58517deaebc4dd863afd7afc01', 'wall_seconds': 1.5900553781539202, 'peak_allocated_bytes': 972294656, 'zero_mse': 5.262709964881651e-05, 'hat_mse': 5.155490362085402e-05}
+VALUE_TARGET 0642 {'sha256': 'bf0f8fd043b85e9d6e95a41216fe126e77adbca2922bce4674bc8bd25b166ac6', 'wall_seconds': 1.8610440231859684, 'peak_allocated_bytes': 972294656, 'zero_mse': 2.1913678210694343e-05, 'hat_mse': 2.1284069589455612e-05}
+VALUE_TARGET 0645 {'sha256': 'bf7d12c8695d21125eb9174b7aa510971c56a3bb37451659e7be44445e961e89', 'wall_seconds': 1.8431864473968744, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0007080082432366908, 'hat_mse': 0.0005952065112069249}
+VALUE_TARGET 0646 {'sha256': 'd569ae7d0f421eed533b824e6ff9919be59f7ef45f2968fb679fab4b1fa7813f', 'wall_seconds': 1.8640218656510115, 'peak_allocated_bytes': 972294656, 'zero_mse': 6.082817344577052e-05, 'hat_mse': 6.037187631591223e-05}
+VALUE_TARGET 0655 {'sha256': 'c5090967b1eeb9f688ca5b3ff60e2bf57184f010166592436d6d44157d33cd42', 'wall_seconds': 1.823331056162715, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.00025155191542580724, 'hat_mse': 0.00024541953462176025}
+VALUE_TARGET 0656 {'sha256': 'dff17e6076e9a344277aab8f3caf1ea2a60d273a510d2c0d88a7113783641b92', 'wall_seconds': 1.4565861113369465, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0013810296077281237, 'hat_mse': 0.0013007244560867548}
+VALUE_TARGET 0659 {'sha256': 'c8f29701d12af37304c6690015f26f311286ec8858fcf47ca041d47541a6b866', 'wall_seconds': 1.43230608291924, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.010063152760267258, 'hat_mse': 0.00992895383387804}
+VALUE_TARGET 0661 {'sha256': 'a0448915d031472f6342fd604a85d15bb493f084bef4f6ff98605b84b37faed3', 'wall_seconds': 1.3906617257744074, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0018941208254545927, 'hat_mse': 0.0018498287536203861}
+VALUE_TARGET 0662 {'sha256': '7da7ed0f490ec37d1b3ac1b1fccba72218e92c6a0228c2f8efec637bcac38054', 'wall_seconds': 1.7697233129292727, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0007819054299034178, 'hat_mse': 0.0007792912656441331}
+VALUE_TARGET 0677 {'sha256': 'f46ca7f89974c703b13b0544d62bf15d1452fbb7e5fc465a9b3e28aaf50aa2a7', 'wall_seconds': 1.8074796609580517, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.00014059543900657445, 'hat_mse': 0.00014282063057180494}
+VALUE_TARGET 0704 {'sha256': 'f18360ee773a0ef500c589fde93a48795f6ad048408f589058de43901a1c34e2', 'wall_seconds': 1.7868925482034683, 'peak_allocated_bytes': 972294656, 'zero_mse': 1.942799281096086e-05, 'hat_mse': 1.8437109247315675e-05}
+VALUE_TARGET 0713 {'sha256': '7f4a96e08fa2e60e6676ab2b307b85add04ae3a23fd706d092409b9d59cc2a0e', 'wall_seconds': 1.790782192721963, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0011178357526659966, 'hat_mse': 0.0011207307688891888}
+VALUE_TARGET 0719 {'sha256': '668be11860e31f5b9c766215bd3fb4ce68319487f534c2da6997088cb1639f15', 'wall_seconds': 1.7828309945762157, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0006806988385505974, 'hat_mse': 0.00043605093378573656}
+VALUE_TARGET 0726 {'sha256': 'cf7b7eb6e2090e3c7a54ddb9c82d560ec65faf80e9be93be4d27a8dd799ad927', 'wall_seconds': 1.5723493583500385, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.000745735946111381, 'hat_mse': 0.0007465748931281269}
+VALUE_TARGET 0733 {'sha256': 'f31d5186387dac45d535cb22905f47a736719e1f281d37a97e2d3562691c49f1', 'wall_seconds': 1.5212871860712767, 'peak_allocated_bytes': 972294656, 'zero_mse': 5.9252317441860214e-05, 'hat_mse': 5.753845107392408e-05}
+VALUE_TARGET 0736 {'sha256': '55e63d053f9bdff96d8836d8cc27c628788dd88c3fbfa80fba872ab2fb939654', 'wall_seconds': 1.5286996848881245, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0002423030964564532, 'hat_mse': 0.00024105748161673546}
+VALUE_TARGET 0749 {'sha256': '017887ae385bb89d9cca975f9de87d79185067855023f04b935c786847e52068', 'wall_seconds': 1.4979642815887928, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0003406636242289096, 'hat_mse': 0.0003321765107102692}
+VALUE_TARGET 0757 {'sha256': '72ae32f06051a71071f90239c740e87f4669e7f5d7856a8192a5544422a48b50', 'wall_seconds': 1.6259736511856318, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0001371135876979679, 'hat_mse': 0.00013574777403846383}
+VALUE_TARGET 0758 {'sha256': 'bee50fbde82d56b465dd5fc9e979972fc8fa3174ccf554b3b47c633d3f222a2c', 'wall_seconds': 1.7320262156426907, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0013301087310537696, 'hat_mse': 0.0008374395547434688}
+VALUE_TARGET 0769 {'sha256': 'c69561af4c90126fbc440217fd3911af7611da96bcc2d1c9a90911aa26e193e6', 'wall_seconds': 1.7358683701604605, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.003532836679369211, 'hat_mse': 0.003489626105874777}
+VALUE_TARGET 0781 {'sha256': '57ebbd8250691dc3861081e754c6c8591e04a3985ec683ddbb36b818cafdc9fb', 'wall_seconds': 1.6812383346259594, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.001238210708834231, 'hat_mse': 0.001221628743223846}
+VALUE_TARGET 0786 {'sha256': '18955b114fb8a86b3e4073a830084fb5b30c84474bec843b78ede9a3b869707a', 'wall_seconds': 1.6989435479044914, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.0030459631234407425, 'hat_mse': 0.003022019052878022}
+VALUE_TARGET 0787 {'sha256': '11c5a734be6b4ef8983e17878741e615376c528fc3dafc907a2df2ef1d57cc78', 'wall_seconds': 1.7120312191545963, 'peak_allocated_bytes': 972294656, 'zero_mse': 0.002589988522231579, 'hat_mse': 0.0023906321730464697}
+VALUE_TARGET 0788 {'sha256': 'd5bb4d0c80108bf5c15fb37ef58c75f7aa15c64b696a067865fdc35fd1cb610e', 'wall_seconds': 1.7057976480573416, 'peak_allocated_bytes': 972294656, 'zero_mse': 4.4202766730450094e-05, 'hat_mse': 4.402558988658711e-05}
+VALUE_TARGET 0790 {'sha256': '4d04b2628c22e24b2269a4471cba4a7e797caf706ce8f286990cd86d863d84a1', 'wall_seconds': 1.6918492168188095, 'peak_allocated_bytes': 972294656, 'zero_mse': 2.4472550649079494e-05, 'hat_mse': 2.4286971893161535e-05}
+VALUE_TARGET 0791 {'sha256': '3595de315fbbfcd980cb6654a4a9e67e3e68c078ae72f40b55765ae29654ea1e', 'wall_seconds': 1.7314955685287714, 'peak_allocated_bytes': 972294656, 'zero_mse': 3.4504109862609766e-06, 'hat_mse': 3.629839739005547e-06}
+VALUE_TARGET 0799 {'sha256': '86a797c9aaf8b7022a43672894b13f0990a352523b29f224640aff2a22e28d65', 'wall_seconds': 1.7581575997173786, 'peak_allocated_bytes': 972294656, 'zero_mse': 2.945803316833917e-05, 'hat_mse': 2.8020042009302415e-05}
+..VALUE_TRAIN hr 16 1.00001060962677 22.883876303210855
+VALUE_TRAIN hr 32 0.9985122084617615 35.323290230706334
+VALUE_TRAIN hr 48 0.9999092817306519 47.50698825158179
+VALUE_TRAIN hr 64 1.0001338720321655 59.31837926618755
+VALUE_TRAIN hr 80 1.0000622272491455 71.57572112977505
+VALUE_TRAIN hr 96 0.22438159584999084 83.2508258074522
+VALUE_TRAIN hr 112 1.0000606775283813 95.03210661374032
+VALUE_TRAIN hr 128 1.0002909898757935 107.02987148985267
+VALUE_TRAIN hr 144 0.9988879561424255 118.35844163782895
+VALUE_TRAIN hr 160 0.9992505311965942 130.46550925076008
+VALUE_TRAIN hr 176 0.9997167587280273 141.96255537495017
+VALUE_TRAIN hr 192 0.5534493327140808 153.08048778399825
+VALUE_TRAIN hr 208 0.9997184872627258 164.33514375798404
+VALUE_TRAIN hr 224 0.9997337460517883 175.79071119613945
+VALUE_TRAIN hr 240 0.9996030926704407 187.99009620398283
+VALUE_TRAIN hr 256 1.0000157356262207 200.9018380343914
+VALUE_TRAIN hat 16 0.5165933966636658 13.927623432129622
+VALUE_TRAIN hat 32 0.7390645146369934 25.388903204351664
+VALUE_TRAIN hat 48 0.5920320153236389 37.26766772940755
+VALUE_TRAIN hat 64 0.5313659310340881 48.750582434237
+VALUE_TRAIN hat 80 0.5208844542503357 60.28460008837283
+VALUE_TRAIN hat 96 0.11863137036561966 71.4181223474443
+VALUE_TRAIN hat 112 0.503972053527832 82.71636104211211
+VALUE_TRAIN hat 128 0.5400914549827576 93.75931123271585
+VALUE_TRAIN hat 144 0.5692608952522278 108.21289572305977
+VALUE_TRAIN hat 160 0.5500105023384094 119.65322278998792
+VALUE_TRAIN hat 176 0.5163626074790955 131.10740674845874
+VALUE_TRAIN hat 192 0.2840345799922943 142.65871209651232
+VALUE_TRAIN hat 208 0.5460125207901001 154.8764468692243
+VALUE_TRAIN hat 224 0.5216749906539917 168.18440524488688
+VALUE_TRAIN hat 240 0.5179693698883057 179.72333591617644
+VALUE_TRAIN hat 256 0.5194475650787354 191.44001561962068
+VALUE_SCORE 0801 {'zero': [31.435437002191104, 0.8774785193077285], 'hr': [31.436268334047575, 0.8774722049823319], 'hat': [31.43641498055357, 0.8774511001652991]}
+VALUE_SCORE 0807 {'zero': [22.097828691324764, 0.5709909872688237], 'hr': [22.097901615532223, 0.5709105670411171], 'hat': [22.097920734760308, 0.5708561901986917]}
+VALUE_SCORE 0808 {'zero': [28.57429343318313, 0.8318116517718473], 'hr': [28.574391196385367, 0.8317984296276866], 'hat': [28.574118663843638, 0.8317775574143733]}
+VALUE_SCORE 0824 {'zero': [30.685519836169775, 0.9132187687693094], 'hr': [30.68650671974368, 0.91322007844231], 'hat': [30.686404135601563, 0.9132156026573235]}
+VALUE_SCORE 0826 {'zero': [26.156362711193193, 0.8087713744355004], 'hr': [26.156360048440625, 0.8087183722812692], 'hat': [26.156261091970315, 0.8086817512682748]}
+VALUE_SCORE 0827 {'zero': [35.92342275898797, 0.9128385531783894], 'hr': [35.924628597147404, 0.912831028895841], 'hat': [35.92200213083644, 0.9127905086508894]}
+VALUE_SCORE 0842 {'zero': [31.69601400325331, 0.8803312710856558], 'hr': [31.69662419370748, 0.880325921007819], 'hat': [31.69670872579367, 0.8803084045281371]}
+VALUE_SCORE 0853 {'zero': [37.04280154708442, 0.9574715418547937], 'hr': [37.044613518424214, 0.9574787188570087], 'hat': [37.045917933189315, 0.9574824485707817]}
+VALUE_SCORE 0860 {'zero': [22.2511649865668, 0.6622874615126253], 'hr': [22.251244170059774, 0.6622480925113484], 'hat': [22.25113189504157, 0.6622138837291398]}
+[WARNING] CORE(4466,ffff88c1b020,python):2026-12-06-13:25:21.691.661 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(4466:281472976138272,MainProcess):2026-12-06-13:25:28.711.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(4466:281472976138272,MainProcess):2026-12-06-13:25:28.711.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(4466:281472976138272,MainProcess):2026-12-06-13:25:29.712.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(4466:281472976138272,MainProcess):2026-12-06-13:25:30.712.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(4466:281472976138272,MainProcess):2026-12-06-13:25:35.922.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(4466:281472976138272,MainProcess):2026-12-06-13:25:35.923.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(4466:281472976138272,MainProcess):2026-12-06-13:25:36.923.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(4466:281472976138272,MainProcess):2026-12-06-13:25:37.923.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(4466:281472976138272,MainProcess):2026-12-06-13:25:38.924.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(4466:281472976138272,MainProcess):2026-12-06-13:25:38.925.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(4466:281472976138272,MainProcess):2026-12-06-13:25:38.925.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(4466:281472976138272,MainProcess):2026-12-06-13:25:39.925.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(4466:281472976138272,MainProcess):2026-12-06-13:25:40.925.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(4466:281472976138272,MainProcess):2026-12-06-13:25:41.926.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'ascend_config' will be deprecated and removed in a future version. Please use the api mindspore.device_context.ascend.op_precision.precision_mode(),
+                                                       mindspore.device_context.ascend.op_precision.op_precision_mode(),
+                                                       mindspore.device_context.ascend.op_precision.matmul_allow_hf32(),
+                                                       mindspore.device_context.ascend.op_precision.conv_allow_hf32(),
+                                                       mindspore.device_context.ascend.op_tuning.op_compile() instead.
+VALUE_SCORE 0877 {'zero': [42.66808916602811, 0.979040809550965], 'hr': [42.672326582305445, 0.9790511210552799], 'hat': [42.67559576502816, 0.9790605996858781]}
+VALUE_SCORE 0895 {'zero': [21.953026607721796, 0.60912204746148], 'hr': [21.95321661301099, 0.6090673711596343], 'hat': [21.953320500405336, 0.609048184410818]}
+VALUE_SCORE 0896 {'zero': [41.76393769725247, 0.9626792829229881], 'hr': [41.76374499542035, 0.9626764562921614], 'hat': [41.76339491671374, 0.9626770634227205]}
+VALUE_TRANSFER_COMPLETE 3e1d55c77e2ccfe7f55bb13e9f94916c72b924ff88da2cca1eab58570a96561a {'means': {'zero': [31.020658203413063, 0.8305035224266755], 'hr': [31.021485548685423, 0.8304831968461507], 'hat': [31.021599289478136, 0.8304636078918608]}, 'hat_minus_zero': [0.0009410860650656735, -3.9914534814953585e-05], 'hat_minus_zero_ci95': [[-8.555024604245028e-05, 0.0023601530099292144], [-6.588311543471286e-05, -1.6317053565607922e-05]], 'psnr_wins': 7, 'psnr_gain_without_largest_db': 0.00034422125279414735, 'hat_minus_hr_psnr_db': 0.00011374079270876081, 'screen_passes': False}
