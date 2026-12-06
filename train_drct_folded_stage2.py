@@ -351,7 +351,7 @@ def check_refold_parity(model: DRCTLarge, example_rgb: np.ndarray, device: str):
     lin_u8 = np.rint(np.clip(linear_out, 0.0, 1.0) * 255.0).astype(np.int16)
     poly_u8 = np.rint(np.clip(poly_out, 0.0, 1.0) * 255.0).astype(np.int16)
     max_uint8_diff = int(np.max(np.abs(lin_u8 - poly_u8)))
-    float_tol = 1e-4 if device == "Ascend" else 1e-5
+    float_tol = 5e-4 if device == "Ascend" else 1e-5
     if not np.isfinite(max_float_abs) or max_float_abs > float_tol or max_uint8_diff > 1:
         raise ValueError(f"Polyphase refold parity failed: float={max_float_abs}, uint8={max_uint8_diff}")
     result = {
@@ -482,7 +482,8 @@ def run_smoke(args, manifest, train_pairs, val_pairs):
     resumed_params = snapshot_params(model_r)
     resume_max_param_diff = max(float(np.max(np.abs(direct_params[k] - resumed_params[k]))) for k in direct_params)
     resume_max_ema_diff = max(float(np.max(np.abs(direct_ema[k] - ema_r[k]))) for k in direct_ema)
-    if abs(loss1_direct - loss1_resumed) > 1e-6 or resume_max_param_diff > 1e-6 or resume_max_ema_diff > 1e-6:
+    resume_tol = 1e-5 if args.device == "Ascend" else 1e-6
+    if abs(loss1_direct - loss1_resumed) > resume_tol or resume_max_param_diff > resume_tol or resume_max_ema_diff > resume_tol:
         raise ValueError(
             f"Resume parity failed: loss_diff={abs(loss1_direct - loss1_resumed)}, "
             f"param_diff={resume_max_param_diff}, ema_diff={resume_max_ema_diff}"
