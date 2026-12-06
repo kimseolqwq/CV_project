@@ -14,13 +14,13 @@ probe="$run_dir/probe_hat_l_whole_ascend.py"
 data_args=()
 while IFS= read -r -d '' hr_dir; do
   data_args+=(--data "$(dirname "$hr_dir")")
-done < <(find "$HOME/work" -type d -name DIV2K_valid_HR -print0)
+done < <(find "$HOME/work" -path "$HOME/work/lost+found" -prune -o -type d -name DIV2K_valid_HR -print0)
 
 if [[ $mode == inputs ]]; then
   exec python "$probe" prior "$kit" "$run_dir/result.json" "${data_args[@]}" --check-inputs
 fi
 
-python - "$run_dir" <<'PY'
+python - "$run_dir" <<'PY' 2>&1 | tee -a "$run_dir/preflight.log"
 import hashlib
 import json
 from pathlib import Path
@@ -57,6 +57,9 @@ if not (ema.is_file() and digest(ema) == protocol["converted_ema_sha256"]
     if hashlib.sha256(combined).hexdigest() != upload["tar_sha256"]:
         sys.exit("Combined upload digest differs")
     subprocess.run(["tar", "-xf", "-", "-C", str(kit)], input=combined, check=True)
+    print("Verified and extracted the seven uploaded weight parts")
+else:
+    print("Reused the verified HAT-L checkpoint and calibration data")
 PY
 
 set +u
@@ -75,6 +78,6 @@ if [[ ! -f $run_dir/result.json || ! -f $run_dir/run.log ]] ||
    ! grep -Fq "HAT_L_WHOLE_COMPLETE $(sha256sum "$run_dir/result.json" | cut -d' ' -f1) " "$run_dir/run.log"; then
   python -u "$probe" prior "$kit" "$run_dir/result.json" "${data_args[@]}" 2>&1 | tee -a "$run_dir/run.log"
 fi
-tar -czf "$run_dir-results.tgz" -C "$run_dir" result.json run.log npu.txt kit/protocol.json \
+tar -czf "$run_dir-results.tgz" -C "$run_dir" result.json run.log preflight.log npu.txt kit/protocol.json \
   hat_l_mindspore.py probe_hat_l_whole_ascend.py prepare_hat_l_whole_probe.py run_hat_l_whole_ascend.sh
 sha256sum "$run_dir-results.tgz"
