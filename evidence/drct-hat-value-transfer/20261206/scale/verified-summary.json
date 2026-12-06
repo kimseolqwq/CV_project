@@ -1,0 +1,83 @@
+{
+  "device": "Ascend 910B4",
+  "validation_count": 12,
+  "controls_reproduced": true,
+  "training_steps": 0,
+  "archive_sha256": "6e71600d4e595c9c77ff1c18f8acdd47c84d94a12e0e6a31dec42bc1a36e633b",
+  "archive_bytes": 6111,
+  "verified_result_sha256": "d7a1b5655f50f14af64ed21b3a3e1e55e2b90ccdacc096304806d914a948e3ce",
+  "report": {
+    "zero": {
+      "psnr_vs_zero_db": 0.0,
+      "psnr_vs_hr_db": -0.0008273452723569127,
+      "ssim_vs_zero": 0.0,
+      "psnr_wins": 0,
+      "psnr_without_best_db": 0.0,
+      "diagnostic_gate": false
+    },
+    "hr": {
+      "psnr_vs_zero_db": 0.0008273452723569127,
+      "psnr_vs_hr_db": 0.0,
+      "ssim_vs_zero": -2.032558052491214e-05,
+      "psnr_wins": 10,
+      "psnr_without_best_db": 0.0005173388173589769,
+      "diagnostic_gate": false
+    },
+    "hat": {
+      "psnr_vs_zero_db": 0.0009410860650656735,
+      "psnr_vs_hr_db": 0.00011374079270876081,
+      "ssim_vs_zero": -3.9914534814953585e-05,
+      "psnr_wins": 7,
+      "psnr_without_best_db": 0.00034422125279414735,
+      "diagnostic_gate": false
+    },
+    "hr_hat2": {
+      "psnr_vs_zero_db": 0.0009802741758108506,
+      "psnr_vs_hr_db": 0.00015292890345393792,
+      "ssim_vs_zero": -6.016158292843077e-05,
+      "psnr_wins": 7,
+      "psnr_without_best_db": 0.00012525762655680626,
+      "diagnostic_gate": false
+    },
+    "hr_hat4": {
+      "psnr_vs_zero_db": 0.000796736683788879,
+      "psnr_vs_hr_db": -3.060858856803369e-05,
+      "ssim_vs_zero": -0.00010353406982538393,
+      "psnr_wins": 5,
+      "psnr_without_best_db": -0.0005065546703661994,
+      "diagnostic_gate": false
+    },
+    "hr_hat8": {
+      "psnr_vs_zero_db": -0.0006271673494463078,
+      "psnr_vs_hr_db": -0.0014545126218032205,
+      "ssim_vs_zero": -0.00020339184077143116,
+      "psnr_wins": 5,
+      "psnr_without_best_db": -0.0025815462750235245,
+      "diagnostic_gate": false
+    },
+    "hr_hat16": {
+      "psnr_vs_zero_db": -0.007224660467906337,
+      "psnr_vs_hr_db": -0.00805200574026325,
+      "ssim_vs_zero": -0.00045215933735402264,
+      "psnr_wins": 3,
+      "psnr_without_best_db": -0.009669204437297584,
+      "diagnostic_gate": false
+    },
+    "hr8": {
+      "psnr_vs_zero_db": 0.002536164581785331,
+      "psnr_vs_hr_db": 0.0017088193094284183,
+      "ssim_vs_zero": -0.0002346377351704528,
+      "psnr_wins": 7,
+      "psnr_without_best_db": 0.00044053692258830523,
+      "diagnostic_gate": false
+    },
+    "hat8": {
+      "psnr_vs_zero_db": -0.0008139059072040192,
+      "psnr_vs_hr_db": -0.001641251179560932,
+      "ssim_vs_zero": -0.00045616248892181116,
+      "psnr_wins": 4,
+      "psnr_without_best_db": -0.004066579721357044,
+      "diagnostic_gate": false
+    }
+  }
+}

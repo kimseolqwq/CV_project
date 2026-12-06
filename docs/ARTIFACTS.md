@@ -27,5 +27,6 @@
 | `hat-l-whole-ascend/hat-l-whole-dec06-diagnostics.tgz` | 5755 | `eba9325bbfd61f38259b40c26dd15fe53a45255d49b7fd4c16fb0c00b7cb239a` |
 | `drct-hat-value-transfer/div2k-value-transfer-crops.npz` | 23113435 | `14b2177c0ac9fc345ac0f178f5e72cbf238229787daba8e4adb7e76728b2ba69` |
 | `drct-hat-value-transfer/value-transfer-dec06-results.tgz` | 27494124 | `8db0bd7ced46fed1e4d486b0b1cdb6141a01816657a5a93c6c9db6a44eb82d3d` |
+| `drct-hat-value-transfer/value-scale-dec06-results.tgz` | 6111 | `6e71600d4e595c9c77ff1c18f8acdd47c84d94a12e0e6a31dec42bc1a36e633b` |
 | `drct-last-three-finetune/ascend-dec03/cv-ascend-dec03-final.tgz` | 43511115 | `3ee293124511049f9889d357a40eba40297c31107c5fa46edc660d4de242780e` |
 | `hat-branch-device-kit/hat-branch-training.tar.gz` | 29899606 | `3f067552c73c2a3adcfb449b632cb88d0feaf41c075ba3b26387c3557850c103` |
