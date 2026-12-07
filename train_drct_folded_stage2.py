@@ -536,6 +536,10 @@ def run_train(args, manifest, provenance, train_pairs, val_pairs):
             return saved
 
     model = create_model(args.prior, args.groups)
+    if getattr(args, "init_npz", None) is not None:
+        with np.load(args.init_npz, allow_pickle=False) as z:
+            apply_params(model, {p.name: z[p.name].copy() for p in model.trainable_params()})
+        print("STAGE2_INIT_FROM", str(args.init_npz), digest(args.init_npz), flush=True)
     init_state = snapshot_params(model)
     params = model.trainable_params()
     for p in params:
@@ -851,6 +855,7 @@ def main():
     parser.add_argument("--seed", type=int, default=120620)
     parser.add_argument("--candidate", choices=("best", "final"), default="best")
     parser.add_argument("--alpha", type=float, default=None)
+    parser.add_argument("--init-npz", type=Path, default=None, help="Optional .npz state to warm-start training from")
     args = parser.parse_args()
 
     if args.patch % WINDOW != 0:
@@ -920,6 +925,8 @@ def main():
         },
         "seed": args.seed,
     }
+    if args.init_npz is not None:
+        provenance["init_npz_sha256"] = digest(args.init_npz)
 
     args.output.mkdir(parents=True, exist_ok=True)
     if args.mode == "smoke":
