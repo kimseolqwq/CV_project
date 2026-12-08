@@ -10,12 +10,17 @@ exec 9>"$run/.runner.lock"
 flock -n 9 || { echo "The cross-scale diagnostic is already running" >&2; exit 1; }
 
 args=("$workspace/prior" "$repo/results/drct-cross-scale-protocol.json" "$run/result.json")
+if [[ -d "$workspace/data/DIV2K_valid_HR" ]]; then
+  args+=(--data "$workspace/data")
+fi
 while IFS= read -r -d '' hr_dir; do
   args+=(--data "$(dirname "$hr_dir")")
 done < <(find "$HOME/work" -path "$HOME/work/lost+found" -prune -o -type d -name DIV2K_valid_HR -print0)
 
-# The minimal upload reuses the model source from the verified value-transfer experiment.
-export PYTHONPATH="$workspace/value-transfer-dec06/code${PYTHONPATH:+:$PYTHONPATH}"
+# A self-contained checkout supplies its own model files. The overlay can reuse the verified copy.
+if [[ ! -f "$repo/drct_l.py" ]]; then
+  export PYTHONPATH="$workspace/value-transfer-dec06/code${PYTHONPATH:+:$PYTHONPATH}"
+fi
 python -u "$repo/probe_drct_cross_scale.py" "${args[@]}" --check-inputs | tee "$run/inputs.json"
 source /usr/local/Ascend/cann/set_env.sh
 npu-smi info >"$run/npu.txt"

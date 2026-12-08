@@ -12,6 +12,10 @@
 bash run_drct_cross_scale_ascend.sh "$HOME/work/drct-dec03" "$HOME/work/drct-dec03/cross-scale-dec06"
 ```
 
+### 12 月 8 日复现准备
+
+从本地锁定的公开权重和 DIV2K 文件组装独立实验包。解包后核对了 12 对 LR／HR 输入及两份权重文件的散列。包内包含模型源码、输入清单、启动脚本，目录按 `code/`、`data/`、`prior/` 排列。将包解到持久盘的实验目录，在昇腾环境运行 `bash code/run_drct_cross_scale_ascend.sh "$PWD" "$PWD/run"`。脚本校验输入、确认 910B4、逐图续写，并导出结果归档。本机只完成输入预检。贵阳 `cv-drct-dec07` 的按需单卡启动仍返回 `ModelArts.6716`，暂无新评分。
+
 最新状态及复现实验入口见 [协作交接](docs/HANDOFF.md)。各节保留当时的实验顺序、门槛及结果。带有「待测」「已停止」等字样的进度描述应结合记录日期阅读。
 
 ## 12 月 3 日晚　共享前缀后，按各自的子像素相位重建
