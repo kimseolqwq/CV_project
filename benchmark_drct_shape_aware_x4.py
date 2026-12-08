@@ -72,6 +72,8 @@ def main():
     parser.add_argument("--device", choices=("Ascend", "CPU"), default="Ascend")
     args = parser.parse_args()
 
+    if (args.ckpt is None) != (args.kernel is None):
+        parser.error("A custom checkpoint requires its matching --kernel, and vice versa")
     orig_ckpt = args.prior / "drct-l-ema.ckpt"
     cand_ckpt = args.ckpt if args.ckpt is not None else (args.prior / "teacher-folded.ckpt")
     cand_kernel = args.kernel if args.kernel is not None else (args.prior / "kit/upsample-interior.npz")
@@ -97,6 +99,13 @@ def main():
         "pairs_sha256": {stem: [digest(p) for p in files] for stem, files in pairs.items()},
         "timing_scope": "in-memory RGB to quantized host RGB, cached mask, batch 1, shape-aware dispatch",
     }
+    if args.dataset == "Set14":
+        manifest_path = Path(__file__).with_name("results") / "set14_x4_manifest.json"
+        manifest = json.loads(manifest_path.read_text())
+        expected = {Path(row["path"]).name: row["sha256"] for row in manifest["files"]}
+        for stem, files in pairs.items():
+            if fingerprint["pairs_sha256"][stem] != [expected[path.name] for path in files]:
+                raise ValueError(f"Set14 inputs differ from the locked manifest for {stem}")
     if args.output.exists():
         record = json.loads(args.output.read_text())
         if fingerprint != record["provenance"]:

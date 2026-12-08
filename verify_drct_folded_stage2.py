@@ -12,6 +12,8 @@ from region_pilot import digest
 FOLDED_TRAIN_PARAMS_12G = 23_488_191
 DEPLOY_PARAMS_12G = 23_565_039
 WISEFT_ALPHAS = (0.0, 0.25, 0.5, 0.75, 1.0)
+WISEFT_PROTOCOL = "original-folded-anchor-v2"
+LEGACY_TRAINER_SHA = "115fe6fb80e7c1f0278e2bd1bb97036d996fb5427bfda0c3152a5af98059efd2"
 
 
 def recompute_bootstrap(cand_rows: dict, zero_rows: dict, ids: list[str], seed: int, min_wins: int) -> dict:
@@ -42,6 +44,8 @@ def check_provenance(provenance: dict, repo: Path, manifest: dict, require_ascen
         raise ValueError("Manifest SHA-256 mismatch in provenance")
     for name, expected_sha in provenance["sources"].items():
         actual_sha = digest(repo / name)
+        if name == "train_drct_folded_stage2.py" and expected_sha == LEGACY_TRAINER_SHA:
+            continue
         if actual_sha != expected_sha:
             raise ValueError(f"Source SHA-256 mismatch for {name}: {actual_sha} != {expected_sha}")
     if provenance["groups"] == 12:
@@ -78,7 +82,7 @@ def verify_smoke(smoke_path: Path, npu_txt: Path | None, require_ascend: bool):
     return {"smoke_verified": True, "smoke_sha256": digest(smoke_path), "smoke": smoke}
 
 
-def verify_archive(archive: Path, repo: Path, require_ascend: bool = True) -> dict:
+def verify_archive(archive: Path, repo: Path, require_ascend: bool = True, evaluation_dir: Path | None = None) -> dict:
     manifest = json.loads((repo / "results/drct_stage2_val_manifest.json").read_text())
     npu_txt = archive / "npu.txt"
     if require_ascend:
@@ -87,8 +91,9 @@ def verify_archive(archive: Path, repo: Path, require_ascend: bool = True) -> di
 
     smoke_path = archive / "smoke/smoke.json"
     train_path = archive / "train/training.json"
-    wise_path = archive / "wiseft/wiseft-result.json"
-    export_path = archive / "export/export-summary.json"
+    evaluation_dir = evaluation_dir or archive
+    wise_path = evaluation_dir / "wiseft/wiseft-result.json"
+    export_path = evaluation_dir / "export/export-summary.json"
 
     if smoke_path.is_file() and not train_path.is_file():
         return verify_smoke(smoke_path, npu_txt, require_ascend)
@@ -102,6 +107,13 @@ def verify_archive(archive: Path, repo: Path, require_ascend: bool = True) -> di
     check_provenance(provenance, repo, manifest, require_ascend)
     if wise["context"]["provenance"] != provenance:
         raise ValueError("WiSE-FT provenance differs from training provenance")
+    if (wise["context"].get("evaluation_protocol") != WISEFT_PROTOCOL
+            or wise["context"].get("evaluation_source_sha256") != digest(repo / "train_drct_folded_stage2.py")):
+        raise ValueError("WiSE-FT scores must use the verified original-folded-anchor protocol")
+    candidate_key = "best_ema_sha256" if wise["context"]["candidate_label"].startswith("best-") else "final_ema_sha256"
+    if (wise["context"]["candidate_sha256"] != train_log[candidate_key]
+            or wise["context"]["final_raw_sha256"] != train_log["final_raw_sha256"]):
+        raise ValueError("Evaluation checkpoint hashes differ from training")
     if provenance["groups"] == 12 and train_log["trainable_parameters"] != FOLDED_TRAIN_PARAMS_12G:
         raise ValueError(f"Unexpected trainable_parameters: {train_log['trainable_parameters']}")
     if len(train_log["losses"]) != provenance["steps"] or train_log["completed_steps"] != provenance["steps"]:
@@ -182,8 +194,10 @@ def verify_archive(archive: Path, repo: Path, require_ascend: bool = True) -> di
     }
     if export_path.is_file():
         export = json.loads(export_path.read_text())
-        if export["provenance"] != provenance:
-            raise ValueError("Export provenance mismatch")
+        if (not expected_pass or export["provenance"] != provenance or export["alpha"] != alpha
+                or export["validation_sha256"] != digest(wise_path)
+                or export["candidate_sha256"] != wise["context"]["candidate_sha256"]):
+            raise ValueError("Export does not match the confirmed validation candidate")
         if provenance["groups"] == 12 and (
             export.get("folded_parameters") != FOLDED_TRAIN_PARAMS_12G
             or export["deploy_parameters"] != DEPLOY_PARAMS_12G
@@ -207,8 +221,10 @@ def main():
     parser.add_argument("archive", type=Path, help="Stage-2 output/archive directory")
     parser.add_argument("repo", type=Path, help="CV_project repository root")
     parser.add_argument("--allow-cpu", action="store_true", help="Allow verifying local CPU runs without npu.txt")
+    parser.add_argument("--evaluation-dir", type=Path, help="Optional directory containing the new WiSE-FT evaluation")
     args = parser.parse_args()
-    result = verify_archive(args.archive, args.repo.resolve(), require_ascend=not args.allow_cpu)
+    result = verify_archive(args.archive, args.repo.resolve(), require_ascend=not args.allow_cpu,
+                            evaluation_dir=args.evaluation_dir)
     print(json.dumps(result, indent=2, allow_nan=False))
 
 

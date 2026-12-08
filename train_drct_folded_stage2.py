@@ -24,6 +24,9 @@ from train_div2k import load_pair
 FOLDED_TRAIN_PARAMS_12G = 23_488_191
 DEPLOY_PARAMS_12G = 23_565_039
 WISEFT_ALPHAS = (0.0, 0.25, 0.5, 0.75, 1.0)
+WISEFT_PROTOCOL = "original-folded-anchor-v2"
+# The evaluation fix leaves the bc09a4e training loop unchanged.
+LEGACY_TRAINER_SHA = "115fe6fb80e7c1f0278e2bd1bb97036d996fb5427bfda0c3152a5af98059efd2"
 BT601_WEIGHTS = np.array([65.481, 128.553, 24.966], dtype=np.float32) / np.float32(255.0)
 BT601_OFFSET = np.float32(16.0 / 255.0)
 
@@ -668,14 +671,20 @@ def bootstrap_summary(cand_rows: dict, zero_rows: dict, ids: list[str], seed: in
     }
 
 
+def load_completed_training(train_dir, provenance):
+    train_log = json.loads((train_dir / "training.json").read_text())
+    sources = {**provenance["sources"], Path(__file__).name: LEGACY_TRAINER_SHA}
+    compatible = {**provenance, "sources": sources}
+    if train_log["provenance"] not in (provenance, compatible):
+        raise ValueError("training.json provenance mismatch")
+    if train_log["completed_steps"] != provenance["steps"]:
+        raise ValueError("The recorded training run is incomplete")
+    return train_log
+
+
 def run_wiseft(args, manifest, provenance, val_pairs):
     train_dir = args.output / "train"
-    training_json = train_dir / "training.json"
-    if not training_json.is_file():
-        raise FileNotFoundError(f"Missing {training_json}; run --mode train first")
-    train_log = json.loads(training_json.read_text())
-    if train_log.get("provenance") != provenance:
-        raise ValueError("training.json provenance mismatch")
+    train_log = load_completed_training(train_dir, provenance)
 
     cand_choice = args.candidate
     if cand_choice == "best" and (train_dir / "best-ema.npz").is_file() and train_log.get("best_val12_step", 0) > 0:
@@ -686,19 +695,24 @@ def run_wiseft(args, manifest, provenance, val_pairs):
         cand_label = f"final-ema-step{train_log['completed_steps']}"
     raw_path = train_dir / "final-raw.npz"
 
-    wise_dir = args.output / "wiseft"
+    wise_dir = args.evaluation_dir / "wiseft"
     wise_dir.mkdir(parents=True, exist_ok=True)
     out_path = wise_dir / "wiseft-result.json"
     context = {
-        "provenance": provenance,
+        "provenance": train_log["provenance"],
+        "evaluation_protocol": WISEFT_PROTOCOL,
+        "evaluation_source_sha256": digest(Path(__file__)),
         "candidate_label": cand_label,
         "candidate_sha256": digest(cand_path),
         "final_raw_sha256": digest(raw_path),
         "alphas": list(WISEFT_ALPHAS),
     }
+    candidate_key = "best_ema_sha256" if cand_path.name == "best-ema.npz" else "final_ema_sha256"
+    if context["candidate_sha256"] != train_log[candidate_key] or context["final_raw_sha256"] != train_log["final_raw_sha256"]:
+        raise ValueError("A checkpoint does not match the completed training record")
     record = json.loads(out_path.read_text()) if out_path.is_file() else {"context": context, "val12": {}, "confirm8": {}}
     if record["context"] != context:
-        raise ValueError("Existing wiseft-result.json belongs to another run")
+        raise ValueError("Existing WiSE-FT result uses a different protocol; set --evaluation-dir to a fresh path")
 
     model = create_model(args.prior, args.groups)
     w0 = snapshot_params(model)
@@ -707,11 +721,7 @@ def run_wiseft(args, manifest, provenance, val_pairs):
     with np.load(raw_path, allow_pickle=False) as z:
         w_raw = {k: z[k].copy() for k in w0}
 
-    # Evaluate val12 across alphas + raw diagnostic (incrementally cached).
-    if "0.0" not in record["val12"] and train_log.get("val12_zero"):
-        record["val12"]["0.0"] = train_log["val12_zero"]["rows"]
-        save_record(out_path, record)
-
+    # A warm-start training zero is the initial EMA, not the pretrained anchor.
     arms_val12 = [(str(a), {k: (1.0 - a) * w0[k] + a * w_ema[k] for k in w0}) for a in WISEFT_ALPHAS]
     arms_val12.append(("raw", w_raw))
     for key, state in arms_val12:
@@ -772,19 +782,25 @@ def run_wiseft(args, manifest, provenance, val_pairs):
 
 
 def run_export(args, manifest, provenance, val_pairs):
-    wise_path = args.output / "wiseft" / "wiseft-result.json"
+    wise_path = args.evaluation_dir / "wiseft" / "wiseft-result.json"
     train_dir = args.output / "train"
-    training_json = train_dir / "training.json"
-    train_log = json.loads(training_json.read_text())
-    if wise_path.is_file():
-        wise = json.loads(wise_path.read_text())
-        alpha = args.alpha if args.alpha is not None else float(wise["selection"]["selected_alpha"])
-        cand_label = wise["context"]["candidate_label"]
-        cand_path = train_dir / ("best-ema.npz" if cand_label.startswith("best-") else "final-ema.npz")
-    else:
-        alpha = args.alpha if args.alpha is not None else 1.0
-        cand_path = train_dir / ("best-ema.npz" if (train_dir / "best-ema.npz").is_file() else "final-ema.npz")
-        cand_label = cand_path.stem
+    train_log = load_completed_training(train_dir, provenance)
+    wise = json.loads(wise_path.read_text())
+    context = wise["context"]
+    if (context.get("evaluation_protocol") != WISEFT_PROTOCOL
+            or context["provenance"] != train_log["provenance"]
+            or context.get("evaluation_source_sha256") != digest(Path(__file__))):
+        raise ValueError("Run the current WiSE-FT evaluation before exporting")
+    if wise["selection"]["overall_pass"] is not True:
+        raise ValueError("The candidate must pass val12 and confirm8 before export")
+    alpha = float(wise["selection"]["selected_alpha"])
+    if alpha not in WISEFT_ALPHAS[1:] or (args.alpha is not None and args.alpha != alpha):
+        raise ValueError("The export alpha must match the confirmed DIV2K selection")
+    cand_label = context["candidate_label"]
+    cand_path = train_dir / ("best-ema.npz" if cand_label.startswith("best-") else "final-ema.npz")
+    candidate_key = "best_ema_sha256" if cand_path.name == "best-ema.npz" else "final_ema_sha256"
+    if digest(cand_path) != context["candidate_sha256"] or context["candidate_sha256"] != train_log[candidate_key]:
+        raise ValueError("The checkpoint changed after validation")
 
     model = create_model(args.prior, args.groups)
     w0 = snapshot_params(model)
@@ -793,7 +809,7 @@ def run_export(args, manifest, provenance, val_pairs):
     blended = {k: (1.0 - alpha) * w0[k] + alpha * w_ema[k] for k in w0}
     apply_params(model, blended)
 
-    export_dir = args.output / "export"
+    export_dir = args.evaluation_dir / "export"
     export_dir.mkdir(parents=True, exist_ok=True)
     ckpt_path = export_dir / "stage2-folded.ckpt"
     kernel_path = export_dir / "stage2-upsample-interior.npz"
@@ -810,7 +826,8 @@ def run_export(args, manifest, provenance, val_pairs):
     save_arrays(kernel_path, weight=weight, bias=bias)
 
     summary = {
-        "provenance": provenance,
+        "provenance": train_log["provenance"],
+        "validation_sha256": digest(wise_path),
         "alpha": alpha,
         "candidate_label": cand_label,
         "candidate_sha256": digest(cand_path),
@@ -832,6 +849,7 @@ def main():
     parser.add_argument("prior", type=Path, help="Prior directory containing teacher-folded.ckpt and kit/")
     parser.add_argument("manifest", type=Path, help="Path to results/drct_stage2_val_manifest.json")
     parser.add_argument("output", type=Path, help="Persistent experiment output directory")
+    parser.add_argument("--evaluation-dir", type=Path, help="Optional separate directory for WiSE-FT and export")
     parser.add_argument("--train-dir", action="append", type=Path, required=True, help="Root containing DIV2K/Flickr2K training dirs")
     parser.add_argument("--val-dir", action="append", type=Path, default=[], help="Optional extra roots for DIV2K valid images")
     parser.add_argument("--device", choices=("CPU", "Ascend"), default="Ascend")
@@ -929,13 +947,18 @@ def main():
         provenance["init_npz_sha256"] = digest(args.init_npz)
 
     args.output.mkdir(parents=True, exist_ok=True)
+    if args.evaluation_dir is None:
+        args.evaluation_dir = args.output
     if args.mode == "smoke":
         run_smoke(args, manifest, train_pairs, val_pairs)
         return
     if args.mode in ("train", "all"):
         run_train(args, manifest, provenance, train_pairs, val_pairs)
     if args.mode in ("wiseft", "all"):
-        run_wiseft(args, manifest, provenance, val_pairs)
+        evaluation = run_wiseft(args, manifest, provenance, val_pairs)
+        if args.mode == "all" and not evaluation["selection"]["overall_pass"]:
+            print("STAGE2_EXPORT_SKIPPED validation gates did not pass", flush=True)
+            return
     if args.mode in ("export", "all"):
         run_export(args, manifest, provenance, val_pairs)
 
