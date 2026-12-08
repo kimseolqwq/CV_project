@@ -14,7 +14,11 @@ bash run_drct_cross_scale_ascend.sh "$HOME/work/drct-dec03" "$HOME/work/drct-dec
 
 ### 12 月 8 日复现准备
 
-从本地锁定的公开权重和 DIV2K 文件组装独立实验包。解包后核对了 12 对 LR／HR 输入及两份权重文件的散列。包内包含模型源码、输入清单、启动脚本，目录按 `code/`、`data/`、`prior/` 排列。将包解到持久盘的实验目录，在昇腾环境运行 `bash code/run_drct_cross_scale_ascend.sh "$PWD" "$PWD/run"`。脚本校验输入、确认 910B4、逐图续写，并导出结果归档。本机只完成输入预检。贵阳 `cv-drct-dec07` 的按需单卡启动仍返回 `ModelArts.6716`，暂无新评分。
+从本地锁定的公开权重和 DIV2K 文件组装独立实验包。解包后核对了 12 对 LR／HR 输入及两份权重文件的散列。包内包含模型源码、输入清单、启动脚本，目录按 `code/`、`data/`、`prior/` 排列。将包解到持久盘的实验目录，在昇腾环境运行 `bash code/run_drct_cross_scale_ascend.sh "$PWD" "$PWD/run"`。脚本校验输入、确认 910B4、逐图续写，并导出结果归档。
+
+下载 `run-results.tgz` 后，在同一源码版本的仓库中运行 `python3 verify_drct_cross_scale.py run-results.tgz`。可添加 `--sha256` 及云端启动脚本打印的归档散列。校验器核对源程序、协议、设备记录、逐图零修正分数和完成日志，再从逐图指标重算筛选条件。
+
+贵阳 `cv-drct-dec07` 后续成功启动。沿用持久盘上的输入和权重，已确认 910B4，12 对图均通过预检。0801、0807、0808 的零修正指标复现历史分数，逐图结果已写入 `~/work/cross-scale-dec08/run/result.json`。进程在处理 0824 时退出（状态码 139），带分阶段日志的续跑确认该图的 Ascend 前向已返回，异常发生在后处理。随后启动串行近邻搜索和分阶段日志诊断，入口为同目录上一级的 `serial_diagnostic.py`。完整分数和筛选结论仍需等 12 张均完成并通过归档校验。
 
 最新状态及复现实验入口见 [协作交接](docs/HANDOFF.md)。各节保留当时的实验顺序、门槛及结果。带有「待测」「已停止」等字样的进度描述应结合记录日期阅读。
 
