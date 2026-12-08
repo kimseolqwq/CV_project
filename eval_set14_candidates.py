@@ -6,6 +6,7 @@ pretrained folded anchor (prior/teacher-folded.ckpt). NAME=w0 with no spec score
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 import mindspore as ms
@@ -48,7 +49,7 @@ def load_state(path: Path, template: dict) -> dict:
 
 def blend(w0: dict, parts, cache: dict) -> dict:
     total = sum(w for _, w in parts)
-    if total > 1.0 + 1e-9 or any(w < 0 for _, w in parts):
+    if total > 1.0 + 1e-9 or any(not math.isfinite(w) or w < 0 for _, w in parts):
         raise ValueError(f"Invalid blend weights: {parts}")
     a0 = 1.0 - total
     out = {k: a0 * v.astype(np.float64) for k, v in w0.items()}
@@ -106,22 +107,43 @@ def main():
     parser.add_argument("--seed", type=int, default=20261208)
     args = parser.parse_args()
 
-    cands = [("w0", [])] + [parse_cand(c) for c in args.cand if parse_cand(c)[0] != "w0"]
+    cands = [("w0", [])] + [parse_cand(c) for c in args.cand]
+    if len({name for name, _ in cands}) != len(cands) or any(not name for name, _ in cands):
+        parser.error("Candidate names must be nonempty, unique, and not w0")
+    if args.groups != 12 and args.output.exists():
+        parser.error("Use a fresh output for randomly initialized smoke models")
+
+    source_dir = Path(__file__).resolve().parent
+    paths = [
+        args.pairs / f"img_{i:03}_SRF_4_{kind}.png"
+        for i in range(1, SET14_COUNT + 1) for kind in ("LR", "HR")
+    ]
+    protocol = {
+        "device": args.device,
+        "mindspore": ms.__version__,
+        "groups": args.groups,
+        "anchor_sha256": digest(args.prior / "teacher-folded.ckpt") if args.groups == 12 else None,
+        "source_sha256": {
+            name: digest(source_dir / name)
+            for name in (Path(__file__).name, "drct_l.py", "evaluate_set14.py", "train_drct_folded_stage2.py")
+        },
+        "pairs_sha256": {p.name: digest(p) for p in paths},
+    }
+    keys = {f"img_{i:03}_SRF_4" for i in range(1, SET14_COUNT + 1)}
+    record = json.loads(args.output.read_text()) if args.output.is_file() else {
+        "protocol": protocol, "rows": {}, "specs": {}
+    }
+    if record.get("protocol") != protocol:
+        parser.error("Existing result has different or missing provenance; use a fresh output path")
     configure_device(args.device)
     model = create_model(args.prior, args.groups)
     w0 = snapshot_params(model)
 
-    record = json.loads(args.output.read_text()) if args.output.is_file() else {"rows": {}, "specs": {}}
-    record["device"] = args.device
-    record["mindspore"] = ms.__version__
-    record["source_sha256"] = digest(Path(__file__))
-    record["pairs_sha256"] = {
-        p.name: digest(p) for p in sorted(args.pairs.glob("img_0[01][0-9]_SRF_4_*.png"))
-    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     cache = {}
     for name, parts in cands:
         spec = [[str(p), w, digest(p)] for p, w in parts]
-        if name in record["rows"] and record["specs"].get(name) == spec:
+        if set(record["rows"].get(name, {})) == keys and record["specs"].get(name) == spec:
             continue
         apply_params(model, blend(w0, parts, cache) if parts else w0)
         record["rows"][name] = score_set14(model, args.pairs)
@@ -131,7 +153,8 @@ def main():
         print("SET14_CAND", name, mean.tolist(), flush=True)
 
     base = record["rows"]["w0"]
-    record["summary"] = {name: summarize(rows, base, args.seed) for name, rows in record["rows"].items()}
+    record["summary_seed"] = args.seed
+    record["summary"] = {name: summarize(record["rows"][name], base, args.seed) for name, _ in cands}
     ranked = sorted(record["summary"].items(), key=lambda kv: kv[1]["mean"][0], reverse=True)
     record["ranking_by_psnr"] = [name for name, _ in ranked]
     save_record(args.output, record)

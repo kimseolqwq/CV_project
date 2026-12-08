@@ -2,6 +2,25 @@
 
 最新状态及复现实验入口见 [协作交接](docs/HANDOFF.md)。各节保留当时的实验顺序、门槛及结果。带有「待测」「已停止」等字样的进度描述应结合记录日期阅读。
 
+## 12 月 7 日 – 8 日　昇腾多路线探索、纯 Y-MSE DF2K 精调与 3 路权重融合
+
+在华为云 ModelArts 昇腾 910B4（`cv-drct-dec07`，MindSpore 2.7.2 + CANN 8.5.2，`32 GB` HBM）与全量 DF2K（800 张 DIV2K + 2,650 张 Flickr2K；使用经 DIV2K `0801` 校对的 `quantized=True` bit-exact MATLAB bicubic ×4 降采样核，最大像素差 0、逐元素一致率 `1.000000`）上串行检验四条路线（严格排除 `val12` 与 `confirm8` 的 20 张 ID，且未触碰冻结标准集 Set14 / BSD100 / Urban100）：
+
+1. **Engine 1（CW-CAB + D4 SED，[drct_cwcab.py](drct_cwcab.py) · [train_drct_cwcab_stage2.py](train_drct_cwcab_stage2.py) · `00111e0`）**：
+   - 在上一云账号跑至 step 450：`val12` 相对零步基线在 step 150 / 300 / 450 分别变化 `+0.002615 / +0.002465 / +0.002208 dB`、SSIM `−9.25e-5 / −9.44e-5 / −1.14e-4`，出现平台期与 SSIM 回退，已停止。
+2. **Engine 3A 与 Engine 3B（HAT-L DF2K 知识蒸馏，[fast_hat_teacher.py](fast_hat_teacher.py) · [train_drct_hat_distill.py](train_drct_hat_distill.py) · `727a7dd` / `6592d62`）**：
+   - 经校准的 `HAT-L`（`FAST_HAT_CALIBRATION max_abs=1.083e-3, rmse=6.490e-5`）在 64 个 DF2K 128×128 裁剪内区较折叠 DRCT-L 领先 `+0.2226 dB`（56/64 胜出），全量 3,450 对缓存耗时 `2572.2 s`。
+   - **Engine 3A**（`w_ssim=0.003 + w_charb=0.01`）至 step 600 时 `val12` SSIM 升至 `+0.000465`，但 PSNR 持续下降（`−0.00279 → −0.00768 → −0.01255 dB`），提前终止。
+   - **Engine 3B** 改为 `HATPsnrDistillLoss`（`loss_mode=psnr_norm`，去 SSIM/Charb 惩罚，`patch=96`，有效批量 16，`1,200` 步耗时 `13746.7 s`）：在 `val12` 上 step 750 EMA 为 `[31.020815, 0.830593]`（`+0.000167 dB / +9.21e-5`）；WiSE-FT 选中 `alpha=0.5`，在 `val12` 取得 `31.023733 / 0.830590`（`+0.003085 dB / +8.91e-5`，9/12 胜），在未动用 `confirm8` 取得 `29.971130 / 0.854126`（`+0.007370 dB / +7.98e-5`，8/8 全胜，PSNR 95% CI `[+0.002827, +0.013406] dB`）。
+3. **Engine 4（HAT-Slim-7G 敏感度剪枝 + 自蒸馏，[hat_slim.py](hat_slim.py) · [screen_hat_groups.py](screen_hat_groups.py) · [train_hat_slim_distill.py](train_hat_slim_distill.py) · `70d8015`）**：
+   - 修复通道注意力 SE 分支在剪枝后的 `Sigmoid` logits 溢出（夹断至 `[-60, 60]`）及方差归一化层对齐特征蒸馏；12 组留一敏感度筛选在 `val12` 上将 `[0,5,7,8,9,10,11]`（`29.515701 dB`，比均匀抽样 `[0,2,4,6,8,10,11]` 高 `+1.033 dB`；部署参数 `24,195,033` 较 DRCT-L 少 `12.28%`，`64×64` LR 为 `118.32 GMAC` 少 `17.77%`）定为候选。
+   - 昇腾冒烟通过（`peak_allocated_bytes=11,254,006,272 B`，`fused_max_uint8_diff=1`，`resume_parity loss_abs_diff=0.0`），但正式训练至 step 400 仅恢复到 `30.577169 dB / 0.821305`（`200→400` 步增幅仅 `+0.1146 dB`，较 `0→200` 步增速慢 `8.3×`，仍落后 DRCT-L `−0.4435 dB`）；结合既有 6 组完整训练 HAT 在 Set14 上较 DRCT-L 落后 `−0.191 dB`（0/14 胜）的先例，于 step 400 止损并保留记录作剪枝消融。
+4. **Stage-2 纯 Y-MSE DF2K 精调 C1（[train_drct_folded_stage2.py](train_drct_folded_stage2.py)，`w_y_mse=1.0, w_rgb_mse=0.25, w_ssim=0.0`，`lr=1.5e-5 → 1e-6`，`1,200` 步）**：
+   - 在 3,450 张 DF2K 随机 `96×96` LR（`384×384` HR）裁剪上训练 `15904.7 s`，`val12` EMA PSNR 逐检点单调上升（step 150→1200：`+0.001211 → +0.001459 → +0.002483 → +0.002918 → +0.003404 → +0.003928 → +0.004698 → +0.005184 dB`，`final-raw` 达 `+0.005390 dB`，9/12 胜，95% CI `[+0.000801, +0.011097]`），代价是去 SSIM 项后 `final-ema` 的 `val12` SSIM 微降 `−2.00e-5`。
+5. **3 路权重融合（[soup_drct_folded.py](soup_drct_folded.py) · `f51ea50`）与纯 Y-MSE C2 续训（`50cfce3`）**：
+   - 在 `23,565,039` 参数的同一折叠权重空间内扫描 `(w0, Engine 3B best-ema, Y-MSE C1 final-ema)` 15 点二维单纯形网格。`val12` 选中 **`kd0.25_ymse0.75`**（Engine 3B 占 `0.25` + Y-MSE C1 占 `0.75`）：在 `val12` 取得 `+0.005573 dB / +3.60e-5 SSIM`（9/12 胜，PSNR 95% CI `[+0.000260, +0.012105] dB`，超过两个单独父代）；在未动用 `confirm8` 取得 **`+0.010154 dB / +7.81e-5 SSIM`**（7/8 胜，PSNR 95% CI `[+0.003543, +0.018431] dB`，SSIM 95% CI `[+3.47e-6, +1.52e-4]`），并无损导出 `soup-folded.ckpt`（`max_uint8_diff=1`、`fused_max_uint8_diff=1`）。
+   - 因 `val12`/`confirm8` 幅度低于事前 `+0.02 dB` 门槛，已于 `12-08 00:29+08` 新增 `--init-npz` 从 C1 `final-ema.npz`（`f4b4e9a7...`）启动 C2 续训（`1,650` 步，`lr=1e-5 → 1e-6`）；截至 `02:32+08` 已确认 step 150 / 300 / 450 相对续训起点单调提升 `+0.000306 / +0.000946 / +0.000960 dB`（SSIM `+9.82e-6`）。此后浏览器子代理触发 429 额度限制，C2 最终完成日志、基于 C2 的融合复验以及 [eval_set14_candidates.py](eval_set14_candidates.py) / [benchmark_drct_shape_aware_x4.py](benchmark_drct_shape_aware_x4.py) 标准集终评按 [协作交接](docs/HANDOFF.md#接下来怎么继续按顺序执行目标-12-月-10-日前完成全部实验) 待接续执行并归档。
+
 ## 12 月 6 日下午　折叠 DRCT-L 阶段二解耦全网精调与 WiSE-FT 方案
 
 综合此前并行分支在广州 910B4 上已复核的进展：214 张标准测试集上折叠＋多相＋融合注意力单视图（23,565,039 参数）相对原版 DRCT-L（27,580,719 参数）画质持平，并在 144×180 及 DIV2K 整图上降低稳态延迟 18.45%–27.82%，`69×69` 小图用折叠显式注意力也快 8.48%–9.11%（[c183c1d](https://github.com/kimseolqwq/CV_project/tree/c183c1d)）；但无训练的偏置缓存、反射键硬屏蔽整图（+0.00650 dB）、单前向方向注意力混合（−0.04965 dB / −0.80414 dB，[5322173](https://github.com/kimseolqwq/CV_project/tree/5322173)）以及短程局部训练（末三组 64 步、V 投影秩-8 256 步 HAT-L 蒸馏仅 +0.00094 dB，[f05597d](https://github.com/kimseolqwq/CV_project/tree/f05597d)）均未能在独立整图上稳定突破 +0.02 dB 门槛。

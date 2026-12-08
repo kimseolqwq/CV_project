@@ -1,34 +1,94 @@
 # 研究交接和当前结论
 
-最后核对日期为 2026 年 12 月 6 日。任务是经典 bicubic ×4 单图超分辨率。课程要求见 [项目要求](PROJECT_REQUIREMENTS.md)，完整实验记录见 [研究日志](../RESEARCH.md)。
+最后核对日期为 2026 年 12 月 8 日。任务是经典 bicubic ×4 单图超分辨率。课程要求见 [项目要求](PROJECT_REQUIREMENTS.md)，完整实验记录见 [研究日志](../RESEARCH.md)。
 
-## 当前串行交接（待 Codex 在昇腾 910B4 执行）
+## 当前状态与接手入口（截至 2026 年 12 月 8 日晚）
 
-当前分支 `experiment/drct-folded-stage2-finetune` 从 `main`（`c16b85d`）创建，启动 **折叠 DRCT-L 阶段二解耦全网精调 + EMA + WiSE-FT + 多相重折叠**。代码、锁定验证清单和本地 CPU 12 组全参数冒烟已全部验证通过（[CPU 冒烟记录](../results/drct_folded_stage2_cpu_smoke.json)）。
+当前分支 `experiment/drct-folded-stage2-finetune` 基于 `main`（`c16b85d`）开发，已完成四条实验线的构建与 Ascend 910B4 实测验证；**Set14、BSD100、Urban100 冻结测试集在本分支新候选上均尚未评测**。
 
-请 Codex 在广州昇腾 910B4 按以下步骤串行执行并回传结果：
+因浏览器自动化额度耗尽（429），`2026-12-08 02:32+08` 之后的云端收尾检查尚未拉回本地。**所有云端训练与验证结果均保存在华为云持久化盘 `~/work/drct-dec03/`（不会因停机丢失）**。
 
-1. **检查与准备数据（支持 DIV2K 或 DF2K）**：
-   - 如云盘已有 `DIV2K_train_HR`（及可选的 `Flickr2K_HR`），脚本会自动发现并严格排除 `val12` + `confirm8` 的 20 张验证 ID。若条件允许，强烈建议同时挂载 Flickr2K（DF2K 共 3,450 张）以获得更稳健的跨测试集泛化。
-   - 先运行输入检查与昇腾 910B4 冒烟（含 `FusedWindowAttention` 导出校验）：
-     ```bash
-     bash run_drct_folded_stage2_ascend.sh ~/work/drct-dec03 ~/work/drct-dec03/stage2-finetune-dec06 inputs
-     bash run_drct_folded_stage2_ascend.sh ~/work/drct-dec03 ~/work/drct-dec03/stage2-finetune-dec06 smoke --patch 64 --micro-batch 1 --accum-steps 2
-     ```
-2. **运行阶段二初筛训练、WiSE-FT 筛选与重折叠导出（1,500 步）**：
+### 云端环境清单（待 Codex 或组员登录重启读取）
+
+- **华为云账号 / 区域**：`hid_0_p9k_wejsyj9k_`，`cn-southwest-2`
+- **ModelArts Notebook**：`cv-drct-dec07`（ID `10847378-8363-495a-895d-2031f139fe5c`，`1 × Ascend 910B4` 32 GB HBM，镜像 `mindspore_2.7.2-cann_8.5.2`，`20 GB` EVS 持久盘 `~/work`）
+- **注意 `/cache`**：约 18 TB 临时盘此前存有 `DF2K`（3,450 对）与 `/cache/hat_df2k_128`，若实例已于 `12-08 ~08:30+08` 自动停机则 `/cache` 可能已被清空；**后续融合与正式评测仅依赖持久盘 `~/work`，不需要重建 `/cache`**。
+- **持久盘目录结构（`~/work/drct-dec03/`）**：
+  - `prior/`：`teacher-folded.ckpt`（`446812dc...`）、`kit/upsample-interior.npz`（`e2946844...`）、`val/`（清单核验通过的 `val12` + `confirm8`）
+  - `hat-l-whole-dec06/kit/hat-l-ema.npz`（`ee7a6ef5...`）
+  - `stage2-hat-psnr-df2k/`：**Engine 3B 已完成**（`HAT-L` PSNR-norm 蒸馏 1200 步 + WiSE-FT + 导出）
+  - `stage2-hat-slim-7g/`：**Engine 4 已止损存档**（12G→7G 敏感度筛选 `[0,5,7,8,9,10,11]` + step 400 消融）
+  - `stage2-ymse-df2k/`：**Pure Y-MSE C1 已完成**（3,450 DF2K 随机 `96×96` LR 裁剪，1200 步 + WiSE-FT + 导出）
+  - `stage2-soup-dec07/`：**3 路权重融合已完成**（`soup_drct_folded.py` 选出 `kd0.25_ymse0.75`，已导出当前最优保底模型）
+  - `stage2-ymse-df2k-c2/`：**Pure Y-MSE C2 续训**（以 C1 `final-ema.npz` `f4b4e9a7...` 热启动跑 1650 步；`12-08 02:32+08` 已核验至 step 450，后续 step 600–1650 待查）
+
+### 截至目前的最优已验证候选（`stage2-soup-dec07`，可作保底）
+
+在完全相同的折叠结构权重空间（`23,565,039` 部署参数，比原版少 `14.56%`；`127.44 GMAC` @ `64×64` LR，比原版少 `11.44%`；重折叠误差 `max_float_abs = 1.12e-4`、`max_uint8_diff = 1`、`fused_max_uint8_diff = 1`）内，将 Engine 3B（`best-ema.npz` 占 `0.25`）与 Pure Y-MSE C1（`final-ema.npz` 占 `0.75`）线性融合：
+
+| 验证集 | 原版折叠锚点 `w0` | `kd0.25_ymse0.75` 融合 | 提升幅度 | 逐图胜数 | 95% 配对置信区间 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `val12`（筛选集） | `31.020648 / 0.830501` | `31.026221 / 0.830537` | `+0.005573 dB / +3.60e-5` | `9/12` | PSNR `[+0.000260, +0.012105] dB` |
+| `confirm8`（独立确认） | `29.963760 / 0.854046` | `29.973914 / 0.854124` | **`+0.010154 dB / +7.81e-5`** | `7/8` | PSNR `[+0.003543, +0.018431] dB`、SSIM `[+3.47e-6, +1.52e-4]` |
+
+- **风险与诚实说明**：`val12` 与 `confirm8` 的置信区间均为正，且融合模型严格优于两个父代，但绝对增幅低于事前设定的 `+0.02 dB` 门槛（`overall_pass: false`）。若 C2 续训未能带来更显著增幅，本方案的核心优势仍是「显著更轻更省算量 + 大图明显更快 + 画质略微提升但不确定能否在 14 张 Set14 上大胜」。
+
+---
+
+## 接下来怎么继续（按顺序执行，目标 12 月 10 日前完成全部实验）
+
+1. **启动 `cv-drct-dec07` 并拉取最新分支代码，验收 C2 续训状态**：
    ```bash
-   bash run_drct_folded_stage2_ascend.sh ~/work/drct-dec03 ~/work/drct-dec03/stage2-finetune-dec06 all
+   cd ~/work/CV_project && git pull --ff-only origin experiment/drct-folded-stage2-finetune
+   grep -E "STAGE2_|Traceback|Error" ~/work/drct-dec03/stage2-ymse-df2k-c2/c2.log | tail -n 40
+   ls -lh ~/work/drct-dec03/stage2-ymse-df2k-c2/train/
    ```
-   - 如需中断续跑，直接重复运行同一命令即可自动从 `resume.npz` 续训（支持 `train` / `wiseft` / `export` 分步执行）。
-   - 如果 `96×96` + `micro-batch 2` 在 910B4 上发生显存不足，可改为 `--micro-batch 1 --accum-steps 16`（保持有效批量 16 不变，并在归档中写明）。
-3. **独立复核与回传 GitHub**：
-   - 取回结果目录或 `stage2-finetune-dec06-results.tgz` 后，在本机执行独立复核并保存摘要：
+   - 如 `c2.log` 已完成 `STAGE2_TRAIN_COMPLETE` 且 `final-ema.npz`（或 `best-ema.npz`）相对 C1 有正向提升，则用 `soup_drct_folded.py` 跑一次基于 C2 的 3 路融合：
      ```bash
-     python verify_drct_folded_stage2.py path/to/stage2-finetune-dec06 . > evidence/drct-folded-stage2/verified-summary.json
+     set +u && source /usr/local/Ascend/cann/set_env.sh && set -u
+     python -u ~/work/CV_project/soup_drct_folded.py \
+       ~/work/drct-dec03/prior \
+       ~/work/CV_project/results/drct_stage2_val_manifest.json \
+       ~/work/drct-dec03/stage2-soup-c2 \
+       --kd-npz ~/work/drct-dec03/stage2-hat-psnr-df2k/train/best-ema.npz \
+       --ymse-npz ~/work/drct-dec03/stage2-ymse-df2k-c2/train/final-ema.npz \
+       --val-dir ~/work/drct-dec03/prior/val \
+       --device Ascend --groups 12 --seed 20261208
      ```
-   - 将轻量产物（`npu.txt`、`inputs.json`、`smoke/`、`train/training.json`、`wiseft/wiseft-result.json`、`export/export-summary.json`、`*.log`、`verified-summary.json`）归档至 `evidence/drct-folded-stage2/`，更新 `RESEARCH.md` 与本文件后 **push 回本分支 `experiment/drct-folded-stage2-finetune`**，不要触碰 Set14/BSD100/Urban100 直到 `val12` 与 `confirm8` 均通过门控。
+     在 `val12`/`confirm8` 上比较 `stage2-soup-c2` 与 `stage2-soup-dec07`，决定最终冻结哪一版权重（如未跑完且 `c2` 到 step 450 之后继续上涨，也可直接先测 Set14 看收益量级或补完剩余步数，视单卡预算而定）。
 
-## 目前最可靠的对照
+2. **准备冻结测试集到 `~/work/data/` 并先评估 Set14 候选对比**：
+   - 将遵循 SelfExSR 提交 `8f6dd8c1...` 的 `Set14`、`BSD100`、`Urban100` 放到 `~/work/data/`（使用 `prepare_external_x4.py` 校验 `results/set14_x4_manifest.json` 和 `results/external_x4_manifest.json`）。
+   - 用户明确允许在 Set14 上直接对比选出效果最优方法。运行新写入的候选筛选脚本：
+     ```bash
+     bash ~/work/CV_project/run_set14_candidates.sh ~/work/drct-dec03 ~/work/data/Set14/image_SRF_4
+     ```
+     输出 `~/work/drct-dec03/set14-candidates/set14-candidates.json` 会按同协议逐图对比 `w0`、Engine 3B、Y-MSE C1/C2 及多组混合比例，给出 95% CI 与胜负统计。
+
+3. **锁定唯一最终候选，跑完 214 张冻结测试集同卡对比与时延评测**：
+   - 使用选定融合目录导出的 `ckpt`（如 `stage2-soup-dec07/export/soup-folded.ckpt` 或 `stage2-soup-c2/export/soup-folded.ckpt`）与对应 5×5 `upsample-interior.npz`（注意：若直接采用 `eval_set14_candidates.py` 发现的其他混合比例，需先用 `soup_drct_folded.py` 或同逻辑导出 `ckpt` 与重折叠 `.npz` 并通过 `check_refold_parity`）。
+   - 串行评测 `Set14`（14）、`BSD100`（100）、`Urban100`（100）：
+     ```bash
+     set +u && source /usr/local/Ascend/cann/set_env.sh && set -u
+     mkdir -p ~/work/drct-dec03/final-eval-dec08
+     npu-smi info > ~/work/drct-dec03/final-eval-dec08/npu.txt
+     for ds in Set14 BSD100 Urban100; do
+       python -u ~/work/CV_project/benchmark_drct_shape_aware_x4.py \
+         ~/work/data ~/work/drct-dec03/prior "$ds" \
+         ~/work/drct-dec03/final-eval-dec08/${ds}.json \
+         --arch folded \
+         --ckpt ~/work/drct-dec03/<CHOSEN_DIR>/export/soup-folded.ckpt \
+         --kernel ~/work/drct-dec03/<CHOSEN_DIR>/export/soup-upsample-interior.npz \
+         --area-threshold 16384 --device Ascend \
+         2>&1 | tee ~/work/drct-dec03/final-eval-dec08/${ds}.log
+     done
+     ```
+     （注意检查 `benchmark_drct_shape_aware_x4.py` 的 `--area-threshold 16384` 会自动在小图启用显式注意力、在中大图启用 `FusedWindowAttention`。）
+
+4. **归档轻量证据回传 GitHub（12 月 11 日复核前）**：
+   - 将轻量 JSON/日志（Engine 3B、Engine 4 筛选与 step 400 消融、Pure Y-MSE C1/C2、`stage2-soup-*`、`set14-candidates.json`、`final-eval-dec08/{npu.txt,Set14.json,BSD100.json,Urban100.json,*.log}`）归档到 `evidence/drct-folded-stage2/`，更新 `RESEARCH.md` 与本文件后 push 回本分支；**严禁提交 `.ckpt` / `.npz` 大权重与数据集 PNG**。
+
+## 目前最可靠的对照（无额外训练基础基准）
 
 部署候选由三部分组成。先在 DRCT-L 每个 DenseGroup 中将块末端的线性投影分配到残差支路与 MLP 输出，减少冗余参数。再将线性 ×4 尾部合并为 5×5 的低分辨率多相卷积，并对有限边界保留原重建路径。最后在 Ascend 上用补偿相对位置偏置后的 FlashAttention 替换显式窗口注意力。候选继承公开 EMA 权重，新增训练为零。
 
@@ -42,7 +102,7 @@
 | BSD100 ×4 PSNR-Y / SSIM-Y | 28.112804 / 0.75372329 | 28.112814 / 0.75372661 | 100 张及 3 档计时已在部署分支 `c183c1d` 独立复核 |
 | Urban100 ×4 PSNR-Y / SSIM-Y | 28.781927 / 0.84933017 | 28.781939 / 0.84933273 | 100 张及 3 档计时已在部署分支 `c183c1d` 独立复核 |
 
-稳态时延以主机内存中的 LR 为起点、主机量化 RGB 为终点，预热两次并交替实测六次，窗口掩码准备开销单列。三组标准集画质基本持平；大图显著加速，BSD100 与 Set14 最小样本慢 7.43%–10.55%。按输入尺寸选择注意力实现在独立开发裁剪上已通过 `69×69`（折叠显式快 8.48%–9.11%）和 `144×180`（融合快 13.85%–16.29%）。[开发整图记录](../evidence/drct-fused-attention/ascend-dec03/fused-attention/whole-images.json) · [214 图独立复核 (`c183c1d`)](https://github.com/kimseolqwq/CV_project/blob/c183c1d/evidence/drct-fused-attention/standard-ascend-dec05/verified-summary.json)
+稳态时延以主机内存中的 LR 为起点、主机量化 RGB 为终点，预热两次并交替实测六次，窗口掩码准备开销单列。三组标准集画质基本持平；大图显著加速，BSD100 与 Set14 最小样本在固定融合模式下慢 7.43%–10.55%。按输入尺寸选择注意力实现在独立开发裁剪上已通过 `69×69`（折叠显式快 8.48%–9.11%）和 `144×180`（融合快 13.85%–16.29%）。[开发整图记录](../evidence/drct-fused-attention/ascend-dec03/fused-attention/whole-images.json) · [214 图独立复核 (`c183c1d`)](https://github.com/kimseolqwq/CV_project/blob/c183c1d/evidence/drct-fused-attention/standard-ascend-dec05/verified-summary.json)
 
 ## 已试方向
 
@@ -51,7 +111,11 @@
 | 从头训练 CompactSR 与跨层融合 | 两种子显示权重平均效果不一致。轻量基线最好一次 Set14 27.05 dB；与 DRCT-L 仍有明显差距。 | 保留作小模型和训练成本对照。 |
 | RLFN/CompactSR 混合与局部精修 | 16 个 64×64 开发图块上，RLFN 边缘半幅精修 28.6494 dB，原版 28.9629 dB。后来的融合 DRCT 双视图区域上界在 25% 预算下为 +0.01882 dB。 | 暂停该覆盖率的区域路由。 |
 | 删除残差组、压缩前馈层、替换低秩模块 | 实际节省一部分计算，常见代价是明显画质退化。删除第 4 组在 Set14 下降 0.09631 dB。 | 保留压缩消融，避免重复相同删组训练。 |
-| 短程局部微调（末三组 64 步、V 投影秩-8 256 步 HAT-L 蒸馏、轻量输出修正） | HAT-L 在 8 整图领先 +0.38824 dB，但 256 步 V 投影蒸馏在 12 整图仅 +0.00094 dB（相对纯 HR +0.00011 dB），九组幅度诊断均未过门。 | 结束上述微调路线；改用本分支全网解耦阶段二配方。 |
+| 短程局部微调（末三组 64 步、V 投影秩-8 256 步 HAT-L 蒸馏、轻量输出修正） | HAT-L 在 8 整图领先 +0.38824 dB，但 256 步 V 投影蒸馏在 12 整图仅 +0.00094 dB（相对纯 HR +0.00011 dB），九组幅度诊断均未过门。 | 结束上述微调路线；改用全网解耦阶段二配方。 |
+| CW-CAB 零初始化跨窗/通道桥接 + D4 SED（Engine 1，`00111e0`） | 昇腾跑至 step 450 在 `val12` 出现平台期与 SSIM 下降（`+0.00262 -> +0.00247 -> +0.00221 dB`，SSIM `-1.14e-4`）。 | 止损停止，保留脚本与日志对照。 |
+| HAT-L DF2K 蒸馏加 SSIM/Charb 权重（Engine 3A，`727a7dd`） | 64 裁剪上 HAT-L 领先 DRCT-L `+0.2226 dB`（56/64）；但加 `w_ssim=0.003` + `w_charb=0.01` 至 step 600 时 SSIM 升 `+0.000465` 而 PSNR 持续掉至 `-0.01255 dB`。 | 结束混合损失；改用归一化亮度 PSNR-MSE 蒸馏（Engine 3B）。 |
+| HAT-Slim-7G 敏感度剪枝 + 层对齐蒸馏（Engine 4，`70d8015`） | 选 `[0,5,7,8,9,10,11]`（24.20M 参数、118.32 GMAC），训练 400 步仅恢复至 `30.5772 dB`（step 200→400 减速 `8.3×`），仍落后 DRCT-L `−0.4435 dB`；结合标准 6G HAT 在 Set14 曾落后 `−0.191 dB`（0/14 胜）。 | step 400 止损并保留消融数据。 |
+| 折叠 DRCT-L：HAT-L PSNR 蒸馏 + DF2K 纯 Y-MSE + 3 路融合（Engine 3B + Stage-2 + Soup，`6592d62` / `f51ea50`） | Engine 3B 提升 SSIM（`val12 +8.91e-5`、`confirm8 8/8` 胜 `+0.00737 dB`）；Pure Y-MSE 提升 PSNR（step 1200 `val12 +0.00518 dB`，SSIM `−2.0e-5`）；`kd0.25_ymse0.75` 融合兼得两者，在 `val12` 达 `+0.00557 dB / +3.60e-5`，`confirm8` 达 `+0.01015 dB / +7.81e-5`（7/8 胜，双向 95% CI 为正）。 | **当前主路线**：完成 C2 核验后冻结并跑 Set14/BSD100/Urban100。 |
 | 原图＋180° 双视图（含 FP16 线性层） | 昇腾四张开发整图提高 +0.04802 dB，FP16 双视图在两图提高 +0.04518 dB，但仍比原版慢 40.35%–45.57%。 | 保留作画质/速度取舍对照，停止扩大双视图。 |
 | 共享前缀再回放末组、首组双相位、单前向位置注意力混合 | 末组回放下降 1.63938 dB，首组双相位下降 0.00363 dB，方向位置注意力混合下降 0.04965–0.80414 dB。 | 结束扩大。 |
 | 用 LR 选择窗口起点、少数整图双视图预算 | 12 整图上起点 HR 事后上界 +0.01282 dB，LR 规则下降 0.00596 dB；四图双视图预算上界 +0.01970 dB。 | 暂停起点选择器，保留预算分析。 |
