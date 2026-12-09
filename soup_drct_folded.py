@@ -1,4 +1,4 @@
-"""Resumable 3-way weight-space Model Soup for Folded DRCT-L (w0, HAT-KD, Pure Y-MSE)."""
+"""Resumable 3-way or 4-way weight-space Model Soup for Folded DRCT-L (w0, HAT-KD, Pure Y-MSE, optional D4-SED)."""
 
 import argparse
 import json
@@ -31,16 +31,21 @@ from train_drct_folded_stage2 import (
 GRID_STEPS = (0.0, 0.25, 0.5, 0.75, 1.0)
 
 
-def simplex_grid() -> list[tuple[str, float, float, float]]:
-    """Return the pre-registered 15-point 2D simplex grid over (w0, kd, ymse)."""
+def simplex_grid(include_d4: bool = False) -> list[tuple[str, float, float, float, float]]:
+    """Return the pre-registered 15-point (3-way) or 35-point (4-way) simplex grid over (w0, kd, ymse, d4)."""
     points = []
+    d4_steps = GRID_STEPS if include_d4 else (0.0,)
     for a_kd in GRID_STEPS:
         for a_ymse in GRID_STEPS:
-            if a_kd + a_ymse > 1.0 + 1e-9:
-                continue
-            a_0 = max(0.0, round(1.0 - a_kd - a_ymse, 6))
-            key = f"kd{a_kd:.2f}_ymse{a_ymse:.2f}"
-            points.append((key, float(a_0), float(a_kd), float(a_ymse)))
+            for a_d4 in d4_steps:
+                if a_kd + a_ymse + a_d4 > 1.0 + 1e-9:
+                    continue
+                a_0 = max(0.0, round(1.0 - a_kd - a_ymse - a_d4, 6))
+                if include_d4:
+                    key = f"kd{a_kd:.2f}_ymse{a_ymse:.2f}_d4{a_d4:.2f}"
+                else:
+                    key = f"kd{a_kd:.2f}_ymse{a_ymse:.2f}"
+                points.append((key, float(a_0), float(a_kd), float(a_ymse), float(a_d4)))
     return points
 
 
@@ -59,41 +64,48 @@ def load_candidate_state(path: Path, template: dict[str, np.ndarray]) -> dict[st
     return state
 
 
-def blend_three(
+def blend_weights(
     w0: dict[str, np.ndarray],
     w_kd: dict[str, np.ndarray],
     w_ymse: dict[str, np.ndarray],
+    w_d4: dict[str, np.ndarray] | None,
     a0: float,
     a_kd: float,
     a_ymse: float,
+    a_d4: float = 0.0,
 ) -> dict[str, np.ndarray]:
-    """Compute convex linear combination a0*w0 + a_kd*w_kd + a_ymse*w_ymse."""
-    if a_kd == 0.0 and a_ymse == 0.0:
+    """Compute convex linear combination a0*w0 + a_kd*w_kd + a_ymse*w_ymse + a_d4*w_d4."""
+    if a_kd == 0.0 and a_ymse == 0.0 and a_d4 == 0.0:
         return {k: v.copy() for k, v in w0.items()}
-    return {
-        k: (
+    if a_d4 != 0.0 and w_d4 is None:
+        raise ValueError("Nonzero a_d4 requires w_d4 state")
+    out = {}
+    for k in w0:
+        acc = (
             a0 * w0[k].astype(np.float64)
             + a_kd * w_kd[k].astype(np.float64)
             + a_ymse * w_ymse[k].astype(np.float64)
-        ).astype(w0[k].dtype)
-        for k in w0
-    }
+        )
+        if a_d4 != 0.0 and w_d4 is not None:
+            acc = acc + a_d4 * w_d4[k].astype(np.float64)
+        out[k] = acc.astype(w0[k].dtype)
+    return out
 
 
 def select_best_soup(
     val12_summaries: dict[str, dict],
-    grid: list[tuple[str, float, float, float]],
+    grid: list[tuple[str, float, float, float, float]],
 ) -> tuple[str, bool]:
     """Select the single best non-zero simplex point on val12 ONLY."""
-    weights_by_key = {key: (a_kd, a_ymse) for key, _, a_kd, a_ymse in grid}
-    non_zero = [key for key, _, a_kd, a_ymse in grid if (a_kd > 0.0 or a_ymse > 0.0)]
+    weights_by_key = {key: (a_kd, a_ymse, a_d4) for key, _, a_kd, a_ymse, a_d4 in grid}
+    non_zero = [key for key, _, a_kd, a_ymse, a_d4 in grid if (a_kd > 0.0 or a_ymse > 0.0 or a_d4 > 0.0)]
     eligible = [key for key in non_zero if val12_summaries[key]["delta_mean"][1] >= 0.0]
     if eligible:
         selected = max(
             eligible,
             key=lambda key: (
                 val12_summaries[key]["delta_mean"][0],
-                -(weights_by_key[key][0] + weights_by_key[key][1]),
+                -sum(weights_by_key[key]),
             ),
         )
         return selected, True
@@ -111,12 +123,13 @@ def export_soup_candidate(
     model: DRCTLarge,
     blended_state: dict[str, np.ndarray],
     selected_key: str,
-    selected_weights: tuple[float, float, float],
+    selected_weights: tuple[float, float, float, float],
     crop_lr: np.ndarray,
     output_dir: Path,
     groups: int,
     device: str,
     context: dict,
+    include_d4: bool = False,
 ) -> dict:
     """Export selected soup weights to ckpt + 5x5 polyphase interior kernel with refold parity check."""
     apply_params(model, blended_state)
@@ -134,14 +147,18 @@ def export_soup_candidate(
         raise ValueError(f"Unexpected refolded deploy param count: {parity['deploy_parameters']}")
     save_arrays(kernel_path, weight=weight, bias=bias)
 
+    weight_dict = {
+        "a0": selected_weights[0],
+        "a_kd": selected_weights[1],
+        "a_ymse": selected_weights[2],
+    }
+    if include_d4:
+        weight_dict["a_d4"] = selected_weights[3]
+
     summary = {
         "context": context,
         "selected_key": selected_key,
-        "weights": {
-            "a0": selected_weights[0],
-            "a_kd": selected_weights[1],
-            "a_ymse": selected_weights[2],
-        },
+        "weights": weight_dict,
         "folded_parameters": train_param_count,
         "deploy_parameters": parity["deploy_parameters"],
         "ckpt_sha256": digest(ckpt_path),
@@ -159,7 +176,8 @@ def run_soup(
     w0: dict[str, np.ndarray],
     w_kd: dict[str, np.ndarray],
     w_ymse: dict[str, np.ndarray],
-    grid: list[tuple[str, float, float, float]],
+    w_d4: dict[str, np.ndarray] | None,
+    grid: list[tuple[str, float, float, float, float]],
     val12_pairs: dict[str, tuple[Path, Path]],
     confirm8_pairs: dict[str, tuple[Path, Path]],
     val12_ids: list[str],
@@ -171,6 +189,7 @@ def run_soup(
     context: dict,
 ) -> tuple[dict, dict]:
     """Evaluate resumable simplex grid on val12, confirm once on confirm8, and export."""
+    include_d4 = w_d4 is not None
     out_path = output_dir / "soup-result.json"
     output_dir.mkdir(parents=True, exist_ok=True)
     if out_path.is_file():
@@ -180,7 +199,7 @@ def run_soup(
     else:
         record = {"context": context, "val12": {}, "confirm8": {}}
 
-    zero_key = "kd0.00_ymse0.00"
+    zero_key = "kd0.00_ymse0.00_d40.00" if include_d4 else "kd0.00_ymse0.00"
     if zero_key not in record["val12"]:
         apply_params(model, w0)
         record["val12"][zero_key] = evaluate_split(model, val12_pairs)
@@ -190,10 +209,10 @@ def run_soup(
     zero_rows = record["val12"][zero_key]
     zero_mean = mean_metrics(zero_rows)
 
-    for key, a0, a_kd, a_ymse in grid:
+    for key, a0, a_kd, a_ymse, a_d4 in grid:
         if key in record["val12"]:
             continue
-        state = blend_three(w0, w_kd, w_ymse, a0, a_kd, a_ymse)
+        state = blend_weights(w0, w_kd, w_ymse, w_d4, a0, a_kd, a_ymse, a_d4)
         apply_params(model, state)
         rows = evaluate_split(model, val12_pairs)
         record["val12"][key] = rows
@@ -206,15 +225,15 @@ def run_soup(
     confirm8_min_wins = 5 if len(confirm8_ids) >= 8 else max(1, (len(confirm8_ids) + 1) // 2)
     val12_summaries = {
         key: bootstrap_summary(record["val12"][key], zero_rows, val12_ids, seed, min_wins=val12_min_wins)
-        for key, _, _, _ in grid
+        for key, _, _, _, _ in grid
     }
     selected_key, ssim_gate = select_best_soup(val12_summaries, grid)
-    sel_tuple = next((a0, a_kd, a_ymse) for key, a0, a_kd, a_ymse in grid if key == selected_key)
+    sel_tuple = next((a0, a_kd, a_ymse, a_d4) for key, a0, a_kd, a_ymse, a_d4 in grid if key == selected_key)
 
-    for key, weights_t in ((zero_key, (1.0, 0.0, 0.0)), (selected_key, sel_tuple)):
+    for key, weights_t in ((zero_key, (1.0, 0.0, 0.0, 0.0)), (selected_key, sel_tuple)):
         if key in record["confirm8"]:
             continue
-        state = blend_three(w0, w_kd, w_ymse, *weights_t)
+        state = blend_weights(w0, w_kd, w_ymse, w_d4, *weights_t)
         apply_params(model, state)
         record["confirm8"][key] = evaluate_split(model, confirm8_pairs)
         save_record(out_path, record)
@@ -228,9 +247,12 @@ def run_soup(
         min_wins=confirm8_min_wins,
     )
     overall_pass = bool(val12_summaries[selected_key]["passes_gate"] and confirm8_summary["passes_gate"])
+    sel_weights = {"a0": sel_tuple[0], "a_kd": sel_tuple[1], "a_ymse": sel_tuple[2]}
+    if include_d4:
+        sel_weights["a_d4"] = sel_tuple[3]
     record["selection"] = {
         "selected_key": selected_key,
-        "weights": {"a0": sel_tuple[0], "a_kd": sel_tuple[1], "a_ymse": sel_tuple[2]},
+        "weights": sel_weights,
         "ssim_gate_satisfied_on_val12": ssim_gate,
         "val12_summaries": val12_summaries,
         "confirm8_summary": confirm8_summary,
@@ -239,7 +261,7 @@ def run_soup(
     save_record(out_path, record)
     print("SOUP_COMPLETE", digest(out_path), json.dumps(record["selection"], ensure_ascii=False), flush=True)
 
-    blended_state = blend_three(w0, w_kd, w_ymse, *sel_tuple)
+    blended_state = blend_weights(w0, w_kd, w_ymse, w_d4, *sel_tuple)
     first_lr, _ = load_pair(*val12_pairs[val12_ids[0]])
     crop_lr = first_lr[:64, :64]
     export_summary = export_soup_candidate(
@@ -252,6 +274,7 @@ def run_soup(
         groups,
         device,
         context,
+        include_d4=include_d4,
     )
     return record, export_summary
 
@@ -289,17 +312,24 @@ def run_smoke(args, manifest, val_pairs, sources):
         k: (v + rng.normal(0.0, 1e-4, v.shape)).astype(v.dtype) if "conv_last" in k else v.copy()
         for k, v in w0.items()
     }
+    w_d4 = {
+        k: (v + rng.normal(0.0, 1e-4, v.shape)).astype(v.dtype) if "conv_last" in k else v.copy()
+        for k, v in w0.items()
+    }
     kd_path = smoke_dir / "kd-synth.npz"
     ymse_path = smoke_dir / "ymse-synth.npz"
+    d4_path = smoke_dir / "d4-synth.npz"
     save_arrays(kd_path, **w_kd)
     save_arrays(ymse_path, **w_ymse)
+    save_arrays(d4_path, **w_d4)
 
     w_kd_loaded = load_candidate_state(kd_path, w0)
     w_ymse_loaded = load_candidate_state(ymse_path, w0)
+    w_d4_loaded = load_candidate_state(d4_path, w0)
     smoke_grid = [
-        ("kd0.00_ymse0.00", 1.0, 0.0, 0.0),
-        ("kd0.50_ymse0.00", 0.5, 0.5, 0.0),
-        ("kd0.50_ymse0.50", 0.0, 0.5, 0.5),
+        ("kd0.00_ymse0.00_d40.00", 1.0, 0.0, 0.0, 0.0),
+        ("kd0.25_ymse0.50_d40.25", 0.0, 0.25, 0.50, 0.25),
+        ("kd0.25_ymse0.25_d40.25", 0.25, 0.25, 0.25, 0.25),
     ]
     context = {
         "mode": "smoke",
@@ -309,6 +339,7 @@ def run_smoke(args, manifest, val_pairs, sources):
         "manifest_sha256": digest(args.manifest),
         "kd_sha256": digest(kd_path),
         "ymse_sha256": digest(ymse_path),
+        "d4_sha256": digest(d4_path),
         "sources": sources,
         "grid_keys": [g[0] for g in smoke_grid],
         "seed": args.seed,
@@ -318,6 +349,7 @@ def run_smoke(args, manifest, val_pairs, sources):
         w0,
         w_kd_loaded,
         w_ymse_loaded,
+        w_d4_loaded,
         smoke_grid,
         val12_crops,
         confirm8_crops,
@@ -350,6 +382,8 @@ def main():
     parser.add_argument("output", type=Path, help="Output directory for soup-result.json and export/")
     parser.add_argument("--kd-npz", type=Path, default=None, help="Candidate 1 (.npz) e.g. Engine 3B best-ema/final-ema")
     parser.add_argument("--ymse-npz", type=Path, default=None, help="Candidate 2 (.npz) e.g. Pure Y-MSE best-ema/final-ema")
+    parser.add_argument("--d4-npz", type=Path, default=None, help="Optional Candidate 3 (.npz) e.g. Pure-PSNR D4-SED")
+    parser.add_argument("--export-weights", type=str, default=None, help="Export-only convex weights 'a_kd,a_ymse[,a_d4]' (a0=1-sum) directly to output/export/")
     parser.add_argument("--val-dir", action="append", type=Path, required=True, help="Roots containing DIV2K valid pairs")
     parser.add_argument("--device", choices=("Ascend", "CPU"), default="Ascend")
     parser.add_argument("--groups", type=int, default=12)
@@ -385,7 +419,58 @@ def main():
         return
 
     prior_hashes = verify_prior_assets(args.prior, manifest, args.groups)
-    grid = simplex_grid()
+    include_d4 = args.d4_npz is not None
+    model = create_model(args.prior, args.groups)
+    w0 = snapshot_params(model)
+    w_kd = load_candidate_state(args.kd_npz, w0)
+    w_ymse = load_candidate_state(args.ymse_npz, w0)
+    w_d4 = load_candidate_state(args.d4_npz, w0) if include_d4 else None
+
+    if args.export_weights is not None:
+        parts = [float(x.strip()) for x in args.export_weights.split(",") if x.strip()]
+        if len(parts) not in (2, 3):
+            parser.error("--export-weights expects 'a_kd,a_ymse' or 'a_kd,a_ymse,a_d4'")
+        a_kd, a_ymse = parts[0], parts[1]
+        a_d4 = parts[2] if len(parts) == 3 else 0.0
+        if a_d4 > 0.0 and not include_d4:
+            parser.error("Nonzero a_d4 in --export-weights requires --d4-npz")
+        if a_kd < 0.0 or a_ymse < 0.0 or a_d4 < 0.0 or (a_kd + a_ymse + a_d4) > 1.0 + 1e-9:
+            parser.error(f"Invalid convex weights: {parts}")
+        a0 = max(0.0, round(1.0 - a_kd - a_ymse - a_d4, 6))
+        sel_key = f"kd{a_kd:.4g}_ymse{a_ymse:.4g}_d4{a_d4:.4g}" if include_d4 else f"kd{a_kd:.4g}_ymse{a_ymse:.4g}"
+        context = {
+            "mode": "export_weights",
+            "device": args.device,
+            "mindspore": ms.__version__,
+            "groups": args.groups,
+            "manifest_sha256": digest(args.manifest),
+            "prior_hashes": prior_hashes,
+            "kd_npz": str(args.kd_npz),
+            "kd_sha256": digest(args.kd_npz),
+            "ymse_npz": str(args.ymse_npz),
+            "ymse_sha256": digest(args.ymse_npz),
+            "sources": sources,
+        }
+        if include_d4:
+            context["d4_npz"] = str(args.d4_npz)
+            context["d4_sha256"] = digest(args.d4_npz)
+        blended_state = blend_weights(w0, w_kd, w_ymse, w_d4, a0, a_kd, a_ymse, a_d4)
+        first_lr, _ = load_pair(*val_pairs["val12"][manifest["val12_ids"][0]])
+        export_soup_candidate(
+            model,
+            blended_state,
+            sel_key,
+            (a0, a_kd, a_ymse, a_d4),
+            first_lr[:64, :64],
+            args.output,
+            args.groups,
+            args.device,
+            context,
+            include_d4=include_d4,
+        )
+        return
+
+    grid = simplex_grid(include_d4=include_d4)
     context = {
         "mode": "full",
         "device": args.device,
@@ -401,16 +486,16 @@ def main():
         "grid_keys": [g[0] for g in grid],
         "seed": args.seed,
     }
+    if include_d4:
+        context["d4_npz"] = str(args.d4_npz)
+        context["d4_sha256"] = digest(args.d4_npz)
 
-    model = create_model(args.prior, args.groups)
-    w0 = snapshot_params(model)
-    w_kd = load_candidate_state(args.kd_npz, w0)
-    w_ymse = load_candidate_state(args.ymse_npz, w0)
     run_soup(
         model,
         w0,
         w_kd,
         w_ymse,
+        w_d4,
         grid,
         val_pairs["val12"],
         val_pairs["confirm8"],

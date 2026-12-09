@@ -85,7 +85,7 @@ def build_student(arch: str, prior_dir: Path, groups: int, init_ckpt: Path | Non
     return model
 
 
-def build_sed_teacher(prior_dir: Path, groups: int, device: str, patch: int):
+def build_sed_teacher(prior_dir: Path, groups: int, device: str, patch: int, micro_batch: int = 1):
     teacher = DRCTLarge(groups=groups, fold_projections=True)
     if groups == 12:
         load_model(teacher, prior_dir / "teacher-folded.ckpt")
@@ -98,20 +98,29 @@ def build_sed_teacher(prior_dir: Path, groups: int, device: str, patch: int):
                 block.attn = FusedWindowAttention(block.attn)
         teacher.set_train(False)
         additive = shifted_mask(patch, patch)
-        t_mask = ms.Tensor(additive[:, None] < 0)
+        blocked = additive[:, None] < 0
+        if micro_batch > 1:
+            blocked = np.tile(blocked, (micro_batch, 1, 1, 1))
+        t_mask = ms.Tensor(blocked)
     else:
         t_mask = ms.Tensor(shifted_mask(patch, patch))
     return teacher, t_mask
 
 
-def predict_teacher_d4(teacher, t_mask, x_np: np.ndarray) -> np.ndarray:
-    """Compute 4-rotation D4 self-ensemble RGB prediction on NCHW float32 patch batch."""
+def predict_teacher_d4(teacher, t_mask, x_np: np.ndarray, views: int = 4) -> np.ndarray:
+    """Compute 4-rotation or full 8-view D4 self-ensemble RGB prediction on NCHW float32 patch batch."""
     acc = np.zeros((x_np.shape[0], 3, 4 * x_np.shape[2], 4 * x_np.shape[3]), dtype=np.float32)
-    for rot in range(4):
-        xr = np.ascontiguousarray(np.rot90(x_np, k=rot, axes=(2, 3)))
-        yr = teacher(ms.Tensor(xr), t_mask).asnumpy()
-        acc += np.rot90(yr, k=(4 - rot) % 4, axes=(2, 3))
-    return acc * np.float32(0.25)
+    flips = (False, True) if views == 8 else (False,)
+    for flip in flips:
+        xf = x_np[:, :, :, ::-1] if flip else x_np
+        for rot in range(4):
+            xr = np.ascontiguousarray(np.rot90(xf, k=rot, axes=(2, 3)))
+            yr = teacher(ms.Tensor(xr), t_mask).asnumpy()
+            yu = np.rot90(yr, k=(4 - rot) % 4, axes=(2, 3))
+            if flip:
+                yu = yu[:, :, :, ::-1]
+            acc += yu
+    return acc * np.float32(1.0 / float(4 * len(flips)))
 
 
 def sample_micro_batch_np(pairs, patch_size: int, micro_batch: int, seed: int, step: int, micro_idx: int):
@@ -194,7 +203,7 @@ def check_refold_parity_any(arch: str, model, example_rgb: np.ndarray, device: s
         "deploy_parameters": sum(p.size for p in refolded.get_parameters()),
     }
     if device == "Ascend":
-        for layer in refolded.layers:
+        for layer in _backbone_of(refolded).layers:
             for block in layer.blocks:
                 block.attn = FusedWindowAttention(block.attn)
         refolded.set_train(False)
@@ -221,7 +230,7 @@ def run_step(model, grad_fn, opt, params, ema_state, pairs, teacher_tuple, args,
         x_t = ms.Tensor(x_np)
         y_t = ms.Tensor(y_np)
         if teacher is not None and args.sed_weight > 0.0:
-            t_pred = predict_teacher_d4(teacher, t_mask, x_np)
+            t_pred = predict_teacher_d4(teacher, t_mask, x_np, views=args.d4_views)
             t_t = ms.Tensor(t_pred)
         else:
             t_t = y_t
@@ -299,7 +308,11 @@ def run_smoke(args, manifest, train_pairs, val_pairs):
     opt = nn.Adam(params, learning_rate=args.lr, beta1=0.9, beta2=0.99, eps=1e-8)
     mask = ms.Tensor(shifted_mask(args.patch, args.patch))
     grad_fn = make_grad_fn(model, loss_fn, mask, args.sed_weight, opt.parameters)
-    teacher_tuple = build_sed_teacher(args.prior, args.groups, args.device, args.patch) if args.sed_weight > 0.0 else None
+    teacher_tuple = (
+        build_sed_teacher(args.prior, args.groups, args.device, args.patch, args.micro_batch)
+        if args.sed_weight > 0.0
+        else None
+    )
 
     ema_state = {k: v.copy() for k, v in init_state.items()}
     smoke_args = argparse.Namespace(**vars(args))
@@ -308,7 +321,7 @@ def run_smoke(args, manifest, train_pairs, val_pairs):
 
     reset_peak_memory(args.device)
     x0_np, y0_np = sample_micro_batch_np(train_pairs, args.patch, args.micro_batch, args.seed, 0, 0)
-    t0_np = predict_teacher_d4(*teacher_tuple, x0_np) if teacher_tuple is not None else y0_np
+    t0_np = predict_teacher_d4(*teacher_tuple, x0_np, views=args.d4_views) if teacher_tuple is not None else y0_np
     _, g0 = grad_fn(ms.Tensor(x0_np), ms.Tensor(y0_np), ms.Tensor(t0_np))
     grad_norms = {}
     for p, g in zip(params, g0):
@@ -330,7 +343,7 @@ def run_smoke(args, manifest, train_pairs, val_pairs):
     loss0, lr0 = run_step(model, grad_fn, opt, params, ema_state, train_pairs, teacher_tuple, smoke_args, 0)
     if args.arch == "cwcab":
         x1_np, y1_np = sample_micro_batch_np(train_pairs, args.patch, args.micro_batch, args.seed, 1, 0)
-        t1_np = predict_teacher_d4(*teacher_tuple, x1_np) if teacher_tuple is not None else y1_np
+        t1_np = predict_teacher_d4(*teacher_tuple, x1_np, views=args.d4_views) if teacher_tuple is not None else y1_np
         _, g1 = grad_fn(ms.Tensor(x1_np), ms.Tensor(y1_np), ms.Tensor(t1_np))
         g1_norms = {p.name: float(np.linalg.norm(g.asnumpy())) for p, g in zip(params, g1)}
         required_groups["bridges_conv_gate_step1"] = any(
@@ -379,6 +392,7 @@ def run_smoke(args, manifest, train_pairs, val_pairs):
         "arch": args.arch,
         "groups": args.groups,
         "sed_weight": args.sed_weight,
+        "d4_views": args.d4_views,
         "trainable_parameters": sum(p.size for p in params),
         "zero_identity_max_abs": zero_identity_max_abs,
         "gradient_routing": required_groups,
@@ -429,7 +443,11 @@ def run_train(args, manifest, provenance, train_pairs, val_pairs):
     loss_fn = Stage2Loss(args.w_y_mse, args.w_rgb_mse, args.w_ssim, args.w_l1)
     mask = ms.Tensor(shifted_mask(args.patch, args.patch))
     grad_fn = make_grad_fn(model, loss_fn, mask, args.sed_weight, opt.parameters)
-    teacher_tuple = build_sed_teacher(args.prior, args.groups, args.device, args.patch) if args.sed_weight > 0.0 else None
+    teacher_tuple = (
+        build_sed_teacher(args.prior, args.groups, args.device, args.patch, args.micro_batch)
+        if args.sed_weight > 0.0
+        else None
+    )
 
     ema_state = {k: v.copy() for k, v in init_state.items()}
     start_step = 0
@@ -696,6 +714,7 @@ def main():
     parser.add_argument("--w-ssim", type=float, default=0.002)
     parser.add_argument("--w-l1", type=float, default=0.0)
     parser.add_argument("--sed-weight", type=float, default=0.25)
+    parser.add_argument("--d4-views", type=int, choices=(4, 8), default=4)
     parser.add_argument("--save-every", type=int, default=150)
     parser.add_argument("--eval-every", type=int, default=300)
     parser.add_argument("--seed", type=int, default=120621)
@@ -765,6 +784,7 @@ def main():
         "grad_clip": args.grad_clip,
         "ema_decay": args.ema_decay,
         "sed_weight": args.sed_weight,
+        "d4_views": args.d4_views,
         "loss_weights": {
             "w_y_mse": args.w_y_mse,
             "w_rgb_mse": args.w_rgb_mse,
