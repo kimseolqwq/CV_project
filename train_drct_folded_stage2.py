@@ -75,19 +75,26 @@ def build_gaussian_window(sigma: float = 1.5, radius: int = 5) -> np.ndarray:
 
 
 class Stage2Loss(nn.Cell):
-    """Exact shaved PSNR-Y MSE + RGB MSE + differentiable Gaussian SSIM-Y (+ optional L1)."""
+    """Exact shaved PSNR-Y MSE + RGB MSE + differentiable Gaussian SSIM-Y (+ optional L1 & multi-scale HF MSE)."""
 
-    def __init__(self, w_y_mse=1.0, w_rgb_mse=0.5, w_ssim=0.002, w_l1=0.0):
+    def __init__(self, w_y_mse=1.0, w_rgb_mse=0.5, w_ssim=0.002, w_l1=0.0, w_hf_mse=0.0):
         super().__init__()
         self.w_y_mse = float(w_y_mse)
         self.w_rgb_mse = float(w_rgb_mse)
         self.w_ssim = float(w_ssim)
         self.w_l1 = float(w_l1)
+        self.w_hf_mse = float(w_hf_mse)
         self.y_weights = ms.Tensor(BT601_WEIGHTS.reshape(1, 3, 1, 1))
         self.y_offset = ms.Tensor(float(BT601_OFFSET), ms.float32)
         kernel = build_gaussian_window()[None, None]
         self.ssim_conv = nn.Conv2d(1, 1, 11, pad_mode="valid", has_bias=False, weight_init=ms.Tensor(kernel))
         self.ssim_conv.weight.requires_grad = False
+        box3 = np.full((1, 1, 3, 3), 1.0 / 9.0, dtype=np.float32)
+        box7 = np.full((1, 1, 7, 7), 1.0 / 49.0, dtype=np.float32)
+        self.lp3_conv = nn.Conv2d(1, 1, 3, pad_mode="valid", has_bias=False, weight_init=ms.Tensor(box3))
+        self.lp7_conv = nn.Conv2d(1, 1, 7, pad_mode="valid", has_bias=False, weight_init=ms.Tensor(box7))
+        self.lp3_conv.weight.requires_grad = False
+        self.lp7_conv.weight.requires_grad = False
         self.c1 = 0.01 ** 2
         self.c2 = 0.03 ** 2
 
@@ -107,6 +114,18 @@ class Stage2Loss(nn.Cell):
         den = (mu_p2 + mu_t2 + self.c1) * (var_p + var_t + self.c2)
         return ops.mean(num / den)
 
+    def hf_subband_mse(self, pred_y, target_y):
+        """Multi-scale frequency-factorized high-pass MSE (fine 1-3px + mid-high 3-7px subbands)."""
+        p_c = pred_y[:, :, 3:-3, 3:-3]
+        t_c = target_y[:, :, 3:-3, 3:-3]
+        lp3_p = self.lp3_conv(pred_y[:, :, 2:-2, 2:-2])
+        lp3_t = self.lp3_conv(target_y[:, :, 2:-2, 2:-2])
+        lp7_p = self.lp7_conv(pred_y)
+        lp7_t = self.lp7_conv(target_y)
+        h1_diff = (p_c - lp3_p) - (t_c - lp3_t)
+        h2_diff = (lp3_p - lp7_p) - (lp3_t - lp7_t)
+        return 0.5 * ops.mean(h1_diff * h1_diff) + 0.5 * ops.mean(h2_diff * h2_diff)
+
     def construct(self, pred, target):
         p = pred[:, :, 4:-4, 4:-4]
         t = target[:, :, 4:-4, 4:-4]
@@ -115,6 +134,8 @@ class Stage2Loss(nn.Cell):
         loss = ops.mean((py - ty) ** 2) * self.w_y_mse
         if self.w_rgb_mse > 0:
             loss = loss + ops.mean((p - t) ** 2) * self.w_rgb_mse
+        if self.w_hf_mse > 0:
+            loss = loss + self.hf_subband_mse(py, ty) * self.w_hf_mse
         if self.w_ssim > 0:
             loss = loss + (1.0 - self.ssim_y(py, ty)) * self.w_ssim
         if self.w_l1 > 0:
@@ -238,18 +259,57 @@ def apply_params(model: nn.Cell, state: dict[str, np.ndarray]):
         p.set_data(ms.Tensor(state[p.name]))
 
 
-def sample_micro_batch(pairs, patch_size: int, micro_batch: int, seed: int, step: int, micro_idx: int):
+def _lr_gradient_energy(lr_crop: np.ndarray) -> float:
+    """Measure local luminance edge/texture complexity of an LR crop for hard-patch mining."""
+    y = (
+        lr_crop[:, :, 0].astype(np.float32) * 0.256788
+        + lr_crop[:, :, 1].astype(np.float32) * 0.504129
+        + lr_crop[:, :, 2].astype(np.float32) * 0.097906
+    )
+    dx = np.abs(y[:, 1:] - y[:, :-1]).mean()
+    dy = np.abs(y[1:, :] - y[:-1, :]).mean()
+    return float(dx + dy)
+
+
+def sample_micro_batch(
+    pairs,
+    patch_size: int,
+    micro_batch: int,
+    seed: int,
+    step: int,
+    micro_idx: int,
+    hard_patch_k: int = 1,
+):
     inputs, targets = [], []
     for sample_idx in range(micro_batch):
         rng = np.random.default_rng([seed, step, micro_idx, sample_idx])
-        lr_path, hr_path, lw, lh = pairs[int(rng.integers(len(pairs)))]
-        low, high = load_pair(lr_path, hr_path)
-        y = int(rng.integers(lh - patch_size + 1))
-        x = int(rng.integers(lw - patch_size + 1))
+        if hard_patch_k <= 1:
+            lr_path, hr_path, lw, lh = pairs[int(rng.integers(len(pairs)))]
+            low, high = load_pair(lr_path, hr_path)
+            y = int(rng.integers(lh - patch_size + 1))
+            x = int(rng.integers(lw - patch_size + 1))
+            lr_crop = low[y : y + patch_size, x : x + patch_size]
+            hr_crop = high[4 * y : 4 * (y + patch_size), 4 * x : 4 * (x + patch_size)]
+        else:
+            best_score = -1.0
+            best_cand = None
+            for _ in range(hard_patch_k):
+                lr_path, hr_path, lw, lh = pairs[int(rng.integers(len(pairs)))]
+                y = int(rng.integers(lh - patch_size + 1))
+                x = int(rng.integers(lw - patch_size + 1))
+                with Image.open(lr_path) as lr_img:
+                    low = np.asarray(lr_img.convert("RGB"))
+                cand_lr = low[y : y + patch_size, x : x + patch_size]
+                score = _lr_gradient_energy(cand_lr)
+                if score > best_score:
+                    best_score = score
+                    best_cand = (cand_lr, hr_path, y, x)
+            lr_crop, hr_path, y, x = best_cand
+            with Image.open(hr_path) as hr_img:
+                high = np.asarray(hr_img.convert("RGB"))
+            hr_crop = high[4 * y : 4 * (y + patch_size), 4 * x : 4 * (x + patch_size)]
         rot = int(rng.integers(4))
         flip = bool(rng.integers(2))
-        lr_crop = low[y : y + patch_size, x : x + patch_size]
-        hr_crop = high[4 * y : 4 * (y + patch_size), 4 * x : 4 * (x + patch_size)]
         lr_aug = np.rot90(lr_crop, rot)
         hr_aug = np.rot90(hr_crop, rot)
         if flip:
@@ -303,8 +363,9 @@ def run_step(model, loss_fn, grad_fn, opt, params, ema_state, pairs, mask, args,
     accum = None
     total_loss = 0.0
     inv_accum = 1.0 / float(args.accum_steps)
+    hard_k = int(getattr(args, "hard_patch_k", 1))
     for micro_idx in range(args.accum_steps):
-        x_t, y_t = sample_micro_batch(pairs, args.patch, args.micro_batch, args.seed, step, micro_idx)
+        x_t, y_t = sample_micro_batch(pairs, args.patch, args.micro_batch, args.seed, step, micro_idx, hard_k)
         val, grads = grad_fn(x_t, y_t)
         loss_val = float(val.asnumpy()) * inv_accum
         if not np.isfinite(loss_val):
@@ -377,7 +438,7 @@ def check_refold_parity(model: DRCTLarge, example_rgb: np.ndarray, device: str):
 def run_smoke(args, manifest, train_pairs, val_pairs):
     work = args.output / "smoke"
     work.mkdir(parents=True, exist_ok=True)
-    loss_fn = Stage2Loss(args.w_y_mse, args.w_rgb_mse, args.w_ssim, args.w_l1)
+    loss_fn = Stage2Loss(args.w_y_mse, args.w_rgb_mse, args.w_ssim, args.w_l1, args.w_hf_mse)
 
     # 1. Differentiable SSIM-Y parity against evaluate_set14.metrics on uint8-valued float tensors.
     rng = np.random.default_rng(12345)
@@ -431,7 +492,7 @@ def run_smoke(args, manifest, train_pairs, val_pairs):
 
     reset_peak_memory(args.device)
     # Check gradient routing on step 0 micro 0.
-    x0, y0 = sample_micro_batch(train_pairs, args.patch, args.micro_batch, args.seed, 0, 0)
+    x0, y0 = sample_micro_batch(train_pairs, args.patch, args.micro_batch, args.seed, 0, 0, args.hard_patch_k)
     v0, g0 = grad_fn(x0, y0)
     grad_norms = {}
     for p, g in zip(params, g0):
@@ -545,7 +606,7 @@ def run_train(args, manifest, provenance, train_pairs, val_pairs):
     for p in params:
         p.requires_grad = True
     opt = nn.Adam(params, learning_rate=args.lr, beta1=0.9, beta2=0.99, eps=1e-8)
-    loss_fn = Stage2Loss(args.w_y_mse, args.w_rgb_mse, args.w_ssim, args.w_l1)
+    loss_fn = Stage2Loss(args.w_y_mse, args.w_rgb_mse, args.w_ssim, args.w_l1, args.w_hf_mse)
     mask = ms.Tensor(shifted_mask(args.patch, args.patch))
 
     def objective(x, target):
@@ -850,6 +911,8 @@ def main():
     parser.add_argument("--w-rgb-mse", type=float, default=0.5)
     parser.add_argument("--w-ssim", type=float, default=0.002)
     parser.add_argument("--w-l1", type=float, default=0.0)
+    parser.add_argument("--w-hf-mse", type=float, default=0.0, help="Optional multi-scale high-frequency subband Y-MSE weight")
+    parser.add_argument("--hard-patch-k", type=int, default=1, help="Candidate crops per sample for LR texture/edge hard-patch mining")
     parser.add_argument("--save-every", type=int, default=150)
     parser.add_argument("--eval-every", type=int, default=300)
     parser.add_argument("--seed", type=int, default=120620)
@@ -927,6 +990,10 @@ def main():
     }
     if args.init_npz is not None:
         provenance["init_npz_sha256"] = digest(args.init_npz)
+    if args.w_hf_mse > 0.0:
+        provenance["loss_weights"]["w_hf_mse"] = args.w_hf_mse
+    if args.hard_patch_k > 1:
+        provenance["hard_patch_k"] = args.hard_patch_k
 
     args.output.mkdir(parents=True, exist_ok=True)
     if args.mode == "smoke":

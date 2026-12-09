@@ -69,6 +69,7 @@ def main():
     parser.add_argument("--ckpt", type=Path, default=None, help="Candidate checkpoint (defaults to prior/teacher-folded.ckpt)")
     parser.add_argument("--kernel", type=Path, default=None, help="Polyphase kernel .npz (defaults to prior/kit/upsample-interior.npz)")
     parser.add_argument("--area-threshold", type=int, default=16384, help="Use explicit attention when padded H*W <= threshold")
+    parser.add_argument("--time-all", action="store_true", help="Time every image in the dataset instead of only min/median/max")
     parser.add_argument("--device", choices=("Ascend", "CPU"), default="Ascend")
     args = parser.parse_args()
 
@@ -121,7 +122,7 @@ def main():
         with Image.open(lr) as image:
             areas.append((image.width * image.height, stem))
     ordered = [stem for _, stem in sorted(areas)]
-    timed = {ordered[index] for index in (0, len(ordered) // 2, len(ordered) - 1)}
+    timed = set(ordered) if args.time_all else {ordered[index] for index in (0, len(ordered) // 2, len(ordered) - 1)}
 
     for stem, (lr, hr) in pairs.items():
         if stem in record["rows"]:
@@ -178,6 +179,24 @@ def main():
         int((diff[:, 0] == 0).sum()),
         int((diff[:, 0] < 0).sum()),
     ]
+    record["ssim_win_tie_loss"] = [
+        int((diff[:, 1] > 0).sum()),
+        int((diff[:, 1] == 0).sum()),
+        int((diff[:, 1] < 0).sum()),
+    ]
+    timed_rows = [record["rows"][s]["median_ms"] for s in ordered if "median_ms" in record["rows"][s]]
+    if timed_rows:
+        orig_ms = [r["original"] for r in timed_rows]
+        cand_ms = [r["shape_aware"] for r in timed_rows]
+        speedups = [(o - c) / o for o, c in zip(orig_ms, cand_ms)]
+        record["timing_summary"] = {
+            "timed_count": len(timed_rows),
+            "original_mean_ms": float(np.mean(orig_ms)),
+            "shape_aware_mean_ms": float(np.mean(cand_ms)),
+            "mean_latency_reduction": float((sum(orig_ms) - sum(cand_ms)) / sum(orig_ms)),
+            "per_image_reduction_min_max": [float(min(speedups)), float(max(speedups))],
+            "faster_count": int(sum(c < o for o, c in zip(orig_ms, cand_ms))),
+        }
     save_record(args.output, record)
     print("SHAPE_AWARE_BENCHMARK_COMPLETE", args.dataset, digest(args.output), flush=True)
 
