@@ -23,17 +23,19 @@ fi
 args=("$workspace/prior" "$repo/results/drct_stage2_val_manifest.json" "$run")
 
 found_train=0
+search_roots=("$HOME/work")
+[[ -d /cache/datasets ]] && search_roots+=(/cache/datasets)
 while IFS= read -r -d '' hr_dir; do
   args+=(--train-dir "$(dirname "$hr_dir")")
   found_train=1
-done < <(find "$HOME/work" -path "$HOME/work/lost+found" -prune -o -type d \( -name DIV2K_train_HR -o -name Flickr2K_HR \) -print0)
+done < <(find "${search_roots[@]}" -path "$HOME/work/lost+found" -prune -o -type d \( -name DIV2K_train_HR -o -name Flickr2K_HR \) -print0)
 
 while IFS= read -r -d '' val_dir; do
   args+=(--val-dir "$(dirname "$val_dir")")
-done < <(find "$HOME/work" -path "$HOME/work/lost+found" -prune -o -type d -name DIV2K_valid_HR -print0)
+done < <(find "${search_roots[@]}" -path "$HOME/work/lost+found" -prune -o -type d -name DIV2K_valid_HR -print0)
 
 if [[ $found_train -eq 0 ]]; then
-  echo "No DIV2K_train_HR or Flickr2K_HR directory found under $HOME/work; pass --train-dir explicitly" >&2
+  echo "No DIV2K_train_HR or Flickr2K_HR directory found under ${search_roots[*]}; pass --train-dir explicitly" >&2
   exit 1
 fi
 
