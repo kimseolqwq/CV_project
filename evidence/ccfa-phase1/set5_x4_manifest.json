@@ -1,0 +1,106 @@
+{
+  "repository": "jbhuang0604/SelfExSR",
+  "revision": "8f6dd8c1d20cb7e8792a7177b4f6fd677633f598",
+  "files": [
+    {
+      "path": "Set5/image_SRF_4/img_001_SRF_4_LR.png",
+      "size": 31162,
+      "git_blob": "4a628f6b8377cb3ba6804033589eb3012ae9a070",
+      "sha256": "55b1355cd7d7ac91180b3ddfc7c81b580e1d3e2a3dd5f77067ed228ab3af66cd",
+      "dimensions": [
+        128,
+        128
+      ]
+    },
+    {
+      "path": "Set5/image_SRF_4/img_001_SRF_4_HR.png",
+      "size": 371264,
+      "git_blob": "a8e7cfa5a65ed27d5d6f9a2170c89326822977f0",
+      "sha256": "ac41483d2caa808a58d1361f0172023913da3ac4a9514a135c92836eef1fbe99",
+      "dimensions": [
+        512,
+        512
+      ]
+    },
+    {
+      "path": "Set5/image_SRF_4/img_002_SRF_4_LR.png",
+      "size": 11287,
+      "git_blob": "ad77f06cf43542bddb42d421d3aac88ba8511b1b",
+      "sha256": "ee4ddf5ad14578e61e4882f72d18c84a294f25982559c46b727afbeed385180d",
+      "dimensions": [
+        72,
+        72
+      ]
+    },
+    {
+      "path": "Set5/image_SRF_4/img_002_SRF_4_HR.png",
+      "size": 120453,
+      "git_blob": "7d200b537beb958931f05e2a9bf69949ee5f4176",
+      "sha256": "7ed486a42ce3fca8d9ed2ff328419a92a50fc64e479765552ee544eb45f187a2",
+      "dimensions": [
+        288,
+        288
+      ]
+    },
+    {
+      "path": "Set5/image_SRF_4/img_003_SRF_4_LR.png",
+      "size": 10390,
+      "git_blob": "0b32b1c07abbde1b0b48309aa5b144f9320cf34c",
+      "sha256": "4655f67e64a1249695825d8705f1e34ef627c57cef26054372971fe512f224c4",
+      "dimensions": [
+        64,
+        64
+      ]
+    },
+    {
+      "path": "Set5/image_SRF_4/img_003_SRF_4_HR.png",
+      "size": 127529,
+      "git_blob": "1a46f519466e07dc4600cdae7bfa1fcbae0987e8",
+      "sha256": "a58f6334af41127d8de5ea64e36ad174623a689c1bd5c4100aee20738b93a944",
+      "dimensions": [
+        256,
+        256
+      ]
+    },
+    {
+      "path": "Set5/image_SRF_4/img_004_SRF_4_LR.png",
+      "size": 9058,
+      "git_blob": "2e18ba2bdc1ed4960b94fd80c0d94ad92744f591",
+      "sha256": "a3cd8770e0f1fd3ae3a2acd2c82b2eb56f2672b1c111c724c9c3f74a7b122e38",
+      "dimensions": [
+        70,
+        70
+      ]
+    },
+    {
+      "path": "Set5/image_SRF_4/img_004_SRF_4_HR.png",
+      "size": 113787,
+      "git_blob": "aa282f678a6217cc0ad8838622918a8c0a75c1c9",
+      "sha256": "30bd282537e4660651d5f668252353a66723c301ccba541a699af053269e9eb3",
+      "dimensions": [
+        280,
+        280
+      ]
+    },
+    {
+      "path": "Set5/image_SRF_4/img_005_SRF_4_LR.png",
+      "size": 10816,
+      "git_blob": "17acc1f40cf8d32751a8d06175b33dabcba436e5",
+      "sha256": "4fedc415705fcd2d5106fb96bb191471680d48291f0602ef09ad1b12b4d370f4",
+      "dimensions": [
+        57,
+        86
+      ]
+    },
+    {
+      "path": "Set5/image_SRF_4/img_005_SRF_4_HR.png",
+      "size": 118848,
+      "git_blob": "66ce243e9b3e7700b6c0bf64be4773339f07d7c3",
+      "sha256": "653e3aa5cbc70487e38e31260ba2d42588d575e267e23951ea66157adc3285e6",
+      "dimensions": [
+        228,
+        344
+      ]
+    }
+  ]
+}

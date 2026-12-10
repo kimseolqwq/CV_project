@@ -83,18 +83,24 @@ class CachedWindowAttention(nn.Cell):
 
     def construct(self, tokens, indices, mask):
         windows, n, width = tokens.shape
-        x = tokens.astype(self.compute_dtype) if self.compute_dtype != ms.float32 else tokens
-        qkv = self.qkv(x).reshape(windows, n, 3, self.heads, width // self.heads)
-        q, k, v = ops.unbind(qkv.transpose(2, 0, 3, 1, 4), dim=0)
-        attention = ops.matmul(q.astype(ms.float32) * self.scale, k.astype(ms.float32).swapaxes(-1, -2))
+        if self.compute_dtype != ms.float32:
+            qkv = self.qkv(tokens.astype(self.compute_dtype)).reshape(windows, n, 3, self.heads, width // self.heads)
+            q, k, v = ops.unbind(qkv.transpose(2, 0, 3, 1, 4), dim=0)
+            attention = ops.matmul(q.astype(ms.float32) * self.scale, k.astype(ms.float32).swapaxes(-1, -2))
+        else:
+            qkv = self.qkv(tokens).reshape(windows, n, 3, self.heads, width // self.heads)
+            q, k, v = ops.unbind(qkv.transpose(2, 0, 3, 1, 4), dim=0)
+            attention = ops.matmul(q * self.scale, k.swapaxes(-1, -2))
         attention = attention + self.cached_bias
         if mask is not None:
             attention = attention.reshape(-1, mask.shape[0], self.heads, n, n)
             attention = (attention + mask[None, :, None, :, :]).reshape(windows, self.heads, n, n)
         probs = ops.softmax(attention, axis=-1)
-        mixed = ops.matmul(probs.astype(self.compute_dtype), v)
-        out = self.proj(mixed.swapaxes(1, 2).reshape(windows, n, width))
-        return out.astype(ms.float32) if self.compute_dtype != ms.float32 else out
+        if self.compute_dtype != ms.float32:
+            mixed = ops.matmul(probs.astype(self.compute_dtype), v)
+            return self.proj(mixed.swapaxes(1, 2).reshape(windows, n, width)).astype(ms.float32)
+        mixed = ops.matmul(probs, v)
+        return self.proj(mixed.swapaxes(1, 2).reshape(windows, n, width))
 
 
 class CachedFusedWindowAttention(nn.Cell):
@@ -162,7 +168,8 @@ def optimize_drct_model(
             if layer.adjust is not None:
                 for i in range(len(layer.adjust)):
                     layer.adjust[i] = SelectiveCastLinear(layer.adjust[i], compute_dtype)
-            layer.conv = SelectiveCastLinear(layer.conv, compute_dtype)
+            if hasattr(layer, "conv") and layer.conv is not None:
+                layer.conv = SelectiveCastLinear(layer.conv, compute_dtype)
         for block in layer.blocks:
             if fused:
                 block.attn = (

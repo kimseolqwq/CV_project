@@ -112,6 +112,7 @@ class DenseGroup(nn.Cell):
 
     def construct(self, x, indices, mask):
         features = x
+        y = x
         for i, block in enumerate(self.blocks):
             y = block(features, indices, mask)
             if self.adjust is not None:
