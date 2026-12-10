@@ -1,0 +1,46 @@
+{
+  "context": {
+    "mode": "export_weights",
+    "device": "Ascend",
+    "mindspore": "2.7.2",
+    "groups": 12,
+    "manifest_sha256": "ebe7a8557d7ee07930852a49f45ad5a2ef82c99c715d7d964fb894700afba152",
+    "prior_hashes": {
+      "teacher-folded.ckpt": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+      "kit/upsample-interior.npz": "e29468442a97c2cf7a3faca9d34204398a61933ba370176fd83ebd6161459538"
+    },
+    "kd_npz": "/home/ma-user/work/drct-dec03/stage2-freq-hard-fast/train/final-ema.npz",
+    "kd_sha256": "ab87f8fbe521b33970cb527dc1bda133d5a8a482627d5d9d73f6a86032b1e9b3",
+    "ymse_npz": "/home/ma-user/work/drct-dec03/stage2-ymse-fast/train/final-ema.npz",
+    "ymse_sha256": "f9373e332decc10cd40b42d4233a0779990fb14689ab28a8a049122a1ff1ba3e",
+    "sources": {
+      "soup_drct_folded.py": "be26afd59c995b3f7efc6cef4244d463e7cff10fc007fa6e79c4e0b5c07f7876",
+      "train_drct_folded_stage2.py": "6f0d9f272c660a5ea3aba23d17f772daf23c92eca0c5c6769b7905de8e98c583",
+      "drct_l.py": "99c50c727a2c07c704d35d552c00fcfdef8ca1074136f6f4d240643c1eb53ec4",
+      "drct_polyphase_tail.py": "9bc4b81f67d5ff3de702a915f11837d7bf392959a15f0bd05dee705dbc392f74",
+      "evaluate_set14.py": "07946bf2138643771dacbf54e22763f638179d4048102beabcd45bc1b4556ae0",
+      "probe_drct_fold_upsampler.py": "ec3557390913df8555bb1891a813bb688ea1297aa486d70e718c0fd6f89679ab",
+      "probe_drct_fused_attention.py": "f088c5f117a1776e245158fba31960a4fbfcb3f5bcd4f93f330975fc76d5c0ce"
+    },
+    "d4_npz": "/home/ma-user/work/drct-dec03/stage2-d4sed-fast/train/final-ema.npz",
+    "d4_sha256": "7317d8e17a34879faedcd5ac28126a68e736f94b70efffc3ab48fca52fdb61ba"
+  },
+  "selected_key": "kd0.25_ymse0.5_d40.25",
+  "weights": {
+    "a0": 0.0,
+    "a_kd": 0.25,
+    "a_ymse": 0.5,
+    "a_d4": 0.25
+  },
+  "folded_parameters": 23488191,
+  "deploy_parameters": 23565039,
+  "ckpt_sha256": "6a3c0c5da8bf9385f964fba78ef098d33976308a27fac5687fec769d62040b79",
+  "kernel_sha256": "446296d147b3325a48aaa58e6f5b1f9a1d214b49eda64abf18a5516fd2abd275",
+  "refold_parity": {
+    "max_float_abs": 0.00013387203216552734,
+    "max_uint8_diff": 1,
+    "device": "Ascend",
+    "deploy_parameters": 23565039,
+    "fused_max_uint8_diff": 1
+  }
+}
