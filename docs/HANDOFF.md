@@ -23,6 +23,7 @@
 ### 写期末报告直接引用的核心证据文件
 
 - 官方三大标准集 100% 零泄露终评（主表推荐）：[Set14_shape_aware.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/Set14_shape_aware.json) · [BSD100_shape_aware.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/BSD100_shape_aware.json) · [Urban100_shape_aware.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/Urban100_shape_aware.json)
+- 同卡 5 臂推理消融（`Original / +Folding / +Polyphase / +Global Fused / +Shape-Aware`，4 档尺寸）：[inference_ablation_5arm.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/inference_ablation_5arm.json)
 - 零泄露主模型 `val12 / confirm8` 与导出校验：[val12_confirm8_ema_zeroleak.json](../evidence/drct-folded-stage2-dec10/final-tod-ema-zeroleak/val12_confirm8_ema_zeroleak.json) · [export-summary.json](../evidence/drct-folded-stage2-dec10/final-tod-ema-zeroleak/export/export-summary.json)
 - 同比例 `raw 50/25/25` 全 214 图对照归档：[final-eval-dec10/](../evidence/drct-folded-stage2-dec10/final-eval-dec10/)
 - 21 组候选（单专家 vs 2/3/4 路汤）`Set14` 消融对比：[set14-dec10-all-candidates.json](../evidence/drct-folded-stage2-dec10/set14-dec10-all-candidates.json)

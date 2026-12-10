@@ -40,6 +40,24 @@
 - **对照说明（`raw 50/25/25` 对照组，`final-eval-dec10/`）**：同比例 `raw` 融合权重（`c4999c5c70c2...`）在三基准分别为 `Set14 +0.014886 dB`（`13/14`）、`BSD100 +0.005228 dB`（`76/100`）、`Urban100 +0.025347 dB`（`95/100`，`-21.01%`），全 214 图均值 `+0.015261 dB`（`184/214`），与零泄露 `EMA` 主模型高度一致（相差 `< 0.00005 dB`），而零泄露 `EMA` 主模型在 `val12 / confirm8 / BSD100` 上甚至更高，且实现了 `20/20` 全部测时图无一例回退的 **100% 全线提速**。云端实例 `cv-drct-dec09` 已在控制台视觉核验为 **`停止`**（`运行中 0`）。
 - 完整原始记录（零泄露主模型）：[Set14_shape_aware.json](evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/Set14_shape_aware.json) · [BSD100_shape_aware.json](evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/BSD100_shape_aware.json) · [Urban100_shape_aware.json](evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/Urban100_shape_aware.json) · [val12_confirm8_ema_zeroleak.json](evidence/drct-folded-stage2-dec10/final-tod-ema-zeroleak/val12_confirm8_ema_zeroleak.json)。
 
+### 4. 同卡 5 臂逐步推理消融（4 档代表尺寸，昇腾 910B4 同进程交替测时）
+
+使用同一零泄露终版权重（`6a3c0c5da8bf...` + `446296d147b3...`）与 [benchmark_drct_inference_ablation.py](benchmark_drct_inference_ablation.py) 在 4 档覆盖 `area_threshold = 16,384` 两侧的冻结图上（2 轮预热 + 8 轮正反交替测时取中位数，结果归档 [inference_ablation_5arm.json](evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/inference_ablation_5arm.json)，SHA-256 `f61f44f5b00f73bf3ff51f63dff56f548b038e4415d557913ca70d13f61fdbcf`）拆解各推理组件独立贡献：
+
+| 推理消融配置 | 参数量 | `69×69` 小图<br>(`80×80`, 面积 `6,400`) | `128×128` 临界图<br>(`128×128`, 面积 `16,384`) | `144×180` 中大图<br>(`144×192`, 面积 `27,648`) | `240×320` 大图<br>(`240×320`, 面积 `76,800`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| ① `Original DRCT-L`（显式基线） | `27,580,719` | `262.11 ms` (`0.00%`) | `313.48 ms` (`0.00%`) | `437.36 ms` (`0.00%`) | `1368.88 ms` (`0.00%`) |
+| ② `+ Projection Folding`（线性尾部，显式） | `23,488,191` (`-14.84%`) | `238.08 ms` (**`-9.17%`**) | `290.23 ms` (**`-7.42%`**) | `405.68 ms` (**`-7.24%`**) | `1255.30 ms` (**`-8.30%`**) |
+| ③ `+ 5×5 Polyphase Tail`（显式） | `23,565,039` (`-14.56%`) | `240.97 ms` (**`-8.07%`**) | `291.64 ms` (**`-6.97%`**) | `412.81 ms` (**`-5.61%`**) | `1256.60 ms` (**`-8.20%`**) |
+| ④ `+ Global FusedAttention`（无分流全融合） | `23,565,039` (`-14.56%`) | `289.27 ms` (**`+10.36%` 倒退**) | `302.57 ms` (`-3.48%`) | `365.13 ms` (**`-16.52%`**) | `1048.22 ms` (**`-23.43%`**) |
+| **⑤ `+ Shape-Aware Dispatch`（终版）** | **`23,565,039` (`-14.56%`)** | **`238.52 ms` (`-9.00%`, 显式)** | **`290.42 ms` (`-7.35%`, 显式)** | **`360.22 ms` (`-17.64%`, 融合)** | **`1047.97 ms` (`-23.44%`, 融合)** |
+
+- **拆解结论（如实反映硬件瓶颈）**：
+  1. **数值无损**：四档输入下，`folded_polyphase_explicit`、`folded_polyphase_fused` 与 `shape_aware` 相对 `folded_linear` 的 8 位 RGB 最大像素差均为 `1`，PSNR 差 `< 1e-4 dB`；
+  2. **Projection Folding 贡献全尺寸稳定底盘提速**：单靠投影折叠即砍掉 `14.84%` 参数，并在全部 4 档尺寸稳定提速 **`7.24% ~ 9.17%`**；
+  3. **5×5 Polyphase Tail 压低理论算量但 PyNative 实测与线性尾部基本持平**：多相尾部把 `64×64` 显式理论算量进一步压低至 `125.12 GMAC`（`-13.05%` vs 原版），但在昇腾 PyNative 下因边界拼接引入少量小算子开销，稳态时延与 `folded_linear` 落在四分位距（IQR `2.3–10.1 ms`）内基本持平；
+  4. **Shape-Aware Dispatch 精准卡在交叉点 `area_threshold = 16,384`**：全局 `FusedWindowAttention` 在小图 `69×69` 倒退 **`+10.36%`**、临界 `128×128` 仍慢于显式路径 `10.9 ms`，而在 `144×180` 与 `240×320` 上分别反超显式路径 `11` 和 `15` 个百分点；按 `16,384` 分流后，**⑤ 在全部 4 档尺寸精确贴合下包络（`-9.00% / -7.35% / -17.64% / -23.44%`）**。
+
 ## 12 月 7 日 – 8 日　昇腾多路线探索、纯 Y-MSE DF2K 精调与 3 路权重融合
 
 在华为云 ModelArts 昇腾 910B4（`cv-drct-dec07`，MindSpore 2.7.2 + CANN 8.5.2，`32 GB` HBM）与全量 DF2K（800 张 DIV2K + 2,650 张 Flickr2K；使用经 DIV2K `0801` 校对的 `quantized=True` bit-exact MATLAB bicubic ×4 降采样核，最大像素差 0、逐元素一致率 `1.000000`）上串行检验四条路线（严格排除 `val12` 与 `confirm8` 的 20 张 ID，且未触碰冻结标准集 Set14 / BSD100 / Urban100）：
