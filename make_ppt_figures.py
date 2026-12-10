@@ -1057,6 +1057,195 @@ def make_fig6_mechanistic_proof(repo: Path, out_dir: Path):
     finish_canvas(img, out_dir / "fig6_mechanistic_proof.png", S)
 
 
+def make_fig7_precision_and_jit(repo: Path, out_dir: Path):
+    """Figure 7 (CCF-A Systems Breakthrough): Fair FP32 vs Selective FP16 (1.94x speedup, -48% HBM) & @ms.jit Static Graph."""
+    p_path = repo / "evidence/ccfa-phase1/precision_and_polyphase_probe_v2.json"
+    if not p_path.is_file():
+        print("[SKIP] fig7: precision_and_polyphase_probe_v2.json not yet present")
+        return
+    prec = json.loads(p_path.read_text())["arms"]
+
+    S = 2
+    W, H = 2280 * S, 1100 * S
+    img = Image.new("RGB", (W, H), BG)
+    draw = ImageDraw.Draw(img)
+
+    f_title = load_font(38 * S, bold=True)
+    f_sub = load_font(21 * S)
+    f_h2 = load_font(25 * S, bold=True)
+    f_lbl = load_font(19 * S)
+    f_lbl_b = load_font(19 * S, bold=True)
+    f_sm = load_font(17 * S)
+    f_sm_b = load_font(17 * S, bold=True)
+
+    draw_text(draw, (65 * S, 44 * S), "Ascend 910B4 Precision- & Shape-Aware Deployment: Up to 1.94x Speedup & -48% HBM with Zero PSNR Loss", f_title, TEXT)
+    draw_text(
+        draw,
+        (65 * S, 96 * S),
+        "Fair same-card comparison across FP32, Selective FP16 (Set14 29.59462 dB, max_u8=2), and @ms.jit static-graph compilation | Weight footprint: 105.2 -> 46.0 MiB (-56.3%)",
+        f_sub,
+        MUTED,
+    )
+
+    py0, py1 = 210 * S, 835 * S
+
+    # --- Panel (a): Arbitrary-Resolution PyNative Latency (4 sizes, 4 key arms) ---
+    ax0, ax1 = 135 * S, 1085 * S
+    draw_rounded_box(draw, (ax0, py0, ax1, py1), PANEL_BG, GRID, radius=14 * S, width=2 * S)
+    draw_text(draw, (ax0, py0 - 42 * S), "(a) Arbitrary-Shape Latency vs. Original FP32 (%)", f_h2, NAVY)
+
+    order = [
+        ("Set14/img_006_SRF_4", "69x69\n(6.4k px)"),
+        ("Set14/img_003_SRF_4", "128x128\n(16.4k px)"),
+        ("Set14/img_002_SRF_4", "144x180\n(27.6k px)"),
+        ("Urban100/img_020_SRF_4", "240x320\n(76.8k px)"),
+    ]
+    ymin, ymax = -54.0, 22.0
+
+    def aymap(v):
+        return py1 - (v - ymin) / (ymax - ymin) * (py1 - py0)
+
+    for tv in (-50, -40, -30, -20, -10, 0, 10, 20):
+        yt = aymap(tv)
+        draw.line([(ax0, yt), (ax1, yt)], fill=AXIS if tv == 0 else GRID, width=(3 if tv == 0 else 2) * S)
+        draw_text(draw, (ax0 - 12 * S, yt), f"{tv:+d}%" if tv != 0 else "0%", f_sm, MUTED if tv != 0 else TEXT, anchor="rm")
+
+    axs = [ax0 + (ax1 - ax0) * (0.12 + 0.76 * i / 3.0) for i in range(4)]
+    arm_cfgs = [
+        ("original_fp16", "Original DRCT-L Selective FP16 (27.58M, Fair Control)", CRIMSON, "square", 4 * S),
+        ("folded_base_fp32", "Folded-DRCT-TOD FP32 Base (23.57M)", SLATE, "triangle", 4 * S),
+        ("folded_fast_fp32", "Folded-DRCT-TOD FP32 Fast (BatchedPoly+Bias, u8=0)", BLUE, "diamond", 5 * S),
+        ("folded_fast_fp16", "Folded-DRCT-TOD Selective FP16 (46.0 MiB, u8=2)", TEAL, "circle", 7 * S),
+    ]
+    for ak, _lbl, col, mk, lw in arm_cfgs:
+        pts, vals = [], []
+        for i, (sk, _) in enumerate(order):
+            o = prec["original_fp32"]["sizes"][sk]["median_ms"]
+            v = prec[ak]["sizes"][sk]["median_ms"]
+            rel = (v - o) / o * 100.0
+            pts.append((axs[i], aymap(rel)))
+            vals.append(rel)
+        for j in range(len(pts) - 1):
+            draw.line([pts[j], pts[j + 1]], fill=col, width=lw)
+        for x, y in pts:
+            draw_marker(draw, x, y, (10 if ak == "folded_fast_fp16" else 7) * S, col, mk)
+        if ak == "original_fp16":
+            draw_text(draw, (pts[0][0] + 18 * S, pts[0][1] - 6 * S), f"+{vals[0]:.1f}% slower", f_sm_b, CRIMSON, anchor="lm")
+            draw_text(draw, (pts[3][0] + 4 * S, pts[3][1] - 22 * S), f"{vals[3]:+.1f}%", f_sm_b, CRIMSON, anchor="mb")
+        elif ak == "folded_fast_fp32":
+            draw_text(draw, (pts[0][0], pts[0][1] + 28 * S), f"{vals[0]:+.1f}%", f_sm_b, BLUE, anchor="mm")
+            draw_text(draw, (pts[1][0], pts[1][1] + 28 * S), f"{vals[1]:+.1f}%", f_sm_b, BLUE, anchor="mm")
+        elif ak == "folded_fast_fp16":
+            draw_text(draw, (pts[2][0], pts[2][1] + 30 * S), f"{vals[2]:+.1f}%", f_lbl_b, TEAL, anchor="mm")
+            draw_rounded_box(draw, (pts[3][0] - 185 * S, pts[3][1] - 58 * S, pts[3][0] + 10 * S, pts[3][1] - 16 * S), TEAL_LIGHT, TEAL, radius=10 * S, width=2 * S)
+            draw_text(draw, (pts[3][0] - 88 * S, pts[3][1] - 37 * S), f"{vals[3]:+.1f}% (1.94x!)", f_sm_b, TEAL, anchor="mm")
+
+    for i, (_, lbl) in enumerate(order):
+        lines = lbl.split("\n")
+        draw_text(draw, (axs[i], py1 + 22 * S), lines[0], f_lbl_b, TEXT, anchor="mt")
+        draw_text(draw, (axs[i], py1 + 50 * S), lines[1], f_sm, MUTED, anchor="mt")
+
+    for i, (ak, lbl, col, mk, _lw) in enumerate(arm_cfgs):
+        ly = py1 + 98 * S + i * 33 * S
+        draw.line([(ax0, ly), (ax0 + 34 * S, ly)], fill=col, width=5 * S)
+        draw_marker(draw, ax0 + 17 * S, ly, 6 * S, col, mk)
+        draw_text(draw, (ax0 + 46 * S, ly), lbl, f_sm_b if ak == "folded_fast_fp16" else f_sm, TEXT, anchor="lm")
+
+    # --- Panel (b): 240x320 Isolated Peak HBM (Fair FP32 & FP16) ---
+    bx0, bx1 = 1180 * S, 1680 * S
+    draw_rounded_box(draw, (bx0, py0, bx1, py1), PANEL_BG, GRID, radius=14 * S, width=2 * S)
+    draw_text(draw, (bx0, py0 - 42 * S), "(b) 240x320 Peak HBM (MiB)", f_h2, NAVY)
+
+    hbm_items = [
+        ("Orig\nFP32", prec["original_fp32"]["sizes"]["Urban100/img_020_SRF_4"]["isolated_peak_mib"], NAVY),
+        ("Orig\nFP16", prec["original_fp16"]["sizes"]["Urban100/img_020_SRF_4"]["isolated_peak_mib"], CRIMSON),
+        ("Ours\nFP32", prec["folded_fast_fp32"]["sizes"]["Urban100/img_020_SRF_4"]["isolated_peak_mib"], BLUE),
+        ("Ours\nFP16", prec["folded_fast_fp16"]["sizes"]["Urban100/img_020_SRF_4"]["isolated_peak_mib"], TEAL),
+    ]
+    hmax = 2100.0
+
+    def bymap(v):
+        return py1 - (v / hmax) * (py1 - py0)
+
+    for tv in (0, 500, 1000, 1500, 2000):
+        yt = bymap(tv)
+        draw.line([(bx0, yt), (bx1, yt)], fill=AXIS if tv == 0 else GRID, width=2 * S)
+        draw_text(draw, (bx0 - 10 * S, yt), f"{tv}", f_sm, MUTED, anchor="rm")
+
+    bxs = [bx0 + (bx1 - bx0) * (0.16 + 0.68 * i / 3.0) for i in range(4)]
+    bw = 66 * S
+    for (lbl, val, col), xc in zip(hbm_items, bxs):
+        yv = bymap(val)
+        draw.rounded_rectangle((xc - bw / 2, yv, xc + bw / 2, py1), radius=8 * S, fill=col)
+        draw_text(draw, (xc, yv - 12 * S), f"{val:.0f}", f_sm_b, col, anchor="mb")
+        lines = lbl.split("\n")
+        draw_text(draw, (xc, py1 + 22 * S), lines[0], f_sm_b, TEXT, anchor="mt")
+        draw_text(draw, (xc, py1 + 46 * S), lines[1], f_sm, MUTED, anchor="mt")
+    draw_rounded_box(draw, (bx0 + 30 * S, py1 + 98 * S, bx1 - 30 * S, py1 + 178 * S), TEAL_LIGHT, TEAL, radius=10 * S, width=2 * S)
+    draw_text(draw, (0.5 * (bx0 + bx1), py1 + 124 * S), "Ours FP16 vs Orig FP16: -48.0% HBM", f_sm_b, TEAL, anchor="mm")
+    draw_text(draw, (0.5 * (bx0 + bx1), py1 + 154 * S), "Ours FP16 vs Orig FP32: -37.3% HBM", f_sm, NAVY, anchor="mm")
+
+    # --- Panel (c): @ms.jit Compiled Static-Graph Throughput ---
+    cx0, cx1 = 1765 * S, 2225 * S
+    draw_rounded_box(draw, (cx0, py0, cx1, py1), PANEL_BG, GRID, radius=14 * S, width=2 * S)
+    draw_text(draw, (cx0, py0 - 42 * S), "(c) @ms.jit Static Graph (ms)", f_h2, NAVY)
+
+    jmax = 275.0
+
+    def cymap(v):
+        return py1 - (v / jmax) * (py1 - py0)
+
+    for tv in (0, 50, 100, 150, 200, 250):
+        yt = cymap(tv)
+        draw.line([(cx0, yt), (cx1, yt)], fill=AXIS if tv == 0 else GRID, width=2 * S)
+        draw_text(draw, (cx0 - 10 * S, yt), f"{tv}", f_sm, MUTED, anchor="rm")
+
+    jit_groups = [
+        ("64x64 LR", [
+            ("Orig FP32", prec["original_fp32"]["jit_static_shape"]["64x64"]["median_ms"], NAVY),
+            ("Ours FP32", prec["folded_fast_fp32"]["jit_static_shape"]["64x64"]["median_ms"], BLUE),
+            ("Ours FP16", prec["folded_fast_fp16"]["jit_static_shape"]["64x64"]["median_ms"], TEAL),
+        ]),
+        ("128x128 LR", [
+            ("Orig FP32", prec["original_fp32"]["jit_static_shape"]["128x128"]["median_ms"], NAVY),
+            ("Ours FP32", prec["folded_fast_fp32"]["jit_static_shape"]["128x128"]["median_ms"], BLUE),
+            ("Ours FP16", prec["folded_fast_fp16"]["jit_static_shape"]["128x128"]["median_ms"], TEAL),
+        ]),
+    ]
+    gxs = [cx0 + 115 * S, cx0 + 340 * S]
+    jbw = 46 * S
+    jgap = 10 * S
+    for (glbl, items), gx in zip(jit_groups, gxs):
+        tot = 3 * jbw + 2 * jgap
+        x_s = gx - tot / 2
+        for j, (_, val, col) in enumerate(items):
+            bx_l = x_s + j * (jbw + jgap)
+            yv = cymap(val)
+            draw.rounded_rectangle((bx_l, yv, bx_l + jbw, py1), radius=6 * S, fill=col)
+            draw_text(draw, (bx_l + jbw / 2, yv - 10 * S), f"{val:.0f}", f_sm_b, col, anchor="mb")
+        draw_text(draw, (gx, py1 + 24 * S), glbl, f_lbl_b, TEXT, anchor="mt")
+
+    # Mini color legend at top-left of Panel (c)
+    for k_i, (k_lbl, k_col) in enumerate((("Orig FP32", NAVY), ("Ours FP32", BLUE), ("Ours FP16", TEAL))):
+        ky = py0 + 24 * S + k_i * 26 * S
+        draw.rounded_rectangle((cx0 + 18 * S, ky - 8 * S, cx0 + 40 * S, ky + 8 * S), radius=4 * S, fill=k_col)
+        draw_text(draw, (cx0 + 48 * S, ky), k_lbl, f_sm_b if k_col == TEAL else f_sm, TEXT, anchor="lm")
+
+    draw_rounded_box(draw, (cx0 + 18 * S, py1 + 98 * S, cx1 - 18 * S, py1 + 178 * S), BG, NAVY, radius=10 * S, width=2 * S)
+    draw_text(draw, (0.5 * (cx0 + cx1), py1 + 124 * S), "64x64 JIT: -14.7% (matches -14.6% params)", f_sm_b, BLUE, anchor="mm")
+    draw_text(draw, (0.5 * (cx0 + cx1), py1 + 154 * S), "128x128 JIT: -20.4% (189.8 vs 238.4 ms)", f_sm_b, TEAL, anchor="mm")
+
+    draw_text(
+        draw,
+        (65 * S, H - 24 * S),
+        "Source: evidence/ccfa-phase1/precision_and_polyphase_probe_v2.json (Ascend 910B4, MindSpore 2.7.2, CANN 8.5.2, 6-repeat median)",
+        f_sm,
+        MUTED,
+        anchor="lb",
+    )
+    finish_canvas(img, out_dir / "fig7_precision_and_jit_speedup.png", S)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parent)
@@ -1073,6 +1262,7 @@ def main():
     make_fig4_specialist_ablation(ev, out_dir)
     make_fig5_visual_comparison(args.data_dir, args.showcase_dir, out_dir)
     make_fig6_mechanistic_proof(args.repo, out_dir)
+    make_fig7_precision_and_jit(args.repo, out_dir)
 
 
 if __name__ == "__main__":
