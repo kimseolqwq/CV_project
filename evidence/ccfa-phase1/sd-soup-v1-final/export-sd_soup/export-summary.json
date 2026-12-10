@@ -1,0 +1,15 @@
+{
+  "ckpt": "/home/ma-user/work/drct-dec03/ccfa-phase1/sd-soup-v1-final/export-sd_soup/soup-folded.ckpt",
+  "ckpt_sha256": "110779f2ae97087b343eba5e88d7e042405cdd444e09b84182f122363d79ef08",
+  "kernel": "/home/ma-user/work/drct-dec03/ccfa-phase1/sd-soup-v1-final/export-sd_soup/soup-upsample-interior.npz",
+  "kernel_sha256": "cbe46eef896ac21a15ee2bd57f9c1cabf86b1c98d253217b531e7c90be2befbe",
+  "folded_parameters": 23488191,
+  "deploy_parameters": 23565039,
+  "refold_parity": {
+    "max_float_abs": 0.0001112818717956543,
+    "max_uint8_diff": 1,
+    "device": "Ascend",
+    "deploy_parameters": 23565039,
+    "fused_max_uint8_diff": 1
+  }
+}

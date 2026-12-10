@@ -1,0 +1,937 @@
+=== [1/4] Set5 Zero-Leakage Benchmark ===
+[WARNING] CORE(5494,ffff8caed020,python):2026-12-10-12:54:46.631.083 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(5494:281473042010144,MainProcess):2026-12-10-12:54:53.781.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(5494:281473042010144,MainProcess):2026-12-10-12:54:53.781.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(5494:281473042010144,MainProcess):2026-12-10-12:54:54.781.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(5494:281473042010144,MainProcess):2026-12-10-12:54:55.781.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(5494:281473042010144,MainProcess):2026-12-10-12:55:00.292.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(5494:281473042010144,MainProcess):2026-12-10-12:55:00.292.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(5494:281473042010144,MainProcess):2026-12-10-12:55:01.293.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(5494:281473042010144,MainProcess):2026-12-10-12:55:02.293.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(5494:281473042010144,MainProcess):2026-12-10-12:55:03.293.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(5494:281473042010144,MainProcess):2026-12-10-12:55:03.295.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(5494:281473042010144,MainProcess):2026-12-10-12:55:03.295.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(5494:281473042010144,MainProcess):2026-12-10-12:55:04.295.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(5494:281473042010144,MainProcess):2026-12-10-12:55:05.295.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+img_001_SRF_4 explicit {'original': [34.07888175158239, 0.8986984224273581], 'shape_aware': [34.07968843190658, 0.8986741978843802]}
+img_002_SRF_4 explicit {'original': [36.34271888251236, 0.9560816083339063], 'shape_aware': [36.381926186558154, 0.9563229430995648]}
+img_003_SRF_4 explicit {'original': [30.75889793739681, 0.9464265044669267], 'shape_aware': [30.78496018347029, 0.9463456042990351]}
+img_004_SRF_4 explicit {'original': [33.17695394574082, 0.803340856284098], 'shape_aware': [33.17427809496273, 0.8032291550295406]}
+img_005_SRF_4 explicit {'original': [31.959807032591957, 0.9289043480811734], 'shape_aware': [31.972923616213215, 0.9286758089544564]}
+SHAPE_AWARE_BENCHMARK_COMPLETE Set5 5d361fe0c6fb68c6579a0fc7a0532fa093f97523af800c78607af5bb1530aad0
+=== [2/4] Mechanistic Orthogonality + LMC + FFT/Directional Spectra ===
+[WARNING] CORE(8050,ffff8fb82020,python):2026-12-10-12:56:07.896.650 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(8050:281473092952096,MainProcess):2026-12-10-12:56:15.950.00 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(8050:281473092952096,MainProcess):2026-12-10-12:56:15.950.00 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(8050:281473092952096,MainProcess):2026-12-10-12:56:16.950.00 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(8050:281473092952096,MainProcess):2026-12-10-12:56:17.960.00 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(8050:281473092952096,MainProcess):2026-12-10-12:56:20.936.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(8050:281473092952096,MainProcess):2026-12-10-12:56:20.937.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(8050:281473092952096,MainProcess):2026-12-10-12:56:21.937.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(8050:281473092952096,MainProcess):2026-12-10-12:56:22.937.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(8050:281473092952096,MainProcess):2026-12-10-12:56:23.938.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(8050:281473092952096,MainProcess):2026-12-10-12:56:23.939.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(8050:281473092952096,MainProcess):2026-12-10-12:56:23.939.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(8050:281473092952096,MainProcess):2026-12-10-12:56:24.939.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(8050:281473092952096,MainProcess):2026-12-10-12:56:25.939.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+ORTHOGONALITY_GLOBAL_NORMS: {'S1_ymse': 2.27007, 'S2_d4sed': 0.99962, 'S3_freq_hard': 1.62385}
+ORTHOGONALITY_COS S1_ymse       : {'S1_ymse': 1.0, 'S2_d4sed': 0.2503, 'S3_freq_hard': 0.2701}
+ORTHOGONALITY_COS S2_d4sed      : {'S1_ymse': 0.2503, 'S2_d4sed': 1.0, 'S3_freq_hard': 0.2718}
+ORTHOGONALITY_COS S3_freq_hard  : {'S1_ymse': 0.2701, 'S2_d4sed': 0.2718, 'S3_freq_hard': 1.0}
+ORTHOGONALITY_DONE (2.4s)
+LMC_ENDPOINT S1_ymse       : 31.028149 / 0.830523
+LMC_ENDPOINT S2_d4sed      : 31.027011 / 0.830448
+LMC_ENDPOINT S3_freq_hard  : 31.026566 / 0.830494
+LMC_SEG S1_ymse <-> S2_d4sed: best_mid - best_end = +0.000438 dB
+LMC_SEG S1_ymse <-> S3_freq_hard: best_mid - best_end = +0.000315 dB
+LMC_SEG S2_d4sed <-> S3_freq_hard: best_mid - best_end = +0.000440 dB
+TASK_SCALE gamma=0.00: 31.020648 (dP=+0.000000)
+TASK_SCALE gamma=0.50: 31.025896 (dP=+0.005249)
+TASK_SCALE gamma=0.75: 31.027566 (dP=+0.006918)
+TASK_SCALE gamma=1.00: 31.028566 (dP=+0.007919)
+TASK_SCALE gamma=1.15: 31.028834 (dP=+0.008186)
+TASK_SCALE gamma=1.25: 31.028838 (dP=+0.008190)
+.MECHANISTIC_TOD_ANALYSIS_COMPLETE (142.3s) 1305e2e3f3932e03491e1834871b8f245d45db5e180e3f3351830aa0ce384643
+=== [3/4] Precision (BF16/FP16) + BatchedPolyphase + CachedBias + JIT Probe ===
+[WARNING] CORE(36163,ffffb6757020,python):2026-12-10-13:16:52.318.560 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:16:59.621.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:16:59.621.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:17:00.621.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:17:01.622.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:17:05.488.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:17:05.488.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:17:06.488.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:17:07.489.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:17:08.489.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:17:08.491.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:17:08.491.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:17:09.491.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:17:10.491.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] PARSER(36163,ffffb6757020,python):2026-12-10-13:17:57.328.604 [mindspore/ccsrc/frontend/jit/ps/parse/function_block.cc:414] HandleNamespaceSymbol] Undefined symbol: y, during parsing <bound method DenseGroup.construct of DenseGroup(
+  (blocks): CellList(
+    (0): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm1.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm1.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=180, output_channels=540, has_bias=True)
+        (proj): Dense(input_channels=180, output_channels=180, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm2.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm2.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=180, output_channels=360, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=360, output_channels=180, has_bias=True)
+    )
+    (1): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm1.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm1.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=212, output_channels=636, has_bias=True)
+        (proj): Dense(input_channels=212, output_channels=212, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm2.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm2.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=212, output_channels=424, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=424, output_channels=212, has_bias=True)
+    )
+    (2): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm1.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm1.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=244, output_channels=732, has_bias=True)
+        (proj): Dense(input_channels=244, output_channels=244, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm2.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm2.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=244, output_channels=488, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=488, output_channels=244, has_bias=True)
+    )
+    (3): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm1.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm1.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=276, output_channels=828, has_bias=True)
+        (proj): Dense(input_channels=276, output_channels=276, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm2.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm2.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=276, output_channels=276, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=276, output_channels=276, has_bias=True)
+    )
+    (4): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm1.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm1.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=308, output_channels=924, has_bias=True)
+        (proj): Dense(input_channels=308, output_channels=308, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm2.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm2.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=308, output_channels=308, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=308, output_channels=308, has_bias=True)
+    )
+  )
+  (adjust): CellList(
+    (0): Conv2d(input_channels=180, output_channels=32, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb0dbd610>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb0dcdb90>, format=NCHW)
+    (1): Conv2d(input_channels=212, output_channels=32, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb0dbdf10>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb2fd78d0>, format=NCHW)
+    (2): Conv2d(input_channels=244, output_channels=32, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb30b41d0>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb0dcf150>, format=NCHW)
+    (3): Conv2d(input_channels=276, output_channels=32, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb3179210>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb0dbe610>, format=NCHW)
+    (4): Conv2d(input_channels=308, output_channels=180, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb2fd5150>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb0de2290>, format=NCHW)
+  )
+  (act): LeakyReLU()
+)> of DenseGroup(
+  (blocks): CellList(
+    (0): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm1.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm1.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=180, output_channels=540, has_bias=True)
+        (proj): Dense(input_channels=180, output_channels=180, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm2.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm2.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=180, output_channels=360, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=360, output_channels=180, has_bias=True)
+    )
+    (1): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm1.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm1.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=212, output_channels=636, has_bias=True)
+        (proj): Dense(input_channels=212, output_channels=212, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm2.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm2.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=212, output_channels=424, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=424, output_channels=212, has_bias=True)
+    )
+    (2): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm1.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm1.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=244, output_channels=732, has_bias=True)
+        (proj): Dense(input_channels=244, output_channels=244, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm2.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm2.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=244, output_channels=488, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=488, output_channels=244, has_bias=True)
+    )
+    (3): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm1.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm1.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=276, output_channels=828, has_bias=True)
+        (proj): Dense(input_channels=276, output_channels=276, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm2.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm2.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=276, output_channels=276, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=276, output_channels=276, has_bias=True)
+    )
+    (4): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm1.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm1.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=308, output_channels=924, has_bias=True)
+        (proj): Dense(input_channels=308, output_channels=308, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm2.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm2.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=308, output_channels=308, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=308, output_channels=308, has_bias=True)
+    )
+  )
+  (adjust): CellList(
+    (0): Conv2d(input_channels=180, output_channels=32, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb0dbd610>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb0dcdb90>, format=NCHW)
+    (1): Conv2d(input_channels=212, output_channels=32, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb0dbdf10>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb2fd78d0>, format=NCHW)
+    (2): Conv2d(input_channels=244, output_channels=32, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb30b41d0>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb0dcf150>, format=NCHW)
+    (3): Conv2d(input_channels=276, output_channels=32, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb3179210>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb0dbe610>, format=NCHW)
+    (4): Conv2d(input_channels=308, output_channels=180, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb2fd5150>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb0de2290>, format=NCHW)
+  )
+  (act): LeakyReLU()
+)
+[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:17:57.477.000 [mindspore/common/api.py:126] The function "step" at the file "/home/ma-user/work/CV_project/probe_drct_precision_and_polyphase.py", line 241 has been compiled again. Try to reuse the function object decorated by @jit to reduce the compile time. For more details, get instructions about `jit` at https://www.mindspore.cn/search?inputValue=jit. 
+[WARNING] PARSER(36163,ffffb6757020,python):2026-12-10-13:17:57.553.371 [mindspore/ccsrc/frontend/jit/ps/parse/function_block.cc:414] HandleNamespaceSymbol] Undefined symbol: y, during parsing <bound method DenseGroup.construct of DenseGroup(
+  (blocks): CellList(
+    (0): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm1.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm1.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=180, output_channels=540, has_bias=True)
+        (proj): Dense(input_channels=180, output_channels=180, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm2.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm2.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=180, output_channels=360, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=360, output_channels=180, has_bias=True)
+    )
+    (1): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm1.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm1.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=212, output_channels=636, has_bias=True)
+        (proj): Dense(input_channels=212, output_channels=212, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm2.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm2.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=212, output_channels=424, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=424, output_channels=212, has_bias=True)
+    )
+    (2): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm1.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm1.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=244, output_channels=732, has_bias=True)
+        (proj): Dense(input_channels=244, output_channels=244, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm2.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm2.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=244, output_channels=488, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=488, output_channels=244, has_bias=True)
+    )
+    (3): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm1.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm1.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=276, output_channels=828, has_bias=True)
+        (proj): Dense(input_channels=276, output_channels=276, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm2.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm2.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=276, output_channels=276, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=276, output_channels=276, has_bias=True)
+    )
+    (4): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm1.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm1.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=308, output_channels=924, has_bias=True)
+        (proj): Dense(input_channels=308, output_channels=308, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm2.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm2.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=308, output_channels=308, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=308, output_channels=308, has_bias=True)
+    )
+  )
+  (adjust): CellList(
+    (0): Conv2d(input_channels=180, output_channels=32, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb0dbd610>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb0dcdb90>, format=NCHW)
+    (1): Conv2d(input_channels=212, output_channels=32, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb0dbdf10>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb2fd78d0>, format=NCHW)
+    (2): Conv2d(input_channels=244, output_channels=32, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb30b41d0>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb0dcf150>, format=NCHW)
+    (3): Conv2d(input_channels=276, output_channels=32, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb3179210>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb0dbe610>, format=NCHW)
+    (4): Conv2d(input_channels=308, output_channels=180, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb2fd5150>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb0de2290>, format=NCHW)
+  )
+  (act): LeakyReLU()
+)> of DenseGroup(
+  (blocks): CellList(
+    (0): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm1.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm1.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=180, output_channels=540, has_bias=True)
+        (proj): Dense(input_channels=180, output_channels=180, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm2.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm2.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=180, output_channels=360, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=360, output_channels=180, has_bias=True)
+    )
+    (1): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm1.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm1.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=212, output_channels=636, has_bias=True)
+        (proj): Dense(input_channels=212, output_channels=212, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm2.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm2.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=212, output_channels=424, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=424, output_channels=212, has_bias=True)
+    )
+    (2): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm1.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm1.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=244, output_channels=732, has_bias=True)
+        (proj): Dense(input_channels=244, output_channels=244, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm2.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm2.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=244, output_channels=488, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=488, output_channels=244, has_bias=True)
+    )
+    (3): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm1.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm1.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=276, output_channels=828, has_bias=True)
+        (proj): Dense(input_channels=276, output_channels=276, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm2.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm2.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=276, output_channels=276, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=276, output_channels=276, has_bias=True)
+    )
+    (4): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm1.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm1.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=308, output_channels=924, has_bias=True)
+        (proj): Dense(input_channels=308, output_channels=308, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm2.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm2.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=308, output_channels=308, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=308, output_channels=308, has_bias=True)
+    )
+  )
+  (adjust): CellList(
+    (0): Conv2d(input_channels=180, output_channels=32, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb0dbd610>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb0dcdb90>, format=NCHW)
+    (1): Conv2d(input_channels=212, output_channels=32, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb0dbdf10>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb2fd78d0>, format=NCHW)
+    (2): Conv2d(input_channels=244, output_channels=32, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb30b41d0>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb0dcf150>, format=NCHW)
+    (3): Conv2d(input_channels=276, output_channels=32, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb3179210>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb0dbe610>, format=NCHW)
+    (4): Conv2d(input_channels=308, output_channels=180, kernel_size=(1, 1), stride=(1, 1), pad_mode=same, padding=0, dilation=(1, 1), group=1, has_bias=True, weight_init=<mindspore.common.initializer.HeUniform object at 0xfffeb2fd5150>, bias_init=<mindspore.common.initializer.Uniform object at 0xfffeb0de2290>, format=NCHW)
+  )
+  (act): LeakyReLU()
+)
+PRECISION_ARM original_fp32     : Set14=29.57984/0.80088 (max_u8=0) | lat=[272.0ms / 332.8ms / 441.1ms / 1364.8ms] | HBM_last=1528.2MiB (45.6s)
+.[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:18:25.444.000 [mindspore/common/api.py:126] The function "step" at the file "/home/ma-user/work/CV_project/probe_drct_precision_and_polyphase.py", line 241 has been compiled again. Try to reuse the function object decorated by @jit to reduce the compile time. For more details, get instructions about `jit` at https://www.mindspore.cn/search?inputValue=jit. 
+[WARNING] PARSER(36163,ffffb6757020,python):2026-12-10-13:18:25.536.287 [mindspore/ccsrc/frontend/jit/ps/parse/function_block.cc:414] HandleNamespaceSymbol] Undefined symbol: y, during parsing <bound method DenseGroup.construct of DenseGroup(
+  (blocks): CellList(
+    (0): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm1.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm1.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=180, output_channels=540, has_bias=True)
+        (proj): Dense(input_channels=180, output_channels=180, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm2.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm2.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=180, output_channels=360, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=360, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=180, output_channels=32)
+    )
+    (1): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm1.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm1.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=212, output_channels=636, has_bias=True)
+        (proj): Dense(input_channels=212, output_channels=212, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm2.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm2.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=212, output_channels=424, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=424, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=212, output_channels=32)
+    )
+    (2): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm1.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm1.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=244, output_channels=732, has_bias=True)
+        (proj): Dense(input_channels=244, output_channels=244, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm2.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm2.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=244, output_channels=488, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=488, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=244, output_channels=32)
+    )
+    (3): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm1.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm1.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=276, output_channels=828, has_bias=True)
+        (proj): Dense(input_channels=276, output_channels=276, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm2.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm2.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=276, output_channels=276, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=276, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=276, output_channels=32)
+    )
+    (4): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm1.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm1.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=308, output_channels=924, has_bias=True)
+        (proj): Dense(input_channels=308, output_channels=308, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm2.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm2.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=308, output_channels=308, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=308, output_channels=180, has_bias=True)
+      (skip_projection): Dense(input_channels=308, output_channels=180)
+    )
+  )
+  (act): LeakyReLU()
+)> of DenseGroup(
+  (blocks): CellList(
+    (0): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm1.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm1.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=180, output_channels=540, has_bias=True)
+        (proj): Dense(input_channels=180, output_channels=180, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm2.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm2.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=180, output_channels=360, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=360, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=180, output_channels=32)
+    )
+    (1): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm1.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm1.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=212, output_channels=636, has_bias=True)
+        (proj): Dense(input_channels=212, output_channels=212, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm2.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm2.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=212, output_channels=424, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=424, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=212, output_channels=32)
+    )
+    (2): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm1.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm1.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=244, output_channels=732, has_bias=True)
+        (proj): Dense(input_channels=244, output_channels=244, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm2.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm2.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=244, output_channels=488, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=488, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=244, output_channels=32)
+    )
+    (3): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm1.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm1.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=276, output_channels=828, has_bias=True)
+        (proj): Dense(input_channels=276, output_channels=276, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm2.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm2.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=276, output_channels=276, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=276, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=276, output_channels=32)
+    )
+    (4): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm1.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm1.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=308, output_channels=924, has_bias=True)
+        (proj): Dense(input_channels=308, output_channels=308, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm2.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm2.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=308, output_channels=308, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=308, output_channels=180, has_bias=True)
+      (skip_projection): Dense(input_channels=308, output_channels=180)
+    )
+  )
+  (act): LeakyReLU()
+)
+[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:18:25.758.000 [mindspore/common/api.py:126] The function "step" at the file "/home/ma-user/work/CV_project/probe_drct_precision_and_polyphase.py", line 241 has been compiled again. Try to reuse the function object decorated by @jit to reduce the compile time. For more details, get instructions about `jit` at https://www.mindspore.cn/search?inputValue=jit. 
+[WARNING] PARSER(36163,ffffb6757020,python):2026-12-10-13:18:25.852.134 [mindspore/ccsrc/frontend/jit/ps/parse/function_block.cc:414] HandleNamespaceSymbol] Undefined symbol: y, during parsing <bound method DenseGroup.construct of DenseGroup(
+  (blocks): CellList(
+    (0): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm1.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm1.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=180, output_channels=540, has_bias=True)
+        (proj): Dense(input_channels=180, output_channels=180, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm2.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm2.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=180, output_channels=360, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=360, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=180, output_channels=32)
+    )
+    (1): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm1.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm1.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=212, output_channels=636, has_bias=True)
+        (proj): Dense(input_channels=212, output_channels=212, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm2.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm2.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=212, output_channels=424, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=424, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=212, output_channels=32)
+    )
+    (2): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm1.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm1.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=244, output_channels=732, has_bias=True)
+        (proj): Dense(input_channels=244, output_channels=244, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm2.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm2.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=244, output_channels=488, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=488, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=244, output_channels=32)
+    )
+    (3): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm1.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm1.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=276, output_channels=828, has_bias=True)
+        (proj): Dense(input_channels=276, output_channels=276, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm2.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm2.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=276, output_channels=276, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=276, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=276, output_channels=32)
+    )
+    (4): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm1.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm1.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=308, output_channels=924, has_bias=True)
+        (proj): Dense(input_channels=308, output_channels=308, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm2.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm2.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=308, output_channels=308, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=308, output_channels=180, has_bias=True)
+      (skip_projection): Dense(input_channels=308, output_channels=180)
+    )
+  )
+  (act): LeakyReLU()
+)> of DenseGroup(
+  (blocks): CellList(
+    (0): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm1.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm1.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=180, output_channels=540, has_bias=True)
+        (proj): Dense(input_channels=180, output_channels=180, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm2.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm2.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=180, output_channels=360, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=360, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=180, output_channels=32)
+    )
+    (1): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm1.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm1.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=212, output_channels=636, has_bias=True)
+        (proj): Dense(input_channels=212, output_channels=212, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm2.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm2.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=212, output_channels=424, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=424, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=212, output_channels=32)
+    )
+    (2): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm1.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm1.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=244, output_channels=732, has_bias=True)
+        (proj): Dense(input_channels=244, output_channels=244, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm2.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm2.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=244, output_channels=488, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=488, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=244, output_channels=32)
+    )
+    (3): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm1.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm1.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=276, output_channels=828, has_bias=True)
+        (proj): Dense(input_channels=276, output_channels=276, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm2.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm2.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=276, output_channels=276, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=276, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=276, output_channels=32)
+    )
+    (4): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm1.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm1.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (attn): WindowAttention(
+        (qkv): Dense(input_channels=308, output_channels=924, has_bias=True)
+        (proj): Dense(input_channels=308, output_channels=308, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm2.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm2.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=308, output_channels=308, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=308, output_channels=180, has_bias=True)
+      (skip_projection): Dense(input_channels=308, output_channels=180)
+    )
+  )
+  (act): LeakyReLU()
+)
+PRECISION_ARM folded_base_fp32  : Set14=29.59457/0.80105 (max_u8=0) | lat=[237.0ms / 309.0ms / 418.8ms / 1076.7ms] | HBM_last=1296.0MiB (28.3s)
+.[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:18:53.621.000 [mindspore/common/api.py:126] The function "step" at the file "/home/ma-user/work/CV_project/probe_drct_precision_and_polyphase.py", line 241 has been compiled again. Try to reuse the function object decorated by @jit to reduce the compile time. For more details, get instructions about `jit` at https://www.mindspore.cn/search?inputValue=jit. 
+[WARNING] PARSER(36163,ffffb6757020,python):2026-12-10-13:18:53.704.828 [mindspore/ccsrc/frontend/jit/ps/parse/function_block.cc:414] HandleNamespaceSymbol] Undefined symbol: y, during parsing <bound method DenseGroup.construct of DenseGroup(
+  (blocks): CellList(
+    (0): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm1.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm1.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=180, output_channels=540, has_bias=True)
+        (proj): Dense(input_channels=180, output_channels=180, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm2.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm2.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=180, output_channels=360, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=360, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=180, output_channels=32)
+    )
+    (1): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm1.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm1.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=212, output_channels=636, has_bias=True)
+        (proj): Dense(input_channels=212, output_channels=212, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm2.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm2.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=212, output_channels=424, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=424, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=212, output_channels=32)
+    )
+    (2): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm1.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm1.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=244, output_channels=732, has_bias=True)
+        (proj): Dense(input_channels=244, output_channels=244, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm2.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm2.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=244, output_channels=488, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=488, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=244, output_channels=32)
+    )
+    (3): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm1.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm1.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=276, output_channels=828, has_bias=True)
+        (proj): Dense(input_channels=276, output_channels=276, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm2.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm2.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=276, output_channels=276, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=276, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=276, output_channels=32)
+    )
+    (4): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm1.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm1.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=308, output_channels=924, has_bias=True)
+        (proj): Dense(input_channels=308, output_channels=308, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm2.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm2.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=308, output_channels=308, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=308, output_channels=180, has_bias=True)
+      (skip_projection): Dense(input_channels=308, output_channels=180)
+    )
+  )
+  (act): LeakyReLU()
+)> of DenseGroup(
+  (blocks): CellList(
+    (0): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm1.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm1.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=180, output_channels=540, has_bias=True)
+        (proj): Dense(input_channels=180, output_channels=180, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm2.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm2.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=180, output_channels=360, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=360, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=180, output_channels=32)
+    )
+    (1): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm1.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm1.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=212, output_channels=636, has_bias=True)
+        (proj): Dense(input_channels=212, output_channels=212, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm2.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm2.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=212, output_channels=424, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=424, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=212, output_channels=32)
+    )
+    (2): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm1.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm1.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=244, output_channels=732, has_bias=True)
+        (proj): Dense(input_channels=244, output_channels=244, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm2.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm2.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=244, output_channels=488, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=488, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=244, output_channels=32)
+    )
+    (3): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm1.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm1.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=276, output_channels=828, has_bias=True)
+        (proj): Dense(input_channels=276, output_channels=276, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm2.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm2.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=276, output_channels=276, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=276, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=276, output_channels=32)
+    )
+    (4): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm1.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm1.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=308, output_channels=924, has_bias=True)
+        (proj): Dense(input_channels=308, output_channels=308, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm2.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm2.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=308, output_channels=308, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=308, output_channels=180, has_bias=True)
+      (skip_projection): Dense(input_channels=308, output_channels=180)
+    )
+  )
+  (act): LeakyReLU()
+)
+[WARNING] ME(36163:281473742893088,MainProcess):2026-12-10-13:18:53.949.000 [mindspore/common/api.py:126] The function "step" at the file "/home/ma-user/work/CV_project/probe_drct_precision_and_polyphase.py", line 241 has been compiled again. Try to reuse the function object decorated by @jit to reduce the compile time. For more details, get instructions about `jit` at https://www.mindspore.cn/search?inputValue=jit. 
+[WARNING] PARSER(36163,ffffb6757020,python):2026-12-10-13:18:54.029.248 [mindspore/ccsrc/frontend/jit/ps/parse/function_block.cc:414] HandleNamespaceSymbol] Undefined symbol: y, during parsing <bound method DenseGroup.construct of DenseGroup(
+  (blocks): CellList(
+    (0): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm1.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm1.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=180, output_channels=540, has_bias=True)
+        (proj): Dense(input_channels=180, output_channels=180, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm2.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm2.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=180, output_channels=360, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=360, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=180, output_channels=32)
+    )
+    (1): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm1.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm1.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=212, output_channels=636, has_bias=True)
+        (proj): Dense(input_channels=212, output_channels=212, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm2.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm2.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=212, output_channels=424, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=424, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=212, output_channels=32)
+    )
+    (2): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm1.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm1.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=244, output_channels=732, has_bias=True)
+        (proj): Dense(input_channels=244, output_channels=244, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm2.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm2.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=244, output_channels=488, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=488, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=244, output_channels=32)
+    )
+    (3): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm1.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm1.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=276, output_channels=828, has_bias=True)
+        (proj): Dense(input_channels=276, output_channels=276, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm2.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm2.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=276, output_channels=276, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=276, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=276, output_channels=32)
+    )
+    (4): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm1.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm1.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=308, output_channels=924, has_bias=True)
+        (proj): Dense(input_channels=308, output_channels=308, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm2.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm2.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=308, output_channels=308, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=308, output_channels=180, has_bias=True)
+      (skip_projection): Dense(input_channels=308, output_channels=180)
+    )
+  )
+  (act): LeakyReLU()
+)> of DenseGroup(
+  (blocks): CellList(
+    (0): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm1.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm1.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=180, output_channels=540, has_bias=True)
+        (proj): Dense(input_channels=180, output_channels=180, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(180,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.0.norm2.gamma, shape=(180,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.0.norm2.beta, shape=(180,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=180, output_channels=360, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=360, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=180, output_channels=32)
+    )
+    (1): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm1.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm1.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=212, output_channels=636, has_bias=True)
+        (proj): Dense(input_channels=212, output_channels=212, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(212,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.1.norm2.gamma, shape=(212,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.1.norm2.beta, shape=(212,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=212, output_channels=424, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=424, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=212, output_channels=32)
+    )
+    (2): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm1.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm1.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=244, output_channels=732, has_bias=True)
+        (proj): Dense(input_channels=244, output_channels=244, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(244,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.2.norm2.gamma, shape=(244,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.2.norm2.beta, shape=(244,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=244, output_channels=488, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=488, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=244, output_channels=32)
+    )
+    (3): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm1.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm1.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=276, output_channels=828, has_bias=True)
+        (proj): Dense(input_channels=276, output_channels=276, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(276,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.3.norm2.gamma, shape=(276,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.3.norm2.beta, shape=(276,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=276, output_channels=276, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=276, output_channels=32, has_bias=True)
+      (skip_projection): Dense(input_channels=276, output_channels=32)
+    )
+    (4): SwinBlock(
+      (norm1): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm1.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm1.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (attn): CachedWindowAttention(
+        (qkv): Dense(input_channels=308, output_channels=924, has_bias=True)
+        (proj): Dense(input_channels=308, output_channels=308, has_bias=True)
+      )
+      (norm2): LayerNorm(normalized_shape=(308,), begin_norm_axis=-1, begin_params_axis=-1, gammaParameter (name=layers.0.blocks.4.norm2.gamma, shape=(308,), dtype=Float32, requires_grad=True), beta=Parameter (name=layers.0.blocks.4.norm2.beta, shape=(308,), dtype=Float32, requires_grad=True))
+      (fc1): Dense(input_channels=308, output_channels=308, has_bias=True)
+      (act): GELU()
+      (fc2): Dense(input_channels=308, output_channels=180, has_bias=True)
+      (skip_projection): Dense(input_channels=308, output_channels=180)
+    )
+  )
+  (act): LeakyReLU()
+)
+PRECISION_ARM folded_fast_fp32  : Set14=29.59457/0.80105 (max_u8=0) | lat=[284.5ms / 292.4ms / 338.1ms / 1039.1ms] | HBM_last=1152.1MiB (28.2s)
+ARM_BUILD_ERROR original_bf16: The 'DenseGroup' object has no attribute 'conv'.
+ARM_BUILD_ERROR folded_fast_bf16: The 'DenseGroup' object has no attribute 'conv'.
+ARM_BUILD_ERROR original_fp16: The 'DenseGroup' object has no attribute 'conv'.
+ARM_BUILD_ERROR folded_fast_fp16: The 'DenseGroup' object has no attribute 'conv'.
+PRECISION_AND_POLYPHASE_PROBE_COMPLETE 4cebed081a19d19cac0f66c7b2f16123e48cf59185b1542311fbf5254adf0c13
+=== [4/4] Stage-Wise Decoupled Soup (SD-Soup) on v1 ===
+[WARNING] CORE(40156,ffff990f3020,python):2026-12-10-13:19:11.040.689 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(40156:281473249652768,MainProcess):2026-12-10-13:19:18.324.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(40156:281473249652768,MainProcess):2026-12-10-13:19:18.325.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(40156:281473249652768,MainProcess):2026-12-10-13:19:19.325.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(40156:281473249652768,MainProcess):2026-12-10-13:19:20.325.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(40156:281473249652768,MainProcess):2026-12-10-13:19:24.173.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(40156:281473249652768,MainProcess):2026-12-10-13:19:24.173.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(40156:281473249652768,MainProcess):2026-12-10-13:19:25.174.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(40156:281473249652768,MainProcess):2026-12-10-13:19:26.174.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(40156:281473249652768,MainProcess):2026-12-10-13:19:27.174.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(40156:281473249652768,MainProcess):2026-12-10-13:19:27.176.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(40156:281473249652768,MainProcess):2026-12-10-13:19:27.176.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(40156:281473249652768,MainProcess):2026-12-10-13:19:28.176.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(40156:281473249652768,MainProcess):2026-12-10-13:19:29.176.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(40156:281473249652768,MainProcess):2026-12-10-13:19:30.177.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'ascend_config' will be deprecated and removed in a future version. Please use the api mindspore.device_context.ascend.op_precision.precision_mode(),
+                                                       mindspore.device_context.ascend.op_precision.op_precision_mode(),
+                                                       mindspore.device_context.ascend.op_precision.matmul_allow_hf32(),
+                                                       mindspore.device_context.ascend.op_precision.conv_allow_hf32(),
+                                                       mindspore.device_context.ascend.op_tuning.op_compile() instead.
+GLOBAL 0.000_0.333_0.333_0.333: dP=+0.007608 dS=+1.072688e-05 wins=12/12
+GLOBAL 0.000_0.000_0.000_1.000: dP=+0.005919 dS=-7.469817e-06 wins=9/12
+[ERROR] TBE Subprocess[task_distribute] raise error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raise error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raise error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raise error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raise error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raise error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raise error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raise error[], main process disappeared!
+Process ForkServerProcess-10:
+Traceback (most recent call last):
+  File "/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/local/Ascend/cann-8.5.2/python/site-packages/tbe/common/repository_manager/utils/common.py", line 110, in daemon_process
+    os.kill(mgr_pid, signal.SIGKILL)
+ProcessLookupError: [Errno 3] No such process
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 30 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

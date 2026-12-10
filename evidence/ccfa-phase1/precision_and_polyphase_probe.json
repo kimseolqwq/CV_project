@@ -1,0 +1,446 @@
+{
+  "provenance": {
+    "device": "Ascend",
+    "mindspore": "2.7.2",
+    "groups": 12,
+    "area_threshold": 16384,
+    "source_sha256": "4f75b9214212fefd172b6fdebf2bb6ad6d193918aebde90fe88385f257456ad6",
+    "weights": {
+      "original": "c6c4861359a8984d86e78839d07d58df0b3ace8471560045a59595c2e8d2154c",
+      "candidate_ckpt": "6a3c0c5da8bf9385f964fba78ef098d33976308a27fac5687fec769d62040b79",
+      "candidate_kernel": "446296d147b3325a48aaa58e6f5b1f9a1d214b49eda64abf18a5516fd2abd275"
+    }
+  },
+  "arms": {
+    "original_fp32": {
+      "status": "ok",
+      "set14_mean": [
+        29.579838741562963,
+        0.8008810819794788
+      ],
+      "set14_rows": {
+        "img_001_SRF_4": [
+          23.285167734442133,
+          0.5588383709303374
+        ],
+        "img_002_SRF_4": [
+          27.136477139191694,
+          0.7908341149546853
+        ],
+        "img_003_SRF_4": [
+          25.738019181106274,
+          0.6573708150570554
+        ],
+        "img_004_SRF_4": [
+          26.820113911588905,
+          0.5915843508980008
+        ],
+        "img_005_SRF_4": [
+          24.195342739508718,
+          0.7686676677242811
+        ],
+        "img_006_SRF_4": [
+          33.17738301238181,
+          0.8025306348962793
+        ],
+        "img_007_SRF_4": [
+          29.363534619710073,
+          0.8445917619710223
+        ],
+        "img_008_SRF_4": [
+          34.671478953123824,
+          0.9376249833999639
+        ],
+        "img_009_SRF_4": [
+          33.39863202271178,
+          0.8757740152687178
+        ],
+        "img_010_SRF_4": [
+          27.710131128245248,
+          0.7613757778757801
+        ],
+        "img_011_SRF_4": [
+          34.95752168750816,
+          0.9562978820452153
+        ],
+        "img_012_SRF_4": [
+          34.8611482597091,
+          0.8862293779675172
+        ],
+        "img_013_SRF_4": [
+          29.987366607878094,
+          0.9773765154372741
+        ],
+        "img_014_SRF_4": [
+          28.815425384775782,
+          0.8032388792865742
+        ]
+      },
+      "max_uint8_diff_vs_fp32_ref": 0,
+      "sizes": {
+        "Set14/img_006_SRF_4": {
+          "label": "small_69x69",
+          "median_ms": 272.03322760760784,
+          "times_ms": [
+            299.47461001574993,
+            271.0173148661852,
+            271.2843012996018,
+            281.00141137838364,
+            272.7821539156139,
+            270.7585580646992
+          ],
+          "param_mib": 105.21,
+          "activation_delta_mib": 146.8,
+          "isolated_peak_mib": 252.01
+        },
+        "Set14/img_003_SRF_4": {
+          "label": "boundary_128x128",
+          "median_ms": 332.7983501367271,
+          "times_ms": [
+            322.07119185477495,
+            338.7330397963524,
+            334.55802500247955,
+            312.61801812797785,
+            331.03867527097464,
+            347.15372091159225
+          ],
+          "param_mib": 105.21,
+          "activation_delta_mib": 373.45,
+          "isolated_peak_mib": 478.66
+        },
+        "Set14/img_002_SRF_4": {
+          "label": "medlarge_144x180",
+          "median_ms": 441.0533281043172,
+          "times_ms": [
+            438.4054932743311,
+            431.60662800073624,
+            443.7011629343033,
+            448.1272338889539,
+            437.58229492232203,
+            462.30052737519145
+          ],
+          "param_mib": 105.21,
+          "activation_delta_mib": 629.15,
+          "isolated_peak_mib": 734.37
+        },
+        "Urban100/img_020_SRF_4": {
+          "label": "large_240x320",
+          "median_ms": 1364.7650310304016,
+          "times_ms": [
+            1364.0872701071203,
+            1364.876049105078,
+            1364.5287198014557,
+            1364.9288788437843,
+            1368.8389179296792,
+            1364.6540129557252
+          ],
+          "param_mib": 105.21,
+          "activation_delta_mib": 1423.03,
+          "isolated_peak_mib": 1528.24
+        }
+      },
+      "jit_static_shape": {
+        "64x64": {
+          "status": "error",
+          "error": "UnboundLocalError(\"The local variable 'y' defined in the 'for' loop body cannot be used outside of the loop body. Please define variable 'y' before 'for'.\\nIn file /home/ma-user/work/CV_project/drct_l.py:118\\n    def construct(self, x, indices, mask):\\n        features = x\\n        for i, block in enumerate(self.blocks):\\n            y = block(features, indices, mask)\\n            if self.adjust is not None:\\n                y = self.adjust[i](y.transpose(0, 3, 1, 2)).transpose(0, 2, 3, 1)\\n                    ~<-------------HERE\\n\\n----------------------------------------------------\\n- C++ Call Stack: (For framework developers)\\n----------------------------------------------------\\nmindspore/ccsrc/frontend/jit/ps/parse/function_block.cc:669 CheckVariableNotDefined\\n\\n----------------------------------------------------\\n- The Traceback of Net Construct Code:\\n----------------------------------------------------\\n# 0 In file /home/ma-user/work/CV_project/probe_drct_precision_and_polyphase.py:243, 19~32\\n            return mdl(inp, msk)\\n                   ^~~~~~~~~~~~~\\n# 1 In file /home/ma-user/work/CV_project/probe_drct_precision_and_polyphase.py:243, 19~22\\n            return mdl(inp, msk)\\n                   ^~~\\n# 2 In file /home/ma-user/work/CV_project/drct_l.py:152, 21~32\\n        for layer in self.layers:\\n                     ^~~~~~~~~~~\\n (See file '/home/ma-user/work/CV_project/rank_0/om/analyze_fail.ir' for more details. Get instructions about `analyze_fail.ir` at https://www.mindspore.cn/search?inputValue=analyze_fail.ir)\")"
+        },
+        "128x128": {
+          "status": "error",
+          "error": "UnboundLocalError(\"The local variable 'y' defined in the 'for' loop body cannot be used outside of the loop body. Please define variable 'y' before 'for'.\\nIn file /home/ma-user/work/CV_project/drct_l.py:118\\n    def construct(self, x, indices, mask):\\n        features = x\\n        for i, block in enumerate(self.blocks):\\n            y = block(features, indices, mask)\\n            if self.adjust is not None:\\n                y = self.adjust[i](y.transpose(0, 3, 1, 2)).transpose(0, 2, 3, 1)\\n                    ~<-------------HERE\\n\\n----------------------------------------------------\\n- C++ Call Stack: (For framework developers)\\n----------------------------------------------------\\nmindspore/ccsrc/frontend/jit/ps/parse/function_block.cc:669 CheckVariableNotDefined\\n\\n----------------------------------------------------\\n- The Traceback of Net Construct Code:\\n----------------------------------------------------\\n# 0 In file /home/ma-user/work/CV_project/probe_drct_precision_and_polyphase.py:243, 19~32\\n            return mdl(inp, msk)\\n                   ^~~~~~~~~~~~~\\n# 1 In file /home/ma-user/work/CV_project/probe_drct_precision_and_polyphase.py:243, 19~22\\n            return mdl(inp, msk)\\n                   ^~~\\n# 2 In file /home/ma-user/work/CV_project/drct_l.py:152, 21~32\\n        for layer in self.layers:\\n                     ^~~~~~~~~~~\\n (See file '/home/ma-user/work/CV_project/rank_0/om/analyze_fail.ir' for more details. Get instructions about `analyze_fail.ir` at https://www.mindspore.cn/search?inputValue=analyze_fail.ir)\")"
+        }
+      }
+    },
+    "folded_base_fp32": {
+      "status": "ok",
+      "set14_mean": [
+        29.594571217070065,
+        0.8010456637235864
+      ],
+      "set14_rows": {
+        "img_001_SRF_4": [
+          23.294627352020278,
+          0.5587048715671229
+        ],
+        "img_002_SRF_4": [
+          27.14890394442826,
+          0.7913667197032415
+        ],
+        "img_003_SRF_4": [
+          25.74263144997343,
+          0.6575685923298478
+        ],
+        "img_004_SRF_4": [
+          26.829410273015174,
+          0.5922619754417896
+        ],
+        "img_005_SRF_4": [
+          24.214827477199993,
+          0.7685988780985642
+        ],
+        "img_006_SRF_4": [
+          33.17330015415222,
+          0.8023438650361806
+        ],
+        "img_007_SRF_4": [
+          29.386609265609742,
+          0.8449887010044723
+        ],
+        "img_008_SRF_4": [
+          34.746425971650325,
+          0.937977144754756
+        ],
+        "img_009_SRF_4": [
+          33.403768509197654,
+          0.875701914869992
+        ],
+        "img_010_SRF_4": [
+          27.719828713059947,
+          0.7616169059787848
+        ],
+        "img_011_SRF_4": [
+          34.98336604455703,
+          0.9563742648880975
+        ],
+        "img_012_SRF_4": [
+          34.86456847169046,
+          0.8862362439108498
+        ],
+        "img_013_SRF_4": [
+          29.995921261181802,
+          0.9776296177935265
+        ],
+        "img_014_SRF_4": [
+          28.819808151244565,
+          0.8032695967529851
+        ]
+      },
+      "max_uint8_diff_vs_fp32_ref": 0,
+      "sizes": {
+        "Set14/img_006_SRF_4": {
+          "label": "small_69x69",
+          "median_ms": 236.96085531264544,
+          "times_ms": [
+            233.11421694234014,
+            227.46842866763473,
+            240.51302578300238,
+            233.4086848422885,
+            273.17483769729733,
+            261.19176484644413
+          ],
+          "param_mib": 89.89,
+          "activation_delta_mib": 146.8,
+          "isolated_peak_mib": 236.69
+        },
+        "Set14/img_003_SRF_4": {
+          "label": "boundary_128x128",
+          "median_ms": 309.03717363253236,
+          "times_ms": [
+            308.1639241427183,
+            309.9104231223464,
+            315.5074007809162,
+            304.67072408646345,
+            302.128067240119,
+            310.84995437413454
+          ],
+          "param_mib": 89.89,
+          "activation_delta_mib": 373.45,
+          "isolated_peak_mib": 463.34
+        },
+        "Set14/img_002_SRF_4": {
+          "label": "medlarge_144x180",
+          "median_ms": 418.8391035422683,
+          "times_ms": [
+            453.2391596585512,
+            419.05588284134865,
+            398.79260305315256,
+            393.50228291004896,
+            430.94562413170934,
+            418.6223242431879
+          ],
+          "param_mib": 89.89,
+          "activation_delta_mib": 434.51,
+          "isolated_peak_mib": 524.4
+        },
+        "Urban100/img_020_SRF_4": {
+          "label": "large_240x320",
+          "median_ms": 1076.7434451263398,
+          "times_ms": [
+            1073.104927316308,
+            1074.724833946675,
+            1089.0397601760924,
+            1081.4706380479038,
+            1055.3936450742185,
+            1078.7620563060045
+          ],
+          "param_mib": 89.89,
+          "activation_delta_mib": 1206.07,
+          "isolated_peak_mib": 1295.97
+        }
+      },
+      "jit_static_shape": {
+        "64x64": {
+          "status": "error",
+          "error": "UnboundLocalError(\"The local variable 'y' defined in the 'for' loop body cannot be used outside of the loop body. Please define variable 'y' before 'for'.\\nIn file /home/ma-user/work/CV_project/drct_l.py:116\\n    def construct(self, x, indices, mask):\\n        features = x\\n        for i, block in enumerate(self.blocks):\\n            y = block(features, indices, mask)\\n                ~<-------------HERE\\n\\n----------------------------------------------------\\n- C++ Call Stack: (For framework developers)\\n----------------------------------------------------\\nmindspore/ccsrc/frontend/jit/ps/parse/function_block.cc:669 CheckVariableNotDefined\\n\\n----------------------------------------------------\\n- The Traceback of Net Construct Code:\\n----------------------------------------------------\\n# 0 In file /home/ma-user/work/CV_project/probe_drct_precision_and_polyphase.py:243, 19~32\\n            return mdl(inp, msk)\\n                   ^~~~~~~~~~~~~\\n# 1 In file /home/ma-user/work/CV_project/probe_drct_precision_and_polyphase.py:243, 19~22\\n            return mdl(inp, msk)\\n                   ^~~\\n# 2 In file /home/ma-user/work/CV_project/drct_l.py:152, 21~32\\n        for layer in self.layers:\\n                     ^~~~~~~~~~~\\n (See file '/home/ma-user/work/CV_project/rank_0/om/analyze_fail.ir' for more details. Get instructions about `analyze_fail.ir` at https://www.mindspore.cn/search?inputValue=analyze_fail.ir)\")"
+        },
+        "128x128": {
+          "status": "error",
+          "error": "UnboundLocalError(\"The local variable 'y' defined in the 'for' loop body cannot be used outside of the loop body. Please define variable 'y' before 'for'.\\nIn file /home/ma-user/work/CV_project/drct_l.py:116\\n    def construct(self, x, indices, mask):\\n        features = x\\n        for i, block in enumerate(self.blocks):\\n            y = block(features, indices, mask)\\n                ~<-------------HERE\\n\\n----------------------------------------------------\\n- C++ Call Stack: (For framework developers)\\n----------------------------------------------------\\nmindspore/ccsrc/frontend/jit/ps/parse/function_block.cc:669 CheckVariableNotDefined\\n\\n----------------------------------------------------\\n- The Traceback of Net Construct Code:\\n----------------------------------------------------\\n# 0 In file /home/ma-user/work/CV_project/probe_drct_precision_and_polyphase.py:243, 19~32\\n            return mdl(inp, msk)\\n                   ^~~~~~~~~~~~~\\n# 1 In file /home/ma-user/work/CV_project/probe_drct_precision_and_polyphase.py:243, 19~22\\n            return mdl(inp, msk)\\n                   ^~~\\n# 2 In file /home/ma-user/work/CV_project/drct_l.py:152, 21~32\\n        for layer in self.layers:\\n                     ^~~~~~~~~~~\\n (See file '/home/ma-user/work/CV_project/rank_0/om/analyze_fail.ir' for more details. Get instructions about `analyze_fail.ir` at https://www.mindspore.cn/search?inputValue=analyze_fail.ir)\")"
+        }
+      }
+    },
+    "folded_fast_fp32": {
+      "status": "ok",
+      "set14_mean": [
+        29.594571217070065,
+        0.8010456637235864
+      ],
+      "set14_rows": {
+        "img_001_SRF_4": [
+          23.294627352020278,
+          0.5587048715671229
+        ],
+        "img_002_SRF_4": [
+          27.14890394442826,
+          0.7913667197032415
+        ],
+        "img_003_SRF_4": [
+          25.74263144997343,
+          0.6575685923298478
+        ],
+        "img_004_SRF_4": [
+          26.829410273015174,
+          0.5922619754417896
+        ],
+        "img_005_SRF_4": [
+          24.214827477199993,
+          0.7685988780985642
+        ],
+        "img_006_SRF_4": [
+          33.17330015415222,
+          0.8023438650361806
+        ],
+        "img_007_SRF_4": [
+          29.386609265609742,
+          0.8449887010044723
+        ],
+        "img_008_SRF_4": [
+          34.746425971650325,
+          0.937977144754756
+        ],
+        "img_009_SRF_4": [
+          33.403768509197654,
+          0.875701914869992
+        ],
+        "img_010_SRF_4": [
+          27.719828713059947,
+          0.7616169059787848
+        ],
+        "img_011_SRF_4": [
+          34.98336604455703,
+          0.9563742648880975
+        ],
+        "img_012_SRF_4": [
+          34.86456847169046,
+          0.8862362439108498
+        ],
+        "img_013_SRF_4": [
+          29.995921261181802,
+          0.9776296177935265
+        ],
+        "img_014_SRF_4": [
+          28.819808151244565,
+          0.8032695967529851
+        ]
+      },
+      "max_uint8_diff_vs_fp32_ref": 0,
+      "sizes": {
+        "Set14/img_006_SRF_4": {
+          "label": "small_69x69",
+          "median_ms": 284.4672000501305,
+          "times_ms": [
+            266.48118579760194,
+            284.28460098803043,
+            279.4428509660065,
+            299.52094703912735,
+            288.84587390348315,
+            284.64979911223054
+          ],
+          "param_mib": 88.93,
+          "activation_delta_mib": 152.03,
+          "isolated_peak_mib": 240.96
+        },
+        "Set14/img_003_SRF_4": {
+          "label": "boundary_128x128",
+          "median_ms": 292.42101055569947,
+          "times_ms": [
+            319.273725617677,
+            323.2199256308377,
+            295.9905369207263,
+            288.85148419067264,
+            287.98336489126086,
+            288.181209936738
+          ],
+          "param_mib": 88.93,
+          "activation_delta_mib": 389.19,
+          "isolated_peak_mib": 478.12
+        },
+        "Set14/img_002_SRF_4": {
+          "label": "medlarge_144x180",
+          "median_ms": 338.11110397800803,
+          "times_ms": [
+            335.909113753587,
+            332.9958780668676,
+            339.9761668406427,
+            339.4686351530254,
+            336.7535728029907,
+            340.34666372463107
+          ],
+          "param_mib": 88.93,
+          "activation_delta_mib": 382.75,
+          "isolated_peak_mib": 471.68
+        },
+        "Urban100/img_020_SRF_4": {
+          "label": "large_240x320",
+          "median_ms": 1039.0594890341163,
+          "times_ms": [
+            1031.4186001196504,
+            1095.470204949379,
+            1040.2463912032545,
+            1024.5244642719626,
+            1037.872586864978,
+            1058.1075069494545
+          ],
+          "param_mib": 88.93,
+          "activation_delta_mib": 1063.19,
+          "isolated_peak_mib": 1152.11
+        }
+      },
+      "jit_static_shape": {
+        "64x64": {
+          "status": "error",
+          "error": "UnboundLocalError(\"The local variable 'y' defined in the 'for' loop body cannot be used outside of the loop body. Please define variable 'y' before 'for'.\\nIn file /home/ma-user/work/CV_project/drct_l.py:116\\n    def construct(self, x, indices, mask):\\n        features = x\\n        for i, block in enumerate(self.blocks):\\n            y = block(features, indices, mask)\\n                ~<-------------HERE\\n\\n----------------------------------------------------\\n- C++ Call Stack: (For framework developers)\\n----------------------------------------------------\\nmindspore/ccsrc/frontend/jit/ps/parse/function_block.cc:669 CheckVariableNotDefined\\n\\n----------------------------------------------------\\n- The Traceback of Net Construct Code:\\n----------------------------------------------------\\n# 0 In file /home/ma-user/work/CV_project/probe_drct_precision_and_polyphase.py:243, 19~32\\n            return mdl(inp, msk)\\n                   ^~~~~~~~~~~~~\\n# 1 In file /home/ma-user/work/CV_project/probe_drct_precision_and_polyphase.py:243, 19~22\\n            return mdl(inp, msk)\\n                   ^~~\\n# 2 In file /home/ma-user/work/CV_project/drct_l.py:152, 21~32\\n        for layer in self.layers:\\n                     ^~~~~~~~~~~\\n (See file '/home/ma-user/work/CV_project/rank_0/om/analyze_fail.ir' for more details. Get instructions about `analyze_fail.ir` at https://www.mindspore.cn/search?inputValue=analyze_fail.ir)\")"
+        },
+        "128x128": {
+          "status": "error",
+          "error": "UnboundLocalError(\"The local variable 'y' defined in the 'for' loop body cannot be used outside of the loop body. Please define variable 'y' before 'for'.\\nIn file /home/ma-user/work/CV_project/drct_l.py:116\\n    def construct(self, x, indices, mask):\\n        features = x\\n        for i, block in enumerate(self.blocks):\\n            y = block(features, indices, mask)\\n                ~<-------------HERE\\n\\n----------------------------------------------------\\n- C++ Call Stack: (For framework developers)\\n----------------------------------------------------\\nmindspore/ccsrc/frontend/jit/ps/parse/function_block.cc:669 CheckVariableNotDefined\\n\\n----------------------------------------------------\\n- The Traceback of Net Construct Code:\\n----------------------------------------------------\\n# 0 In file /home/ma-user/work/CV_project/probe_drct_precision_and_polyphase.py:243, 19~32\\n            return mdl(inp, msk)\\n                   ^~~~~~~~~~~~~\\n# 1 In file /home/ma-user/work/CV_project/probe_drct_precision_and_polyphase.py:243, 19~22\\n            return mdl(inp, msk)\\n                   ^~~\\n# 2 In file /home/ma-user/work/CV_project/drct_l.py:152, 21~32\\n        for layer in self.layers:\\n                     ^~~~~~~~~~~\\n (See file '/home/ma-user/work/CV_project/rank_0/om/analyze_fail.ir' for more details. Get instructions about `analyze_fail.ir` at https://www.mindspore.cn/search?inputValue=analyze_fail.ir)\")"
+        }
+      }
+    },
+    "original_bf16": {
+      "status": "build_error",
+      "error": "AttributeError(\"The 'DenseGroup' object has no attribute 'conv'.\")"
+    },
+    "folded_fast_bf16": {
+      "status": "build_error",
+      "error": "AttributeError(\"The 'DenseGroup' object has no attribute 'conv'.\")"
+    },
+    "original_fp16": {
+      "status": "build_error",
+      "error": "AttributeError(\"The 'DenseGroup' object has no attribute 'conv'.\")"
+    },
+    "folded_fast_fp16": {
+      "status": "build_error",
+      "error": "AttributeError(\"The 'DenseGroup' object has no attribute 'conv'.\")"
+    }
+  }
+}

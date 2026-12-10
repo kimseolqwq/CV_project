@@ -1,0 +1,73 @@
+[WARNING] CORE(46522,ffff902cb020,python):2026-12-10-13:23:28.503.644 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(46522:281473100591136,MainProcess):2026-12-10-13:23:35.824.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(46522:281473100591136,MainProcess):2026-12-10-13:23:35.824.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(46522:281473100591136,MainProcess):2026-12-10-13:23:36.824.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(46522:281473100591136,MainProcess):2026-12-10-13:23:37.824.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(46522:281473100591136,MainProcess):2026-12-10-13:23:41.632.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(46522:281473100591136,MainProcess):2026-12-10-13:23:41.632.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(46522:281473100591136,MainProcess):2026-12-10-13:23:42.632.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(46522:281473100591136,MainProcess):2026-12-10-13:23:43.633.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(46522:281473100591136,MainProcess):2026-12-10-13:23:44.633.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(46522:281473100591136,MainProcess):2026-12-10-13:23:44.634.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(46522:281473100591136,MainProcess):2026-12-10-13:23:44.634.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(46522:281473100591136,MainProcess):2026-12-10-13:23:45.634.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(46522:281473100591136,MainProcess):2026-12-10-13:23:46.635.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(46522:281473100591136,MainProcess):2026-12-10-13:23:47.635.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'ascend_config' will be deprecated and removed in a future version. Please use the api mindspore.device_context.ascend.op_precision.precision_mode(),
+                                                       mindspore.device_context.ascend.op_precision.op_precision_mode(),
+                                                       mindspore.device_context.ascend.op_precision.matmul_allow_hf32(),
+                                                       mindspore.device_context.ascend.op_precision.conv_allow_hf32(),
+                                                       mindspore.device_context.ascend.op_tuning.op_compile() instead.
+GLOBAL 0.000_0.333_0.333_0.333: dP=+0.007646 dS=+1.155076e-05 wins=12/12
+GLOBAL 0.000_0.000_0.000_1.000: dP=+0.005944 dS=-6.625299e-06 wins=9/12
+GLOBAL 0.000_0.000_0.250_0.750: dP=+0.006560 dS=-9.589524e-06 wins=11/12
+GLOBAL 0.000_0.000_0.500_0.500: dP=+0.006826 dS=-1.350444e-05 wins=11/12
+GLOBAL 0.000_0.000_0.750_0.250: dP=+0.006786 dS=-2.917518e-05 wins=11/12
+GLOBAL 0.000_0.000_1.000_0.000: dP=+0.006360 dS=-5.334424e-05 wins=11/12
+GLOBAL 0.000_0.250_0.000_0.750: dP=+0.006990 dS=+1.079322e-05 wins=11/12
+GLOBAL 0.000_0.250_0.250_0.500: dP=+0.007417 dS=+1.069073e-05 wins=12/12
+GLOBAL 0.000_0.250_0.500_0.250: dP=+0.007570 dS=-1.768266e-06 wins=12/12
+GLOBAL 0.000_0.250_0.750_0.000: dP=+0.007437 dS=-1.596960e-05 wins=12/12
+GLOBAL 0.000_0.500_0.000_0.500: dP=+0.007632 dS=+2.561861e-05 wins=11/12
+GLOBAL 0.000_0.500_0.250_0.250: dP=+0.007937 dS=+1.997220e-05 wins=12/12
+GLOBAL 0.000_0.500_0.500_0.000: dP=+0.007936 dS=+8.171821e-06 wins=12/12
+GLOBAL 0.000_0.750_0.000_0.250: dP=+0.007823 dS=+2.533985e-05 wins=11/12
+GLOBAL 0.000_0.750_0.250_0.000: dP=+0.007952 dS=+1.796478e-05 wins=12/12
+GLOBAL 0.000_1.000_0.000_0.000: dP=+0.007513 dS=+2.160805e-05 wins=11/12
+GLOBAL 0.250_0.000_0.000_0.750: dP=+0.005582 dS=+1.991759e-05 wins=11/12
+GLOBAL 0.250_0.000_0.250_0.500: dP=+0.005909 dS=+1.309201e-05 wins=12/12
+GLOBAL 0.250_0.000_0.500_0.250: dP=+0.005851 dS=-2.684657e-06 wins=12/12
+GLOBAL 0.250_0.000_0.750_0.000: dP=+0.005490 dS=-2.325034e-05 wins=12/12
+GLOBAL 0.250_0.250_0.000_0.500: dP=+0.006530 dS=+3.879441e-05 wins=12/12
+GLOBAL 0.250_0.250_0.250_0.250: dP=+0.006660 dS=+2.880117e-05 wins=12/12
+GLOBAL 0.250_0.250_0.500_0.000: dP=+0.006482 dS=+1.300121e-05 wins=12/12
+GLOBAL 0.250_0.500_0.000_0.250: dP=+0.007050 dS=+5.132799e-05 wins=12/12
+GLOBAL 0.250_0.500_0.250_0.000: dP=+0.007048 dS=+3.956087e-05 wins=12/12
+GLOBAL 0.250_0.750_0.000_0.000: dP=+0.007185 dS=+5.095490e-05 wins=12/12
+SD_UPDATE r1 stage_0_shallow    -> [0.0, 0.5, 0.5, 0.0] | val12 dP=+0.008065 dS=+2.143848e-05
+SD_UPDATE r1 stage_1_mid_early  -> [0.0, 1.0, 0.0, 0.0] | val12 dP=+0.008146 dS=+2.226731e-05
+SD_UPDATE r1 stage_3_deep_tail  -> [0.0, 0.5, 0.0, 0.5] | val12 dP=+0.008538 dS=+6.679608e-05
+SD_SCALE gamma=0.90: val12 dP=+0.008222 dS=+7.310027e-05
+SD_SCALE gamma=1.00: val12 dP=+0.008538 dS=+6.679608e-05
+SD_SCALE gamma=1.10: val12 dP=+0.008696 dS=+5.684659e-05
+SD_SCALE gamma=1.15: val12 dP=+0.008725 dS=+5.259445e-05
+SD_SCALE gamma=1.20: val12 dP=+0.008770 dS=+4.457237e-05
+FINALIST uniform_soup   : val12 dP=+0.007626 | confirm8 dP=+0.007960 dS=+7.014720e-05 (6/8)
+FINALIST global_soup    : val12 dP=+0.007958 | confirm8 dP=+0.006742 dS=+7.740964e-05 (6/8)
+Traceback (most recent call last):
+  File "/home/ma-user/work/CV_project/stage_wise_soup_drct.py", line 386, in <module>
+    main()
+  File "/home/ma-user/work/CV_project/stage_wise_soup_drct.py", line 362, in main
+    exports[fname] = export_verified(model, st, args.output / f"export-{fname}", args.device, val_pairs)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/work/CV_project/stage_wise_soup_drct.py", line 156, in export_verified
+    parity = check_refold_parity(model, ckpt_path, kernel_path, probe_lr, len(model.layers), device)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: check_refold_parity() takes 3 positional arguments but 6 were given

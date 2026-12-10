@@ -1,0 +1,32 @@
+[WARNING] CORE(126887,ffff8ee03020,python):2026-12-10-14:24:02.126.507 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(126887:281473078800416,MainProcess):2026-12-10-14:24:09.705.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(126887:281473078800416,MainProcess):2026-12-10-14:24:09.705.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(126887:281473078800416,MainProcess):2026-12-10-14:24:10.705.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(126887:281473078800416,MainProcess):2026-12-10-14:24:11.705.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(126887:281473078800416,MainProcess):2026-12-10-14:24:15.524.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(126887:281473078800416,MainProcess):2026-12-10-14:24:15.524.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(126887:281473078800416,MainProcess):2026-12-10-14:24:16.524.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(126887:281473078800416,MainProcess):2026-12-10-14:24:17.525.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(126887:281473078800416,MainProcess):2026-12-10-14:24:18.525.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(126887:281473078800416,MainProcess):2026-12-10-14:24:18.526.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(126887:281473078800416,MainProcess):2026-12-10-14:24:18.526.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(126887:281473078800416,MainProcess):2026-12-10-14:24:19.527.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(126887:281473078800416,MainProcess):2026-12-10-14:24:20.527.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(126887:281473078800416,MainProcess):2026-12-10-14:24:21.527.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'ascend_config' will be deprecated and removed in a future version. Please use the api mindspore.device_context.ascend.op_precision.precision_mode(),
+                                                       mindspore.device_context.ascend.op_precision.op_precision_mode(),
+                                                       mindspore.device_context.ascend.op_precision.matmul_allow_hf32(),
+                                                       mindspore.device_context.ascend.op_precision.conv_allow_hf32(),
+                                                       mindspore.device_context.ascend.op_tuning.op_compile() instead.
+FINALIST uniform_soup   : val12 dP=+0.007626 | confirm8 dP=+0.007960 dS=+7.014720e-05 (6/8)
+FINALIST global_soup    : val12 dP=+0.007937 | confirm8 dP=+0.007995 dS=+7.996458e-05 (6/8)
+.FINALIST sd_soup        : val12 dP=+0.008534 | confirm8 dP=+0.006308 dS=+1.099113e-04 (6/8)
+FINALIST sd_soup_scaled : val12 dP=+0.008766 | confirm8 dP=+0.004752 dS=+7.878297e-05 (6/8)
+SD_SOUP_COMPLETE 3168af510cc3837807ec24e7f4efc7e663c3717322327a34af07a6196b33cb1c

@@ -1,0 +1,413 @@
+{
+  "provenance": {
+    "device": "Ascend",
+    "mindspore": "2.7.2",
+    "groups": 12,
+    "source_sha256": "895f528dad2cd753427307b47bc31a41d7570a4f0a896ca20072ef1bed6df4b9",
+    "specialists": {
+      "S1": "f9373e332decc10cd40b42d4233a0779990fb14689ab28a8a049122a1ff1ba3e",
+      "S2": "7317d8e17a34879faedcd5ac28126a68e736f94b70efffc3ab48fca52fdb61ba",
+      "S3": "ab87f8fbe521b33970cb527dc1bda133d5a8a482627d5d9d73f6a86032b1e9b3"
+    },
+    "elapsed_seconds": 467.21078593982384
+  },
+  "specialist_order": [
+    "w0_anchor",
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "global_winner_key": "0.000_0.500_0.250_0.250",
+  "global_evals": {},
+  "sd_trace": [],
+  "scale_evals": {},
+  "finalists": {
+    "uniform_soup": {
+      "stage_weights": {
+        "stage_0_shallow": [
+          0.0,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "stage_1_mid_early": [
+          0.0,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "stage_2_mid_late": [
+          0.0,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "stage_3_deep_tail": [
+          0.0,
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ]
+      },
+      "scale_gamma": 1.0,
+      "val12": {
+        "count": 12,
+        "zero_mean": [
+          31.02062935560549,
+          0.8305008225061637
+        ],
+        "cand_mean": [
+          31.028255131192072,
+          0.8305119837029754
+        ],
+        "delta_mean": [
+          0.007625775586587835,
+          1.1161196811743102e-05
+        ],
+        "paired_95_ci": [
+          [
+            0.003690454053660197,
+            0.012852945062017508
+          ],
+          [
+            -5.559692781064926e-05,
+            6.408415934843984e-05
+          ]
+        ],
+        "psnr_wins": 12,
+        "ssim_wins": 8,
+        "trimmed_drop_max": 0.005408445721790465
+      },
+      "confirm8": {
+        "count": 8,
+        "zero_mean": [
+          29.963736913475387,
+          0.8540455903515023
+        ],
+        "cand_mean": [
+          29.971697332885224,
+          0.8541157375483692
+        ],
+        "delta_mean": [
+          0.007960419409833719,
+          7.014719686693205e-05
+        ],
+        "paired_95_ci": [
+          [
+            -7.386320733049345e-05,
+            0.019088148432807202
+          ],
+          [
+            -3.829864011211416e-05,
+            0.00017560418754822282
+          ]
+        ],
+        "psnr_wins": 6,
+        "ssim_wins": 5,
+        "trimmed_drop_max": 0.0029854616518270355
+      }
+    },
+    "global_soup": {
+      "stage_weights": {
+        "stage_0_shallow": [
+          0.0,
+          0.5,
+          0.25,
+          0.25
+        ],
+        "stage_1_mid_early": [
+          0.0,
+          0.5,
+          0.25,
+          0.25
+        ],
+        "stage_2_mid_late": [
+          0.0,
+          0.5,
+          0.25,
+          0.25
+        ],
+        "stage_3_deep_tail": [
+          0.0,
+          0.5,
+          0.25,
+          0.25
+        ]
+      },
+      "scale_gamma": 1.0,
+      "val12": {
+        "count": 12,
+        "zero_mean": [
+          31.02062935560549,
+          0.8305008225061637
+        ],
+        "cand_mean": [
+          31.028566457745313,
+          0.8305206885962318
+        ],
+        "delta_mean": [
+          0.007937102139830602,
+          1.986609006829343e-05
+        ],
+        "paired_95_ci": [
+          [
+            0.0037852198026177676,
+            0.013470452758839515
+          ],
+          [
+            -4.606418440417694e-05,
+            7.386372682337017e-05
+          ]
+        ],
+        "psnr_wins": 12,
+        "ssim_wins": 8,
+        "trimmed_drop_max": 0.0056031637577505155
+      },
+      "confirm8": {
+        "count": 8,
+        "zero_mean": [
+          29.963736913475387,
+          0.8540455903515023
+        ],
+        "cand_mean": [
+          29.97173182127363,
+          0.8541255549310842
+        ],
+        "delta_mean": [
+          0.007994907798243744,
+          7.996457958216185e-05
+        ],
+        "paired_95_ci": [
+          [
+            -0.0009325680551559579,
+            0.01973784016452962
+          ],
+          [
+            -4.056526930595883e-05,
+            0.0001956144180298991
+          ]
+        ],
+        "psnr_wins": 6,
+        "ssim_wins": 6,
+        "trimmed_drop_max": 0.0028181872593775787
+      }
+    },
+    "sd_soup": {
+      "stage_weights": {
+        "stage_0_shallow": [
+          0.0,
+          0.5,
+          0.5,
+          0.0
+        ],
+        "stage_1_mid_early": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "stage_2_mid_late": [
+          0.0,
+          0.75,
+          0.25,
+          0.0
+        ],
+        "stage_3_deep_tail": [
+          0.0,
+          0.5,
+          0.0,
+          0.5
+        ]
+      },
+      "scale_gamma": 1.0,
+      "val12": {
+        "count": 12,
+        "zero_mean": [
+          31.02062935560549,
+          0.8305008225061637
+        ],
+        "cand_mean": [
+          31.029163843586478,
+          0.8305679125703259
+        ],
+        "delta_mean": [
+          0.008534487980994912,
+          6.709006416233398e-05
+        ],
+        "paired_95_ci": [
+          [
+            0.0038127897398933406,
+            0.014925217354419453
+          ],
+          [
+            1.4853734083811651e-05,
+            0.00011603146875874084
+          ]
+        ],
+        "psnr_wins": 11,
+        "ssim_wins": 11,
+        "trimmed_drop_max": 0.005832110245476746
+      },
+      "confirm8": {
+        "count": 8,
+        "zero_mean": [
+          29.963736913475387,
+          0.8540455903515023
+        ],
+        "cand_mean": [
+          29.970045368726158,
+          0.8541555016252552
+        ],
+        "delta_mean": [
+          0.006308455250767064,
+          0.0001099112737529967
+        ],
+        "paired_95_ci": [
+          [
+            -0.005743327392709963,
+            0.019385928027706445
+          ],
+          [
+            -4.104724072200028e-05,
+            0.0002607160830422079
+          ]
+        ],
+        "psnr_wins": 6,
+        "ssim_wins": 6,
+        "trimmed_drop_max": 0.0009102220088824506
+      }
+    },
+    "sd_soup_scaled": {
+      "stage_weights": {
+        "stage_0_shallow": [
+          0.0,
+          0.5,
+          0.5,
+          0.0
+        ],
+        "stage_1_mid_early": [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "stage_2_mid_late": [
+          0.0,
+          0.75,
+          0.25,
+          0.0
+        ],
+        "stage_3_deep_tail": [
+          0.0,
+          0.5,
+          0.0,
+          0.5
+        ]
+      },
+      "scale_gamma": 1.2,
+      "val12": {
+        "count": 12,
+        "zero_mean": [
+          31.02062935560549,
+          0.8305008225061637
+        ],
+        "cand_mean": [
+          31.029395316638553,
+          0.8305451194230997
+        ],
+        "delta_mean": [
+          0.008765961033068592,
+          4.4296916935952314e-05
+        ],
+        "paired_95_ci": [
+          [
+            0.003299569658659925,
+            0.016224069547309445
+          ],
+          [
+            -2.7415397763832137e-05,
+            0.00010589670310750252
+          ]
+        ],
+        "psnr_wins": 11,
+        "ssim_wins": 9,
+        "trimmed_drop_max": 0.005578831120891566
+      },
+      "confirm8": {
+        "count": 8,
+        "zero_mean": [
+          29.963736913475387,
+          0.8540455903515023
+        ],
+        "cand_mean": [
+          29.968488706325616,
+          0.8541243733193793
+        ],
+        "delta_mean": [
+          0.0047517928502300855,
+          7.878296787709738e-05
+        ],
+        "paired_95_ci": [
+          [
+            -0.010866058924985378,
+            0.020519998949459328
+          ],
+          [
+            -0.00010406073415078799,
+            0.0002552588014204748
+          ]
+        ],
+        "psnr_wins": 6,
+        "ssim_wins": 5,
+        "trimmed_drop_max": -0.0015484062377554761
+      }
+    }
+  },
+  "exports": {
+    "global_soup": {
+      "ckpt": "/home/ma-user/work/drct-dec03/ccfa-phase1/sd-soup-v1-final/export-global_soup/soup-folded.ckpt",
+      "ckpt_sha256": "6a3c0c5da8bf9385f964fba78ef098d33976308a27fac5687fec769d62040b79",
+      "kernel": "/home/ma-user/work/drct-dec03/ccfa-phase1/sd-soup-v1-final/export-global_soup/soup-upsample-interior.npz",
+      "kernel_sha256": "446296d147b3325a48aaa58e6f5b1f9a1d214b49eda64abf18a5516fd2abd275",
+      "folded_parameters": 23488191,
+      "deploy_parameters": 23565039,
+      "refold_parity": {
+        "max_float_abs": 0.00013387203216552734,
+        "max_uint8_diff": 1,
+        "device": "Ascend",
+        "deploy_parameters": 23565039,
+        "fused_max_uint8_diff": 1
+      }
+    },
+    "sd_soup": {
+      "ckpt": "/home/ma-user/work/drct-dec03/ccfa-phase1/sd-soup-v1-final/export-sd_soup/soup-folded.ckpt",
+      "ckpt_sha256": "110779f2ae97087b343eba5e88d7e042405cdd444e09b84182f122363d79ef08",
+      "kernel": "/home/ma-user/work/drct-dec03/ccfa-phase1/sd-soup-v1-final/export-sd_soup/soup-upsample-interior.npz",
+      "kernel_sha256": "cbe46eef896ac21a15ee2bd57f9c1cabf86b1c98d253217b531e7c90be2befbe",
+      "folded_parameters": 23488191,
+      "deploy_parameters": 23565039,
+      "refold_parity": {
+        "max_float_abs": 0.0001112818717956543,
+        "max_uint8_diff": 1,
+        "device": "Ascend",
+        "deploy_parameters": 23565039,
+        "fused_max_uint8_diff": 1
+      }
+    },
+    "sd_soup_scaled": {
+      "ckpt": "/home/ma-user/work/drct-dec03/ccfa-phase1/sd-soup-v1-final/export-sd_soup_scaled/soup-folded.ckpt",
+      "ckpt_sha256": "70cd347379b226aa2ee97ab954556f9b107ec6301bb47bb9f4d369bddd413d14",
+      "kernel": "/home/ma-user/work/drct-dec03/ccfa-phase1/sd-soup-v1-final/export-sd_soup_scaled/soup-upsample-interior.npz",
+      "kernel_sha256": "69c304538989f6d41a34dacc2f815c534bd8fd56e6f56d3c86e18fa1223c8b9d",
+      "folded_parameters": 23488191,
+      "deploy_parameters": 23565039,
+      "refold_parity": {
+        "max_float_abs": 0.00010949373245239258,
+        "max_uint8_diff": 1,
+        "device": "Ascend",
+        "deploy_parameters": 23565039,
+        "fused_max_uint8_diff": 1
+      }
+    }
+  }
+}
