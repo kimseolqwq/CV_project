@@ -133,6 +133,7 @@ def main():
     parser.add_argument("val_dir", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--spec", action="append", required=True, help="name=path_to_npz (pass 2 to 4 specialists)")
+    parser.add_argument("--anchor-ckpt", type=Path, default=None, help="Optional anchor folded ckpt (defaults to prior/teacher-folded.ckpt)")
     parser.add_argument("--device", choices=("Ascend", "CPU"), default="Ascend")
     parser.add_argument("--groups", type=int, default=12)
     parser.add_argument("--denom", type=int, default=4, help="Simplex denominator (4 => step 0.25)")
@@ -148,8 +149,9 @@ def main():
         raise FileNotFoundError(f"Missing validation pairs: {missing}")
 
     model = DRCTLarge(groups=args.groups, fold_projections=True)
+    anchor_path = args.anchor_ckpt if args.anchor_ckpt is not None else (args.prior / "teacher-folded.ckpt")
     if args.groups == 12:
-        load_model(model, args.prior / "teacher-folded.ckpt")
+        load_model(model, anchor_path)
     model.set_train(False)
     w0 = snapshot_params(model)
 
