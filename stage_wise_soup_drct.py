@@ -149,11 +149,11 @@ def export_verified(model: DRCTLarge, state: dict[str, np.ndarray], export_dir: 
     model.set_train(False)
     ckpt_path = export_dir / "soup-folded.ckpt"
     ms.save_checkpoint(model, str(ckpt_path))
-    weight, bias = coefficients(model)
+    probe_lr, probe_hr = val_pairs["val12"][sorted(val_pairs["val12"])[0]]
+    low_rgb, _ = load_pair(probe_lr, probe_hr)
+    parity, (weight, bias) = check_refold_parity(model, low_rgb[:64, :64], device)
     kernel_path = export_dir / "soup-upsample-interior.npz"
     np.savez(kernel_path, weight=weight, bias=bias)
-    probe_lr = val_pairs["val12"][sorted(val_pairs["val12"])[0]][0]
-    parity = check_refold_parity(model, ckpt_path, kernel_path, probe_lr, len(model.layers), device)
     summary = {
         "ckpt": str(ckpt_path),
         "ckpt_sha256": digest(ckpt_path),
@@ -180,6 +180,9 @@ def main():
     parser.add_argument("--denom", type=int, default=4, help="Simplex denominator (4 => step 0.25)")
     parser.add_argument("--sd-rounds", type=int, default=2, help="Coordinate ascent rounds for SD-Soup")
     parser.add_argument("--min-gain-db", type=float, default=5e-5, help="Minimum val12 gain to move a stage weight")
+    parser.add_argument("--preset-sd-json", type=str, default=None, help="Optional JSON dict {stage: [w0, w1, ...]} to skip grid search and evaluate/export directly")
+    parser.add_argument("--preset-global-weights", type=str, default=None, help="Optional comma weights e.g. 0,0.5,0.25,0.25 for global_soup when using --preset-sd-json")
+    parser.add_argument("--preset-gamma", type=float, default=1.20, help="Scaled gamma to test alongside 1.0 in preset mode")
     parser.add_argument("--seed", type=int, default=20261211)
     args = parser.parse_args()
 
@@ -229,105 +232,117 @@ def main():
 
     # Include uniform across all specialists explicitly even if not on 1/denom grid.
     uni_pt = (0.0,) + tuple(1.0 / len(spec_list) for _ in spec_list)
-    # Focus global scan on a0 <= 0.25 (anchor weight <= 0.25) plus pure specialists so K=4 stays fast (~25 pts).
-    scan_pts = list(dict.fromkeys([uni_pt, *[pt for pt in cand_grid if pt[0] <= 0.25]]))
-
-    for pt in scan_pts:
-        key = "_".join(f"{v:.3f}" for v in pt)
-        sw = {s: pt for s in STAGES}
-        st = build_stage_state(w0, spec_list, sw, 1.0)
-        apply_params(model, st)
-        rows = fast_eval(val_pairs["val12"])
-        summ = summarize_rows(rows, zero_val12, args.seed)
-        global_evals[key] = {"weights": list(pt), "val12": summ}
-        dp, ds = summ["delta_mean"]
-        # Prefer positive/non-negative SSIM; fallback to pure PSNR if none satisfies SSIM >= 0.
-        score = dp + (10.0 if ds >= -1e-6 else 0.0)
-        if score > best_global_score:
-            best_global_score = score
-            best_global_pt = pt
-            best_global_key = key
-            best_global_summary = summ
-        print(f"GLOBAL {key}: dP={dp:+.6f} dS={ds:+.6e} wins={summ['psnr_wins']}/12", flush=True)
-
-    # 2. Regularized Stage-Wise Coordinate Ascent (SD-Soup) strictly on val12.
-    cur_sw = {s: best_global_pt for s in STAGES}
-    cur_val12_summ = best_global_summary
-    sd_trace = [{"round": 0, "stage": "init_global", "stage_weights": {s: list(w) for s, w in cur_sw.items()}, "val12": cur_val12_summ}]
-
-    # Compact physically meaningful per-stage basis: uniform + pure specialists + anchor-0.5 mixes + pairwise 50/50.
-    k_sp = len(spec_list)
-    stage_cands = [best_global_pt, uni_pt, (1.0,) + (0.0,) * k_sp]
-    for i in range(k_sp):
-        v = [0.0] * k_total
-        v[i + 1] = 1.0
-        stage_cands.append(tuple(v))
-    for i in range(k_sp):
-        for j in range(i + 1, k_sp):
-            v = [0.0] * k_total
-            v[i + 1] = 0.5
-            v[j + 1] = 0.5
-            stage_cands.append(tuple(v))
-    # Also include 0.50/0.25/0.25 (or 0.4/0.2/0.2/0.2) specialist-tilted mixes.
-    for i in range(k_sp):
-        v = [0.0] + [0.5 / (k_sp - 1)] * k_sp
-        v[i + 1] = 0.5
-        stage_cands.append(tuple(v))
-    stage_cands = list(dict.fromkeys(stage_cands))
-
-    for rnd in range(1, args.sd_rounds + 1):
-        improved_any = False
-        for st_name in STAGES:
-            best_pt_for_stage = cur_sw[st_name]
-            best_summ_for_stage = cur_val12_summ
-            for pt in stage_cands:
-                if pt == cur_sw[st_name]:
-                    continue
-                trial_sw = {**cur_sw, st_name: pt}
-                st = build_stage_state(w0, spec_list, trial_sw, 1.0)
-                apply_params(model, st)
-                rows = fast_eval(val_pairs["val12"])
-                summ = summarize_rows(rows, zero_val12, args.seed)
-                dp_gain = summ["delta_mean"][0] - best_summ_for_stage["delta_mean"][0]
-                ssim_ok = summ["delta_mean"][1] >= (best_global_summary["delta_mean"][1] - 2e-6)
-                if dp_gain >= args.min_gain_db and ssim_ok:
-                    best_pt_for_stage = pt
-                    best_summ_for_stage = summ
-            if best_pt_for_stage != cur_sw[st_name]:
-                cur_sw[st_name] = best_pt_for_stage
-                cur_val12_summ = best_summ_for_stage
-                improved_any = True
-                print(
-                    f"SD_UPDATE r{rnd} {st_name:18s} -> {[round(x,3) for x in best_pt_for_stage]} | "
-                    f"val12 dP={cur_val12_summ['delta_mean'][0]:+.6f} dS={cur_val12_summ['delta_mean'][1]:+.6e}",
-                    flush=True,
-                )
-                sd_trace.append({
-                    "round": rnd,
-                    "stage": st_name,
-                    "stage_weights": {s: list(w) for s, w in cur_sw.items()},
-                    "val12": cur_val12_summ,
-                })
-        if not improved_any:
-            break
-
-    # 3. Check mild task-vector scaling on SD-Soup strictly on val12.
-    best_gamma = 1.0
-    best_scaled_summ = cur_val12_summ
+    sd_trace = []
     scale_evals = {}
-    for gamma in (0.90, 1.00, 1.10, 1.15, 1.20):
-        st = build_stage_state(w0, spec_list, cur_sw, gamma)
-        apply_params(model, st)
-        rows = fast_eval(val_pairs["val12"])
-        summ = summarize_rows(rows, zero_val12, args.seed)
-        scale_evals[f"{gamma:.2f}"] = summ
-        print(f"SD_SCALE gamma={gamma:.2f}: val12 dP={summ['delta_mean'][0]:+.6f} dS={summ['delta_mean'][1]:+.6e}", flush=True)
-        if (
-            summ["delta_mean"][0] >= best_scaled_summ["delta_mean"][0] + args.min_gain_db
-            and summ["delta_mean"][1] >= best_global_summary["delta_mean"][1] - 2e-6
-        ):
-            best_gamma = gamma
-            best_scaled_summ = summ
+
+    if args.preset_sd_json is not None:
+        raw_sw = json.loads(args.preset_sd_json)
+        cur_sw = {s: tuple(float(x) for x in raw_sw[s]) for s in STAGES}
+        best_global_pt = (
+            tuple(float(x) for x in args.preset_global_weights.split(","))
+            if args.preset_global_weights
+            else uni_pt
+        )
+        best_global_key = "_".join(f"{v:.3f}" for v in best_global_pt)
+        best_gamma = float(args.preset_gamma)
+    else:
+        # Focus global scan on a0 <= 0.25 (anchor weight <= 0.25) plus pure specialists so K=4 stays fast (~25 pts).
+        scan_pts = list(dict.fromkeys([uni_pt, *[pt for pt in cand_grid if pt[0] <= 0.25]]))
+
+        for pt in scan_pts:
+            key = "_".join(f"{v:.3f}" for v in pt)
+            sw = {s: pt for s in STAGES}
+            st = build_stage_state(w0, spec_list, sw, 1.0)
+            apply_params(model, st)
+            rows = fast_eval(val_pairs["val12"])
+            summ = summarize_rows(rows, zero_val12, args.seed)
+            global_evals[key] = {"weights": list(pt), "val12": summ}
+            dp, ds = summ["delta_mean"]
+            # Prefer positive/non-negative SSIM; fallback to pure PSNR if none satisfies SSIM >= 0.
+            score = dp + (10.0 if ds >= -1e-6 else 0.0)
+            if score > best_global_score:
+                best_global_score = score
+                best_global_pt = pt
+                best_global_key = key
+                best_global_summary = summ
+            print(f"GLOBAL {key}: dP={dp:+.6f} dS={ds:+.6e} wins={summ['psnr_wins']}/12", flush=True)
+
+        # 2. Regularized Stage-Wise Coordinate Ascent (SD-Soup) strictly on val12.
+        cur_sw = {s: best_global_pt for s in STAGES}
+        cur_val12_summ = best_global_summary
+        sd_trace = [{"round": 0, "stage": "init_global", "stage_weights": {s: list(w) for s, w in cur_sw.items()}, "val12": cur_val12_summ}]
+
+        # Compact physically meaningful per-stage basis: uniform + pure specialists + anchor-0.5 mixes + pairwise 50/50.
+        k_sp = len(spec_list)
+        stage_cands = [best_global_pt, uni_pt, (1.0,) + (0.0,) * k_sp]
+        for i in range(k_sp):
+            v = [0.0] * k_total
+            v[i + 1] = 1.0
+            stage_cands.append(tuple(v))
+        for i in range(k_sp):
+            for j in range(i + 1, k_sp):
+                v = [0.0] * k_total
+                v[i + 1] = 0.5
+                v[j + 1] = 0.5
+                stage_cands.append(tuple(v))
+        for i in range(k_sp):
+            v = [0.0] + [0.5 / (k_sp - 1)] * k_sp
+            v[i + 1] = 0.5
+            stage_cands.append(tuple(v))
+        stage_cands = list(dict.fromkeys(stage_cands))
+
+        for rnd in range(1, args.sd_rounds + 1):
+            improved_any = False
+            for st_name in STAGES:
+                best_pt_for_stage = cur_sw[st_name]
+                best_summ_for_stage = cur_val12_summ
+                for pt in stage_cands:
+                    if pt == cur_sw[st_name]:
+                        continue
+                    trial_sw = {**cur_sw, st_name: pt}
+                    st = build_stage_state(w0, spec_list, trial_sw, 1.0)
+                    apply_params(model, st)
+                    rows = fast_eval(val_pairs["val12"])
+                    summ = summarize_rows(rows, zero_val12, args.seed)
+                    dp_gain = summ["delta_mean"][0] - best_summ_for_stage["delta_mean"][0]
+                    ssim_ok = summ["delta_mean"][1] >= (best_global_summary["delta_mean"][1] - 2e-6)
+                    if dp_gain >= args.min_gain_db and ssim_ok:
+                        best_pt_for_stage = pt
+                        best_summ_for_stage = summ
+                if best_pt_for_stage != cur_sw[st_name]:
+                    cur_sw[st_name] = best_pt_for_stage
+                    cur_val12_summ = best_summ_for_stage
+                    improved_any = True
+                    print(
+                        f"SD_UPDATE r{rnd} {st_name:18s} -> {[round(x,3) for x in best_pt_for_stage]} | "
+                        f"val12 dP={cur_val12_summ['delta_mean'][0]:+.6f} dS={cur_val12_summ['delta_mean'][1]:+.6e}",
+                        flush=True,
+                    )
+                    sd_trace.append({
+                        "round": rnd,
+                        "stage": st_name,
+                        "stage_weights": {s: list(w) for s, w in cur_sw.items()},
+                        "val12": cur_val12_summ,
+                    })
+            if not improved_any:
+                break
+
+        # 3. Check mild task-vector scaling on SD-Soup strictly on val12.
+        best_gamma = 1.0
+        best_scaled_summ = cur_val12_summ
+        for gamma in (0.90, 1.00, 1.10, 1.15, 1.20):
+            st = build_stage_state(w0, spec_list, cur_sw, gamma)
+            apply_params(model, st)
+            rows = fast_eval(val_pairs["val12"])
+            summ = summarize_rows(rows, zero_val12, args.seed)
+            scale_evals[f"{gamma:.2f}"] = summ
+            print(f"SD_SCALE gamma={gamma:.2f}: val12 dP={summ['delta_mean'][0]:+.6f} dS={summ['delta_mean'][1]:+.6e}", flush=True)
+            if (
+                summ["delta_mean"][0] >= best_scaled_summ["delta_mean"][0] + args.min_gain_db
+                and summ["delta_mean"][1] >= best_global_summary["delta_mean"][1] - 2e-6
+            ):
+                best_gamma = gamma
+                best_scaled_summ = summ
 
     # 4. Blind confirmation on DIV2K confirm8 for all finalists (exact explicit FP32 parity).
     finalists = {

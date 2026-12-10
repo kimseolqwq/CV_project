@@ -857,6 +857,206 @@ def make_fig5_visual_comparison(data_dir: Path, showcase_dir: Path | None, out_d
     print(f"[FIG] Saved {out_path} ({final.size[0]}x{final.size[1]}, {out_path.stat().st_size / 1024:.1f} KB)")
 
 
+def make_fig6_mechanistic_proof(repo: Path, out_dir: Path):
+    """Figure 6 (CCF-A Mechanistic Proof): U-Shaped Depth Orthogonality, 1D LMC Negative Barriers, & 8-Band FFT Spectrum."""
+    mech_path = repo / "evidence/ccfa-phase1/mechanistic_tod_v1.json"
+    if not mech_path.is_file():
+        print("[SKIP] fig6: mechanistic_tod_v1.json not yet present")
+        return
+    mech = json.loads(mech_path.read_text())
+
+    S = 2
+    W, H = 2320 * S, 1080 * S
+    img = Image.new("RGB", (W, H), BG)
+    draw = ImageDraw.Draw(img)
+
+    f_title = load_font(38 * S, bold=True)
+    f_sub = load_font(21 * S)
+    f_h2 = load_font(25 * S, bold=True)
+    f_lbl = load_font(18 * S)
+    f_lbl_b = load_font(18 * S, bold=True)
+    f_sm = load_font(16 * S)
+    f_sm_b = load_font(16 * S, bold=True)
+
+    draw_text(draw, (65 * S, 44 * S), "Mechanistic Analysis of Three-Objective Decoupled Weight-Space Merging (Folded-DRCT-TOD)", f_title, TEXT)
+    draw_text(
+        draw,
+        (65 * S, 96 * S),
+        "Why linear weight-space soup strictly dominates every specialist: near-orthogonal mid-depth updates, negative LMC loss barriers, and complementary FFT band repair",
+        f_sub,
+        MUTED,
+    )
+
+    py0, py1 = 215 * S, 845 * S
+
+    # --- Panel (a): U-Shaped Depth-Wise Update Cosine Similarity ---
+    ax0, ax1 = 120 * S, 815 * S
+    draw_rounded_box(draw, (ax0, py0, ax1, py1), PANEL_BG, GRID, radius=14 * S, width=2 * S)
+    draw_text(draw, (ax0, py0 - 42 * S), "(a) Depth-Wise Update Cosine Similarity", f_h2, NAVY)
+
+    grp_order = ["stem"] + [f"group_{i:02d}" for i in range(12)] + ["tail"]
+    grp_lbls = ["St"] + [f"G{i}" for i in range(12)] + ["Tl"]
+    by_g = mech["orthogonality"]["by_group"]
+    pairs = [
+        ("S1_ymse", "S2_d4sed", "cos(S1, S2) [Y-MSE vs D4]", BLUE, "circle"),
+        ("S1_ymse", "S3_freq_hard", "cos(S1, S3) [Y-MSE vs HF]", PURPLE, "triangle"),
+        ("S2_d4sed", "S3_freq_hard", "cos(S2, S3) [D4 vs HF]", AMBER, "diamond"),
+    ]
+    aymin, aymax = 0.0, 0.70
+
+    def aymap(v):
+        return py1 - (v - aymin) / (aymax - aymin) * (py1 - py0)
+
+    for tv in (0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7):
+        yt = aymap(tv)
+        draw.line([(ax0, yt), (ax1, yt)], fill=AXIS if tv == 0.0 else GRID, width=2 * S)
+        draw_text(draw, (ax0 - 12 * S, yt), f"{tv:.1f}", f_sm, MUTED, anchor="rm")
+
+    # Highlight attn_rel_bias near-orthogonal horizontal reference
+    rel_c = mech["orthogonality"]["by_module"]["attn_rel_bias"]["cosine_matrix"]
+    rel_mean = (rel_c["S1_ymse"]["S2_d4sed"] + rel_c["S1_ymse"]["S3_freq_hard"] + rel_c["S2_d4sed"]["S3_freq_hard"]) / 3.0
+    yrb = aymap(rel_mean)
+    draw_dashed_line(draw, (ax0 + 8 * S, yrb), (ax1 - 8 * S, yrb), TEAL, width=3 * S, dash=12 * S, gap=8 * S)
+    draw_text(draw, (ax1 - 14 * S, yrb - 14 * S), f"attn_rel_bias mean cos={rel_mean:.3f} (~87 deg!)", f_sm_b, TEAL, anchor="rb")
+
+    axs = [ax0 + 26 * S + (ax1 - ax0 - 52 * S) * i / (len(grp_order) - 1) for i in range(len(grp_order))]
+    for a_k, b_k, _lbl, col, mk in pairs:
+        pts = [(axs[i], aymap(by_g[g]["cosine_matrix"][a_k][b_k])) for i, g in enumerate(grp_order)]
+        for j in range(len(pts) - 1):
+            draw.line([pts[j], pts[j + 1]], fill=col, width=4 * S)
+        for x, y in pts:
+            draw_marker(draw, x, y, 6 * S, col, mk)
+    for i, gl in enumerate(grp_lbls):
+        draw_text(draw, (axs[i], py1 + 20 * S), gl, f_sm_b if gl in ("St", "G6", "Tl") else f_sm, NAVY if gl == "G6" else MUTED, anchor="mt")
+
+    # Callout on G6 valley
+    gx6, gy6 = axs[7], aymap(0.20)
+    draw_rounded_box(draw, (gx6 - 135 * S, gy6 - 115 * S, gx6 + 140 * S, gy6 - 48 * S), BG, NAVY, radius=10 * S, width=2 * S)
+    draw_text(draw, (gx6 + 2 * S, gy6 - 92 * S), "Mid-depth valley (G6):", f_sm_b, NAVY, anchor="mm")
+    draw_text(draw, (gx6 + 2 * S, gy6 - 68 * S), "cos = 0.19-0.21 (78-79 deg)", f_sm_b, TEAL, anchor="mm")
+
+    for i, (_a, _b, lbl, col, mk) in enumerate(pairs):
+        ly = py1 + 66 * S + i * 32 * S
+        draw.line([(ax0, ly), (ax0 + 30 * S, ly)], fill=col, width=4 * S)
+        draw_marker(draw, ax0 + 15 * S, ly, 5 * S, col, mk)
+        draw_text(draw, (ax0 + 40 * S, ly), lbl, f_sm, TEXT, anchor="lm")
+
+    # --- Panel (b): 1D Linear Mode Connectivity (LMC) Negative Loss Barriers ---
+    bx0, bx1 = 900 * S, 1545 * S
+    draw_rounded_box(draw, (bx0, py0, bx1, py1), PANEL_BG, GRID, radius=14 * S, width=2 * S)
+    draw_text(draw, (bx0, py0 - 42 * S), "(b) 1D LMC Curves on DIV2K val12", f_h2, NAVY)
+
+    lmc = mech["lmc_val12"]
+    z0 = lmc["val12_zero"][0]
+    bymin, bymax = 0.0054, 0.0086
+
+    def bymap(v):
+        return py1 - (v - bymin) / (bymax - bymin) * (py1 - py0)
+
+    for tv in (0.0055, 0.0060, 0.0065, 0.0070, 0.0075, 0.0080, 0.0085):
+        yt = bymap(tv)
+        draw.line([(bx0, yt), (bx1, yt)], fill=GRID, width=2 * S)
+        draw_text(draw, (bx0 - 10 * S, yt), f"+{tv*1000:.1f}", f_sm, MUTED, anchor="rm")
+    draw_text(draw, (bx0 + 12 * S, py0 + 20 * S), "Delta PSNR vs w0 (mdB)", f_sm_b, MUTED, anchor="lt")
+
+    lams = ["0.00", "0.25", "0.50", "0.75", "1.00"]
+    bxs = [bx0 + 48 * S + (bx1 - bx0 - 96 * S) * i / 4.0 for i in range(5)]
+
+    # Plot 3-way soup + task-scale gamma=1.15 horizontal reference lines
+    dp_g1 = lmc["task_vector_scaling"]["1.00"][0] - z0
+    dp_g115 = lmc["task_vector_scaling"]["1.15"][0] - z0
+    yg1 = bymap(dp_g1)
+    yg115 = bymap(dp_g115)
+    draw_dashed_line(draw, (bx0 + 8 * S, yg1), (bx1 - 8 * S, yg1), TEAL, width=3 * S, dash=14 * S, gap=8 * S)
+    draw_text(draw, (bx1 - 14 * S, yg1 - 10 * S), f"3-Way Soup (gamma=1.0): +{dp_g1*1000:.2f} mdB", f_sm_b, TEAL, anchor="rb")
+    draw_dashed_line(draw, (bx0 + 8 * S, yg115), (bx1 - 8 * S, yg115), GREEN, width=3 * S, dash=8 * S, gap=8 * S)
+    draw_text(draw, (bx1 - 14 * S, yg115 - 10 * S), f"Task-Scale (gamma=1.15): +{dp_g115*1000:.2f} mdB", f_sm_b, GREEN, anchor="rb")
+
+    segs = [
+        ("S1_ymse__to__S2_d4sed", "S1 <-> S2 (barrier -0.44 mdB)", NAVY, "circle"),
+        ("S1_ymse__to__S3_freq_hard", "S1 <-> S3 (barrier -0.32 mdB)", PURPLE, "triangle"),
+        ("S2_d4sed__to__S3_freq_hard", "S2 <-> S3 (barrier -0.44 mdB)", AMBER, "diamond"),
+    ]
+    for sk, _lbl, col, mk in segs:
+        sdata = lmc["segments"][sk]["points"]
+        pts = [(bxs[i], bymap(sdata[lm][0] - z0)) for i, lm in enumerate(lams)]
+        # Draw linear chord dashed between endpoints to visualize strict concavity!
+        draw_dashed_line(draw, pts[0], pts[-1], (180, 190, 205), width=2 * S, dash=8 * S, gap=8 * S)
+        for j in range(len(pts) - 1):
+            draw.line([pts[j], pts[j + 1]], fill=col, width=5 * S)
+        for x, y in pts:
+            draw_marker(draw, x, y, 7 * S, col, mk)
+    for i, lm in enumerate(lams):
+        draw_text(draw, (bxs[i], py1 + 20 * S), lm, f_sm_b, TEXT, anchor="mt")
+    draw_text(draw, (0.5 * (bx0 + bx1), py1 + 48 * S), "Linear Interpolation Coefficient lambda", f_sm, MUTED, anchor="mt")
+
+    for i, (_sk, lbl, col, mk) in enumerate(segs):
+        ly = py1 + 82 * S + i * 32 * S
+        draw.line([(bx0, ly), (bx0 + 30 * S, ly)], fill=col, width=5 * S)
+        draw_marker(draw, bx0 + 15 * S, ly, 5 * S, col, mk)
+        draw_text(draw, (bx0 + 40 * S, ly), lbl, f_sm, TEXT, anchor="lm")
+
+    # --- Panel (c): 8-Band Radial 2D FFT Error Reduction on Urban100 ---
+    cx0, cx1 = 1630 * S, 2265 * S
+    draw_rounded_box(draw, (cx0, py0, cx1, py1), PANEL_BG, GRID, radius=14 * S, width=2 * S)
+    draw_text(draw, (cx0, py0 - 42 * S), "(c) Urban100 8-Band Radial FFT Error", f_h2, NAVY)
+
+    fd = mech["frequency_and_directional"]["arms"]
+    orig_fft = fd["original"]["Urban100"]["mean_radial_fft_8band"]
+    cymin, cymax = -4.6, 0.3
+
+    def cymap(v):
+        return py1 - (v - cymin) / (cymax - cymin) * (py1 - py0)
+
+    for tv in (0.0, -1.0, -2.0, -3.0, -4.0):
+        yt = cymap(tv)
+        draw.line([(cx0, yt), (cx1, yt)], fill=AXIS if tv == 0.0 else GRID, width=(3 if tv == 0.0 else 2) * S)
+        draw_text(draw, (cx0 - 10 * S, yt), f"{tv:+.0f}%" if tv != 0.0 else "0%", f_sm, MUTED, anchor="rm")
+
+    cxs = [cx0 + 34 * S + (cx1 - cx0 - 68 * S) * i / 7.0 for i in range(8)]
+    band_lbls = ["B0\nDC", "B1", "B2", "B3\nMid", "B4", "B5", "B6", "B7\nNyq"]
+    fft_arms = [
+        ("S1_ymse", "S1: Y-MSE (best DC -4.23%)", NAVY, "circle", 4 * S),
+        ("S2_d4sed", "S2: D4-SED (best aniso 0.23338)", AMBER, "diamond", 4 * S),
+        ("S3_freq_hard", "S3: HF+Hard (best B1-B7)", PURPLE, "triangle", 4 * S),
+        ("TOD_soup", "Folded-DRCT-TOD (Pareto soup)", TEAL, "circle", 6 * S),
+    ]
+    for ak, _lbl, col, mk, lw in fft_arms:
+        vals = [(f - o) / o * 100.0 for f, o in zip(fd[ak]["Urban100"]["mean_radial_fft_8band"], orig_fft)]
+        pts = [(cxs[i], cymap(v)) for i, v in enumerate(vals)]
+        for j in range(len(pts) - 1):
+            draw.line([pts[j], pts[j + 1]], fill=col, width=lw)
+        for x, y in pts:
+            draw_marker(draw, x, y, (8 if ak == "TOD_soup" else 6) * S, col, mk)
+    for i, bl in enumerate(band_lbls):
+        lines = bl.split("\n")
+        draw_text(draw, (cxs[i], py1 + 18 * S), lines[0], f_sm_b, TEXT, anchor="mt")
+        if len(lines) > 1:
+            draw_text(draw, (cxs[i], py1 + 40 * S), lines[1], f_sm, MUTED, anchor="mt")
+
+    # Anisotropy highlight badge inside Panel (c) bottom-right
+    draw_rounded_box(draw, (cx1 - 355 * S, py1 - 125 * S, cx1 - 14 * S, py1 - 16 * S), BG, TEAL, radius=10 * S, width=2 * S)
+    draw_text(draw, (cx1 - 184 * S, py1 - 98 * S), "Directional Anisotropy (Lower = Better)", f_sm_b, NAVY, anchor="mm")
+    draw_text(draw, (cx1 - 184 * S, py1 - 68 * S), "Orig 0.23408  |  S1 0.23408", f_sm, MUTED, anchor="mm")
+    draw_text(draw, (cx1 - 184 * S, py1 - 38 * S), "S2 0.23338  |  TOD 0.23342", f_sm_b, TEAL, anchor="mm")
+
+    for i, (ak, lbl, col, mk, _lw) in enumerate(fft_arms):
+        ly = py1 + 74 * S + i * 29 * S
+        draw.line([(cx0, ly), (cx0 + 28 * S, ly)], fill=col, width=5 * S)
+        draw_marker(draw, cx0 + 14 * S, ly, 5 * S, col, mk)
+        draw_text(draw, (cx0 + 38 * S, ly), lbl, f_sm_b if ak == "TOD_soup" else f_sm, TEXT, anchor="lm")
+
+    draw_text(
+        draw,
+        (65 * S, H - 24 * S),
+        "Source: evidence/ccfa-phase1/mechanistic_tod_v1.json (exact FP64 cosine matrix, 12-image DIV2K val12 LMC, 20-image strided Urban100 2D FFT)",
+        f_sm,
+        MUTED,
+        anchor="lb",
+    )
+    finish_canvas(img, out_dir / "fig6_mechanistic_proof.png", S)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, default=Path(__file__).resolve().parent)
@@ -872,6 +1072,7 @@ def main():
     make_fig3_zeroleak_waterfall(ev, out_dir)
     make_fig4_specialist_ablation(ev, out_dir)
     make_fig5_visual_comparison(args.data_dir, args.showcase_dir, out_dir)
+    make_fig6_mechanistic_proof(args.repo, out_dir)
 
 
 if __name__ == "__main__":
