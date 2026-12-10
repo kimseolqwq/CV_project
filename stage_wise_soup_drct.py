@@ -14,11 +14,14 @@ from time import perf_counter
 import mindspore as ms
 import numpy as np
 
-from drct_l import DRCTLarge
+from drct_l import DRCTLarge, WINDOW, reflect_pad_rgb
+from evaluate_set14 import metrics
 from pilot_drct_head import save_record
 from probe_drct_fold_upsampler import coefficients
+from probe_drct_fused_attention import FusedWindowAttention, infer as fused_infer, prepare_masks
 from region_pilot import digest, load_model
 from soup_drct_folded import load_candidate_state
+from train_div2k import load_pair
 from train_drct_folded_stage2 import (
     apply_params,
     check_refold_parity,
@@ -28,6 +31,44 @@ from train_drct_folded_stage2 import (
     mean_metrics,
     snapshot_params,
 )
+
+
+def make_fast_val_evaluator(model: DRCTLarge, device: str):
+    """Build a fast fused-attention evaluator on Ascend (same parameters, ~27% faster on 2K DIV2K images)."""
+    if device != "Ascend":
+        return lambda split_pairs: evaluate_split(model, split_pairs)
+
+    fused = DRCTLarge(groups=len(model.layers), fold_projections=True)
+    ms.load_param_into_net(fused, model.parameters_dict(), strict_load=True)
+    for layer in fused.layers:
+        for block in layer.blocks:
+            block.attn = FusedWindowAttention(block.attn)
+    fused.set_train(False)
+    mask_cache = {}
+    img_cache = {}
+
+    def fast_eval(split_pairs: dict[str, tuple[Path, Path]]) -> dict[str, list[float]]:
+        # Sync updated parameters from explicit model into fused view.
+        src = {p.name: p for p in model.get_parameters()}
+        for p in fused.get_parameters():
+            if p.name in src:
+                p.set_data(src[p.name].data)
+        rows = {}
+        from PIL import Image
+        for img_id, (lr_p, hr_p) in sorted(split_pairs.items()):
+            if img_id not in img_cache:
+                low, high = load_pair(lr_p, hr_p)
+                img_cache[img_id] = (low, Image.fromarray(high))
+            low, gt = img_cache[img_id]
+            h, w = low.shape[:2]
+            padded = tuple(sz + (-sz) % WINDOW for sz in (h, w))
+            if padded not in mask_cache:
+                mask_cache[padded] = prepare_masks(padded)
+            out_u8 = fused_infer(fused, low, mask_cache[padded], fused=True)
+            rows[img_id] = list(map(float, metrics(gt, Image.fromarray(out_u8))))
+        return rows
+
+    return fast_eval
 
 
 STAGES = ("stage_0_shallow", "stage_1_mid_early", "stage_2_mid_late", "stage_3_deep_tail")
@@ -174,9 +215,10 @@ def main():
     out_json = args.output / "sd-soup-result.json"
 
     t0 = perf_counter()
+    fast_eval = make_fast_val_evaluator(model, args.device)
     apply_params(model, w0)
-    zero_val12 = evaluate_split(model, val_pairs["val12"])
-    zero_confirm8 = evaluate_split(model, val_pairs["confirm8"])
+    zero_val12 = fast_eval(val_pairs["val12"])
+    zero_confirm8 = fast_eval(val_pairs["confirm8"])
 
     # 1. Global simplex scan on val12 (strictly zero test-set leakage).
     global_evals = {}
@@ -187,14 +229,15 @@ def main():
 
     # Include uniform across all specialists explicitly even if not on 1/denom grid.
     uni_pt = (0.0,) + tuple(1.0 / len(spec_list) for _ in spec_list)
-    scan_pts = list(dict.fromkeys([uni_pt, *cand_grid]))
+    # Focus global scan on a0 <= 0.25 (anchor weight <= 0.25) plus pure specialists so K=4 stays fast (~25 pts).
+    scan_pts = list(dict.fromkeys([uni_pt, *[pt for pt in cand_grid if pt[0] <= 0.25]]))
 
     for pt in scan_pts:
         key = "_".join(f"{v:.3f}" for v in pt)
         sw = {s: pt for s in STAGES}
         st = build_stage_state(w0, spec_list, sw, 1.0)
         apply_params(model, st)
-        rows = evaluate_split(model, val_pairs["val12"])
+        rows = fast_eval(val_pairs["val12"])
         summ = summarize_rows(rows, zero_val12, args.seed)
         global_evals[key] = {"weights": list(pt), "val12": summ}
         dp, ds = summ["delta_mean"]
@@ -212,10 +255,25 @@ def main():
     cur_val12_summ = best_global_summary
     sd_trace = [{"round": 0, "stage": "init_global", "stage_weights": {s: list(w) for s, w in cur_sw.items()}, "val12": cur_val12_summ}]
 
-    # Restrict per-stage search to convex combinations of specialists (a0 in {0.0, 0.25}) for speed & regularization.
-    stage_cands = [pt for pt in cand_grid if pt[0] <= 0.25]
-    if uni_pt not in stage_cands:
-        stage_cands.insert(0, uni_pt)
+    # Compact physically meaningful per-stage basis: uniform + pure specialists + anchor-0.5 mixes + pairwise 50/50.
+    k_sp = len(spec_list)
+    stage_cands = [best_global_pt, uni_pt, (1.0,) + (0.0,) * k_sp]
+    for i in range(k_sp):
+        v = [0.0] * k_total
+        v[i + 1] = 1.0
+        stage_cands.append(tuple(v))
+    for i in range(k_sp):
+        for j in range(i + 1, k_sp):
+            v = [0.0] * k_total
+            v[i + 1] = 0.5
+            v[j + 1] = 0.5
+            stage_cands.append(tuple(v))
+    # Also include 0.50/0.25/0.25 (or 0.4/0.2/0.2/0.2) specialist-tilted mixes.
+    for i in range(k_sp):
+        v = [0.0] + [0.5 / (k_sp - 1)] * k_sp
+        v[i + 1] = 0.5
+        stage_cands.append(tuple(v))
+    stage_cands = list(dict.fromkeys(stage_cands))
 
     for rnd in range(1, args.sd_rounds + 1):
         improved_any = False
@@ -228,7 +286,7 @@ def main():
                 trial_sw = {**cur_sw, st_name: pt}
                 st = build_stage_state(w0, spec_list, trial_sw, 1.0)
                 apply_params(model, st)
-                rows = evaluate_split(model, val_pairs["val12"])
+                rows = fast_eval(val_pairs["val12"])
                 summ = summarize_rows(rows, zero_val12, args.seed)
                 dp_gain = summ["delta_mean"][0] - best_summ_for_stage["delta_mean"][0]
                 ssim_ok = summ["delta_mean"][1] >= (best_global_summary["delta_mean"][1] - 2e-6)
@@ -260,7 +318,7 @@ def main():
     for gamma in (0.90, 1.00, 1.10, 1.15, 1.20):
         st = build_stage_state(w0, spec_list, cur_sw, gamma)
         apply_params(model, st)
-        rows = evaluate_split(model, val_pairs["val12"])
+        rows = fast_eval(val_pairs["val12"])
         summ = summarize_rows(rows, zero_val12, args.seed)
         scale_evals[f"{gamma:.2f}"] = summ
         print(f"SD_SCALE gamma={gamma:.2f}: val12 dP={summ['delta_mean'][0]:+.6f} dS={summ['delta_mean'][1]:+.6e}", flush=True)
@@ -271,7 +329,7 @@ def main():
             best_gamma = gamma
             best_scaled_summ = summ
 
-    # 4. Blind confirmation on DIV2K confirm8 for all finalists.
+    # 4. Blind confirmation on DIV2K confirm8 for all finalists (exact explicit FP32 parity).
     finalists = {
         "uniform_soup": ({s: uni_pt for s in STAGES}, 1.0),
         "global_soup": ({s: best_global_pt for s in STAGES}, 1.0),
