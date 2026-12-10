@@ -2,27 +2,27 @@
 
 最后核对日期为 2026 年 12 月 10 日。任务是经典 bicubic ×4 单图超分辨率。课程要求见 [项目要求](PROJECT_REQUIREMENTS.md)，完整实验记录见 [研究日志](../RESEARCH.md)。
 
-## 最终完成状态（截至 2026 年 12 月 10 日，全部实验已收官！）
+## 最终完成状态（截至 2026 年 12 月 10 日，全部 214 图三基准实验彻底收官！）
 
-当前分支 `experiment/drct-folded-stage2-finetune` 已在华为云新账号（`hid_792h5rf4r6yq36n`，`cn-south-1`，`cv-drct-dec09`，`1 × Ascend 910B4` 32 GB HBM，MindSpore 2.7.2 + CANN 8.5.2）上**圆满完成全部实验、导出验证与冻结 `Set14` 同卡终评**，全部轻量原始证据已核验归档于 [`evidence/drct-folded-stage2-dec10/`](../evidence/drct-folded-stage2-dec10/)（归档包 SHA-256 `04fa91da4c3aff0bf2c689c5e7c0e9209e7619f2ab15be18e08b2c6300a46256`），且云端 Notebook 已下发停机指令释放算力。
+当前分支 `experiment/drct-folded-stage2-finetune` 已在华为云新账号（`hid_792h5rf4r6yq36n`，`cn-south-1`，`cv-drct-dec09`，`1 × Ascend 910B4` 32 GB HBM，MindSpore 2.7.2 + CANN 8.5.2）上**圆满完成全部实验、导出验证以及 `Set14`（14 图）+ 零泄露盲测 `BSD100`（100 图）+ `Urban100`（100 图）共 214 张冻结标准图的同卡终评**。全部轻量原始证据已核验归档于 [`evidence/drct-folded-stage2-dec10/`](../evidence/drct-folded-stage2-dec10/)（训练与 Set14 归档 SHA-256 `04fa91da...`；BSD100+Urban100 盲测归档 SHA-256 `5df22cb3...`），且云端 Notebook `cv-drct-dec09` 已在控制台视觉确认 **`停止`（`运行中 0`）**。
 
-### 最终入选方案：`Folded-DRCT-TOD`（三目标解耦权重空间模型汤 + 无损投影折叠 + 5×5 Polyphase + Shape-Aware Attention Dispatch）
+### 最终入选方案：`Folded-DRCT-TOD`（无损投影折叠 + 5×5 Polyphase + Shape-Aware Attention Dispatch + 三目标解耦权重空间模型汤）
 
-在同一 `23,565,039` 部署参数的折叠 DRCT-L 权重空间内，将三个解耦专家按 **`0.50 Spatial Y-MSE + 0.25 Geometric D4-SED + 0.25 Frequency+HardPatch`** 线性融合（测试期零新增参数与耗时），并在冻结 `Set14`（14 张整图，全 14 图交替预热测时）上与原始 `DRCT-L` 同卡对标：
+在同一 `23,565,039` 部署参数的折叠 DRCT-L 权重空间（`soup-folded.ckpt` `c4999c5c70c2...` + `soup-upsample-interior.npz` `6f89a63bea89...`）内，将三个解耦专家按 **`0.50 Spatial Y-MSE + 0.25 Geometric D4-SED + 0.25 Frequency+HardPatch`** 线性融合（测试期零新增参数与耗时），在全部 214 张冻结标准图上与原始 `DRCT-L` 同卡对标：
 
-| 评价维度 | 原始 DRCT-L 基线 | **`Folded-DRCT-TOD` 终版** | 净改进与统计检验 |
+| 评价维度 / 数据集 | 原始 DRCT-L 基线 | **`Folded-DRCT-TOD` 终版** | 净改进与统计检验 |
 | :--- | :---: | :---: | :--- |
-| **`Set14` PSNR-Y** | `29.579839 dB` | **`29.594725 dB`** | **`+0.014886 dB`**，95% CI `[+0.006912, +0.026089]`，**`13 / 14` 胜** |
-| **`Set14` SSIM-Y** | `0.800881` | **`0.801048`** | **`+0.000167`**，95% CI `[+3.86e-5, +3.07e-4]`，**`9 / 14` 胜** |
-| **独立 `val12` / `confirm8`** | `31.020648` / `29.963760` | **`31.028535`** / **`29.971501`** | `val12` `+0.007888 dB` (**`12/12` 全胜**)；`confirm8` `+0.007741 dB / +8.39e-5` (`6/8`) |
+| **`Set14`（14 图，选型后同卡复测）** | `29.579839 / 0.800881` | **`29.594725 / 0.801048`** | **`+0.014886 dB / +0.000167`**，**`13 / 14` 胜**；全 14 图平均时延 `361.70 → 332.89 ms`（**`-7.96%`**，`13/14` 提速，`img_014 +1.12%`） |
+| **`BSD100`（100 图，零泄露盲测）** | `28.112804 / 0.753723` | **`28.118031 / 0.753683`** | **`+0.005228 dB`**（**95% CI `[+0.002504, +0.008055]`**，**`76 / 100` 胜**），SSIM `-4.0e-5`（CI 跨零）；3 尺寸时延 `277.29 → 252.98 ms`（**`-8.77%`**，`3/3` 全提速） |
+| **`Urban100`（100 图，零泄露盲测）** | `28.781927 / 0.849330` | **`28.807274 / 0.849541`** | **`+0.025347 dB`**（**95% CI `[+0.020213, +0.031020]`**，**`95 / 100` 胜**），SSIM **`+0.000211`**（**95% CI `[+1.42e-4, +2.83e-4]`**，**`73 / 100` 胜**）；3 尺寸时延 `907.13 → 716.50 ms`（**`-21.01%`**，`3/3` 全提速，最高 `-21.76%`） |
+| **零泄露盲测 200 图 / 全 214 图总计** | — | — | 盲测 200 图 **`+0.015287 dB`**（**`171 / 200` 胜，`85.5%`**）；全 214 图 **`+0.015261 dB`**（**`184 / 214` 胜，`86.0%`**） |
 | **部署参数量** | `27,580,719` (`27.58M`) | **`23,565,039` (`23.57M`)** | **`-14.56%`**（`-4.02M` 参数，无损重折叠 `max_uint8_diff=1`, `fused_max_uint8_diff=1`） |
-| **计算量（`64×64` LR）** | `143.90 GMAC` | **`127.44 GMAC`** | **`-11.44%`** |
-| **Ascend 910B4 `Set14` 平均时延** | `361.70 ms` | **`332.89 ms`** | **`-7.96%`**（**`13 / 14` 提速**，最高 `-12.70%`；DIV2K 大整图可达 `-26.25% ~ -27.82%`） |
-| **增量后训练成本** | 80 万步预训练 | `4,800` 步（`11.63h` 单卡 910B4） | 仅 **`0.34%`** 预训练吞吐像素量 |
+| **计算量（`64×64` LR）** | `143.90 GMAC` | **显式 `125.12 GMAC`** / 融合 `127.44 GMAC` | 按 `--area-threshold 16384` 分流：`64×64` 实走显式 **`-13.05%`**；融合补零路径 **`-11.44%`** |
+| **增量后训练成本** | 复用 DRCT-L 公开预训练权重 | `4,800` 步（`11.63h` 单卡 910B4） | 复用公开权重后的轻量增量微调成本（对比 `HAT-Slim-7G` 剪枝暴跌 `-1.63 dB` 零精度休克） |
 
 ### 写期末报告直接引用的核心证据文件
 
-- 官方 `Set14` 同卡对比与全 14 图延迟：[Set14_shape_aware.json](../evidence/drct-folded-stage2-dec10/final-eval-dec10/Set14_shape_aware.json)
+- 官方三大标准集同卡对比与延迟：[Set14_shape_aware.json](../evidence/drct-folded-stage2-dec10/final-eval-dec10/Set14_shape_aware.json) · [BSD100_shape_aware.json](../evidence/drct-folded-stage2-dec10/final-eval-dec10/BSD100_shape_aware.json) · [Urban100_shape_aware.json](../evidence/drct-folded-stage2-dec10/final-eval-dec10/Urban100_shape_aware.json)
 - 21 组候选（单专家 vs 2/3/4 路汤）`Set14` 消融对比：[set14-dec10-all-candidates.json](../evidence/drct-folded-stage2-dec10/set14-dec10-all-candidates.json)
 - 35 点 4 路单纯形 `val12 / confirm8` 融合记录：[soup-result.json](../evidence/drct-folded-stage2-dec10/soup-4way-dec10/soup-result.json)
 - 最终胜者独立验证与导出核验：[val12_confirm8_winner.json](../evidence/drct-folded-stage2-dec10/final-tod-winner/val12_confirm8_winner.json) · [export-summary.json](../evidence/drct-folded-stage2-dec10/final-tod-winner/export/export-summary.json)

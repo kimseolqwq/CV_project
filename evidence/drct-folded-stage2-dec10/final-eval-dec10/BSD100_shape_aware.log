@@ -1,0 +1,123 @@
+[WARNING] CORE(3294,ffff82705020,python):2026-12-10-09:55:32.996.643 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(3294:281472870141984,MainProcess):2026-12-10-09:55:40.487.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(3294:281472870141984,MainProcess):2026-12-10-09:55:40.487.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(3294:281472870141984,MainProcess):2026-12-10-09:55:41.487.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(3294:281472870141984,MainProcess):2026-12-10-09:55:42.488.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(3294:281472870141984,MainProcess):2026-12-10-09:55:47.261.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(3294:281472870141984,MainProcess):2026-12-10-09:55:47.261.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(3294:281472870141984,MainProcess):2026-12-10-09:55:48.261.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(3294:281472870141984,MainProcess):2026-12-10-09:55:49.261.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(3294:281472870141984,MainProcess):2026-12-10-09:55:50.262.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(3294:281472870141984,MainProcess):2026-12-10-09:55:50.263.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(3294:281472870141984,MainProcess):2026-12-10-09:55:50.263.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(3294:281472870141984,MainProcess):2026-12-10-09:55:51.263.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(3294:281472870141984,MainProcess):2026-12-10-09:55:52.264.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+img_001_SRF_4 explicit {'original': [24.31601483491473, 0.5961535182381861], 'shape_aware': [24.314915133279126, 0.5958583675292387]}
+img_002_SRF_4 explicit {'original': [29.084793753237726, 0.8204462431931095], 'shape_aware': [29.095255335846225, 0.8206691948864431]}
+img_003_SRF_4 explicit {'original': [27.696994072051965, 0.8386262843014815], 'shape_aware': [27.68304883397722, 0.8381167411114384]}
+img_004_SRF_4 explicit {'original': [30.961007876614026, 0.8521296158956267], 'shape_aware': [30.963918878171466, 0.8521770299438587]}
+img_005_SRF_4 explicit {'original': [26.420583110541017, 0.7190715797145383], 'shape_aware': [26.422190916362823, 0.7190593872699138]}
+img_006_SRF_4 explicit {'original': [34.39037352539935, 0.9005415342829381], 'shape_aware': [34.383544201745394, 0.9004415855767989]}
+img_007_SRF_4 explicit {'original': [26.882458062073056, 0.7700866362411429], 'shape_aware': [26.890456844623664, 0.7700305573716777]}
+img_008_SRF_4 explicit {'original': [23.28615475631365, 0.6046428769566289], 'shape_aware': [23.28905546322288, 0.6044695968033161]}
+img_009_SRF_4 explicit {'original': [27.77882353062936, 0.7975170787697522], 'shape_aware': [27.786957439467006, 0.7975929540581813]}
+img_010_SRF_4 explicit {'original': [29.525245851955514, 0.8104449588908929], 'shape_aware': [29.5247691355874, 0.8103419574282409]}
+img_011_SRF_4 explicit {'original': [26.55005953773518, 0.8203611259851723], 'shape_aware': [26.585855627886936, 0.8209888078802106]}
+img_012_SRF_4 explicit {'original': [28.76072800043495, 0.7822674430314935], 'shape_aware': [28.772706265074177, 0.7822533617211292]}
+img_013_SRF_4 explicit {'original': [30.207728866435918, 0.8158189646952768], 'shape_aware': [30.20220218848095, 0.8158437144787967]}
+img_014_SRF_4 explicit {'original': [30.557471971084375, 0.8537739996362018], 'shape_aware': [30.55644589205365, 0.8536558961521908]}
+img_015_SRF_4 explicit {'original': [25.26035621375535, 0.6833922877415058], 'shape_aware': [25.259488041687813, 0.6833128935137093]}
+img_016_SRF_4 explicit {'original': [25.804356177631217, 0.7891636147493813], 'shape_aware': [25.815253881547157, 0.7890246807229357]}
+img_017_SRF_4 explicit {'original': [35.232460170782964, 0.9023038964124651], 'shape_aware': [35.235505836229414, 0.902442733438579]}
+img_018_SRF_4 explicit {'original': [33.85471030710144, 0.9041954371557276], 'shape_aware': [33.860530528538234, 0.9043054505735887]}
+img_019_SRF_4 explicit {'original': [26.632418698562162, 0.7529953670198027], 'shape_aware': [26.636143944591932, 0.7530724634705939]}
+img_020_SRF_4 explicit {'original': [26.530805918742008, 0.8095369459453776], 'shape_aware': [26.53315985417478, 0.8094529269906003]}
+img_021_SRF_4 explicit {'original': [22.888927621590625, 0.7391989760609954], 'shape_aware': [22.900634052782706, 0.7393466587711022]}
+img_022_SRF_4 explicit {'original': [24.858807908068403, 0.6841967530612179], 'shape_aware': [24.875170720841542, 0.6847233670248069]}
+img_023_SRF_4 explicit {'original': [24.916545929930535, 0.5748172896411559], 'shape_aware': [24.916844847284626, 0.5746285840486278]}
+img_024_SRF_4 explicit {'original': [27.135074977310136, 0.8219200440050366], 'shape_aware': [27.1290259213922, 0.8217463360946484]}
+img_025_SRF_4 explicit {'original': [28.002668858594035, 0.8366786956818775], 'shape_aware': [28.011881701201375, 0.8367037514812578]}
+img_026_SRF_4 explicit {'original': [27.470013908016938, 0.844317231981467], 'shape_aware': [27.48124389250883, 0.8443383098964504]}
+img_027_SRF_4 explicit {'original': [28.103759569385787, 0.7520795096576648], 'shape_aware': [28.108934544914028, 0.7520019663150808]}
+img_028_SRF_4 explicit {'original': [29.905555157272982, 0.8106598234720657], 'shape_aware': [29.903805680851455, 0.810487905227365]}
+img_029_SRF_4 explicit {'original': [33.460370647081696, 0.9095752652870978], 'shape_aware': [33.458907752390985, 0.9094941716196325]}
+img_030_SRF_4 explicit {'original': [20.050231886215645, 0.5132523417237398], 'shape_aware': [20.053152983648843, 0.5130520844522288]}
+img_031_SRF_4 explicit {'original': [30.236537863669714, 0.8279918389943047], 'shape_aware': [30.23362712357247, 0.828101030514831]}
+img_032_SRF_4 explicit {'original': [21.138117690902398, 0.4595961570975839], 'shape_aware': [21.1476243190892, 0.45968881281698154]}
+img_033_SRF_4 explicit {'original': [25.446120297146344, 0.6866535152241594], 'shape_aware': [25.451784691163148, 0.6865166706033216]}
+img_034_SRF_4 explicit {'original': [25.22822816612679, 0.7904777102998587], 'shape_aware': [25.23193846210458, 0.7903651143101323]}
+img_035_SRF_4 explicit {'original': [35.636674227961635, 0.898316395996682], 'shape_aware': [35.618057814248395, 0.8982163771973052]}
+img_036_SRF_4 explicit {'original': [27.464974273910414, 0.7619150175768614], 'shape_aware': [27.472789122824118, 0.7621577611195555]}
+img_037_SRF_4 explicit {'original': [28.038083915312466, 0.5156166617895305], 'shape_aware': [28.042379205490384, 0.5156907763104857]}
+img_038_SRF_4 explicit {'original': [28.614370532607246, 0.7357787497371103], 'shape_aware': [28.617444204907972, 0.7356156956828147]}
+img_039_SRF_4 explicit {'original': [28.971332144473486, 0.7693208352451933], 'shape_aware': [28.97992918360819, 0.7693643315132505]}
+img_040_SRF_4 explicit {'original': [38.05455698740188, 0.9695384730471639], 'shape_aware': [38.09079190996494, 0.9697699309675855]}
+img_041_SRF_4 explicit {'original': [27.81689928350947, 0.7739797526375525], 'shape_aware': [27.843988356555638, 0.7742616522440353]}
+img_042_SRF_4 explicit {'original': [26.49121466209253, 0.7484790106963874], 'shape_aware': [26.493191499218902, 0.7484859956630833]}
+img_043_SRF_4 explicit {'original': [27.362831432074536, 0.7735908021088419], 'shape_aware': [27.369826701924516, 0.7735675866355439]}
+img_044_SRF_4 explicit {'original': [28.66870137371668, 0.8895944784968948], 'shape_aware': [28.678832910908618, 0.8896523659684045]}
+img_045_SRF_4 explicit {'original': [25.80287340298764, 0.7451206057321982], 'shape_aware': [25.826387456113356, 0.7454760027518837]}
+img_046_SRF_4 explicit {'original': [35.17426731271246, 0.8779966455289029], 'shape_aware': [35.188839566944225, 0.8780977290482647]}
+img_047_SRF_4 explicit {'original': [23.293618211183368, 0.6500504449083969], 'shape_aware': [23.30397089603685, 0.6502493967352533]}
+img_048_SRF_4 explicit {'original': [25.15471572728771, 0.6453717673259125], 'shape_aware': [25.154725018619434, 0.6452037891018593]}
+img_049_SRF_4 explicit {'original': [28.71532127173682, 0.9021237707975356], 'shape_aware': [28.719282755699975, 0.9021541731168812]}
+img_050_SRF_4 explicit {'original': [32.473772757442276, 0.8458318557247555], 'shape_aware': [32.46744671999679, 0.8456834423515723]}
+img_051_SRF_4 explicit {'original': [25.210622106374064, 0.6351250377358086], 'shape_aware': [25.212355062322523, 0.634903797447843]}
+img_052_SRF_4 explicit {'original': [24.26620330742366, 0.7455927748769636], 'shape_aware': [24.336056424423973, 0.746084545840457]}
+img_053_SRF_4 explicit {'original': [32.99975312990939, 0.8577091046223422], 'shape_aware': [33.005860337831294, 0.8576802213600184]}
+img_054_SRF_4 explicit {'original': [32.73435435591816, 0.8045823694198037], 'shape_aware': [32.73756142493028, 0.804728505996138]}
+img_055_SRF_4 explicit {'original': [28.57005262225391, 0.8027444942074087], 'shape_aware': [28.573197981174946, 0.8025772913114017]}
+img_056_SRF_4 explicit {'original': [26.093965624215333, 0.7158351110896739], 'shape_aware': [26.101631819793035, 0.7159429654241154]}
+img_057_SRF_4 explicit {'original': [21.677275892247927, 0.4553749351429385], 'shape_aware': [21.6781990838112, 0.4551511691861214]}
+img_058_SRF_4 explicit {'original': [27.744522983363737, 0.7373096398809609], 'shape_aware': [27.74359973182195, 0.7371486427397459]}
+img_059_SRF_4 explicit {'original': [32.11648411919852, 0.79658999435556], 'shape_aware': [32.1194709543088, 0.7967053669789352]}
+img_060_SRF_4 explicit {'original': [31.533523320694176, 0.7946636879848351], 'shape_aware': [31.479990601905673, 0.7926490232616572]}
+img_061_SRF_4 explicit {'original': [32.00739911894533, 0.8213349122129802], 'shape_aware': [32.009689969298435, 0.8212290832269413]}
+img_062_SRF_4 explicit {'original': [29.5080410847065, 0.7985825505710332], 'shape_aware': [29.51638601487453, 0.7986536902694773]}
+img_063_SRF_4 explicit {'original': [35.2911412553003, 0.9557433629840104], 'shape_aware': [35.34039762289662, 0.9558415154840485]}
+img_064_SRF_4 explicit {'original': [24.636947209200596, 0.687525910521962], 'shape_aware': [24.637600639398435, 0.687419111011026]}
+img_065_SRF_4 explicit {'original': [26.272827197348185, 0.6331294718796301], 'shape_aware': [26.275888238601443, 0.6331444107460659]}
+img_066_SRF_4 explicit {'original': [28.64474165815576, 0.801446551451493], 'shape_aware': [28.644270452856002, 0.8014669066084854]}
+img_067_SRF_4 explicit {'original': [41.30742408091852, 0.9833856845242649], 'shape_aware': [41.277462644206054, 0.983363074125632]}
+img_068_SRF_4 explicit {'original': [21.491130350215894, 0.6098049282870504], 'shape_aware': [21.489079938332285, 0.6093127102977477]}
+img_069_SRF_4 explicit {'original': [23.026837822063825, 0.6611946183106813], 'shape_aware': [23.031101577652244, 0.6612762713667815]}
+img_070_SRF_4 explicit {'original': [29.61054475718283, 0.8303790548026265], 'shape_aware': [29.628614627886915, 0.8308602522240223]}
+img_071_SRF_4 explicit {'original': [31.748125196579142, 0.8447261396454341], 'shape_aware': [31.75530376529106, 0.844518828466782]}
+img_072_SRF_4 explicit {'original': [25.69173356260579, 0.608340693728286], 'shape_aware': [25.689290976913256, 0.607878020354692]}
+img_073_SRF_4 explicit {'original': [27.29555699665803, 0.6102474003674424], 'shape_aware': [27.29437862396479, 0.6101454358610682]}
+img_074_SRF_4 explicit {'original': [26.471045072694743, 0.7046934946650292], 'shape_aware': [26.47507453258919, 0.704663427787049]}
+img_075_SRF_4 explicit {'original': [24.64866638193142, 0.7201781935961042], 'shape_aware': [24.65179479921719, 0.7198899573760623]}
+img_076_SRF_4 explicit {'original': [30.85154834431993, 0.794333653641109], 'shape_aware': [30.8521087878759, 0.7942666140016138]}
+img_077_SRF_4 explicit {'original': [23.745029341506747, 0.4859775771303849], 'shape_aware': [23.745593517369098, 0.48605467633356025]}
+img_078_SRF_4 explicit {'original': [30.275527494793092, 0.8270562146771354], 'shape_aware': [30.270745407787814, 0.8269078906107659]}
+img_079_SRF_4 explicit {'original': [33.75415826007, 0.9569240356006359], 'shape_aware': [33.81137037428464, 0.9571479724155784]}
+img_080_SRF_4 explicit {'original': [29.866576132168685, 0.8237447590802461], 'shape_aware': [29.868419947751082, 0.8237095075658584]}
+img_081_SRF_4 explicit {'original': [36.35690908030394, 0.9430044499996383], 'shape_aware': [36.36377820632895, 0.9430320413820414]}
+img_082_SRF_4 explicit {'original': [28.78996711133936, 0.7268160548661818], 'shape_aware': [28.79228020210682, 0.7267604986221465]}
+img_083_SRF_4 explicit {'original': [22.467003792863952, 0.5471488731306011], 'shape_aware': [22.46661726994894, 0.5469251254436767]}
+img_084_SRF_4 explicit {'original': [21.334320093785543, 0.6321254488522204], 'shape_aware': [21.334549595112172, 0.6319963475565112]}
+img_085_SRF_4 explicit {'original': [26.160648099256385, 0.8150895842414458], 'shape_aware': [26.170618486648635, 0.8145415374810843]}
+img_086_SRF_4 explicit {'original': [25.306997284054393, 0.6199503645142805], 'shape_aware': [25.30986036947926, 0.6199159569017173]}
+img_087_SRF_4 explicit {'original': [27.59377426508796, 0.7128947317578413], 'shape_aware': [27.598538426717326, 0.7131956513498271]}
+img_088_SRF_4 explicit {'original': [31.127351855655387, 0.8183358261085161], 'shape_aware': [31.13636512394454, 0.8183681674421652]}
+img_089_SRF_4 explicit {'original': [27.33459010622811, 0.5699736360538055], 'shape_aware': [27.335452083739646, 0.5699075559905924]}
+img_090_SRF_4 explicit {'original': [25.551696698982873, 0.6779315743958974], 'shape_aware': [25.55360274162392, 0.6778353441007511]}
+img_091_SRF_4 explicit {'original': [29.460706906241263, 0.7260737018336412], 'shape_aware': [29.477515571823247, 0.726719846446108]}
+img_092_SRF_4 explicit {'original': [28.376450489714237, 0.8053866689064917], 'shape_aware': [28.381171372396054, 0.8051297741945033]}
+img_093_SRF_4 explicit {'original': [31.533798861573167, 0.8842346412483346], 'shape_aware': [31.536325013053073, 0.8841715903314028]}
+img_094_SRF_4 explicit {'original': [26.51749871562302, 0.7390740483403903], 'shape_aware': [26.530580681325816, 0.7393262614307103]}
+img_095_SRF_4 explicit {'original': [29.064737357239846, 0.871521625128122], 'shape_aware': [29.073532350378283, 0.8715064905629865]}
+img_096_SRF_4 explicit {'original': [22.08958204227329, 0.3417933177241178], 'shape_aware': [22.080632946564744, 0.3407962500616891]}
+img_097_SRF_4 explicit {'original': [27.14014280070064, 0.5694939556522522], 'shape_aware': [27.139842866589508, 0.5695447098628933]}
+img_098_SRF_4 explicit {'original': [26.714495044454512, 0.7893430973731981], 'shape_aware': [26.7195762755575, 0.7894632101142588]}
+img_099_SRF_4 explicit {'original': [27.224727397560926, 0.7493008978903446], 'shape_aware': [27.22792820153018, 0.7490898902675223]}
+img_100_SRF_4 explicit {'original': [25.734512385552726, 0.7510499012480047], 'shape_aware': [25.73801273405018, 0.750850323714359]}
+SHAPE_AWARE_BENCHMARK_COMPLETE BSD100 833f128cde01110063288329baf6c2b7765c528c7213e62f9267d36fd89c3d1b
