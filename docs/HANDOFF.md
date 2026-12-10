@@ -2,31 +2,38 @@
 
 最后核对日期为 2026 年 12 月 10 日。任务是经典 bicubic ×4 单图超分辨率。课程要求见 [项目要求](PROJECT_REQUIREMENTS.md)，完整实验记录见 [研究日志](../RESEARCH.md)。
 
-## 最终完成状态（截至 2026 年 12 月 10 日，100% 零泄露全 214 图三基准彻底收官！）
+## 最终定稿状态（截至 2026 年 12 月 10 日，100% 零泄露 4 基准 219 图 + 机理证明 + 选择性 FP16 1.94× 加速全面收官！）
 
-当前分支 `experiment/drct-folded-stage2-finetune` 已在华为云新账号（`hid_792h5rf4r6yq36n`，`cn-south-1`，`cv-drct-dec09`，`1 × Ascend 910B4` 32 GB HBM，MindSpore 2.7.2 + CANN 8.5.2）上**圆满完成全部实验、100% 零泄露验证集选型与导出校验，以及 `Set14`（14 图）+ `BSD100`（100 图）+ `Urban100`（100 图）全部 214 张冻结标准图的无偏同卡终评**。全部轻量原始证据已核验归档于 [`evidence/drct-folded-stage2-dec10/`](../evidence/drct-folded-stage2-dec10/)（零泄露 EMA 主归档 SHA-256 `c3e644c3...`；训练与 `raw` 对照归档 SHA-256 `04fa91da...` / `5df22cb3...`），且云端 Notebook `cv-drct-dec09` 已在控制台视觉确认 **`停止`（`运行中 0`）**。
+当前分支 `experiment/drct-folded-stage2-finetune` 已正式将 **`Folded-DRCT-TOD (v1, EMA 50/25/25)`** 锁定为项目**最终定稿**。在华为云 `cv-drct-dec09`（`hid_792h5rf4r6yq36n`，`cn-south-1`，`1 × Ascend 910B4` 32 GB HBM，MindSpore 2.7.2 + CANN 8.5.2）上完成了 100% 零泄露验证集选型与导出校验、**`Set5`（5）+ `Set14`（14）+ `BSD100`（100）+ `Urban100`（100）全部 219 张冻结标准图无偏同卡终评**、**同卡 5 臂推理消融**、**隔离峰值显存与全 214 图三专家消融**、**权重正交/LMC/FFT 机理证明**、**同精度 FP32/BF16/FP16 + 批合并多相 + `@ms.jit` 静态图实测**以及 **`SD-Soup` 诚实过拟合对照**。全部轻量原始证据已核验归档于 [`evidence/drct-folded-stage2-dec10/`](../evidence/drct-folded-stage2-dec10/) 与 [`evidence/ccfa-phase1/`](../evidence/ccfa-phase1/)；后续探索性 `v2` 二轮续训已按定稿决定主动终止，云端 Notebook `cv-drct-dec09` 已立即下发停机并经 JupyterLab 页面确认 **`当前实例已停止`**（`NPU: 0%`，持久化盘 `~/work` 完整保留）。
+
+> **脚本范围说明**：仓库内的 `run_phase2_tod_v2.sh`、`train_hat_l_tod.py`、`run_phase4_hat_tod.sh` 为可选后续扩展预研脚本，**未用于最终定稿 `v1` 的任何权重或指标**。
 
 ### 最终主模型（100% 零泄露）：`Folded-DRCT-TOD (EMA 50/25/25)`
 
 融合权重完全未触碰任何测试集，严格由纯 **`DIV2K val12`** 35 点网格三专家最优点（亦等于三专家训练步数自然比 `2400:1200:1200 = 0.50:0.25:0.25`）锁定，使用三专家 `final-ema.npz` 线性融合（`soup-folded.ckpt` `6a3c0c5da8bf...` + 5×5 `soup-upsample-interior.npz` `446296d147b3...`，测试期零新增参数与耗时）：
 
-| 评价维度 / 数据集（全 214 图零泄露） | 原始 DRCT-L 基线 | **`Folded-DRCT-TOD` (EMA 50/25/25)** | 净改进与无偏统计检验 |
+| 评价维度 / 数据集（全 219 图零泄露） | 原始 DRCT-L 基线 | **`Folded-DRCT-TOD` (EMA 50/25/25)** | 净改进与无偏统计检验 |
 | :--- | :---: | :---: | :--- |
-| **`Set14`（14 图，全 14 图测时）** | `29.579839 / 0.800881` | **`29.594571 / 0.801046`** | **`+0.014732 dB`**（95% CI **`[+0.006985, +0.025667]`**，**`13/14` 胜**），SSIM **`+0.000165`**（95% CI **`[+3.91e-5, +3.01e-4]`**，**`10/14` 胜**）；时延 `322.61 → 289.99 ms`（**`-10.11%`**，**`14/14` 全提速**） |
-| **`BSD100`（100 图，3 尺寸测时）** | `28.112804 / 0.753723` | **`28.118121 / 0.753685`** | **`+0.005317 dB`**（95% CI **`[+0.002606, +0.008118]`**，**`76/100` 胜**），SSIM `-3.8e-5`（CI 跨零）；时延 `286.97 → 267.99 ms`（**`-6.61%`**，**`3/3` 全提速**） |
-| **`Urban100`（100 图，3 尺寸测时）** | `28.781927 / 0.849330` | **`28.807106 / 0.849537`** | **`+0.025179 dB`**（95% CI **`[+0.020081, +0.030779]`**，**`95/100` 胜**），SSIM **`+0.000207`**（95% CI **`[+1.38e-4, +2.79e-4]`**，**`72/100` 胜**）；时延 `875.58 → 681.31 ms`（**`-22.19%`**，**`3/3` 全提速**，最高 `-23.66%`） |
-| **全 214 图汇总 / `DIV2K val12, confirm8`** | — | — | 全 214 图 **`+0.015214 dB`（`184/214` 胜，`86.0%`）**、**`20/20` 测时图全提速**；`val12` `+0.007919 dB`（`12/12` 全胜），`confirm8` `+0.007972 dB`（`6/8`） |
+| **`Set5`（5 图，全 5 图测时）** | `33.263452 / 0.906690` | **`33.278755 / 0.906650`** | **`+0.015303 dB`**（95% CI **`[+0.001876, +0.028898]`**，**`4/5` 胜**），SSIM `-4.1e-5`（跨零）；FP32 时延 `286.76 → 263.58 ms`（**`-8.08%`**，**`5/5` 全提速**） |
+| **`Set14`（14 图，全 14 图测时）** | `29.579839 / 0.800881` | **`29.594571 / 0.801046`** | **`+0.014732 dB`**（95% CI **`[+0.006985, +0.025667]`**，**`13/14` 胜**），SSIM **`+0.000165`**（95% CI **`[+3.91e-5, +3.01e-4]`**，**`10/14` 胜**）；FP32 时延 `322.61 → 289.99 ms`（**`-10.11%`**，**`14/14` 全提速**） |
+| **`BSD100`（100 图，3 尺寸测时）** | `28.112804 / 0.753723` | **`28.118121 / 0.753685`** | **`+0.005317 dB`**（95% CI **`[+0.002606, +0.008118]`**，**`76/100` 胜**），SSIM `-3.8e-5`（CI 跨零）；FP32 时延 `286.97 → 267.99 ms`（**`-6.61%`**，**`3/3` 全提速**） |
+| **`Urban100`（100 图，3 尺寸测时）** | `28.781927 / 0.849330` | **`28.807106 / 0.849537`** | **`+0.025179 dB`**（95% CI **`[+0.020081, +0.030779]`**，**`95/100` 胜**），SSIM **`+0.000207`**（95% CI **`[+1.38e-4, +2.79e-4]`**，**`72/100` 胜**）；FP32 时延 `875.58 → 681.31 ms`（**`-22.19%`**，**`3/3` 全提速**，最高 `-23.66%`） |
+| **四基准全 219 图汇总 / `DIV2K val12, confirm8`** | — | — | 全 219 图 **`+0.015216 dB`（`188/219` 胜，`85.8%`）**、**4/4 基准 95% CI 严格 `> 0`**、**`25/25` 测时图 100% 提速**；`val12` `+0.007919 dB`（`12/12` 全胜），`confirm8` `+0.007972 dB`（`6/8`） |
 | **部署参数量 / 理论算量（`64×64` LR）** | `27,580,719` (`27.58M`) / `143.90 GMAC` | **`23,565,039` (`23.57M`)** / **`125.12`** (显式) · `127.44` (融合) | 参数 **`-14.56%`**（无损重折叠 `max_uint8_diff=1`）；按 `--area-threshold 16384` 分流：`64×64` 实走显式 **`-13.05%`**，融合补零路径 **`-11.44%`** |
-| **隔离峰值推理显存（`69×69` → `240×320`）** | `252.01` → `1,528.24 MiB` | **`236.69`** → **`1,153.08 MiB`** | 全尺寸降显存 **`-3.20% ~ -24.55%`**（`144×180` `-23.92%`，`240×320` 净省 **`375.16 MiB`**，动态激活降 `25.29%`）；一次性掩码开销单列 `18.2–356.8 ms` |
-| **全 214 图三专家融合消融（vs 单专家 / 二路汤）** | — | **`50/25/25` 6/6 全项第 1** | 在 `Set14 / BSD100 / Urban100` 全部 PSNR 与 SSIM 上均列第 1；全 214 图配对检验相对 `S1`（`+0.00279 dB`）、`S2`（`+0.00499 dB`）、`S3`（`+0.00238 dB`）及 `val12` 字面最高二路 `75/25/0`（`+0.00120 dB`）的 **PSNR 与 SSIM 双 95% CI 均严格 `> 0`** |
+| **隔离峰值显存（FP32 / 选择性 FP16）** | FP32 `252.0 → 1,528.2 MiB`<br>FP16 `197.4 → 1,841.6 MiB` | FP32 **`236.7 → 1,153.1 MiB`**<br>FP16 **`189.9 → 957.5 MiB`** | FP32 降 **`-3.20% ~ -24.55%`**；选择性 FP16（权重 `46.05 MiB` `-56.3%`）在 `240×320` 相对原版 FP32 省 **`37.3%`**、相对**同精度原版 FP16** 省 **`48.0%`**（净省 `884.1 MiB`） |
+| **批合并多相 + 选择性 FP16 + `@ms.jit` 突破** | PyNative FP32 `1,377.2 ms`<br>PyNative FP16 `1,080.8 ms`<br>`@ms.jit` `147.9 / 238.4 ms` | FP32 Fast **`242.6 / 281.6 / 353.8 / 1015.5 ms`**<br>FP16 Fast **`710.6 ms`** (`240×320`, `max_u8=2`)<br>`@ms.jit` **`126.2 / 189.8 ms`** | `folded_fast_fp32` 逐像素无损（`max_u8=0`）降延迟 **`-21.2% ~ -26.3%`**；`folded_fast_fp16` 在 `Set14` 保持 **`29.594619 dB`**（`+5e-5` vs FP32），`240×320` 提速 **`-48.4%`（`1.94×`）**（对同精度原版 FP16 快 **`-34.3%`**）；`@ms.jit` 静态图在 `64×64` / `128×128` 分别提速 **`-14.70%` / `-20.36%`** |
+| **全 214 图三专家消融 + TOD 机理证明** | — | **`50/25/25` 6/6 全项第 1** | 全 214 图配对检验相对 `S1/S2/S3` 及二路 `75/25/0` 的 **PSNR 与 SSIM 双 95% CI 均严格 `> 0`**；三专家更新向量全球近正交（`cos 0.250–0.272`、`group_06` 谷底 `0.191–0.209`、`attn_rel_bias` `0.043–0.059`）、`3/3` 线性模式连通负障碍、8 频带 FFT 互补分工 |
 | **增量后训练成本** | 复用 DRCT-L 公开预训练权重 | `4,800` 步（`11.63h` 单卡 910B4） | 复用公开权重后的轻量增量微调成本（对比 `HAT-Slim-7G` 剪枝暴跌 `-1.63 dB` 零精度休克） |
 
-### 写期末报告直接引用的核心证据文件
+### 写 PPT、讲稿与期末报告直接引用的核心证据文件
 
-- 官方三大标准集 100% 零泄露终评（主表推荐）：[Set14_shape_aware.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/Set14_shape_aware.json) · [BSD100_shape_aware.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/BSD100_shape_aware.json) · [Urban100_shape_aware.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/Urban100_shape_aware.json)
-- 同卡 5 臂推理消融（`Original / +Folding / +Polyphase / +Global Fused / +Shape-Aware`，4 档尺寸）：[inference_ablation_5arm.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/inference_ablation_5arm.json)
+- 官方四大标准集 100% 零泄露终评（全 219 图主表推荐）：[Set5_shape_aware.json](../evidence/ccfa-phase1/Set5_shape_aware.json) · [Set14_shape_aware.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/Set14_shape_aware.json) · [BSD100_shape_aware.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/BSD100_shape_aware.json) · [Urban100_shape_aware.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/Urban100_shape_aware.json)
+- 同卡 5 臂推理消融（FP32，4 档尺寸）：[inference_ablation_5arm.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/inference_ablation_5arm.json)
+- 同精度 FP32/BF16/FP16 + 批合并多相 + 偏置缓存 + `@ms.jit` 7 臂突破：[precision_and_polyphase_probe_v2.json](../evidence/ccfa-phase1/precision_and_polyphase_probe_v2.json)
+- 权重正交性、1D LMC 负障碍与 8 频带 FFT/方向各向异性机理证据：[mechanistic_tod_v1.json](../evidence/ccfa-phase1/mechanistic_tod_v1.json)
+- `SD-Soup` 分层融合在盲检 `confirm8` 过拟合的诚实负消融：[sd-soup-result.json](../evidence/ccfa-phase1/sd-soup-v1-final/sd-soup-result.json)
 - 隔离峰值推理显存、掩码准备耗时与全 214 图三专家/`75/25/0` 盲测消融：[specialist_ablation_all214.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/specialist_ablation_all214.json) · [audit_all214.log](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/audit_all214.log)
-- 一键全链路加密/统计复核脚本与答辩配图：[verify_folded_drct_tod_dec10.py](../verify_folded_drct_tod_dec10.py) · [make_ppt_figures.py](../make_ppt_figures.py) · [docs/figures/](figures/)
+- 一键全链路加密/统计复核脚本与 7 张出版级配图：[verify_folded_drct_tod_dec10.py](../verify_folded_drct_tod_dec10.py) · [make_ppt_figures.py](../make_ppt_figures.py) · [docs/figures/](figures/)（`fig1`–`fig7`）
 - 零泄露主模型 `val12 / confirm8` 与导出校验：[val12_confirm8_ema_zeroleak.json](../evidence/drct-folded-stage2-dec10/final-tod-ema-zeroleak/val12_confirm8_ema_zeroleak.json) · [export-summary.json](../evidence/drct-folded-stage2-dec10/final-tod-ema-zeroleak/export/export-summary.json)
 - 同比例 `raw 50/25/25` 全 214 图对照归档：[final-eval-dec10/](../evidence/drct-folded-stage2-dec10/final-eval-dec10/)
 - 21 组候选（单专家 vs 2/3/4 路汤）`Set14` 消融对比：[set14-dec10-all-candidates.json](../evidence/drct-folded-stage2-dec10/set14-dec10-all-candidates.json)
@@ -150,7 +157,9 @@
 | CW-CAB 零初始化跨窗/通道桥接 + D4 SED（Engine 1，`00111e0`） | 昇腾跑至 step 450 在 `val12` 出现平台期与 SSIM 下降（`+0.00262 -> +0.00247 -> +0.00221 dB`，SSIM `-1.14e-4`）。 | 止损停止，保留脚本与日志对照。 |
 | HAT-L DF2K 蒸馏加 SSIM/Charb 权重（Engine 3A，`727a7dd`） | 64 裁剪上 HAT-L 领先 DRCT-L `+0.2226 dB`（56/64）；但加 `w_ssim=0.003` + `w_charb=0.01` 至 step 600 时 SSIM 升 `+0.000465` 而 PSNR 持续掉至 `-0.01255 dB`。 | 结束混合损失；改用归一化亮度 PSNR-MSE 蒸馏（Engine 3B）。 |
 | HAT-Slim-7G 敏感度剪枝 + 层对齐蒸馏（Engine 4，`70d8015`） | 选 `[0,5,7,8,9,10,11]`（24.20M 参数、118.32 GMAC），训练 400 步仅恢复至 `30.5772 dB`（step 200→400 减速 `8.3×`），仍落后 DRCT-L `−0.4435 dB`；结合标准 6G HAT 在 Set14 曾落后 `−0.191 dB`（0/14 胜）。 | step 400 止损并保留消融数据。 |
-| 折叠 DRCT-L：多专家解耦精调 + 权重空间模型汤（`Folded-DRCT-TOD`） | 12 月 8 日旧账号 `kd0.25_ymse0.75` 验证方向可行；12 月 9–10 日新账号扩展为三目标解耦（`S1 Y-MSE` + `S2 D4-SED` + `S3 多尺度高频+难样本`）并锁定零泄露 `EMA 50/25/25`，在全部 214 张冻结标准图上取得 **`+0.015214 dB`（`184/214` 胜）**、**`-14.56%` 参数**、**`20/20` 全提速（最高 `-23.66%`）**、**峰值显存最高 `-24.55%`**，且全 214 图显著击败全部单专家及二路 `75/25/0` 汤。 | **最终收官主方案（已全部核验归档）**。 |
+| 折叠 DRCT-L：多专家解耦精调 + 权重空间模型汤（`Folded-DRCT-TOD`） | 12 月 8 日旧账号 `kd0.25_ymse0.75` 验证方向可行；12 月 9–10 日新账号扩展为三目标解耦（`S1 Y-MSE` + `S2 D4-SED` + `S3 多尺度高频+难样本`）并锁定零泄露 `EMA 50/25/25`，在全部 4 套标准集 219 张冻结图上取得 **`+0.015216 dB`（`188/219` 胜，4/4 基准 CI 严格 > 0）**、**`-14.56%` 参数**、**`25/25` 全提速**；叠加批合并多相 + 偏置缓存 + 选择性 FP16 实现 **`1.94×` 零掉点加速**与相对同精度原版 FP16 **`-48.0%` 显存**；完成权重正交/LMC/FFT 机理证明与 214 图三专家显著性消融。 | **最终定稿主方案（已全部核验归档）**。 |
+| 分层坐标上升模型汤（`SD-Soup` + 任务向量缩放 `γ=1.20`） | 在 12 图 `val12` 上把增益推高至 `+0.00853 / +0.00877 dB`，但在盲检 `confirm8` 上跌至 `+0.00631 / +0.00475 dB`，低于无额外自由度的步数配比全局汤（`+0.00800 dB`）。 | 保留作反过拟合诚实负消融；坚持锁定全局 `50/25/25`。 |
+| 昇腾 `BF16` 推理对照 | 相对原版 FP32 在 `240×320` 加速但 `Set14` 产生 `max_u8=22`、`−0.0010 dB` 精度漂移（7 位尾数对 SR 残差不足）；同管线切换为选择性 `FP16`（10 位尾数）后恢复 `max_u8=2`、`+5e-5 dB` 零掉点且更快的 `710.6 ms`。 | 淘汰 `BF16`，推荐选择性 `FP16` 用于中大图部署。 |
 | 原图＋180° 双视图（含 FP16 线性层） | 昇腾四张开发整图提高 +0.04802 dB，FP16 双视图在两图提高 +0.04518 dB，但仍比原版慢 40.35%–45.57%。 | 保留作画质/速度取舍对照，停止扩大双视图。 |
 | 共享前缀再回放末组、首组双相位、单前向位置注意力混合 | 末组回放下降 1.63938 dB，首组双相位下降 0.00363 dB，方向位置注意力混合下降 0.04965–0.80414 dB。 | 结束扩大。 |
 | 用 LR 选择窗口起点、少数整图双视图预算 | 12 整图上起点 HR 事后上界 +0.01282 dB，LR 规则下降 0.00596 dB；四图双视图预算上界 +0.01970 dB。 | 暂停起点选择器，保留预算分析。 |

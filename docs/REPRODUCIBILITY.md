@@ -4,7 +4,7 @@
 
 - 输入是原始 bicubic ×4 配对的 LR RGB。推理仅用 LR，在补齐后裁回实际尺寸。模型输出限制于 0–1 后乘 255，四舍五入为 8 位 RGB。
 - 评分用同一亮度转换，HR 四边各裁 4 个像素，计算 PSNR-Y 和高斯窗口 SSIM-Y。逐图取算术平均。实现见 [evaluate_set14.py](../evaluate_set14.py)。
-- 正式评测锁定 Set14 14 对、BSD100 100 对、Urban100 100 对。模型选择使用 DIV2K。正式比较使用同一组输入、同一种权重版本和关闭随机增强的单视图推理。
+- 正式评测锁定 **Set5 5 对**、Set14 14 对、BSD100 100 对、Urban100 100 对（合计 **219 对、438 张冻结 PNG**）。模型选择严格限定在 DIV2K。正式比较使用同一组输入、同一种权重版本和关闭随机增强的单视图推理。
 - 记录端到端时延时，LR 已在主机内存，结束点为量化后 RGB 返回主机。对每个数据集按 LR 面积选择最小、中位和最大样本，预热两次，原版与融合模型交替跑六次并同步设备。报告中位数。窗口掩码已准备好，单独报告它的初始化成本。
 - 广州 ModelArts 使用 Ascend 910B4、MindSpore 2.7.2、CANN 8.5.2、PYNATIVE。本机复现资产使用 Python 3.11、MindSpore 2.11.0、NumPy 1.26.4。CPU 与 Ascend 的结果各自标明设备。
 
@@ -35,13 +35,13 @@ shasum -a 256 ../references/DRCT-L_X4.pth
 
 ## 离线一键加密与统计复核（推荐先执行）
 
-仓库内已归档 12 月 10 日 `Folded-DRCT-TOD (EMA 50/25/25)` 的全部轻量原始 JSON 与日志（位于 [evidence/drct-folded-stage2-dec10](../evidence/drct-folded-stage2-dec10/)）。任意装有 Python 3.11 + NumPy 的机器从仓库根目录运行一条命令，即可独立重算全部 214 张冻结图的均值、20,000 次配对 bootstrap 95% CI、逐图胜负、5 臂推理消融、全 214 图三专家消融，并核验全部 428 张输入 PNG 与训练→导出→评测的完整 SHA-256 链条：
+仓库内已归档最终定稿 `Folded-DRCT-TOD (v1, EMA 50/25/25)` 的全部轻量原始 JSON 与日志（位于 [evidence/drct-folded-stage2-dec10](../evidence/drct-folded-stage2-dec10/) 与 [evidence/ccfa-phase1](../evidence/ccfa-phase1/)）。任意装有 Python 3.11 + NumPy 的机器从仓库根目录运行一条命令，即可独立重算全部 **4 套标准集 219 张冻结图**的均值、20,000 次配对 bootstrap 95% CI、逐图胜负、5 臂 FP32 推理消融、全 214 图三专家消融、权重正交/LMC/FFT 机理证据、7 臂同精度 FP32/BF16/FP16 与 `@ms.jit` 实测、`SD-Soup` 盲检负消融，并核验全部 **438 张输入 PNG**、训练→导出→评测完整 SHA-256 链条及全部 7 张出版级配图：
 
 ```sh
 python verify_folded_drct_tod_dec10.py
 ```
 
-如需从原始 JSON 重绘全部答辩高清配图（零第三方绘图依赖，仅需 Pillow + NumPy）：
+如需从原始 JSON 重绘全部 7 张答辩高清配图（零第三方绘图依赖，仅需 Pillow + NumPy）：
 
 ```sh
 python make_ppt_figures.py
@@ -73,6 +73,8 @@ python -u benchmark_drct_inference_ablation.py ~/work/data prior soup-folded.ckp
 python -u audit_specialists_and_memory.py ~/work/data prior \
   s1/final-ema.npz s2/final-ema.npz s3/final-ema.npz soup-folded.ckpt soup-upsample-interior.npz \
   runs runs/specialist_ablation_all214.json --area-threshold 16384 --device Ascend
+# 4) 第 4 基准 Set5 + 权重正交/LMC/FFT 机理分析 + 7 臂同精度 FP32/BF16/FP16 & @ms.jit + SD-Soup 盲检对照
+bash run_phase1_ccfa.sh .
 ```
 
 ### 历史参考：12 月 5 日无训练融合基线复现入口

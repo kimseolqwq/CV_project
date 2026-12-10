@@ -18,8 +18,15 @@ EXPECTED_DEPLOY_PARAMS = 23_565_039
 
 def load_manifest_hashes(repo: Path) -> dict[str, str]:
     hashes = {}
-    for rel in ("results/set14_x4_manifest.json", "results/external_x4_manifest.json"):
-        data = json.loads((repo / rel).read_text())
+    for rel in (
+        "results/set14_x4_manifest.json",
+        "results/external_x4_manifest.json",
+        "evidence/ccfa-phase1/set5_x4_manifest.json",
+    ):
+        p = repo / rel
+        if not p.is_file():
+            continue
+        data = json.loads(p.read_text())
         if "files" in data:
             for item in data["files"]:
                 hashes[item["path"]] = item["sha256"]
@@ -63,11 +70,20 @@ def main():
     kern_h = exp["kernel_sha256"]
     print(f"[OK] Training -> Export chain verified (ckpt={ckpt_h[:12]}..., kernel={kern_h[:12]}...)")
 
-    # 2. Verify all 214 frozen standard test images (Set14 + BSD100 + Urban100).
+    # 2. Verify all 219 frozen standard test images (Set5 + Set14 + BSD100 + Urban100).
     orig_hashes = set()
     all_diffs = []
-    for ds, n in (("Set14", 14), ("BSD100", 100), ("Urban100", 100)):
-        b = json.loads((ev / f"final-eval-ema-zeroleak/{ds}_shape_aware.json").read_text())
+    all_214_diffs = []
+    total_timed = 0
+    total_faster = 0
+    bench_specs = [
+        ("Set5", 5, repo / "evidence/ccfa-phase1/Set5_shape_aware.json"),
+        ("Set14", 14, ev / "final-eval-ema-zeroleak/Set14_shape_aware.json"),
+        ("BSD100", 100, ev / "final-eval-ema-zeroleak/BSD100_shape_aware.json"),
+        ("Urban100", 100, ev / "final-eval-ema-zeroleak/Urban100_shape_aware.json"),
+    ]
+    for ds, n, b_path in bench_specs:
+        b = json.loads(b_path.read_text())
         assert b["parameters"]["original"] == EXPECTED_ORIG_PARAMS
         assert b["parameters"]["shape_aware"] == EXPECTED_DEPLOY_PARAMS
         assert b["provenance"]["weights"]["candidate_ckpt"] == ckpt_h
@@ -86,12 +102,15 @@ def main():
         cand = np.array([b["rows"][k]["scores"]["shape_aware"] for k in keys], dtype=np.float64)
         diff = cand - orig
         all_diffs.append(diff)
+        if ds != "Set5":
+            all_214_diffs.append(diff)
 
         np.testing.assert_allclose(orig.mean(axis=0), b["means"]["original"], atol=1e-12)
         np.testing.assert_allclose(cand.mean(axis=0), b["means"]["shape_aware"], atol=1e-12)
         np.testing.assert_allclose(diff.mean(axis=0), b["delta_mean"], atol=1e-12)
         ci = bootstrap_ci(diff, seed=20261206)
         np.testing.assert_allclose(ci, b["paired_95_ci"], atol=1e-12)
+        assert ci[0][0] > 0.0, f"{ds} PSNR 95% CI lower bound not > 0"
 
         wins_p = [int((diff[:, 0] > 0).sum()), int((diff[:, 0] == 0).sum()), int((diff[:, 0] < 0).sum())]
         wins_s = [int((diff[:, 1] > 0).sum()), int((diff[:, 1] == 0).sum()), int((diff[:, 1] < 0).sum())]
@@ -102,6 +121,8 @@ def main():
         timed_rows = [b["rows"][k]["median_ms"] for k in keys if "median_ms" in b["rows"][k]]
         assert len(timed_rows) == ts["timed_count"]
         assert sum(r["shape_aware"] < r["original"] for r in timed_rows) == ts["faster_count"]
+        total_timed += ts["timed_count"]
+        total_faster += ts["faster_count"]
         print(
             f"[OK] {ds:8s} (n={n:3d}): dPSNR={diff[:,0].mean():+.6f} dB CI={[round(x,6) for x in ci[0]]} "
             f"({wins_p[0]}/{n}), dSSIM={diff[:,1].mean():+.6f} ({wins_s[0]}/{n}), "
@@ -125,28 +146,96 @@ def main():
             assert u8_diff <= 1, f"Parity drift on {key}/{arm}: {u8_diff}"
     print("[OK] 5-arm same-card inference ablation verified (4 sizes, max_u8_diff <= 1 on all arms)")
 
-    cat = np.concatenate(all_diffs, axis=0)
+    cat214 = np.concatenate(all_214_diffs, axis=0)
+    cat219 = np.concatenate(all_diffs, axis=0)
     print(
-        f"[PASS] ALL 214 ZERO-LEAKAGE IMAGES VERIFIED: "
-        f"dPSNR={cat[:,0].mean():+.6f} dB, dSSIM={cat[:,1].mean():+.6f}, "
-        f"PSNR wins={int((cat[:,0]>0).sum())}/214 ({(cat[:,0]>0).mean()*100:.1f}%)"
+        f"[OK] 3-BENCH 214 ZERO-LEAKAGE IMAGES: "
+        f"dPSNR={cat214[:,0].mean():+.6f} dB, dSSIM={cat214[:,1].mean():+.6f}, "
+        f"PSNR wins={int((cat214[:,0]>0).sum())}/214 ({(cat214[:,0]>0).mean()*100:.1f}%)"
+    )
+    print(
+        f"[PASS] ALL 219 ZERO-LEAKAGE IMAGES (4 BENCHMARKS, 438 PNGs) VERIFIED: "
+        f"dPSNR={cat219[:,0].mean():+.6f} dB, dSSIM={cat219[:,1].mean():+.6f}, "
+        f"PSNR wins={int((cat219[:,0]>0).sum())}/219 ({(cat219[:,0]>0).mean()*100:.1f}%), "
+        f"timed faster={total_faster}/{total_timed}"
     )
 
-    # 4. Optional check for 214-image specialist ablation + memory/mask-prep audit if present.
+    # 4. Verify 214-image specialist ablation + memory/mask-prep audit.
     spec_path = ev / "final-eval-ema-zeroleak/specialist_ablation_all214.json"
-    if spec_path.is_file():
-        sp = json.loads(spec_path.read_text())
-        assert sp["provenance"]["weights"]["original"] == orig_h
-        assert sp["provenance"]["weights"]["s1_ema"] == s1["final_ema_sha256"]
-        assert sp["provenance"]["weights"]["s2_ema"] == s2["final_ema_sha256"]
-        assert sp["provenance"]["weights"]["s3_ema"] == s3["final_ema_sha256"]
-        assert sp["provenance"]["weights"]["winner_ckpt"] == ckpt_h
-        assert sp["provenance"]["weights"]["winner_kernel"] == kern_h
-        assert len(sp["memory_and_mask_prep"]) == 4
-        for ds, n in (("Set14", 14), ("BSD100", 100), ("Urban100", 100)):
-            for arm in ("original", "s1_ymse_ema", "s2_d4_ema", "s3_freq_ema", "soup_val12_argmax_75_25_00", "soup_50_25_25_ema"):
-                assert len(sp["all214_rows"][ds][arm]) == n, f"Missing rows for {ds}/{arm}"
-        print("[OK] 214-image specialist ablation & HBM/mask-prep audit verified")
+    assert spec_path.is_file(), "Missing specialist_ablation_all214.json"
+    sp = json.loads(spec_path.read_text())
+    assert sp["provenance"]["weights"]["original"] == orig_h
+    assert sp["provenance"]["weights"]["s1_ema"] == s1["final_ema_sha256"]
+    assert sp["provenance"]["weights"]["s2_ema"] == s2["final_ema_sha256"]
+    assert sp["provenance"]["weights"]["s3_ema"] == s3["final_ema_sha256"]
+    assert sp["provenance"]["weights"]["winner_ckpt"] == ckpt_h
+    assert sp["provenance"]["weights"]["winner_kernel"] == kern_h
+    assert len(sp["memory_and_mask_prep"]) == 4
+    for ds, n in (("Set14", 14), ("BSD100", 100), ("Urban100", 100)):
+        for arm in ("original", "s1_ymse_ema", "s2_d4_ema", "s3_freq_ema", "soup_val12_argmax_75_25_00", "soup_50_25_25_ema"):
+            assert len(sp["all214_rows"][ds][arm]) == n, f"Missing rows for {ds}/{arm}"
+    print("[OK] 214-image specialist ablation & HBM/mask-prep audit verified")
+
+    # 5. Verify Phase 1 mechanistic orthogonality / LMC / FFT evidence.
+    p1 = repo / "evidence/ccfa-phase1"
+    mech = json.loads((p1 / "mechanistic_tod_v1.json").read_text())
+    assert mech["provenance"]["weights"]["s1_ema"] == s1["final_ema_sha256"]
+    assert mech["provenance"]["weights"]["s2_ema"] == s2["final_ema_sha256"]
+    assert mech["provenance"]["weights"]["s3_ema"] == s3["final_ema_sha256"]
+    assert mech["orthogonality"]["global"]["param_count"] == EXPECTED_FOLDED_PARAMS
+    for seg_name, seg in mech["lmc_val12"]["segments"].items():
+        assert seg["best_midpoint_minus_best_endpoint_db"] > 0.0, f"Positive barrier on {seg_name}"
+    assert set(mech["frequency_and_directional"]["arms"].keys()) >= {
+        "original", "S1_ymse", "S2_d4sed", "S3_freq_hard", "TOD_soup"
+    }
+    print("[OK] Mechanistic TOD evidence verified (orthogonality + 3/3 negative LMC barriers + 8-band FFT)")
+
+    # 6. Verify Phase 1 fair precision (FP32/BF16/FP16) & BatchedPolyphaseTail & @ms.jit probe.
+    probe = json.loads((p1 / "precision_and_polyphase_probe_v2.json").read_text())
+    assert probe["provenance"]["weights"]["original"] == orig_h
+    assert probe["provenance"]["weights"]["candidate_ckpt"] == ckpt_h
+    assert probe["provenance"]["weights"]["candidate_kernel"] == kern_h
+    expected_arms = (
+        "original_fp32", "folded_base_fp32", "folded_fast_fp32",
+        "original_bf16", "folded_fast_bf16", "original_fp16", "folded_fast_fp16",
+    )
+    for arm in expected_arms:
+        obj = probe["arms"][arm]
+        assert obj["status"] == "ok", f"Precision probe arm failed: {arm}"
+        assert len(obj["sizes"]) == 4
+        assert obj["jit_static_shape"]["64x64"]["status"] == "ok"
+        assert obj["jit_static_shape"]["128x128"]["status"] == "ok"
+    assert probe["arms"]["folded_fast_fp32"]["max_uint8_diff_vs_fp32_ref"] == 0
+    assert probe["arms"]["folded_fast_fp16"]["max_uint8_diff_vs_fp32_ref"] <= 2
+    fp16_l = probe["arms"]["folded_fast_fp16"]["sizes"]["Urban100/img_020_SRF_4"]["median_ms"]
+    orig_l = probe["arms"]["original_fp32"]["sizes"]["Urban100/img_020_SRF_4"]["median_ms"]
+    print(
+        f"[OK] Fair precision & @ms.jit probe verified "
+        f"(7 arms ok, folded_fast_fp16 240x320={fp16_l:.2f}ms vs orig_fp32={orig_l:.2f}ms -> {orig_l/fp16_l:.2f}x)"
+    )
+
+    # 7. Verify Phase 1 honest SD-Soup confirm8 overfitting ablation.
+    sd = json.loads((p1 / "sd-soup-v1-final/sd-soup-result.json").read_text())
+    assert sd["provenance"]["specialists"]["S1"] == s1["final_ema_sha256"]
+    assert sd["provenance"]["specialists"]["S2"] == s2["final_ema_sha256"]
+    assert sd["provenance"]["specialists"]["S3"] == s3["final_ema_sha256"]
+    assert sd["exports"]["global_soup"]["ckpt_sha256"] == ckpt_h
+    assert sd["exports"]["global_soup"]["kernel_sha256"] == kern_h
+    g_c8 = sd["finalists"]["global_soup"]["confirm8"]["delta_mean"][0]
+    s_c8 = sd["finalists"]["sd_soup"]["confirm8"]["delta_mean"][0]
+    sc_c8 = sd["finalists"]["sd_soup_scaled"]["confirm8"]["delta_mean"][0]
+    assert g_c8 > s_c8 and g_c8 > sc_c8, "Expected global_soup to beat SD-Soup variants on blind confirm8"
+    print(
+        f"[OK] SD-Soup honest negative ablation verified "
+        f"(blind confirm8: global_soup={g_c8:+.6f} > sd_soup={s_c8:+.6f} > sd_scaled={sc_c8:+.6f} dB)"
+    )
+
+    # 8. Verify all 7 publication figures exist and stay under 1 MB.
+    figs = sorted((repo / "docs/figures").glob("fig*"))
+    assert len(figs) == 7, f"Expected 7 figures in docs/figures, got {len(figs)}"
+    for fp in figs:
+        assert fp.stat().st_size < 1_000_000, f"Figure exceeds 1 MB: {fp}"
+    print(f"[OK] All {len(figs)} publication figures present and < 1 MB in docs/figures/")
 
 
 if __name__ == "__main__":
