@@ -12,6 +12,22 @@
 | `teacher-folded.ckpt` | `446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c` |
 | `upsample-interior.npz` | `e29468442a97c2cf7a3faca9d34204398a61933ba370176fd83ebd6161459538` |
 
+## 12 月 10 日 `Folded-DRCT-TOD` 最终权重与轻量归档校验值
+
+三专家权重与导出部署权重留存于云端持久盘 `~/work/drct-dec03/`（大体积二进制不进入 Git），其 SHA-256 均已锁定在 [evidence/drct-folded-stage2-dec10/](../evidence/drct-folded-stage2-dec10/) 中并由 [verify_folded_drct_tod_dec10.py](../verify_folded_drct_tod_dec10.py) 自动逐位核验：
+
+| 文件（云端路径 / 轻量归档） | 用途 | SHA-256 |
+| --- | --- | --- |
+| `stage2-ymse-fast/train/final-ema.npz` | Specialist 1（纯 Y-MSE，2,400 步） | `f9373e332decc10cd40b42d4233a0779990fb14689ab28a8a049122a1ff1ba3e` |
+| `stage2-d4sed-fast/train/final-ema.npz` | Specialist 2（4 视角 $D_4$-SED，1,200 步） | `7317d8e17a34879faedcd5ac28126a68e736f94b70efffc3ab48fca52fdb61ba` |
+| `stage2-freq-hard-fast/train/final-ema.npz` | Specialist 3（多尺度 HF + 难样本，1,200 步） | `ab87f8fbe521b33970cb527dc1bda133d5a8a482627d5d9d73f6a86032b1e9b3` |
+| `final-tod-ema-zeroleak/export/soup-folded.ckpt` | 零泄露主模型折叠权重（`23,488,191` 参数） | `6a3c0c5da8bf9385f964fba78ef098d33976308a27fac5687fec769d62040b79` |
+| `final-tod-ema-zeroleak/export/soup-upsample-interior.npz` | 零泄露主模型 5×5 多相内部核（部署 `23,565,039` 参数） | `446296d147b3325a48aaa58e6f5b1f9a1d214b49eda64abf18a5516fd2abd275` |
+| `evidence-ema-zeroleak-dec10.tgz` | 全 214 图零泄露终评原始包（已解压入库） | `c3e644c30027a366c23e38a019f94790781314d03c1a5eae93e923223cb27b83` |
+| `inference_ablation_5arm.json` | 同卡 5 臂推理消融（已入库） | `f61f44f5b00f73bf3ff51f63dff56f548b038e4415d557913ca70d13f61fdbcf` |
+| `evidence-closure-dec10.tgz` | 峰值显存 + 全 214 图三专家消融 + 6 组展示样图包 | `48710bbdfa041a3c785a8c778e1ad1463a2ac05217d8663c633f5202b7ca51ae` |
+| `specialist_ablation_all214.json` | 峰值显存/掩码开销与全 214 图三专家消融（已入库） | `c1bee51f7971fdcdb7c47f9c2bf0fda228edbe7ecb00e696583d4f0345e9b79e` |
+
 ## 工作区归档
 
 下表的路径相对项目工作区的 `runs/` 目录。它们用于核对历史实验包或取回组内留存的文件。对应的可公开逐图 JSON、脚本和日志见 [evidence](../evidence) 与 [results](../results)。

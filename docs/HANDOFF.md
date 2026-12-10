@@ -16,14 +16,17 @@
 | **`BSD100`（100 图，3 尺寸测时）** | `28.112804 / 0.753723` | **`28.118121 / 0.753685`** | **`+0.005317 dB`**（95% CI **`[+0.002606, +0.008118]`**，**`76/100` 胜**），SSIM `-3.8e-5`（CI 跨零）；时延 `286.97 → 267.99 ms`（**`-6.61%`**，**`3/3` 全提速**） |
 | **`Urban100`（100 图，3 尺寸测时）** | `28.781927 / 0.849330` | **`28.807106 / 0.849537`** | **`+0.025179 dB`**（95% CI **`[+0.020081, +0.030779]`**，**`95/100` 胜**），SSIM **`+0.000207`**（95% CI **`[+1.38e-4, +2.79e-4]`**，**`72/100` 胜**）；时延 `875.58 → 681.31 ms`（**`-22.19%`**，**`3/3` 全提速**，最高 `-23.66%`） |
 | **全 214 图汇总 / `DIV2K val12, confirm8`** | — | — | 全 214 图 **`+0.015214 dB`（`184/214` 胜，`86.0%`）**、**`20/20` 测时图全提速**；`val12` `+0.007919 dB`（`12/12` 全胜），`confirm8` `+0.007972 dB`（`6/8`） |
-| **部署参数量** | `27,580,719` (`27.58M`) | **`23,565,039` (`23.57M`)** | **`-14.56%`**（`-4.02M` 参数，无损重折叠 `max_uint8_diff=1`, `fused_max_uint8_diff=1`） |
-| **计算量（`64×64` LR）** | `143.90 GMAC` | **显式 `125.12 GMAC`** / 融合 `127.44 GMAC` | 按 `--area-threshold 16384` 分流：`64×64` 实走显式 **`-13.05%`**；融合补零路径 **`-11.44%`** |
+| **部署参数量 / 理论算量（`64×64` LR）** | `27,580,719` (`27.58M`) / `143.90 GMAC` | **`23,565,039` (`23.57M`)** / **`125.12`** (显式) · `127.44` (融合) | 参数 **`-14.56%`**（无损重折叠 `max_uint8_diff=1`）；按 `--area-threshold 16384` 分流：`64×64` 实走显式 **`-13.05%`**，融合补零路径 **`-11.44%`** |
+| **隔离峰值推理显存（`69×69` → `240×320`）** | `252.01` → `1,528.24 MiB` | **`236.69`** → **`1,153.08 MiB`** | 全尺寸降显存 **`-3.20% ~ -24.55%`**（`144×180` `-23.92%`，`240×320` 净省 **`375.16 MiB`**，动态激活降 `25.29%`）；一次性掩码开销单列 `18.2–356.8 ms` |
+| **全 214 图三专家融合消融（vs 单专家 / 二路汤）** | — | **`50/25/25` 6/6 全项第 1** | 在 `Set14 / BSD100 / Urban100` 全部 PSNR 与 SSIM 上均列第 1；全 214 图配对检验相对 `S1`（`+0.00279 dB`）、`S2`（`+0.00499 dB`）、`S3`（`+0.00238 dB`）及 `val12` 字面最高二路 `75/25/0`（`+0.00120 dB`）的 **PSNR 与 SSIM 双 95% CI 均严格 `> 0`** |
 | **增量后训练成本** | 复用 DRCT-L 公开预训练权重 | `4,800` 步（`11.63h` 单卡 910B4） | 复用公开权重后的轻量增量微调成本（对比 `HAT-Slim-7G` 剪枝暴跌 `-1.63 dB` 零精度休克） |
 
 ### 写期末报告直接引用的核心证据文件
 
 - 官方三大标准集 100% 零泄露终评（主表推荐）：[Set14_shape_aware.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/Set14_shape_aware.json) · [BSD100_shape_aware.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/BSD100_shape_aware.json) · [Urban100_shape_aware.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/Urban100_shape_aware.json)
 - 同卡 5 臂推理消融（`Original / +Folding / +Polyphase / +Global Fused / +Shape-Aware`，4 档尺寸）：[inference_ablation_5arm.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/inference_ablation_5arm.json)
+- 隔离峰值推理显存、掩码准备耗时与全 214 图三专家/`75/25/0` 盲测消融：[specialist_ablation_all214.json](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/specialist_ablation_all214.json) · [audit_all214.log](../evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/audit_all214.log)
+- 一键全链路加密/统计复核脚本与答辩配图：[verify_folded_drct_tod_dec10.py](../verify_folded_drct_tod_dec10.py) · [make_ppt_figures.py](../make_ppt_figures.py) · [docs/figures/](figures/)
 - 零泄露主模型 `val12 / confirm8` 与导出校验：[val12_confirm8_ema_zeroleak.json](../evidence/drct-folded-stage2-dec10/final-tod-ema-zeroleak/val12_confirm8_ema_zeroleak.json) · [export-summary.json](../evidence/drct-folded-stage2-dec10/final-tod-ema-zeroleak/export/export-summary.json)
 - 同比例 `raw 50/25/25` 全 214 图对照归档：[final-eval-dec10/](../evidence/drct-folded-stage2-dec10/final-eval-dec10/)
 - 21 组候选（单专家 vs 2/3/4 路汤）`Set14` 消融对比：[set14-dec10-all-candidates.json](../evidence/drct-folded-stage2-dec10/set14-dec10-all-candidates.json)
@@ -147,7 +150,7 @@
 | CW-CAB 零初始化跨窗/通道桥接 + D4 SED（Engine 1，`00111e0`） | 昇腾跑至 step 450 在 `val12` 出现平台期与 SSIM 下降（`+0.00262 -> +0.00247 -> +0.00221 dB`，SSIM `-1.14e-4`）。 | 止损停止，保留脚本与日志对照。 |
 | HAT-L DF2K 蒸馏加 SSIM/Charb 权重（Engine 3A，`727a7dd`） | 64 裁剪上 HAT-L 领先 DRCT-L `+0.2226 dB`（56/64）；但加 `w_ssim=0.003` + `w_charb=0.01` 至 step 600 时 SSIM 升 `+0.000465` 而 PSNR 持续掉至 `-0.01255 dB`。 | 结束混合损失；改用归一化亮度 PSNR-MSE 蒸馏（Engine 3B）。 |
 | HAT-Slim-7G 敏感度剪枝 + 层对齐蒸馏（Engine 4，`70d8015`） | 选 `[0,5,7,8,9,10,11]`（24.20M 参数、118.32 GMAC），训练 400 步仅恢复至 `30.5772 dB`（step 200→400 减速 `8.3×`），仍落后 DRCT-L `−0.4435 dB`；结合标准 6G HAT 在 Set14 曾落后 `−0.191 dB`（0/14 胜）。 | step 400 止损并保留消融数据。 |
-| 折叠 DRCT-L：HAT-L PSNR 蒸馏 + DF2K 纯 Y-MSE + 3 路融合（Engine 3B + Stage-2 + Soup，`6592d62` / `f51ea50`） | Engine 3B 提升 SSIM（`val12 +8.91e-5`、`confirm8 8/8` 胜 `+0.00737 dB`）；Pure Y-MSE 提升 PSNR（step 1200 `val12 +0.00518 dB`，SSIM `−2.0e-5`）；`kd0.25_ymse0.75` 融合兼得两者，在 `val12` 达 `+0.00557 dB / +3.60e-5`，`confirm8` 达 `+0.01015 dB / +7.81e-5`（7/8 胜，双向 95% CI 为正）。 | **当前主路线**：完成 C2 核验后冻结并跑 Set14/BSD100/Urban100。 |
+| 折叠 DRCT-L：多专家解耦精调 + 权重空间模型汤（`Folded-DRCT-TOD`） | 12 月 8 日旧账号 `kd0.25_ymse0.75` 验证方向可行；12 月 9–10 日新账号扩展为三目标解耦（`S1 Y-MSE` + `S2 D4-SED` + `S3 多尺度高频+难样本`）并锁定零泄露 `EMA 50/25/25`，在全部 214 张冻结标准图上取得 **`+0.015214 dB`（`184/214` 胜）**、**`-14.56%` 参数**、**`20/20` 全提速（最高 `-23.66%`）**、**峰值显存最高 `-24.55%`**，且全 214 图显著击败全部单专家及二路 `75/25/0` 汤。 | **最终收官主方案（已全部核验归档）**。 |
 | 原图＋180° 双视图（含 FP16 线性层） | 昇腾四张开发整图提高 +0.04802 dB，FP16 双视图在两图提高 +0.04518 dB，但仍比原版慢 40.35%–45.57%。 | 保留作画质/速度取舍对照，停止扩大双视图。 |
 | 共享前缀再回放末组、首组双相位、单前向位置注意力混合 | 末组回放下降 1.63938 dB，首组双相位下降 0.00363 dB，方向位置注意力混合下降 0.04965–0.80414 dB。 | 结束扩大。 |
 | 用 LR 选择窗口起点、少数整图双视图预算 | 12 整图上起点 HR 事后上界 +0.01282 dB，LR 规则下降 0.00596 dB；四图双视图预算上界 +0.01970 dB。 | 暂停起点选择器，保留预算分析。 |

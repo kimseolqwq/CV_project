@@ -1,0 +1,45 @@
+[WARNING] CORE(2710,ffffa8afa020,python):2026-12-10-11:43:53.772.773 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(2710:281473511825440,MainProcess):2026-12-10-11:44:01.390.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(2710:281473511825440,MainProcess):2026-12-10-11:44:01.390.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(2710:281473511825440,MainProcess):2026-12-10-11:44:02.390.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(2710:281473511825440,MainProcess):2026-12-10-11:44:03.390.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(2710:281473511825440,MainProcess):2026-12-10-11:44:07.591.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(2710:281473511825440,MainProcess):2026-12-10-11:44:07.592.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(2710:281473511825440,MainProcess):2026-12-10-11:44:08.592.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(2710:281473511825440,MainProcess):2026-12-10-11:44:09.592.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(2710:281473511825440,MainProcess):2026-12-10-11:44:10.593.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(2710:281473511825440,MainProcess):2026-12-10-11:44:10.594.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(2710:281473511825440,MainProcess):2026-12-10-11:44:10.594.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(2710:281473511825440,MainProcess):2026-12-10-11:44:11.594.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(2710:281473511825440,MainProcess):2026-12-10-11:44:12.594.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+MEM_MASK small_69x69     : mask_exp=18.15ms, mask_fused=31.05ms, iso_MiB={'original': 252.01, 'folded_polyphase_explicit': 236.69, 'folded_polyphase_fused': 209.16, 'shape_aware': 236.69}, act_MiB={'original': 146.8, 'folded_polyphase_explicit': 146.8, 'folded_polyphase_fused': 119.27, 'shape_aware': 146.8}
+MEM_MASK boundary_128x128: mask_exp=46.44ms, mask_fused=74.18ms, iso_MiB={'original': 478.66, 'folded_polyphase_explicit': 463.34, 'folded_polyphase_fused': 347.59, 'shape_aware': 463.34}, act_MiB={'original': 373.45, 'folded_polyphase_explicit': 373.45, 'folded_polyphase_fused': 257.69, 'shape_aware': 373.45}
+MEM_MASK medlarge_144x180: mask_exp=76.12ms, mask_fused=128.53ms, iso_MiB={'original': 621.24, 'folded_polyphase_explicit': 719.05, 'folded_polyphase_fused': 472.64, 'shape_aware': 472.64}, act_MiB={'original': 516.03, 'folded_polyphase_explicit': 629.15, 'folded_polyphase_fused': 382.75, 'shape_aware': 382.75}
+MEM_MASK large_240x320   : mask_exp=215.73ms, mask_fused=356.75ms, iso_MiB={'original': 1528.24, 'folded_polyphase_explicit': 1512.92, 'folded_polyphase_fused': 1153.08, 'shape_aware': 1153.08}, act_MiB={'original': 1423.03, 'folded_polyphase_explicit': 1423.03, 'folded_polyphase_fused': 1063.19, 'shape_aware': 1063.19}
+SHOWCASE Set14/img_008_SRF_4: dPSNR=+0.07495 dB
+SHOWCASE Set14/img_011_SRF_4: dPSNR=+0.02584 dB
+SHOWCASE BSD100/img_052_SRF_4: dPSNR=+0.06940 dB
+SHOWCASE Urban100/img_011_SRF_4: dPSNR=+0.16237 dB
+SHOWCASE Urban100/img_081_SRF_4: dPSNR=+0.09657 dB
+SHOWCASE Urban100/img_052_SRF_4: dPSNR=+0.09502 dB
+SPEC_ABL Set14    s1_ymse_ema               : 29.593698 / 0.801042 (7.4s)
+SPEC_ABL BSD100   s1_ymse_ema               : 28.117240 / 0.753649 (32.8s)
+SPEC_ABL Urban100 s1_ymse_ema               : 28.802143 / 0.849489 (99.2s)
+SPEC_ABL Set14    s2_d4_ema                 : 29.590836 / 0.800954 (5.5s)
+SPEC_ABL BSD100   s2_d4_ema                 : 28.116488 / 0.753632 (30.4s)
+SPEC_ABL Urban100 s2_d4_ema                 : 28.798584 / 0.849289 (95.8s)
+SPEC_ABL Set14    s3_freq_ema               : 29.593107 / 0.801010 (5.6s)
+SPEC_ABL BSD100   s3_freq_ema               : 28.117339 / 0.753674 (31.6s)
+SPEC_ABL Urban100 s3_freq_ema               : 28.802994 / 0.849497 (93.7s)
+SPEC_ABL Set14    soup_val12_argmax_75_25_00: 29.593990 / 0.801042 (5.6s)
+SPEC_ABL BSD100   soup_val12_argmax_75_25_00: 28.117702 / 0.753665 (31.1s)
+SPEC_ABL Urban100 soup_val12_argmax_75_25_00: 28.805036 / 0.849503 (94.2s)
+SPECIALIST_AND_MEMORY_AUDIT_COMPLETE c1bee51f7971fdcdb7c47f9c2bf0fda228edbe7ecb00e696583d4f0345e9b79e

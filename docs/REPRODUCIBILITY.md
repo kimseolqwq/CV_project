@@ -33,31 +33,54 @@ shasum -a 256 ../references/DRCT-L_X4.pth
 "$MS_PY" evaluate_set14.py ../data/Set14/image_SRF_4 --predictions ../runs/repro-set14
 ```
 
-## Ascend 正式评测
+## 离线一键加密与统计复核（推荐先执行）
 
-运行之前，先检查已有 Notebook 输出目录和完成日志。现有实验目录是 `~/work/drct-dec03/standard-eval-dec05`，当前云端文件清单和停机状态仍待核验。可以先取回已有的 Set14 与 BSD100 原始记录。新实验使用独立输出目录。续跑需使用原始数据、权重、脚本和输出 JSON。
+仓库内已归档 12 月 10 日 `Folded-DRCT-TOD (EMA 50/25/25)` 的全部轻量原始 JSON 与日志（位于 [evidence/drct-folded-stage2-dec10](../evidence/drct-folded-stage2-dec10/)）。任意装有 Python 3.11 + NumPy 的机器从仓库根目录运行一条命令，即可独立重算全部 214 张冻结图的均值、20,000 次配对 bootstrap 95% CI、逐图胜负、5 臂推理消融、全 214 图三专家消融，并核验全部 428 张输入 PNG 与训练→导出→评测的完整 SHA-256 链条：
+
+```sh
+python verify_folded_drct_tod_dec10.py
+```
+
+如需从原始 JSON 重绘全部答辩高清配图（零第三方绘图依赖，仅需 Pillow + NumPy）：
+
+```sh
+python make_ppt_figures.py
+```
+
+## Ascend 910B4 完整复现流程（`Folded-DRCT-TOD`）
+
+1. **三专家解耦训练（合计 `4,800` 步，`11.63h` 单卡 910B4，DF2K 3,450 对）**：
+   - Specialist 1（纯 Y-MSE，2,400 步）：[train_drct_folded_stage2.py](../train_drct_folded_stage2.py)（`--w-y-mse 1.0 --w-rgb-mse 0.25 --w-ssim 0.0 --steps 2400 --lr 2.5e-5 --min-lr 1e-6 --micro-batch 2 --accum-steps 4`）
+   - Specialist 2（4 视角 $D_4$-SED，1,200 步）：[train_drct_cwcab_stage2.py](../train_drct_cwcab_stage2.py)（`--arch folded --d4-views 4 --sed-weight 0.5 --w-ssim 0.0 --steps 1200 --lr 1.5e-5 --min-lr 1e-6`）
+   - Specialist 3（多尺度高频子带 + 难样本挖掘，1,200 步）：[train_drct_folded_stage2.py](../train_drct_folded_stage2.py)（`--w-y-mse 1.0 --w-rgb-mse 0.25 --w-hf-mse 2.0 --hard-patch-k 4 --w-ssim 0.0 --steps 1200 --lr 2.0e-5 --min-lr 1e-6`）
+2. **纯 DIV2K 零泄露权重空间融合与重折叠导出**：使用 [soup_drct_folded.py](../soup_drct_folded.py) 扫描 35 点 4 路单纯形并锁定步数配比三路模型汤 `0.50 S1_ema + 0.25 S2_ema + 0.25 S3_ema`（导出 `soup-folded.ckpt` 与 5×5 `soup-upsample-interior.npz`，核验 `max_uint8_diff <= 1`、`fused_max_uint8_diff <= 1`）。
+3. **214 图零泄露同卡终评 + 5 臂推理消融 + 峰值显存与 214 图专家消融**：
 
 ```bash
 set -eo pipefail
 source /usr/local/Ascend/cann/set_env.sh
-mkdir -p runs/standard-eval
-npu-smi info > runs/standard-eval/npu.txt
-cp benchmark_drct_fused_x4.py runs/standard-eval/
-for dataset in Set14 BSD100 Urban100; do
-  python -u benchmark_drct_fused_x4.py ../data prior "$dataset" \
-    "runs/standard-eval/$dataset.json" 2>&1 | tee -a "runs/standard-eval/$dataset.log"
+# 1) 全 214 图零泄露终评（Set14 全 14 图测时，BSD100/Urban100 3 档代表尺寸测时）
+python -u benchmark_drct_shape_aware_x4.py ~/work/data prior Set14 runs/Set14_shape_aware.json \
+  --arch folded --ckpt soup-folded.ckpt --kernel soup-upsample-interior.npz --area-threshold 16384 --time-all --device Ascend
+for dataset in BSD100 Urban100; do
+  python -u benchmark_drct_shape_aware_x4.py ~/work/data prior "$dataset" "runs/${dataset}_shape_aware.json" \
+    --arch folded --ckpt soup-folded.ckpt --kernel soup-upsample-interior.npz --area-threshold 16384 --device Ascend
 done
+# 2) 同卡 5 臂逐步推理消融（4 档代表尺寸，8 次正反交替测时）
+python -u benchmark_drct_inference_ablation.py ~/work/data prior soup-folded.ckpt soup-upsample-interior.npz \
+  runs/inference_ablation_5arm.json --area-threshold 16384 --warmups 2 --repeats 8 --device Ascend
+# 3) 隔离峰值显存 + 掩码准备耗时 + 全 214 图三专家与 75/25/0 盲测消融
+python -u audit_specialists_and_memory.py ~/work/data prior \
+  s1/final-ema.npz s2/final-ema.npz s3/final-ema.npz soup-folded.ckpt soup-upsample-interior.npz \
+  runs runs/specialist_ablation_all214.json --area-threshold 16384 --device Ascend
 ```
 
-原评测入口按图写盘。基准启动前会核验现有结果的文件来源和输入版本。只缺 Urban100 文件时先执行校验，确认缺失后加 `--fetch`。续传入口已模拟验证文件缺失、损坏、下载重试和正常文件跳过。
+### 历史参考：12 月 5 日无训练融合基线复现入口
+
+早期无额外训练的 `benchmark_drct_fused_x4.py` 复现与损坏修复入口保留如下供溯源：
 
 ```sh
 python evidence/drct-fused-attention/repair_standard_urban100.py ../data results/external_x4_manifest.json
-```
-
-把输出目录取回本机后，用下面的命令核对各数据集身份、逐张数据散列、脚本与权重版本、设备和日志完成摘要，并重算配对统计与时延。仅取回 Set14 和 BSD100 时，加 `--datasets Set14 BSD100`。
-
-```sh
 python evidence/drct-fused-attention/verify_standard_drct_benchmark.py runs/standard-eval ../data .
 ```
 
