@@ -85,10 +85,10 @@ def build_student(arch: str, prior_dir: Path, groups: int, init_ckpt: Path | Non
     return model
 
 
-def build_sed_teacher(prior_dir: Path, groups: int, device: str, patch: int, micro_batch: int = 1):
+def build_sed_teacher(prior_dir: Path, groups: int, device: str, patch: int, micro_batch: int = 1, teacher_ckpt: Path | None = None):
     teacher = DRCTLarge(groups=groups, fold_projections=True)
     if groups == 12:
-        load_model(teacher, prior_dir / "teacher-folded.ckpt")
+        load_model(teacher, teacher_ckpt if teacher_ckpt is not None else (prior_dir / "teacher-folded.ckpt"))
     teacher.set_train(False)
     for p in teacher.get_parameters():
         p.requires_grad = False
@@ -309,7 +309,7 @@ def run_smoke(args, manifest, train_pairs, val_pairs):
     mask = ms.Tensor(shifted_mask(args.patch, args.patch))
     grad_fn = make_grad_fn(model, loss_fn, mask, args.sed_weight, opt.parameters)
     teacher_tuple = (
-        build_sed_teacher(args.prior, args.groups, args.device, args.patch, args.micro_batch)
+        build_sed_teacher(args.prior, args.groups, args.device, args.patch, args.micro_batch, args.teacher_ckpt)
         if args.sed_weight > 0.0
         else None
     )
@@ -444,7 +444,7 @@ def run_train(args, manifest, provenance, train_pairs, val_pairs):
     mask = ms.Tensor(shifted_mask(args.patch, args.patch))
     grad_fn = make_grad_fn(model, loss_fn, mask, args.sed_weight, opt.parameters)
     teacher_tuple = (
-        build_sed_teacher(args.prior, args.groups, args.device, args.patch, args.micro_batch)
+        build_sed_teacher(args.prior, args.groups, args.device, args.patch, args.micro_batch, args.teacher_ckpt)
         if args.sed_weight > 0.0
         else None
     )
@@ -699,6 +699,7 @@ def main():
     parser.add_argument("--mode", choices=("inputs", "smoke", "train", "wiseft", "export", "all"), default="all")
     parser.add_argument("--arch", choices=("cwcab", "folded"), default="cwcab")
     parser.add_argument("--init-folded-ckpt", type=Path, default=None)
+    parser.add_argument("--teacher-ckpt", type=Path, default=None, help="Optional folded checkpoint for Born-Again D4-SED teacher")
     parser.add_argument("--groups", type=int, default=12)
     parser.add_argument("--patch", type=int, default=96)
     parser.add_argument("--micro-batch", type=int, default=1)

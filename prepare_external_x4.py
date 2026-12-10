@@ -11,7 +11,7 @@ from PIL import Image
 
 REVISION = "8f6dd8c1d20cb7e8792a7177b4f6fd677633f598"
 REPO = "jbhuang0604/SelfExSR"
-DATASET_SIZES = {"Set14": 14, "BSD100": 100, "Urban100": 100}
+DATASET_SIZES = {"Set5": 5, "Set14": 14, "BSD100": 100, "Urban100": 100}
 
 
 def fetch(url):

@@ -19,7 +19,7 @@ from probe_drct_fused_attention import FusedWindowAttention, infer as fused_infe
 from region_pilot import digest, load_model
 
 
-DATASET_SIZES = {"Set14": 14, "BSD100": 100, "Urban100": 100}
+DATASET_SIZES = {"Set5": 5, "Set14": 14, "BSD100": 100, "Urban100": 100}
 ARMS = ("original", "shape_aware")
 
 
@@ -63,7 +63,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", type=Path)
     parser.add_argument("prior", type=Path)
-    parser.add_argument("dataset", choices=DATASET_SIZES)
+    parser.add_argument("dataset", help="Dataset name (Set5/Set14/BSD100/Urban100/DIV2K_val80/Manga109)")
     parser.add_argument("output", type=Path)
     parser.add_argument("--arch", choices=("folded", "cwcab"), default="folded")
     parser.add_argument("--ckpt", type=Path, default=None, help="Candidate checkpoint (defaults to prior/teacher-folded.ckpt)")
@@ -71,17 +71,39 @@ def main():
     parser.add_argument("--area-threshold", type=int, default=16384, help="Use explicit attention when padded H*W <= threshold")
     parser.add_argument("--time-all", action="store_true", help="Time every image in the dataset instead of only min/median/max")
     parser.add_argument("--device", choices=("Ascend", "CPU"), default="Ascend")
+    parser.add_argument("--custom-lr-dir", type=Path, default=None, help="Optional custom LR PNG directory (for DIV2K_val80/Manga109)")
+    parser.add_argument("--custom-hr-dir", type=Path, default=None, help="Optional custom HR PNG directory")
+    parser.add_argument("--exclude-manifest", type=Path, default=None, help="Exclude val12/confirm8 IDs from DIV2K_val80")
     args = parser.parse_args()
 
     orig_ckpt = args.prior / "drct-l-ema.ckpt"
     cand_ckpt = args.ckpt if args.ckpt is not None else (args.prior / "teacher-folded.ckpt")
     cand_kernel = args.kernel if args.kernel is not None else (args.prior / "kit/upsample-interior.npz")
 
-    pairs_dir = args.data / args.dataset / "image_SRF_4"
     pairs = {}
-    for number in range(1, DATASET_SIZES[args.dataset] + 1):
-        stem = f"img_{number:03}_SRF_4"
-        pairs[stem] = [pairs_dir / f"{stem}_{kind}.png" for kind in ("LR", "HR")]
+    if args.custom_lr_dir is not None and args.custom_hr_dir is not None:
+        excluded = set()
+        if args.exclude_manifest is not None:
+            m = json.loads(args.exclude_manifest.read_text())
+            excluded = set(m.get("val12_ids", [])) | set(m.get("confirm8_ids", []))
+        hr_map = {p.stem: p for p in sorted(args.custom_hr_dir.glob("*.png"))}
+        for lr_p in sorted(args.custom_lr_dir.glob("*.png")):
+            stem = lr_p.stem
+            base_id = stem[:-2] if stem.endswith("x4") else (stem[:-3] if stem.endswith("_LR") else stem)
+            if base_id in excluded:
+                continue
+            hr_p = hr_map.get(base_id) or hr_map.get(f"{base_id}_HR")
+            if hr_p is not None:
+                pairs[base_id] = [lr_p, hr_p]
+        if not pairs:
+            raise ValueError(f"No matched LR/HR PNG pairs found under {args.custom_lr_dir} and {args.custom_hr_dir}")
+    else:
+        if args.dataset not in DATASET_SIZES:
+            raise ValueError(f"Unknown standard dataset {args.dataset}; pass --custom-lr-dir and --custom-hr-dir")
+        pairs_dir = args.data / args.dataset / "image_SRF_4"
+        for number in range(1, DATASET_SIZES[args.dataset] + 1):
+            stem = f"img_{number:03}_SRF_4"
+            pairs[stem] = [pairs_dir / f"{stem}_{kind}.png" for kind in ("LR", "HR")]
 
     fingerprint = {
         "dataset": args.dataset,
