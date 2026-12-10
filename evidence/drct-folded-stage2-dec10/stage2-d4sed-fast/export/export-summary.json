@@ -1,0 +1,60 @@
+{
+  "provenance": {
+    "device": "Ascend",
+    "mindspore": "2.7.2",
+    "arch": "folded",
+    "init_folded_ckpt_sha256": null,
+    "manifest_sha256": "ebe7a8557d7ee07930852a49f45ad5a2ef82c99c715d7d964fb894700afba152",
+    "prior_hashes": {
+      "teacher-folded.ckpt": "446812dc9906013e436d4e5caa077a006d6b63e7c76dd1e9542d66d4656ec01c",
+      "kit/upsample-interior.npz": "e29468442a97c2cf7a3faca9d34204398a61933ba370176fd83ebd6161459538"
+    },
+    "sources": {
+      "train_drct_cwcab_stage2.py": "4e10b9e46af81b4ffb5e6685308718593f2cebef06247a7f73022ddb305e8172",
+      "drct_cwcab.py": "6e027485a7873256a5f8aff409ea6b07521f0c9f9b8d5d4ddc4328b582fa6ae2",
+      "train_drct_folded_stage2.py": "115fe6fb80e7c1f0278e2bd1bb97036d996fb5427bfda0c3152a5af98059efd2",
+      "drct_l.py": "99c50c727a2c07c704d35d552c00fcfdef8ca1074136f6f4d240643c1eb53ec4",
+      "drct_polyphase_tail.py": "9bc4b81f67d5ff3de702a915f11837d7bf392959a15f0bd05dee705dbc392f74",
+      "evaluate_set14.py": "07946bf2138643771dacbf54e22763f638179d4048102beabcd45bc1b4556ae0",
+      "probe_drct_fold_upsampler.py": "ec3557390913df8555bb1891a813bb688ea1297aa486d70e718c0fd6f89679ab",
+      "probe_drct_fused_attention.py": "f088c5f117a1776e245158fba31960a4fbfcb3f5bcd4f93f330975fc76d5c0ce"
+    },
+    "train_pairs_count": 3450,
+    "train_list_sha256": "6915028fe7ab69d5e9164f8f2e5fd402e59ff794e766b794b35a5c58b58cd578",
+    "groups": 12,
+    "patch": 96,
+    "micro_batch": 2,
+    "accum_steps": 4,
+    "steps": 1200,
+    "warmup": 80,
+    "lr": 1.5e-05,
+    "min_lr": 1e-06,
+    "grad_clip": 1.0,
+    "ema_decay": 0.995,
+    "sed_weight": 0.5,
+    "d4_views": 4,
+    "loss_weights": {
+      "w_y_mse": 1.0,
+      "w_rgb_mse": 0.25,
+      "w_ssim": 0.0,
+      "w_l1": 0.0
+    },
+    "seed": 202612092
+  },
+  "arch": "folded",
+  "alpha": 0.25,
+  "candidate_label": "final-ema-step1200",
+  "candidate_sha256": "7317d8e17a34879faedcd5ac28126a68e736f94b70efffc3ab48fca52fdb61ba",
+  "train_parameters": 23488191,
+  "deploy_parameters": 23565039,
+  "ckpt_sha256": "1b8f2653b3f06f90cbb49d763d208aaf2c57683234313a066a30d8b47722649f",
+  "kernel_sha256": "a2f472662bffa292aeb1bc6838393b7549f8d753e1bd53436edb09524bdd78f2",
+  "refold_parity": {
+    "max_float_abs": 0.00011223554611206055,
+    "max_uint8_diff": 1,
+    "device": "Ascend",
+    "deploy_parameters": 23565039,
+    "fused_max_uint8_diff": 1
+  },
+  "completed_steps": 1200
+}

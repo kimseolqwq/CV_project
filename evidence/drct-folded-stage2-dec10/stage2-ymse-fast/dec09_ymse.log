@@ -1,0 +1,54 @@
+[WARNING] CORE(127217,ffffac168020,python):2026-12-09-16:29:14.394.215 [mindspore/core/utils/ms_context.cc:533] GetJitLevel] Set jit level to O2 for rank table startup method.
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float64'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:549: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  setattr(self, word, getattr(machar, word).flat[0])
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/numpy/core/getlimits.py:89: UserWarning: The value of the smallest subnormal for <class 'numpy.float32'> type is zero.
+  return self._float_to_str(self.smallest_subnormal)
+[WARNING] ME(127217:281473568899104,MainProcess):2026-12-09-16:29:21.739.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(127217:281473568899104,MainProcess):2026-12-09-16:29:21.739.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(127217:281473568899104,MainProcess):2026-12-09-16:29:22.739.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(127217:281473568899104,MainProcess):2026-12-09-16:29:23.739.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(127217:281473568899104,MainProcess):2026-12-09-16:29:29.100.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(127217:281473568899104,MainProcess):2026-12-09-16:29:29.100.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(127217:281473568899104,MainProcess):2026-12-09-16:29:30.101.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(127217:281473568899104,MainProcess):2026-12-09-16:29:31.101.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(127217:281473568899104,MainProcess):2026-12-09-16:29:32.101.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'device_target' will be deprecated and removed in a future version. Please use the api mindspore.set_device() instead.
+[WARNING] ME(127217:281473568899104,MainProcess):2026-12-09-16:29:32.102.000 [mindspore/run_check/_check_version.py:346] MindSpore version 2.7.2 and "te" wheel package version 7.8 does not match. For details, refer to the installation guidelines: https://www.mindspore.cn/install
+[WARNING] ME(127217:281473568899104,MainProcess):2026-12-09-16:29:32.103.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 3
+[WARNING] ME(127217:281473568899104,MainProcess):2026-12-09-16:29:33.103.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 2
+[WARNING] ME(127217:281473568899104,MainProcess):2026-12-09-16:29:34.103.000 [mindspore/run_check/_check_version.py:359] Please pay attention to the above warning, countdown: 1
+[WARNING] ME(127217:281473568899104,MainProcess):2026-12-09-16:29:35.103.000 [mindspore/context.py:1334] For 'context.set_context', the parameter 'ascend_config' will be deprecated and removed in a future version. Please use the api mindspore.device_context.ascend.op_precision.precision_mode(),
+                                                       mindspore.device_context.ascend.op_precision.op_precision_mode(),
+                                                       mindspore.device_context.ascend.op_precision.matmul_allow_hf32(),
+                                                       mindspore.device_context.ascend.op_precision.conv_allow_hf32(),
+                                                       mindspore.device_context.ascend.op_tuning.op_compile() instead.
+STAGE2_VAL12_ZERO [31.02064756709701, 0.8305012568223601]
+................STAGE2_VAL12 300 [31.022505337043356, 0.8303442097167596] delta= [0.0018577699463442343, -0.00015704710560049406]
+STAGE2_TRAIN 300 0.001191 2.456e-05 2363.5s
+STAGE2_VAL12 600 [31.024029462419932, 0.830391644410864] delta= [0.0033818953229207693, -0.00010961241149609613]
+STAGE2_TRAIN 600 0.001834 2.232e-05 4594.8s
+STAGE2_VAL12 900 [31.022992467226796, 0.8304593043473124] delta= [0.0023449001297848326, -4.195247504767963e-05]
+STAGE2_TRAIN 900 0.002029 1.854e-05 6803.5s
+STAGE2_VAL12 1200 [31.026296930903488, 0.8304850751305498] delta= [0.005649363806476515, -1.618169181027973e-05]
+STAGE2_TRAIN 1200 0.002571 1.384e-05 8972.4s
+STAGE2_VAL12 1500 [31.026823759269636, 0.8304885863674727] delta= [0.0061761921726244395, -1.267045488739793e-05]
+STAGE2_TRAIN 1500 0.001506 8.997e-06 11147.4s
+STAGE2_VAL12 1800 [31.026944327661255, 0.8304966724994918] delta= [0.006296760564243442, -4.5843228683173365e-06]
+STAGE2_TRAIN 1800 0.000834 4.821e-06 13309.1s
+STAGE2_VAL12 2100 [31.02791026098789, 0.8305143462655797] delta= [0.007262693890879746, 1.3089443219649333e-05]
+STAGE2_TRAIN 2100 0.000877 2.000e-06 15469.3s
+STAGE2_VAL12 2400 [31.028149429107867, 0.8305225137832003] delta= [0.00750186201085512, 2.1256960840210226e-05]
+STAGE2_TRAIN 2400 0.001584 1.000e-06 17642.6s
+STAGE2_TRAIN_COMPLETE 5002ccce78254db29389375018b42e41651cc509a292ed01c3e7f617cbf2e603
+WISEFT_VAL12 0.25 [31.023889841219884, 0.8305452644957868]
+WISEFT_VAL12 0.5 [31.02633674880718, 0.8305575341044947]
+WISEFT_VAL12 0.75 [31.027815428257323, 0.8305515697547731]
+WISEFT_VAL12 1.0 [31.028149429107867, 0.8305225137832003]
+WISEFT_VAL12 raw [31.028205308380024, 0.8305283603571268]
+WISEFT_CONFIRM8 0.0 [29.96375977866348, 0.8540457478112542]
+WISEFT_CONFIRM8 1.0 [29.969835523625, 0.854122851226]
+STAGE2_WISEFT_COMPLETE 309ff81570caaad9f28eb588d4e86a576bf5f81bb098296571dd6c679d437607 {"selected_alpha": 1.0, "ssim_gate_satisfied_on_val12": true, "val12_summaries": {"0.0": {"count": 12, "zero_mean": [31.02064756709701, 0.8305012568223601], "candidate_mean": [31.02064756709701, 0.8305012568223601], "delta_mean": [0.0, 0.0], "paired_95_ci": [[0.0, 0.0], [0.0, 0.0]], "psnr_wins": 0, "trimmed_delta_psnr_drop_max": 0.0, "passes_gate": false}, "0.25": {"count": 12, "zero_mean": [31.02064756709701, 0.8305012568223601], "candidate_mean": [31.023889841219884, 0.8305452644957868], "delta_mean": [0.0032422741228730345, 4.400767342659558e-05], "paired_95_ci": [[0.001861921871793363, 0.004875579274313217], [2.6767824991106442e-05, 6.336555063802792e-05]], "psnr_wins": 12, "trimmed_delta_psnr_drop_max": 0.0026372999567847444, "passes_gate": false}, "0.5": {"count": 12, "zero_mean": [31.02064756709701, 0.8305012568223601], "candidate_mean": [31.02633674880718, 0.8305575341044947], "delta_mean": [0.005689181710168079, 5.627728213469796e-05], "paired_95_ci": [[0.003107983858646294, 0.008950287469218663], [2.6054856143716693e-05, 8.88350300653276e-05]], "psnr_wins": 12, "trimmed_delta_psnr_drop_max": 0.004408356028041218, "passes_gate": false}, "0.75": {"count": 12, "zero_mean": [31.02064756709701, 0.8305012568223601], "candidate_mean": [31.027815428257323, 0.8305515697547731], "delta_mean": [0.0071678611603118725, 5.031293241311574e-05], "paired_95_ci": [[0.0035835340588846816, 0.011875094757775748], [3.544584368608365e-06, 9.51910425047682e-05]], "psnr_wins": 12, "trimmed_delta_psnr_drop_max": 0.005276525190261985, "passes_gate": false}, "1.0": {"count": 12, "zero_mean": [31.02064756709701, 0.8305012568223601], "candidate_mean": [31.028149429107867, 0.8305225137832003], "delta_mean": [0.007501862010850975, 2.1256960840395262e-05], "paired_95_ci": [[0.0029815639737078127, 0.013572468616051981], [-4.785515424388375e-05, 8.10833111997616e-05]], "psnr_wins": 11, "trimmed_delta_psnr_drop_max": 0.00503870247853655, "passes_gate": false}, "raw": {"count": 12, "zero_mean": [31.02064756709701, 0.8305012568223601], "candidate_mean": [31.028205308380024, 0.8305283603571268], "delta_mean": [0.0075577412830174495, 2.7103534766796205e-05], "paired_95_ci": [[0.00306739575752748, 0.013548275193653462], [-3.927679861226603e-05, 8.494360501667468e-05]], "psnr_wins": 11, "trimmed_delta_psnr_drop_max": 0.005124808073145071, "passes_gate": false}}, "confirm8_summary": {"count": 8, "zero_mean": [29.96375977866348, 0.8540457478112542], "candidate_mean": [29.969835523625, 0.854122851226], "delta_mean": [0.0060757449615231884, 7.710341474581606e-05], "paired_95_ci": [[-0.007245628096866685, 0.020070028299983278], [-8.464639586181454e-05, 0.00022455839870968997]], "psnr_wins": 6, "trimmed_delta_psnr_drop_max": 0.0003534951890275449, "passes_gate": false}, "overall_pass": false}
+.STAGE2_EXPORT_COMPLETE 70e92a77004cd05416dbcebec0af015a65f699da022f8f9453403ca45191f0a3

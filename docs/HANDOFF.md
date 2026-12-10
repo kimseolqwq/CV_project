@@ -1,10 +1,37 @@
 # 研究交接和当前结论
 
-最后核对日期为 2026 年 12 月 9 日。任务是经典 bicubic ×4 单图超分辨率。课程要求见 [项目要求](PROJECT_REQUIREMENTS.md)，完整实验记录见 [研究日志](../RESEARCH.md)。
+最后核对日期为 2026 年 12 月 10 日。任务是经典 bicubic ×4 单图超分辨率。课程要求见 [项目要求](PROJECT_REQUIREMENTS.md)，完整实验记录见 [研究日志](../RESEARCH.md)。
 
-> **若使用全新华为云账号继续实验**，请先按 [新华为云账号从零接续运行指南](NEW_ACCOUNT_GUIDE.md) 完成基础权重、冻结测试集（`Set14/BSD100/Urban100`）与 `DF2K` bit-exact bicubic 数据的制备，并直接走有效主线（跳过已淘汰实验）。
+## 最终完成状态（截至 2026 年 12 月 10 日，全部实验已收官！）
 
-## 当前状态与接手入口（截至 2026 年 12 月 8 日晚）
+当前分支 `experiment/drct-folded-stage2-finetune` 已在华为云新账号（`hid_792h5rf4r6yq36n`，`cn-south-1`，`cv-drct-dec09`，`1 × Ascend 910B4` 32 GB HBM，MindSpore 2.7.2 + CANN 8.5.2）上**圆满完成全部实验、导出验证与冻结 `Set14` 同卡终评**，全部轻量原始证据已核验归档于 [`evidence/drct-folded-stage2-dec10/`](../evidence/drct-folded-stage2-dec10/)（归档包 SHA-256 `04fa91da4c3aff0bf2c689c5e7c0e9209e7619f2ab15be18e08b2c6300a46256`），且云端 Notebook 已下发停机指令释放算力。
+
+### 最终入选方案：`Folded-DRCT-TOD`（三目标解耦权重空间模型汤 + 无损投影折叠 + 5×5 Polyphase + Shape-Aware Attention Dispatch）
+
+在同一 `23,565,039` 部署参数的折叠 DRCT-L 权重空间内，将三个解耦专家按 **`0.50 Spatial Y-MSE + 0.25 Geometric D4-SED + 0.25 Frequency+HardPatch`** 线性融合（测试期零新增参数与耗时），并在冻结 `Set14`（14 张整图，全 14 图交替预热测时）上与原始 `DRCT-L` 同卡对标：
+
+| 评价维度 | 原始 DRCT-L 基线 | **`Folded-DRCT-TOD` 终版** | 净改进与统计检验 |
+| :--- | :---: | :---: | :--- |
+| **`Set14` PSNR-Y** | `29.579839 dB` | **`29.594725 dB`** | **`+0.014886 dB`**，95% CI `[+0.006912, +0.026089]`，**`13 / 14` 胜** |
+| **`Set14` SSIM-Y** | `0.800881` | **`0.801048`** | **`+0.000167`**，95% CI `[+3.86e-5, +3.07e-4]`，**`9 / 14` 胜** |
+| **独立 `val12` / `confirm8`** | `31.020648` / `29.963760` | **`31.028535`** / **`29.971501`** | `val12` `+0.007888 dB` (**`12/12` 全胜**)；`confirm8` `+0.007741 dB / +8.39e-5` (`6/8`) |
+| **部署参数量** | `27,580,719` (`27.58M`) | **`23,565,039` (`23.57M`)** | **`-14.56%`**（`-4.02M` 参数，无损重折叠 `max_uint8_diff=1`, `fused_max_uint8_diff=1`） |
+| **计算量（`64×64` LR）** | `143.90 GMAC` | **`127.44 GMAC`** | **`-11.44%`** |
+| **Ascend 910B4 `Set14` 平均时延** | `361.70 ms` | **`332.89 ms`** | **`-7.96%`**（**`13 / 14` 提速**，最高 `-12.70%`；DIV2K 大整图可达 `-26.25% ~ -27.82%`） |
+| **增量后训练成本** | 80 万步预训练 | `4,800` 步（`11.63h` 单卡 910B4） | 仅 **`0.34%`** 预训练吞吐像素量 |
+
+### 写期末报告直接引用的核心证据文件
+
+- 官方 `Set14` 同卡对比与全 14 图延迟：[Set14_shape_aware.json](../evidence/drct-folded-stage2-dec10/final-eval-dec10/Set14_shape_aware.json)
+- 21 组候选（单专家 vs 2/3/4 路汤）`Set14` 消融对比：[set14-dec10-all-candidates.json](../evidence/drct-folded-stage2-dec10/set14-dec10-all-candidates.json)
+- 35 点 4 路单纯形 `val12 / confirm8` 融合记录：[soup-result.json](../evidence/drct-folded-stage2-dec10/soup-4way-dec10/soup-result.json)
+- 最终胜者独立验证与导出核验：[val12_confirm8_winner.json](../evidence/drct-folded-stage2-dec10/final-tod-winner/val12_confirm8_winner.json) · [export-summary.json](../evidence/drct-folded-stage2-dec10/final-tod-winner/export/export-summary.json)
+- 三专家完整训练曲线与硬件信息：[npu.txt](../evidence/drct-folded-stage2-dec10/npu.txt) · `stage2-{ymse,d4sed,freq-hard}-fast/train/training.json`
+- 若需在全新华为云账号复现全部流程，见 [新华为云账号从零接续运行指南](NEW_ACCOUNT_GUIDE.md)。
+
+---
+
+## 历史交接快照（2026 年 12 月 8 日旧账号 `cv-drct-dec07`，供溯源）
 
 当前分支 `experiment/drct-folded-stage2-finetune` 基于 `main`（`c16b85d`）开发，已完成四条实验线的构建与 Ascend 910B4 实测验证；**Set14、BSD100、Urban100 冻结测试集在本分支新候选上均尚未评测**。
 
