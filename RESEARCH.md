@@ -4,7 +4,7 @@
 
 ## 12 月 9 日 – 10 日　`Folded-DRCT-TOD` 三目标解耦权重空间模型汤与冻结 Set14 全 14 图昇腾终评
 
-在华为云新账号（`hid_792h5rf4r6yq36n`，`cn-south-1` 华南-广州，`cv-drct-dec09`，`1 × Ascend 910B4` 32 GB HBM，MindSpore 2.7.2 + CANN 8.5.2）与全量 3,450 对 DF2K（800 张 DIV2K + 2,650 张 Flickr2K；经 DIV2K `0801.png` 校准 `max_abs=0, eq_frac=1.000000`；`val12`/`confirm8` 20 对验证集 SHA-256 全部一致，锚点权重 `teacher-folded.ckpt` `446812dc...` 逐位复现零步 `val12 = 31.020648 / 0.830501`）上，完成 **无损投影折叠 + 5×5 Polyphase + Shape-Aware Attention Dispatch + 三目标解耦权重空间模型汤（`Folded-DRCT-TOD`）** 的端到端训练、融合与冻结 `Set14` 官方同卡终评。本轮轻量原始归档（`evidence-dec10.tgz`，SHA-256 `04fa91da4c3aff0bf2c689c5e7c0e9209e7619f2ab15be18e08b2c6300a46256`，23 份 JSON/日志，无二进制权重）已核验解压至 [evidence/drct-folded-stage2-dec10](evidence/drct-folded-stage2-dec10)。
+在华为云（`cn-south-1` 华南-广州，`cv-drct-dec09`，`1 × Ascend 910B4` 32 GB HBM，MindSpore 2.7.2 + CANN 8.5.2）与全量 3,450 对 DF2K（800 张 DIV2K + 2,650 张 Flickr2K；经 DIV2K `0801.png` 校准 `max_abs=0, eq_frac=1.000000`；`val12`/`confirm8` 20 对验证集 SHA-256 全部一致，锚点权重 `teacher-folded.ckpt` `446812dc...` 逐位复现零步 `val12 = 31.020648 / 0.830501`）上，完成 **无损投影折叠 + 5×5 Polyphase + Shape-Aware Attention Dispatch + 三目标解耦权重空间模型汤（`Folded-DRCT-TOD`）** 的端到端训练、融合与冻结 `Set14` 官方同卡终评。本轮轻量原始归档（`evidence-dec10.tgz`，SHA-256 `04fa91da4c3aff0bf2c689c5e7c0e9209e7619f2ab15be18e08b2c6300a46256`，23 份 JSON/日志，无二进制权重）已核验解压至 [evidence/drct-folded-stage2-dec10](evidence/drct-folded-stage2-dec10)。
 
 ### 1. 三个互补解耦专家（共享同一 `23,488,191` 训练参数 / `23,565,039` 部署参数折叠空间）
 
@@ -12,37 +12,43 @@
 
 | 专家 | 核心创新与顶会启发 | 步数 / 昇腾耗时 | `val12` 最优 / 终点 Δ | `confirm8` 独立确认 Δ | 冻结 `Set14` 单独实测（vs `w0`） |
 | :--- | :--- | :---: | :---: | :---: | :---: |
-| **Specialist 1**<br>空间保真（Pure Y-MSE） | 无损折叠解耦 `skip_projection` / `fc2` 全网余弦微调（`lr 2.5e-5→1e-6`） | `2,400` 步<br>`17,642.6s` (`4.90h`) | `+0.007502 dB / +2.13e-5`<br>(`11/12` 胜) | `+0.006076 dB / +7.71e-5`<br>(`6/8` 胜) | `29.593991 / 0.801048` (`raw`)<br>`+0.014118 dB / +1.67e-4` (`13/14`) |
+| **Specialist 1**<br>空间保真（Y-MSE + 0.25 RGB-MSE） | 无损折叠解耦 `skip_projection` / `fc2` 全网余弦微调（`lr 2.5e-5→1e-6`） | `2,400` 步<br>`17,642.6s` (`4.90h`) | `+0.007502 dB / +2.13e-5`<br>(`11/12` 胜) | `+0.006076 dB / +7.71e-5`<br>(`6/8` 胜) | `29.593991 / 0.801048` (`raw`)<br>`+0.014118 dB / +1.67e-4` (`13/14`) |
 | **Specialist 2**<br>几何等变（$D_4$-SED） | 借鉴 **TEAFormer (ICCV 2025)**，以 4 视角融合注意力 $D_4$ 教师自蒸馏消除移位窗口方向偏置（`sed_weight=0.5`, `lr 1.5e-5→1e-6`） | `1,200` 步<br>`15,348.1s` (`4.26h`) | `+0.006919 dB` (step 600)<br>`+0.006363 dB` (step 1200) | `+0.002078 dB / +1.6e-5`<br>(WiSE-FT `α=0.25`) | `29.591055 / 0.800953` (`raw`)<br>`+0.011182 dB / +7.1e-5` (**`14/14` 全胜**) |
-| **Specialist 3**<br>频域高频 + 难样本 | 借鉴 **FIPER (NeurIPS 2025)**（3×3 / 7×7 多尺度高通子带 MSE，`w_hf_mse=2.0`）+ **DiverSeg (ECCV 2024)**（`hard_patch_k=4` LR 边缘梯度难样本挖掘） | `1,200` 步<br>`8,869.7s` (`2.46h`) | `+0.006276 dB` (step 600)<br>`+0.005919 dB` (step 1200) | **`+0.008142 dB / +6.63e-5`**<br>(**`8/8` 全胜**，双 95% CI 严格 > 0) | `29.593149 / 0.801008` (`ema`)<br>`+0.013276 dB / +1.26e-4` (`11/14`) |
+| **Specialist 3**<br>频域高频 + 难样本 | 借鉴 **FIPER (NeurIPS 2025)**（3×3 / 7×7 多尺度高通子带 MSE，`w_hf_mse=2.0`）+ **DiverSeg (ECCV 2024)**（`hard_patch_k=4` 四个候选中选一个梯度能量最高的图块） | `1,200` 步<br>`8,869.7s` (`2.46h`) | `+0.006276 dB` (step 600)<br>`+0.005919 dB` (step 1200) | **`+0.008142 dB / +6.63e-5`**<br>(**`8/8` 全胜**，双 95% CI 严格 > 0) | `29.593149 / 0.801008` (`ema`)<br>`+0.013276 dB / +1.26e-4` (`11/14`) |
 
 三专家总计 `4,800` 步增量后训练（`41,860.4s` = `11.63h` 单卡昇腾 910B4，每步有效批量 8、96×96 LR 图块）。该数字严格指**复用公开 `DRCT-L` 预训练权重后的增量微调成本**（不能混同为含 ImageNet 预训练在内的全生命周期总训练成本降幅）。
 
-### 2. 100% 零泄露权重空间融合选型与消融对照（`soup-4way-dec10` 与 `set14-dec10-all-candidates.json`）
+### 2. 权重融合选型与复核（12 月 15 日补记选型历史）
 
-- **严格零泄露主模型确定（完全不接触任何测试集）**：在完全未接触 `Set14 / BSD100 / Urban100` 的 `DIV2K val12` 35 点 4 路单纯形网格（[soup-result.json](evidence/drct-folded-stage2-dec10/soup-4way-dec10/soup-result.json)）上，网格字面最高 PSNR 为二专家点 `kd0.00_ymse0.75_d40.25`（`+0.007940 dB`, CI `[+0.003563, +0.013856]`, `trimmed_drop_max = +0.005468 dB`, `confirm8 = +0.006719 dB`）；而三专家步数配比融合点 **`kd0.25_ymse0.50_d40.25`（`0.50 S1_ema + 0.25 S2_ema + 0.25 S3_ema`，严格等于三专家训练步数自然比 `2400:1200:1200 = 50:25:25`）** 在全部三专家非零点中排名第 1，且拥有全部 35 点中**最高的 `val12` 95% CI 下界（`+0.003717 dB`）、最高的去极值稳健均值（`trimmed_drop_max = +0.005586 dB`）、更高的 `val12` SSIM（`+1.94e-5` vs `+1.72e-5`）以及明显更高的独立 `confirm8` 泛化增益（`+0.007972 dB` vs `+0.006719 dB`，高出 `+18.6%`）**（且下文第 5 节的全 214 图盲测消融直接证实三路 `50/25/25` 相对二路 `75/25/0` 的 PSNR 与 SSIM 双 95% CI 均严格 `> 0`）：
-  - 独立 `DIV2K val12`：`31.028566 / 0.830521`（**`+0.007919 dB`**, 95% CI `[+0.003717, +0.013498]`, `+1.94e-5 SSIM`, **`12/12` 全胜**）；
-  - 独立 `DIV2K confirm8`：`29.971732 / 0.854126`（`+0.007972 dB`, `+7.98e-5 SSIM`, `6/8` 胜，8 图 95% CI `[-0.000975, +0.019814]`，优于三路 `raw` 融合且低于事前 `+0.02 dB` 门槛）；
+三条微调分支只用 DF2K 训练图。项目早期在 Set14 比较过 [21 组候选](evidence/drct-folded-stage2-dec10/set14-dec10-all-candidates.json)，其中包含最终 EMA 50/25/25 组合。[早期记录](https://github.com/kimseolqwq/CV_project/blob/255a5a394a58ee151d0205836626588bd89681cb/RESEARCH.md#L25) 说明了选型过程。Set14 的配对区间未校正候选比较带来的选择偏差。
+
+[DIV2K 复核记录](evidence/drct-folded-stage2-dec10/final-tod-ema-zeroleak/val12_confirm8_ema_zeroleak.json) 中，val12 和 confirm8 的平均增益分别为 0.00792 和 0.00797 dB，均未达到预设的 0.02 dB。confirm8 只有 8 张，95% 区间为 [−0.00098, +0.01981] dB。归档路径中的 `zeroleak` 是历史命名，不能据此判断选型是否独立。
+
+排除 Set14 后，Set5、BSD100 和 Urban100 共 **205 张**，其中 175 张 PSNR-Y 提高，逐图平均提高 **0.01525 dB**，配对 bootstrap 95% 区间为 [0.01214, 0.01862] dB。这是基于已有结果的补充分析。
+
+- 最终组合复核
+  - `DIV2K val12`：`31.028566 / 0.830521`（**`+0.007919 dB`**, 95% CI `[+0.003717, +0.013498]`, `+1.94e-5 SSIM`, **`12/12` 全胜**）；
+  - `DIV2K confirm8`：`29.971732 / 0.854126`（`+0.007972 dB`, `+7.98e-5 SSIM`, `6/8` 胜，8 图 95% CI `[-0.000975, +0.019814]`，优于三路 `raw` 融合且低于事前 `+0.02 dB` 门槛）；
   - 无损导出与重折叠核验（[export-summary.json](evidence/drct-folded-stage2-dec10/final-tod-ema-zeroleak/export/export-summary.json)）：`soup-folded.ckpt`（`6a3c0c5da8bf...`）+ 5×5 `soup-upsample-interior.npz`（`446296d147b3...`），训练参数 `23,488,191`、部署参数 **`23,565,039`**（较原版 `-14.56%`），`max_float_abs = 1.34e-4`，`max_uint8_diff = 1`，`fused_max_uint8_diff = 1`。
-- **消融补充（21 候选对比与 `raw` 版对照）**：在 [set14-dec10-all-candidates.json](evidence/drct-folded-stage2-dec10/set14-dec10-all-candidates.json) 中，排名前 9 名全部为多专家模型汤（严格超越任意单个专家），同比例 `raw` 版（`raw_y50_d25_f25`）在 `Set14` 上仅比零泄露 `EMA` 主模型高 `0.00015 dB`（全 214 图亦已同步归档于 `final-eval-dec10/`，供完全溯源）。
+- **消融补充（21 候选对比与 `raw` 版对照）**：在 [set14-dec10-all-candidates.json](evidence/drct-folded-stage2-dec10/set14-dec10-all-candidates.json) 中，排名前 9 名全部为多专家模型汤（严格超越任意单个专家），同比例 `raw` 版（`raw_y50_d25_f25`）在 `Set14` 上仅比 `EMA` 主模型高 `0.00015 dB`（全 214 图亦已同步归档于 `final-eval-dec10/`，供完全溯源）。
 
-### 3. 全部 214 张冻结标准图 100% 零泄露昇腾 910B4 同卡终评（`--area-threshold 16384`）
+### 3. 全部 214 张冻结标准图 昇腾 910B4 同卡终评（`--area-threshold 16384`）
 
-主表采用上述 **100% 零泄露纯 `DIV2K val12` + 步数配比选出的 `Folded-DRCT-TOD (EMA 50/25/25)`** 锁定权重（`6a3c0c5da8bf...` + `446296d147b3...`，部署参数 **`23,565,039`** `-14.56%`；显式路径 **`125.12 GMAC`** `-13.05%`，融合路径 **`127.44 GMAC`** `-11.44%`），`Set14 / BSD100 / Urban100` 全部 214 张图**零泄露无偏实测**，归档包 `evidence-ema-zeroleak-dec10.tgz`（SHA-256 `c3e644c30027a366c23e38a019f94790781314d03c1a5eae93e923223cb27b83`）已核验解压至 [final-eval-ema-zeroleak](evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/)：
+主表采用 **Folded-DRCT-TOD (EMA 50/25/25)** 锁定权重（`6a3c0c5da8bf...` + `446296d147b3...`，部署参数 **`23,565,039`** `-14.56%`；显式路径 **`125.12 GMAC`** `-13.05%`，融合路径 **`127.44 GMAC`** `-11.44%`），`Set14 / BSD100 / Urban100` 全部 214 张图逐图评测，归档包 `evidence-ema-zeroleak-dec10.tgz`（SHA-256 `c3e644c30027a366c23e38a019f94790781314d03c1a5eae93e923223cb27b83`）已核验解压至 [final-eval-ema-zeroleak](evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/)：
 
-| 数据集（全部 100% 零泄露盲测） | 原版 DRCT-L<br>PSNR / SSIM | **`Folded-DRCT-TOD` (EMA 50/25/25)**<br>PSNR / SSIM | ΔPSNR (dB) & 无偏 95% CI | ΔSSIM & 无偏 95% CI | 逐图胜数<br>(PSNR / SSIM) | Ascend 910B4 同卡时延（原版 → 本方案） |
+| 数据集 | 原版 DRCT-L<br>PSNR / SSIM | **`Folded-DRCT-TOD` (EMA 50/25/25)**<br>PSNR / SSIM | ΔPSNR (dB) & 配对 95% CI | ΔSSIM & 配对 95% CI | 逐图胜数<br>(PSNR / SSIM) | Ascend 910B4 同卡时延（原版 → 本方案） |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`Set14`**（14 图，全 14 图测时） | `29.579839`<br>`0.800881` | **`29.594571`**<br>**`0.801046`** | **`+0.014732`**<br>**`[+0.006985, +0.025667]`** | **`+0.000165`**<br>**`[+3.91e-5, +3.01e-4]`** | **`13 / 14`**<br>**`10 / 14`** | `322.61 → 289.99 ms`<br>**`-10.11%`**（**`14/14` 全提速**，`-6.75% ~ -15.20%`） |
 | **`BSD100`**（100 图，3 尺寸测时） | `28.112804`<br>`0.753723` | **`28.118121`**<br>`0.753685` | **`+0.005317`**<br>**`[+0.002606, +0.008118]`** | `-0.000038`<br>`[-1.02e-4, +1.84e-5]` | **`76 / 100`**<br>`44 / 100` | `286.97 → 267.99 ms`<br>**`-6.61%`**（**`3/3` 全提速**，`-3.13% ~ -9.25%`） |
 | **`Urban100`**（100 图，3 尺寸测时） | `28.781927`<br>`0.849330` | **`28.807106`**<br>**`0.849537`** | **`+0.025179`**<br>**`[+0.020081, +0.030779]`** | **`+0.000207`**<br>**`[+1.38e-4, +2.79e-4]`** | **`95 / 100`**<br>**`72 / 100`** | `875.58 → 681.31 ms`<br>**`-22.19%`**（**`3/3` 全提速**，`-20.58% ~ -23.66%`） |
-| **全部 214 张图零泄露汇总** | — | — | **`+0.015214 dB`** | **`+0.000090`** | **`184 / 214` (`86.0%`)**<br>`126 / 214` | **全部 `20/20` 测时图 100% 提速（零回退）** |
+| **全部 214 张图汇总** | — | — | **`+0.015214 dB`** | **`+0.000090`** | **`184 / 214` (`86.0%`)**<br>`126 / 214` | **全部 `20/20` 测时图 100% 提速（零回退）** |
 
-- **对照说明（`raw 50/25/25` 对照组，`final-eval-dec10/`）**：同比例 `raw` 融合权重（`c4999c5c70c2...`）在三基准分别为 `Set14 +0.014886 dB`（`13/14`）、`BSD100 +0.005228 dB`（`76/100`）、`Urban100 +0.025347 dB`（`95/100`，`-21.01%`），全 214 图均值 `+0.015261 dB`（`184/214`），与零泄露 `EMA` 主模型高度一致（相差 `< 0.00005 dB`），而零泄露 `EMA` 主模型在 `val12 / confirm8 / BSD100` 上甚至更高，且实现了 `20/20` 全部测时图无一例回退的 **100% 全线提速**。云端实例 `cv-drct-dec09` 已在控制台视觉核验为 **`停止`**（`运行中 0`）。
-- 完整原始记录（零泄露主模型）：[Set14_shape_aware.json](evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/Set14_shape_aware.json) · [BSD100_shape_aware.json](evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/BSD100_shape_aware.json) · [Urban100_shape_aware.json](evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/Urban100_shape_aware.json) · [val12_confirm8_ema_zeroleak.json](evidence/drct-folded-stage2-dec10/final-tod-ema-zeroleak/val12_confirm8_ema_zeroleak.json)。
+- **对照说明（`raw 50/25/25` 对照组，`final-eval-dec10/`）**：同比例 `raw` 融合权重（`c4999c5c70c2...`）在三基准分别为 `Set14 +0.014886 dB`（`13/14`）、`BSD100 +0.005228 dB`（`76/100`）、`Urban100 +0.025347 dB`（`95/100`，`-21.01%`），全 214 图均值 `+0.015261 dB`（`184/214`），与 `EMA` 主模型高度一致（相差 `< 0.00005 dB`），而 `EMA` 主模型在 `val12 / confirm8 / BSD100` 上甚至更高，且实现了 `20/20` 全部测时图无一例回退的 **100% 全线提速**。云端实例 `cv-drct-dec09` 已在控制台视觉核验为 **`停止`**（`运行中 0`）。
+- 完整原始记录（主模型）：[Set14_shape_aware.json](evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/Set14_shape_aware.json) · [BSD100_shape_aware.json](evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/BSD100_shape_aware.json) · [Urban100_shape_aware.json](evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/Urban100_shape_aware.json) · [val12_confirm8_ema_zeroleak.json](evidence/drct-folded-stage2-dec10/final-tod-ema-zeroleak/val12_confirm8_ema_zeroleak.json)。
 
 ### 4. 同卡 5 臂逐步推理消融（4 档代表尺寸，昇腾 910B4 同进程交替测时）
 
-使用同一零泄露终版权重（`6a3c0c5da8bf...` + `446296d147b3...`）与 [benchmark_drct_inference_ablation.py](benchmark_drct_inference_ablation.py) 在 4 档覆盖 `area_threshold = 16,384` 两侧的冻结图上（2 轮预热 + 8 轮正反交替测时取中位数，结果归档 [inference_ablation_5arm.json](evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/inference_ablation_5arm.json)，SHA-256 `f61f44f5b00f73bf3ff51f63dff56f548b038e4415d557913ca70d13f61fdbcf`）拆解各推理组件独立贡献：
+使用同一终版权重（`6a3c0c5da8bf...` + `446296d147b3...`）与 [benchmark_drct_inference_ablation.py](benchmark_drct_inference_ablation.py) 在 4 档覆盖 `area_threshold = 16,384` 两侧的冻结图上（2 轮预热 + 8 轮正反交替测时取中位数，结果归档 [inference_ablation_5arm.json](evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/inference_ablation_5arm.json)，SHA-256 `f61f44f5b00f73bf3ff51f63dff56f548b038e4415d557913ca70d13f61fdbcf`）拆解各推理组件独立贡献：
 
 | 推理消融配置 | 参数量 | `69×69` 小图<br>(`80×80`, 面积 `6,400`) | `128×128` 临界图<br>(`128×128`, 面积 `16,384`) | `144×180` 中大图<br>(`144×192`, 面积 `27,648`) | `240×320` 大图<br>(`240×320`, 面积 `76,800`) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -58,7 +64,7 @@
   3. **5×5 Polyphase Tail 压低理论算量但 PyNative 实测与线性尾部基本持平**：多相尾部把 `64×64` 显式理论算量进一步压低至 `125.12 GMAC`（`-13.05%` vs 原版），但在昇腾 PyNative 下因边界拼接引入少量小算子开销，稳态时延与 `folded_linear` 落在四分位距（IQR `2.3–10.1 ms`）内基本持平；
   4. **Shape-Aware Dispatch 精准卡在交叉点 `area_threshold = 16,384`**：全局 `FusedWindowAttention` 在小图 `69×69` 倒退 **`+10.36%`**、临界 `128×128` 仍慢于显式路径 `10.9 ms`，而在 `144×180` 与 `240×320` 上分别反超显式路径 `11` 和 `15` 个百分点；按 `16,384` 分流后，**⑤ 在全部 4 档尺寸精确贴合下包络（`-9.00% / -7.35% / -17.64% / -23.44%`）**。
 
-### 5. 同卡峰值推理显存、掩码准备耗时与全 214 图三专家盲测消融
+### 5. 同卡峰值推理显存、掩码准备耗时与全 214 图三专家消融
 
 使用 [audit_specialists_and_memory.py](audit_specialists_and_memory.py) 在同一张昇腾 910B4 上一次性补齐课程与协议要求的最后两项硬核证据（原始档案 [specialist_ablation_all214.json](evidence/drct-folded-stage2-dec10/final-eval-ema-zeroleak/specialist_ablation_all214.json)，SHA-256 `c1bee51f7971fdcdb7c47f9c2bf0fda228edbe7ecb00e696583d4f0345e9b79e`；归档包 `evidence-closure-dec10.tgz` SHA-256 `48710bbdfa041a3c785a8c778e1ad1463a2ac05217d8663c633f5202b7ca51ae`）：
 
@@ -79,9 +85,9 @@
 
 全部 5 组候选均经完全相同的 5×5 `PolyphaseTail` 重折叠与 `--area-threshold 16384` 部署管线（均为 `23.57M` 参数、零测试期额外开销）评测，结果如下（相对原版 DRCT-L）：
 
-| 候选模型（均在统一 `23.57M` 折叠部署空间） | `Set14` (14)<br>ΔPSNR / ΔSSIM | `BSD100` (100 盲测)<br>ΔPSNR / ΔSSIM | `Urban100` (100 盲测)<br>ΔPSNR / ΔSSIM | **`BLIND_200` (200 盲测)**<br>ΔPSNR (胜数) / ΔSSIM | **`ALL_214` (全 214 图)**<br>ΔPSNR (胜数) / ΔSSIM |
+| 候选模型（均在统一 `23.57M` 折叠部署空间） | `Set14` (14)<br>ΔPSNR / ΔSSIM | `BSD100` (100)<br>ΔPSNR / ΔSSIM | `Urban100` (100)<br>ΔPSNR / ΔSSIM | **`BLIND_200` (200)**<br>ΔPSNR (胜数) / ΔSSIM | **`ALL_214` (全 214 图)**<br>ΔPSNR (胜数) / ΔSSIM |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `S1`：纯 Y-MSE EMA（2,400 步） | `+0.013859` / `+0.000161` | `+0.004436` / `-0.000074` | `+0.020216` / `+0.000159` | `+0.012326` (`157/200`) / `+0.000042` | `+0.012426` (`170/214`) / `+0.000050` |
+| `S1`：亮度主导 EMA（2,400 步） | `+0.013859` / `+0.000161` | `+0.004436` / `-0.000074` | `+0.020216` / `+0.000159` | `+0.012326` (`157/200`) / `+0.000042` | `+0.012426` (`170/214`) / `+0.000050` |
 | `S2`：$D_4$-SED EMA（1,200 步） | `+0.010997` / `+0.000073` | `+0.003684` / `-0.000091` | `+0.016657` / `-0.000041` | `+0.010171` (`160/200`) / `-0.000066` | `+0.010225` (`173/214`) / `-0.000057` |
 | `S3`：多尺度 HF + 难样本 EMA（1,200 步） | `+0.013268` / `+0.000129` | `+0.004535` / `-0.000049` | `+0.021067` / `+0.000167` | `+0.012801` (`165/200`) / `+0.000059` | `+0.012831` (`176/214`) / `+0.000064` |
 | 2-Way `75/25/0`（`val12` 字面最高，无 S3） | `+0.014151` / `+0.000160` | `+0.004898` / `-0.000059` | `+0.023109` / `+0.000173` | `+0.014004` (`164/200`) / `+0.000057` | `+0.014013` (`177/214`) / `+0.000064` |
@@ -95,21 +101,21 @@
 
 **结论**：`S3`（多尺度高频子带 + 难样本挖掘）本身已是 `BSD100` 与 `Urban100` 上最强的单个专家，而将三个解耦目标通过步数比例融合成 `Folded-DRCT-TOD (EMA 50/25/25)` 后，在全部三大基准的 PSNR-Y 与 SSIM-Y 6 项指标中实现**全面第 1**，并经 214 张独立测试图严格证实了三路解耦模型汤对所有单专家及二路融合的统计显著互补收益。
 
-### 6. 深度扩展验证与最终定稿锁定（`Set5` 第四基准、TOD 机理证明、同精度 FP16/`@ms.jit` 突破与 `SD-Soup` 诚实消融）
+### 6. 深度扩展验证与最终定稿锁定（`Set5` 第四基准、TOD 机理分析、同精度 FP16/`@ms.jit` 突破与 `SD-Soup` 诚实消融）
 
 在不改动任何已锁定 `Folded-DRCT-TOD (v1, EMA 50/25/25)` 权重（`6a3c0c5da8bf...` + `446296d147b3...`）的前提下，于 12 月 10 日下午在同卡昇腾 910B4 完成四项面向顶会标准的深度验证，所有轻量原始证据归档于 [evidence/ccfa-phase1/](evidence/ccfa-phase1/)，并全部纳入 [verify_folded_drct_tod_dec10.py](verify_folded_drct_tod_dec10.py) 自动校验：
 
-#### （1）第四套标准基准 `Set5` 零泄露终评（全 4 基准 219 图、438 张冻结 PNG）
+#### （1）第四套标准基准 `Set5` 终评（全 4 基准 219 图、438 张冻结 PNG）
 
 锁定上游 `SelfExSR` 提交 `8f6dd8c1...` 的 `Set5` 5 对图像（清单 [set5_x4_manifest.json](evidence/ccfa-phase1/set5_x4_manifest.json)），运行同卡终评（[Set5_shape_aware.json](evidence/ccfa-phase1/Set5_shape_aware.json)）：
 - **`Set5`（5 图，全 5 图测时）**：PSNR-Y 从 `33.263452` 提升至 **`33.278755 dB`**（**`+0.015303 dB`**，即使 `n=5` 时 95% bootstrap CI **`[+0.001876, +0.028898]` 仍严格 `> 0`**，**`4/5` 胜**）；SSIM-Y `0.906690 → 0.906650`（`-4.08e-5`，CI 跨零）；FP32 稳态时延 `286.76 → 263.58 ms`（**`-8.08%`**，**`5/5` 全提速**）。
 - **四基准联合汇总（`Set5 + Set14 + BSD100 + Urban100` = 219 图）**：**4/4 基准的 PSNR-Y 95% 置信区间全部严格 `> 0`**，总均增幅 **`+0.015216 dB`**，SSIM-Y **`+0.000087`**，总胜率 **`188/219`（`85.8%`）**，全部 **`25/25` 测时图 100% 提速（零回退）**。
 
-#### （2）三目标解耦（TOD）机理证明（[analyze_mechanistic_tod.py](analyze_mechanistic_tod.py) · [mechanistic_tod_v1.json](evidence/ccfa-phase1/mechanistic_tod_v1.json) · [fig6](docs/figures/fig6_mechanistic_proof.png)）
+#### （2）三目标解耦（TOD）机理分析（[analyze_mechanistic_tod.py](analyze_mechanistic_tod.py) · [mechanistic_tod_v1.json](evidence/ccfa-phase1/mechanistic_tod_v1.json) · [fig6](docs/figures/fig6_mechanistic_proof.png)）
 
 1. **权重更新近正交性与 U 型深度正交谷**：计算 `Δθ_i = θ_i - θ_0`（全部 `23,488,191` 折叠参数，`||Δθ||` 分别为 `S1=2.270`, `S2=1.000`, `S3=1.624`），三专家两两全局余弦相似度仅为 **`0.2503 / 0.2701 / 0.2718`**（夹角 `> 74°`）。按网络深度展开呈现高度对称的 **U 型正交曲线**：从浅层 `stem`（`0.553–0.628`）与 `group_00`（`0.427–0.460`）单调下降，在网络正中 **`group_06` 触达最深正交谷底（`0.1914 / 0.2042 / 0.2089`，夹角 `78°–79°`）**，随后对称回升至 `group_11`（`0.348–0.375`）与 `tail`（`0.472–0.493`）；按模块拆解，**相对位置偏置表 `attn_rel_bias` 几乎完全正交（`cos = 0.0428–0.0590`，夹角约 `87°`）**，表明空间保真、几何等变与高频难样本目标驱动了互不冲突的注意力几何重塑。
-2. **一维线性模式连通性（1D LMC）3/3 严格负障碍**：在 `DIV2K val12` 上沿 `S1↔S2`、`S1↔S3`、`S2↔S3` 三条权重直线采样 `t ∈ {0, 0.25, 0.5, 0.75, 1.0}`，三条线段的中段峰值相对各自较强端点的增益全部严格为正（**`+0.000438 / +0.000315 / +0.000440 dB`**），从损失地形角度直接证明三专家落在同一低损失盆地内，解释了零测试开销线性模型汤的稳定增益。
-3. **8 频带径向 2D FFT 与四方向各向异性分解（`Set14` 14 图 + `Urban100` 20 图）**：在结构纹理密集的 `Urban100` 上，`S1` 在低频 DC（Band 0）误差降幅最大（`-4.23%`），`S2` 取得最低四方向各向异性指数（`0.23408 → 0.23338`），`S3` 在全部 7 个中高频子带（Bands 1–7）取得最深误差压缩（达 `S1` 的 `2×–6×`）；三者合成的 `TOD_soup` 完整包络全频带帕累托前沿，并在 `Set14` 上取得全局最低亮度 MSE（`103.1721`，优于所有单个专家）。
+2. **线性插值**。在 val12 上对三组配对各采样五个点。端点与连线重合，三个内部采样点均高于端点连线。每组最佳内部采样点相对较强端点提高约 0.44、0.31、0.44 mdB。有限采样仅支持这些位置上的观察。
+3. **频谱分析**。在 Urban100 等间隔抽取的 20 张图上，S1 在 B0 的误差降幅最大，S3 在 B1 至 B7 的降幅最大。三路组合在 8 个频带上的平均误差均低于原版。Set14 另测 14 张图，组合的亮度 MSE 为 103.1721。
 
 #### （3）批合并多相尾部 + 偏置缓存 + 同精度 FP32/BF16/FP16 + `@ms.jit` 硬件部署突破（[probe_drct_precision_and_polyphase.py](probe_drct_precision_and_polyphase.py) · [precision_and_polyphase_probe_v2.json](evidence/ccfa-phase1/precision_and_polyphase_probe_v2.json) · [fig7](docs/figures/fig7_precision_and_jit_speedup.png)）
 
@@ -132,11 +138,11 @@
 
 测试将 12 组网络切分为 4 个深度阶段、在 `DIV2K val12` 上逐阶段坐标上升寻找差异化专家权重（`SD-Soup`）及任务向量外推（`γ=1.20`）：
 - 在选择集 `val12` 上，`SD-Soup` 找到直观的分层结构（浅层 `50/50 S1+S2`、中层偏 `S1+S2`、深层尾部 `50/50 S1+S3`），将 `val12` 推高至 **`+0.008534 dB / +6.71e-5`**（`γ=1.20` 达 `+0.008766 dB`），高于步数配比全局汤（`+0.007937 dB`）；
-- 但在**未参与选择的盲检 `confirm8`** 上，`SD-Soup` 反而回落至 **`+0.006308 dB`**（`γ=1.20` 进一步跌至 **`+0.004752 dB`**），显著输给无额外自由度的全局汤 **`global_soup (50/25/25)`（`+0.007995 dB`）**（且该脚本重新导出 `global_soup` 的 SHA-256 逐位复现 `6a3c0c5da8bf...` / `446296d147b3...`）。该诚实负消融直接验证了**两段零泄露验证门控（`val12 + confirm8`）防止 12 图过拟合**的必要性。
+- 在 confirm8 上，分层方案增益为 +0.006308 dB，外推后为 +0.004752 dB，同一轮的全局组合为 +0.007995 dB。该轮的排序与 val12 相反。终版单独复核的数字见第 2 节。
 
 #### （5）最终定稿锁定声明
 
-综合课程交付目标、零泄露证据完整度、11.63 卡时极低增量成本叙事与算力投入产出比，正式将 **`Folded-DRCT-TOD (v1, EMA 50/25/25)`** 锁定为项目最终定稿（不再执行二轮 `v2` 续训，已及时终止 `run_phase2_tod_v2.sh` 并停止云端 Notebook `cv-drct-dec09` 停止计费）。全部 4 基准 219 图、机理分析、7 臂精度/`@ms.jit` 实测、`SD-Soup` 负消融及 7 张出版级配图（[docs/figures/](docs/figures/)）均可通过根目录 `python verify_folded_drct_tod_dec10.py` 一键复核。
+考虑推理效率、重建质量及微调成本，课程报告采用 v1 EMA 50/25/25。v2 预研没有计入主表。
 
 ## 12 月 7 日 – 8 日　昇腾多路线探索、纯 Y-MSE DF2K 精调与 3 路权重融合
 

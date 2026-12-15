@@ -74,6 +74,7 @@ def main():
     orig_hashes = set()
     all_diffs = []
     all_214_diffs = []
+    non_set14_diffs = []
     total_timed = 0
     total_faster = 0
     bench_specs = [
@@ -102,6 +103,8 @@ def main():
         cand = np.array([b["rows"][k]["scores"]["shape_aware"] for k in keys], dtype=np.float64)
         diff = cand - orig
         all_diffs.append(diff)
+        if ds != "Set14":
+            non_set14_diffs.append(diff)
         if ds != "Set5":
             all_214_diffs.append(diff)
 
@@ -146,15 +149,31 @@ def main():
             assert u8_diff <= 1, f"Parity drift on {key}/{arm}: {u8_diff}"
     print("[OK] 5-arm same-card inference ablation verified (4 sizes, max_u8_diff <= 1 on all arms)")
 
+    # Sensitivity to the Set14 candidate comparison. Pool paired image
+    # differences from Set5, BSD100 and Urban100 in the order above.
+    other = np.concatenate(non_set14_diffs, axis=0)
+    assert other.shape == (205, 2)
+    wins = int((other[:, 0] > 0).sum())
+    assert wins == 175
+    bounds = bootstrap_ci(other)[0]
+    np.testing.assert_allclose(
+        [other[:, 0].mean(), *bounds], [0.01525, 0.01214, 0.01862], atol=5e-6, rtol=0
+    )
+    print(
+        f"[OK] Excluding Set14: dPSNR={other[:, 0].mean():+.5f} dB "
+        f"95% CI [{bounds[0]:+.5f}, {bounds[1]:+.5f}], {wins}/{len(other)} wins; "
+        f"dSSIM={other[:, 1].mean():+.6f}"
+    )
+
     cat214 = np.concatenate(all_214_diffs, axis=0)
     cat219 = np.concatenate(all_diffs, axis=0)
     print(
-        f"[OK] 3-BENCH 214 ZERO-LEAKAGE IMAGES: "
+        f"[OK] 3-BENCH 214 PAIRED IMAGES: "
         f"dPSNR={cat214[:,0].mean():+.6f} dB, dSSIM={cat214[:,1].mean():+.6f}, "
         f"PSNR wins={int((cat214[:,0]>0).sum())}/214 ({(cat214[:,0]>0).mean()*100:.1f}%)"
     )
     print(
-        f"[PASS] ALL 219 ZERO-LEAKAGE IMAGES (4 BENCHMARKS, 438 PNGs) VERIFIED: "
+        f"[PASS] ALL 219 PAIRED IMAGES (4 BENCHMARKS, 438 PNGs) VERIFIED: "
         f"dPSNR={cat219[:,0].mean():+.6f} dB, dSSIM={cat219[:,1].mean():+.6f}, "
         f"PSNR wins={int((cat219[:,0]>0).sum())}/219 ({(cat219[:,0]>0).mean()*100:.1f}%), "
         f"timed faster={total_faster}/{total_timed}"
@@ -188,7 +207,7 @@ def main():
     assert set(mech["frequency_and_directional"]["arms"].keys()) >= {
         "original", "S1_ymse", "S2_d4sed", "S3_freq_hard", "TOD_soup"
     }
-    print("[OK] Mechanistic TOD evidence verified (orthogonality + 3/3 negative LMC barriers + 8-band FFT)")
+    print("[OK] Mechanistic TOD evidence verified (update cosines + 3 sampled interpolation paths + 8-band FFT)")
 
     # 6. Verify Phase 1 fair precision (FP32/BF16/FP16) & BatchedPolyphaseTail & @ms.jit probe.
     probe = json.loads((p1 / "precision_and_polyphase_probe_v2.json").read_text())
@@ -224,10 +243,10 @@ def main():
     g_c8 = sd["finalists"]["global_soup"]["confirm8"]["delta_mean"][0]
     s_c8 = sd["finalists"]["sd_soup"]["confirm8"]["delta_mean"][0]
     sc_c8 = sd["finalists"]["sd_soup_scaled"]["confirm8"]["delta_mean"][0]
-    assert g_c8 > s_c8 and g_c8 > sc_c8, "Expected global_soup to beat SD-Soup variants on blind confirm8"
+    assert g_c8 > s_c8 and g_c8 > sc_c8, "Expected global_soup to beat SD-Soup variants on confirm8"
     print(
         f"[OK] SD-Soup honest negative ablation verified "
-        f"(blind confirm8: global_soup={g_c8:+.6f} > sd_soup={s_c8:+.6f} > sd_scaled={sc_c8:+.6f} dB)"
+        f"(confirm8: global_soup={g_c8:+.6f} > sd_soup={s_c8:+.6f} > sd_scaled={sc_c8:+.6f} dB)"
     )
 
     # 8. Verify all 7 publication figures exist and stay under 1 MB.
