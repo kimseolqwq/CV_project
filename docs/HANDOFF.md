@@ -1,6 +1,6 @@
 # 研究交接和当前结论
 
-2026 年 12 月 15 日复核。第 4 小组课程报告使用 **Folded-DRCT-TOD v1**。实验归档对应 `5ec4d90`，后续文档勘误和统计复核不改变模型权重。参见[主表](../README.md)、[复现说明](REPRODUCIBILITY.md)和[研究记录](../RESEARCH.md)。
+2026 年 12 月 15 日复核。第 13 小组课程报告使用 **Folded-DRCT-TOD v1**。实验归档对应 `5ec4d90`，后续文档勘误和统计复核不改变模型权重。参见[主表](../README.md)、[复现说明](REPRODUCIBILITY.md)和[研究记录](../RESEARCH.md)。
 
 ## 版本及结果范围
 
